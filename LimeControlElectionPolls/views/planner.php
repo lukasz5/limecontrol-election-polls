@@ -3,8 +3,9 @@
 $planner = $model['planner'] ?? null;
 if (!$config || !$planner): ?>
     <section class="ep-section">
-        <h2>Połącz fale z kalendarzem kampanii</h2>
-        <p>Planer korzysta z obszaru projektu i terminów wywiadów w obu falach badania.</p>
+        <h2>Wybierz kampanię</h2>
+        <p>Na liście planerów możesz otworzyć istniejącą kampanię. Jeśli masz uprawnienie tworzenia, możesz tam założyć nową kampanię przed przygotowaniem ankiet.</p>
+        <a class="btn" href="<?= $h($model['projectsUrl']) ?>">Planery kampanii</a>
         <?php if (!empty($model['canConfigure']) && empty($model['plannerOnly'])): ?><a class="btn" href="<?= $h($url(['tab' => 'setup'])) ?>">Skonfiguruj fale</a><?php endif; ?>
     </section>
 <?php return; endif;
@@ -23,9 +24,11 @@ $incomplete = $budget['planned_missing'] || $budget['actual_missing'];
 $delta = $budget['actual_cost'] - $budget['planned_cost'];
 $eventStatuses = ['planned' => 'Planowane', 'held' => 'Odbyło się'];
 $taskStatuses = ['todo' => 'Do zrobienia', 'doing' => 'W toku', 'done' => 'Zakończone'];
-$linkedTitles = ['project' => 'Cała kampania', 'wave1' => 'Fala 1', 'wave2' => 'Fala 2'];
+$linkedTitles = ['project' => 'Cała kampania'];
 $agenda = [];
 foreach (['wave1' => 'Fala 1', 'wave2' => 'Fala 2'] as $key => $title) {
+    if (empty($planner[$key])) continue;
+    $linkedTitles[$key] = $title;
     $agenda[] = ['type' => 'wave', 'start' => $planner[$key]['start'], 'end' => $planner[$key]['end'], 'title' => $title, 'id' => $key];
 }
 foreach ($planner['events'] as $event) {
@@ -42,8 +45,15 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
 });
 ?>
 <p><?= $h($config['title']) ?> · <?= $config['area'] === 'PL' ? 'Polska' : $h($config['area']) ?></p>
+<?php if (!empty($model['manageCampaign'])): ?>
+<p class="ep-actions">
+    <a href="<?= $h($url(['tab'=>'members'])) ?>">Udostępnij planer zespołowi</a>
+    <?php if (empty($model['hasWaves'])): ?><a href="<?= $h($url(['tab'=>'attach'])) ?>">Wskaż ankiety obu fal</a><?php endif; ?>
+</p>
+<?php endif; ?>
 <nav class="ep-actions" aria-label="W planerze kampanii">
     <a href="#ep-planner-month">Kalendarz miesięczny</a><a href="#ep-calendar">Lista terminów</a><a href="#ep-budget">Budżet</a>
+    <a href="<?= $h($url(['tab' => 'routes'])) ?>">Zaplanuj trasę</a>
     <?php if ($canEdit): ?>
         <a href="#ep-planner-event"><?= empty($model['editEvent']) ? 'Dodaj wydarzenie' : 'Edytuj wydarzenie' ?></a>
         <a href="#ep-planner-task"><?= empty($model['editTask']) ? 'Dodaj zadanie' : 'Edytuj zadanie' ?></a>
@@ -67,7 +77,8 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
 </section>
 <?php require __DIR__ . '/plannerCalendar.php'; ?>
 <section class="ep-section" aria-labelledby="ep-calendar">
-    <h2 id="ep-calendar">Kalendarz kampanii i badań</h2>
+    <h2 id="ep-calendar"><?= !empty($planner['wave1']) ? 'Kalendarz kampanii i badań' : 'Lista terminów kampanii' ?></h2>
+    <?php if (!$agenda): ?><p>Dodane wydarzenia i terminy zadań pojawią się na tej liście.</p><?php endif; ?>
     <ol class="ep-events ep-planner-agenda">
         <?php foreach ($agenda as $item):
             $isEvent = $item['type'] === 'event';
@@ -79,13 +90,13 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
                 </div>
                 <div><h3><?= $h($item['title']) ?></h3>
                 <?php if (!$isWave): ?>
-                    <p><strong><?= $h(($isEvent ? $eventStatuses : $taskStatuses)[$item['status']]) ?></strong> · <?= $h($item['wave_label']) ?></p>
+                    <p><strong><?= $h(($isEvent ? $eventStatuses : $taskStatuses)[$item['status']]) ?></strong><?php if (!empty($item['wave_label'])): ?> · <?= $h($item['wave_label']) ?><?php endif; ?></p>
                     <dl class="ep-facts">
                         <div><dt>Osoba odpowiedzialna</dt><dd><?= $item['responsible'] === '' ? 'Nieprzypisana' : $h($item['responsible']) ?></dd></div>
                         <?php if ($isEvent): ?>
                             <div><dt>Obszar</dt><dd><?= $item['area'] === 'PL' ? 'Polska' : $h($item['area']) ?></dd></div>
                         <?php else: ?>
-                            <div><dt>Powiązanie</dt><dd><?= $h($linkedTitles[$item['link']]) ?></dd></div>
+                            <div><dt>Powiązanie</dt><dd><?= $h($linkedTitles[$item['link']] ?? 'Odłączona fala') ?></dd></div>
                         <?php endif; ?>
                         <?php foreach (['planned_cost' => 'Koszt planowany', 'actual_cost' => 'Koszt rzeczywisty'] as $key => $label): ?>
                             <div><dt><?= $label ?></dt><dd><?= $item[$key] === null ? 'Brak kwoty' : $h($amount($item[$key])) ?></dd></div>
@@ -94,7 +105,7 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
                             <div><dt>Różnica (wykonanie − plan)</dt><dd><?= ($itemDelta > 0 ? '+' : '') . $h($amount($itemDelta)) ?></dd></div>
                         <?php endif; ?>
                     </dl>
-                    <?php if ($isEvent): ?><p><small>Źródło informacji · <?= $h($item['source']) ?></small></p><?php endif; ?>
+                    <?php if ($isEvent): ?><p><small>Źródło informacji · <?= $h($item['source']) ?></small></p><a href="<?= $h($url(['tab'=>'routes','route_date'=>$item['start']])) ?>#ep-route">Trasa na <?= $h($date($item['start'])) ?></a><?php endif; ?>
                     <?php if ($canEdit):
                         $editLabel = $isEvent ? 'Edytuj wydarzenie' : 'Edytuj zadanie';
                         $editKey = $isEvent ? 'edit_event' : 'edit_task'; ?>
@@ -104,7 +115,7 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
             </li>
         <?php endforeach; ?>
     </ol>
-    <?php if (empty($model['plannerOnly'])): ?><a href="<?= $h($url(['tab' => 'report'])) ?>">Zobacz wyniki obu fal</a><?php endif; ?>
+    <?php if (!empty($model['surveyReportUrl'])): ?><a href="<?= $h($model['surveyReportUrl']) ?>">Zobacz wyniki obu fal</a><?php endif; ?>
 </section>
 <?php if ($canEdit):
     foreach (['event', 'task'] as $kind) {

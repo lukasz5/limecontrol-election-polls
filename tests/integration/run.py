@@ -91,6 +91,16 @@ def exercise(base, env, version, tree, php):
     env["LCEP_TEST_COMMITTEE_UID"] = committee_uid
     subprocess.run(["node", str(ROOT / "tests/integration/browser.cjs"), base, *map(str, sids)], env=env, check=True)
 
+def exercise_campaign(base, env, tree, php, mode):
+    fixture = subprocess.run([php, "application/commands/console.php", "electionroles", "campaigns"],
+                             cwd=tree, env=env, check=True, stdout=subprocess.PIPE, text=True)
+    uid, = [line.split("=", 1)[1] for line in fixture.stdout.splitlines() if line.startswith("LCEP_CAMPAIGN_MEMBER=")]
+    assert uid.isdigit() and int(uid) > 0
+    if mode == "fresh":
+        assert "LCEP_TEST_SURVEYS=0" in fixture.stdout.splitlines()
+    subprocess.run(["node", str(ROOT / "tests/integration/campaigns.cjs"), base, mode],
+                   env=dict(env, LCEP_CAMPAIGN_MEMBER=uid), check=True)
+
 def run(archive, php, work):
     with archive.open("rb") as source_archive:
         version = ARCHIVES[hashlib.file_digest(source_archive, "sha256").hexdigest()]
@@ -138,7 +148,12 @@ def run(archive, php, work):
                       "-d", "opcache.revalidate_freq=0", "-d", "opcache.file_update_protection=0",
                       "-S", host, "-t", str(tree)], work / "php.log", env=env, cwd=tree) as webproc:
             retry(lambda: urllib.request.urlopen(base + "/index.php/admin", timeout=8).close() is None, webproc)
-            exercise(base, env, version, tree, php)
+            if env.get("LCEP_TEST_UPGRADE_FROM"):
+                exercise(base, env, version, tree, php)
+                exercise_campaign(base, env, tree, php, "upgraded")
+            else:
+                exercise_campaign(base, env, tree, php, "fresh")
+                exercise(base, dict(env, LCEP_ALREADY_INSTALLED="1"), version, tree, php)
     upgrade_from = os.environ.get("LCEP_TEST_UPGRADE_FROM")
     installation = f"native ZIP upgrade from {upgrade_from}" if upgrade_from else "native ZIP installation"
     level = os.environ.get('LCEP_TEST_GEO_LEVEL', 'powiat')

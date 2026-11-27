@@ -7,9 +7,9 @@
     <lastUpdate>2026-11-27</lastUpdate>
     <author>LimeControl contributors</author>
     <authorUrl>https://limecontrol.eu/</authorUrl>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
     <license>GPL-2.0-or-later</license>
-    <description>Polskie sondaże wyborcze. Raport terytorialny dla komitetu, planer kampanii z budżetem, dwie fale badań, archiwum PKW i terenowy exit poll.</description>
+    <description>LimeControl Elections. Kampanie z kalendarzem, zadaniami, budżetem i trasami. Opcjonalne dwie fale sondażu, raport komitetu, archiwum PKW oraz exit poll.</description>
   </metadata>
   <compatibility>
     <version>6.17</version>

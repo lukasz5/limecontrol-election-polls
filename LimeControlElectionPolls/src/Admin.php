@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 require_once __DIR__ . '/ReportCsv.php';
 require_once __DIR__ . '/LocalArchive.php';
+require_once __DIR__ . '/CampaignRoute.php';
 
 class LcepAdmin
 {
-    public static function projectsUrl()
+    public static function projectsUrl($action = 'plannerProjects')
     {
-        return App()->createUrl('plugins/direct', ['plugin' => 'LimeControlElectionPolls', 'function' => 'plannerProjects']);
+        return App()->createUrl('plugins/direct', ['plugin' => 'LimeControlElectionPolls', 'function' => $action]);
     }
 
     public static function url($sid, $action, array $query = [])
@@ -15,8 +16,7 @@ class LcepAdmin
         return App()->createUrl('plugins/direct', [
             'plugin' => 'LimeControlElectionPolls',
             'function' => $action,
-            'sid' => (int) $sid,
-        ] + $query);
+        ] + ($sid < 0 ? ['campaign' => -(int)$sid] : ['sid' => (int)$sid]) + $query);
     }
 
     public static function takeNotice(string $key): string
@@ -32,7 +32,8 @@ class LcepAdmin
     public function dispatch($action)
     {
         $methods = ['panel' => 'GET', 'plannerProjects' => 'GET', 'export' => 'GET', 'ballot' => 'GET', 'save' => 'POST', 'addEvent' => 'POST',
-            'savePlannerEvent' => 'POST', 'savePlannerTask' => 'POST'];
+            'savePlannerEvent' => 'POST', 'savePlannerTask' => 'POST', 'saveRoute' => 'POST',
+            'createCampaign' => 'POST', 'attachWaves' => 'POST', 'saveCampaignMember' => 'POST'];
         $request = App()->request;
         header('Cache-Control: private, no-store');
         header('X-Content-Type-Options: nosniff');
@@ -50,31 +51,37 @@ class LcepAdmin
             }
             throw new CHttpException(401);
         }
-        if ($action === 'plannerProjects') {
-            $projects = LcEpPollStore::plannerProjects(true);
-            foreach ($projects as $index => $project) {
-                $projects[$index]['url'] = self::url($project['sid'], 'panel', ['tab' => $project['entryTab']]);
+        if ($methods[$action] === 'POST') {
+            $submitted = $request->getPost($request->csrfTokenName);
+            if (!is_string($submitted) || !hash_equals((string) $request->csrfToken, $submitted)) {
+                throw new CHttpException(403, 'Odśwież formularz i spróbuj ponownie.');
             }
-            $model = ['projects' => $projects, 'assets' => App()->assetManager->publish(dirname(__DIR__) . '/assets'),
-                'backUrl' => App()->createUrl('dashboard/view')];
-            $this->htmlHeaders();
-            require dirname(__DIR__) . '/views/plannerProjects.php';
+        }
+        if ($action === 'plannerProjects' || $action === 'createCampaign') {
+            $this->projects($action === 'createCampaign');
             App()->end();
             return;
         }
-        $sid = filter_var($request->getQuery('sid'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-        if (!$sid || !Survey::model()->findByPk($sid)) {
+        $campaign = $request->getQuery('campaign');
+        $isCampaign = $campaign !== null;
+        $id = filter_var($isCampaign ? $campaign : $request->getQuery('sid'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if (!$id || ($isCampaign && $request->getQuery('sid') !== null) || (!$isCampaign && !Survey::model()->findByPk($id))) {
             throw new CHttpException(404);
         }
-        $tab = $request->getQuery('tab', 'report');
-        $planning = ($action === 'panel' && $tab === 'planner') || in_array($action, ['savePlannerEvent', 'savePlannerTask'], true);
+        $sid = $isCampaign ? -$id : $id;
+        $tab = $request->getQuery('tab', $isCampaign ? 'planner' : 'report');
+        $planning = ($action === 'panel' && in_array($tab, ['planner','routes'], true)) || in_array($action, ['savePlannerEvent', 'savePlannerTask','saveRoute'], true);
+        $management = ($action === 'panel' && in_array($tab, ['attach','members'], true)) || in_array($action, ['attachWaves','saveCampaignMember'], true);
+        if (($management && !$isCampaign) || ($isCampaign && !$management && !$planning)) {
+            throw new CHttpException(404);
+        }
         $committee = $action === 'panel' && $tab === 'committee';
-        $readable = $committee ? LcEpPollStore::canReadCommittee($sid)
-            : ($planning ? LcEpPollStore::canReadPlanner($sid) : LcEpPollStore::canRead($sid));
+        $readable = $management ? LcEpPollStore::canManageCampaign($id) : ($committee ? LcEpPollStore::canReadCommittee($sid)
+            : ($planning ? LcEpPollStore::canReadPlanner($sid) : LcEpPollStore::canRead($sid)));
         if (!$readable) {
             throw new CHttpException(403);
         }
-        $canEdit = $planning ? LcEpPollStore::canEditPlanner($sid) : LcEpPollStore::canEdit($sid);
+        $canEdit = $management || ($planning ? LcEpPollStore::canEditPlanner($sid) : LcEpPollStore::canEdit($sid));
         if ($action === 'panel') {
             $this->render($sid, $canEdit, $tab);
         } elseif ($action === 'export') {
@@ -85,13 +92,45 @@ class LcepAdmin
             if (!$canEdit) {
                 throw new CHttpException(403);
             }
-            $submitted = $request->getPost($request->csrfTokenName);
-            if (!is_string($submitted) || !hash_equals((string) $request->csrfToken, $submitted)) {
-                throw new CHttpException(403, 'Odśwież formularz i spróbuj ponownie.');
-            }
             $this->write($sid, $action);
         }
         App()->end();
+    }
+
+    private function projects($create)
+    {
+        $request = App()->request;
+        $canCreate = LcEpPollStore::canCreateCampaign();
+        $input = [];
+        $error = '';
+        if ($create) {
+            if (!$canCreate) throw new CHttpException(403);
+            foreach (['title','area','request_id'] as $field) {
+                $value = $request->getPost($field);
+                if ($value !== null) $input[$field] = $value;
+            }
+            try {
+                $id = LcEpPollStore::createCampaign($input);
+                App()->user->setState('lcep-notice-' . (-$id), 'Utworzono kampanię.');
+                App()->getController()->redirect(self::url(-$id, 'panel', ['tab'=>'planner']));
+                return;
+            } catch (DomainException $e) {
+                http_response_code(422);
+                $error = $e->getMessage();
+            }
+        }
+        $projects = LcEpPollStore::plannerProjects(true);
+        foreach ($projects as &$project) {
+            $sid = $project['entryTab'] === 'committee' && !empty($project['campaign_id']) ? $project['wave1_sid'] : $project['sid'];
+            $project['url'] = self::url($sid, 'panel', ['tab'=>$project['entryTab']]);
+        }
+        unset($project);
+        $model = ['projects'=>$projects, 'canCreate'=>$canCreate, 'input'=>$input, 'error'=>$error,
+            'csrfName'=>$request->csrfTokenName, 'csrfToken'=>$request->csrfToken,
+            'createUrl'=>self::projectsUrl('createCampaign'), 'assets'=>App()->assetManager->publish(dirname(__DIR__) . '/assets'),
+            'backUrl'=>App()->createUrl('dashboard/view')];
+        $this->htmlHeaders();
+        require dirname(__DIR__) . '/views/plannerProjects.php';
     }
 
     private function ballot()
@@ -194,9 +233,13 @@ class LcepAdmin
             'addEvent' => $eventFields,
             'savePlannerEvent' => array_merge($eventFields, ['id', 'responsible', 'planned_cost', 'actual_cost']),
             'savePlannerTask' => ['id', 'request_id', 'revision', 'title', 'responsible', 'due', 'status', 'link', 'planned_cost', 'actual_cost'],
+            'saveRoute' => ['route_date','stops','revision','request_id','form_complete'],
+            'attachWaves' => ['sponsor','method','design','wave1','wave2','revision'],
+            'saveCampaignMember' => ['uid','role','revision'],
         ];
-        $tab = ['save' => 'setup', 'addEvent' => 'events', 'savePlannerEvent' => 'planner', 'savePlannerTask' => 'planner'][$action];
-        $redirectQuery = ['tab' => $tab === 'setup' ? 'report' : $tab];
+        $tab = ['save' => 'setup', 'addEvent' => 'events', 'savePlannerEvent' => 'planner', 'savePlannerTask' => 'planner',
+            'attachWaves'=>'attach', 'saveCampaignMember'=>'members', 'saveRoute'=>'routes'][$action];
+        $redirectQuery = ['tab'=>['setup'=>'report', 'attach'=>'planner'][$tab] ?? $tab];
         if ($tab === 'planner' && ($month = $this->plannerMonth($request)) !== null) {
             $redirectQuery['month'] = $month;
         }
@@ -213,11 +256,25 @@ class LcepAdmin
                 case 'addEvent': LcEpPollStore::addEvent($sid, $input); break;
                 case 'savePlannerEvent': LcEpPollStore::saveEvent($sid, $input); break;
                 case 'savePlannerTask': LcEpPollStore::saveTask($sid, $input); break;
+                case 'saveRoute':
+                    if ($request->getPost('route_action') === 'add') {
+                        $input = LcEpCampaignRoute::appendStop($input);
+                        $this->render($sid, true, 'routes', '', $input, $action);
+                        return;
+                    }
+                    LcEpCampaignRoute::save($sid, $input);
+                    $redirectQuery['route_date'] = $input['route_date'];
+                    break;
+                case 'attachWaves': LcEpPollStore::attachWaves(-$sid, $input); break;
+                case 'saveCampaignMember':
+                    LcEpPollStore::setCampaignMember(-$sid, $input['uid'] ?? null, $input['role'] ?? null, $input['revision'] ?? null);
+                    break;
             }
             $message = ['save' => 'Zapisano konfigurację fal.', 'addEvent' => 'Zapisano wydarzenie.',
-                'savePlannerEvent' => 'Zapisano wydarzenie.', 'savePlannerTask' => 'Zapisano zadanie.'];
+                'savePlannerEvent' => 'Zapisano wydarzenie.', 'savePlannerTask' => 'Zapisano zadanie.',
+                'saveRoute'=>'Zapisano trasę.', 'attachWaves'=>'Podłączono obie fale do kampanii.', 'saveCampaignMember'=>'Zapisano dostęp do kampanii.'];
             App()->user->setState('lcep-notice-' . $sid, $message[$action]);
-            App()->getController()->redirect(self::url($sid, 'panel', $redirectQuery));
+            App()->getController()->redirect(self::url($sid, 'panel', $redirectQuery) . ($action === 'saveRoute' ? '#ep-route' : ''));
         } catch (DomainException $e) {
             http_response_code(422);
             $this->render($sid, true, $tab, $e->getMessage(), $input, $action);
@@ -254,14 +311,14 @@ class LcepAdmin
 
     private function render($sid, $canEdit, $tab, $error = '', array $input = [], $action = '')
     {
-        if (!in_array($tab, ['report', 'setup', 'events', 'history', 'planner', 'committee'], true)) {
+        if (!in_array($tab, ['report', 'setup', 'events', 'history', 'planner', 'committee','routes','attach','members'], true)) {
             throw new CHttpException(404);
         }
         $request = App()->request;
         if ($tab === 'setup' && !$canEdit) {
             throw new CHttpException(403);
         }
-        $planner = $editEvent = $editTask = $month = $committee = null;
+        $planner = $editEvent = $editTask = $month = $committee = $routeDate = null;
         if ($tab === 'committee') {
             $committee = LcEpPollStore::committeeReport($sid, $request->getQuery('areas', []));
             $config = $committee ? array_intersect_key($committee, array_flip(['title','area','wave1','wave2'])) : null;
@@ -269,10 +326,23 @@ class LcepAdmin
                 http_response_code(422);
                 $error = $committee['selection_error'];
             }
-        } elseif ($tab === 'planner') {
+        } elseif (in_array($tab, ['planner','routes','attach','members'], true)) {
             $month = $this->plannerMonth($request);
-            $planner = LcEpPollStore::planner($sid);
+            if ($tab === 'routes') {
+                $routeDate = $action === 'saveRoute' ? ($input['route_date'] ?? null) : $request->getQuery('route_date');
+                if ($routeDate !== null && !LcEpCampaignRoute::validDay($routeDate)) {
+                    if ($action !== 'saveRoute') throw new CHttpException(400, 'Wybierz poprawną datę trasy.');
+                    $routeDate = null;
+                }
+                $planner = LcEpCampaignRoute::planner($sid, $routeDate);
+            } else {
+                $planner = LcEpPollStore::planner($sid);
+            }
             $config = $planner;
+            if ($tab !== 'planner' && !$planner) throw new CHttpException(404);
+            if ($tab === 'attach' && !empty($planner['wave1'])) {
+                throw new CHttpException(409, 'Kampania ma już podłączone fale.');
+            }
             $eventId = $action === 'savePlannerEvent' ? ($input['id'] ?? null) : $request->getQuery('edit_event');
             $taskId = $action === 'savePlannerTask' ? ($input['id'] ?? null) : $request->getQuery('edit_task');
             if ($eventId && $taskId) {
@@ -344,13 +414,33 @@ class LcepAdmin
             $raceQuery = LcepLocalArchive::query($local);
             $canDraw = !empty($local['race']['precincts']);
         }
-        $canManageExit = LcepExitAdmin::canManage($sid);
+        $isCampaign = $sid < 0;
+        $researchSid = $isCampaign ? ($planner['wave1_sid'] ?? null) : $sid;
+        $canResearch = $researchSid && LcEpPollStore::canRead($researchSid);
+        $canConfigure = $researchSid && LcEpPollStore::canEdit($researchSid);
+        $canManageExit = !$isCampaign && LcepExitAdmin::canManage($sid);
+        $campaignId = $planner['campaign_id'] ?? null;
+        $manageCampaign = $campaignId && LcEpPollStore::canManageCampaign($campaignId);
+        $panelUrl = static function (array $params) use ($sid, $researchSid, $campaignId) {
+            $targetTab = $params['tab'] ?? null;
+            if ($campaignId && in_array($targetTab, ['members','attach','planner','routes'], true)) {
+                return self::url(-$campaignId, 'panel', $params);
+            }
+            return self::url($researchSid ?: $sid, 'panel', $params);
+        };
         $model = [
+            'manageCampaign'=>$manageCampaign, 'isCampaign'=>$isCampaign, 'hasWaves'=>!empty($config['wave1']),
+            'campaignMembers'=>$tab === 'members' ? LcEpPollStore::campaignMembers($campaignId) : [],
+            'memberInput'=>$tab === 'members' ? $input : [], 'memberUrl'=>self::url($sid, 'saveCampaignMember'),
+            'routeDate'=>$routeDate,
+            'routeSlots'=>$request->getQuery('route_slots'), 'routeSaveUrl'=>self::url($sid, 'saveRoute'),
+            'routeInput'=>$action === 'saveRoute' ? $input : [],
+            'projectsUrl'=>self::projectsUrl(), 'surveyReportUrl'=>$canResearch && !empty($config['wave1']) ? self::url($researchSid, 'panel', ['tab'=>'report']) : '',
             'planner' => $planner, 'editEvent' => $editEvent, 'editTask' => $editTask,
-            'committee' => $committee, 'canReadCommittee' => LcEpPollStore::canReadCommittee($sid),
+            'committee' => $committee, 'canReadCommittee' => $researchSid && LcEpPollStore::canReadCommittee($researchSid),
             'canReadPlanner' => LcEpPollStore::canReadPlanner($sid),
-            'plannerOnly' => in_array($tab, ['planner','committee'], true) && !LcEpPollStore::canRead($sid),
-            'canConfigure' => $tab === 'planner' ? LcEpPollStore::canEdit($sid) : $canEdit,
+            'plannerOnly' => !$canResearch,
+            'canConfigure' => $canConfigure,
             'calendarMonth' => $month,
             'plannerEventUrl' => self::url($sid, 'savePlannerEvent', $month === null ? [] : ['month' => $month]),
             'plannerTaskUrl' => self::url($sid, 'savePlannerTask', $month === null ? [] : ['month' => $month]),
@@ -361,14 +451,14 @@ class LcepAdmin
             'metadata' => $area ? LcepPkwCatalog::metadata($year) : [],
             'historicalLinks' => $historicalLinks, 'yearAreas' => $yearAreas,
             'organ' => $organ, 'local' => $local, 'localYearAreas' => $localYearAreas, 'precinct' => $precinct,
-            'exitUrl' => LcepExitAdmin::canView($sid) ? self::url($sid, 'exitPoll') : '',
+            'exitUrl' => $researchSid && LcepExitAdmin::canView($researchSid) ? self::url($researchSid, 'exitPoll') : '',
             'exitPresetUrl' => $canManageExit && $canDraw ? self::url($sid, 'exitPoll', ['preset' => 1] + $raceQuery) : '',
             'ballotUrls' => $raceQuery ? [
                 1 => self::url($sid, 'ballot', ['wave' => 1] + $raceQuery),
                 2 => self::url($sid, 'ballot', ['wave' => 2] + $raceQuery),
             ] : [],
             'tab' => $tab, 'canEdit' => $canEdit, 'error' => $error,
-            'projectInput' => $tab === 'setup' ? $input : [],
+            'projectInput' => in_array($tab, ['setup','attach'], true) ? $input : [],
             'eventInput' => $tab === 'events' ? $input : [],
             'notice' => self::takeNotice('lcep-notice-' . $sid),
             'assets' => App()->assetManager->publish(dirname(__DIR__) . '/assets'),
@@ -377,9 +467,9 @@ class LcepAdmin
             'scope' => is_string($request->getQuery('scope')) && preg_match('/^(?:PL|W:\d{2}|P:\d{4}|[GB]:\d{6})$/D', $request->getQuery('scope'))
                 ? $request->getQuery('scope') : null,
             'exportUrl' => $report && $this->canExport($config) ? self::url($sid, 'export') : '',
-            'panelUrl' => static function (array $params) use ($sid) { return self::url($sid, 'panel', $params); },
-            'saveUrl' => self::url($sid, 'save'), 'eventUrl' => self::url($sid, 'addEvent'),
-            'backUrl' => App()->createUrl('surveyAdministration/view', ['surveyid' => $sid]),
+            'panelUrl' => $panelUrl,
+            'saveUrl' => self::url($sid, $tab === 'attach' ? 'attachWaves' : 'save'), 'eventUrl' => self::url($sid, 'addEvent'),
+            'backUrl' => $isCampaign ? self::projectsUrl() : App()->createUrl('surveyAdministration/view', ['surveyid' => $sid]),
         ];
         if ($model['plannerOnly']) {
             $model['backUrl'] = self::projectsUrl();

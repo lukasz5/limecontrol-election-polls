@@ -29,9 +29,9 @@ class LimeControlElectionPolls extends PluginBase
     public function getGlobalBasePermissions()
     {
         $this->getEvent()->append('globalBasePermissions', ['lcep_planner' => [
-            'title' => 'Planer kampanii wyborczej', 'description' => 'Odczyt lub edycja kalendarza, zadań i kosztów w projektach, do których użytkownik ma dostęp do obu ankiet.',
+            'title' => 'Planer kampanii wyborczej', 'description' => 'Tworzenie samodzielnych kampanii. Odczyt i aktualizacja dotyczą planerów dostępnych przez obie ankiety. W samodzielnej kampanii dostęp nadaje właściciel.',
             'img' => 'ri-calendar-line', 'read' => true, 'update' => true,
-            'create' => false, 'delete' => false, 'import' => false, 'export' => false,
+            'create' => true, 'delete' => false, 'import' => false, 'export' => false,
         ], 'lcep_committee_report' => [
             'title' => 'Raport dla komitetu', 'description' => 'Porównanie zbiorczego poparcia, wydarzeń i kosztów w projektach, do których użytkownik ma dostęp do obu ankiet.',
             'img' => 'ri-bar-chart-line', 'read' => true, 'update' => false,

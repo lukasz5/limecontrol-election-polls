@@ -1,24 +1,32 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
 $form = !empty($model['projectInput']) ? $model['projectInput'] : ($config ?? []);
+$attaching = $model['tab'] === 'attach';
 ?>
 <form method="post" action="<?= $h($model['saveUrl']) ?>" class="ep-section">
     <?= $csrf() ?>
     <input type="hidden" name="revision" value="<?= $h($form['revision'] ?? 0) ?>">
-    <h2>Projekt badania</h2>
+    <h2><?= $attaching ? $h($config['title']) : 'Projekt badania' ?></h2>
+    <?php if ($attaching): ?>
+        <p>Wskaż dwie ankiety, aby dodać okresy wywiadów do kalendarza tej kampanii. Potrzebujesz odczytu odpowiedzi w obu ankietach i prawa edycji treści pierwszej ankiety.</p>
+        <p class="ep-help">Obszar kampanii · <?= $config['area'] === 'PL' ? 'Polska' : $h($config['area']) ?></p>
+    <?php endif; ?>
     <div class="ep-grid">
+        <?php if (!$attaching): ?>
         <label class="ep-field">Nazwa projektu
             <input class="input" name="title" required value="<?= $h($form['title'] ?? '') ?>">
         </label>
         <label class="ep-field">Badany obszar
             <input class="input" name="area" required list="ep-areas" aria-describedby="ep-area-help" value="<?= $h($model['projectInput']['area'] ?? (!empty($model['scope']) ? $model['scope'] : ($form['area'] ?? 'PL'))) ?>">
         </label>
+        <?php endif; ?>
         <label class="ep-field">Zleceniodawca
             <input class="input" name="sponsor" required value="<?= $h($form['sponsor'] ?? '') ?>">
         </label>
     </div>
-    <datalist id="ep-areas"><option value="PL">Polska</option></datalist>
+    <?php if (!$attaching): ?><datalist id="ep-areas"><option value="PL">Polska</option></datalist>
     <p class="ep-help" id="ep-area-help">Wybierz obszar w <a href="<?= $h($url(['tab' => 'history'])) ?>">archiwum PKW</a> albo podaj kod kraju (PL), województwa (np. W:22), powiatu (P:2204), gminy (G:220404) lub dzielnicy Warszawy (B:146502).</p>
+    <?php endif; ?>
     <div class="ep-grid ep-form-note">
         <label class="ep-field">Sposób rekrutacji
             <input class="input" name="method" required placeholder="np. zaproszenia do panelu internetowego" value="<?= $h($form['method'] ?? '') ?>">
@@ -39,7 +47,7 @@ $form = !empty($model['projectInput']) ? $model['projectInput'] : ($config ?? []
             <legend class="fieldset-legend">Fala <?= $index ?></legend>
             <div class="ep-grid">
                 <label class="ep-field">Identyfikator ankiety
-                    <input class="input" type="number" min="1" step="1" required name="<?= $key ?>[sid]" value="<?= $h($index === 1 ? $model['sid'] : ($wave['sid'] ?? '')) ?>"<?= $index === 1 ? ' readonly' : '' ?>>
+                    <input class="input" type="number" min="1" step="1" required name="<?= $key ?>[sid]" value="<?= $h($index === 1 && !$attaching ? $model['sid'] : ($wave['sid'] ?? '')) ?>"<?= $index === 1 && !$attaching ? ' readonly' : '' ?>>
                 </label>
                 <label class="ep-field">Kod pytania o wybór listy
                     <input class="input" required name="<?= $key ?>[question]" value="<?= $h($wave['question'] ?? '') ?>" aria-describedby="ep-question-help">
@@ -63,5 +71,5 @@ $form = !empty($model['projectInput']) ? $model['projectInput'] : ($config ?? []
     <p class="ep-help" id="ep-weight-help">W obu falach możesz wskazać numeryczne pytanie z dodatnią wagą przygotowaną przez pracownię. Dla ważonych wyników wybierz opis odpowiedzi.</p>
     <p id="ep-question-help" class="ep-help">Użyj dwóch osobnych anonimowych ankiet i pytań listowych jednokrotnego wyboru (typ L lub !), bez otwartej opcji „Inne”. Kody i etykiety odpowiedzi muszą być takie same w obu ankietach. Kody specjalne to <code>DK</code> (niezdecydowanie), <code>REF</code> (odmowa) oraz <code>NOST</code> (zamiar niegłosowania). Pozostałe kody oznaczają wybór listy.</p>
     <p class="ep-help">Podaj faktyczne dni wywiadów. Druga fala musi rozpocząć się po zakończeniu pierwszej. Gdy brak rzeczywistych dat odpowiedzi, do fali zaliczają się wszystkie ukończone odpowiedzi z tej ankiety.</p>
-    <div class="ep-actions"><button class="btn btn-primary" type="submit">Zapisz ustawienia fal</button></div>
+    <div class="ep-actions"><button class="btn btn-primary" type="submit"><?= $attaching ? 'Podłącz ankiety do kampanii' : 'Zapisz ustawienia fal' ?></button></div>
 </form>

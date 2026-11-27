@@ -1,12 +1,12 @@
 # Raport dla komitetu
 
-W menu administracyjnym wybierz **Planery kampanii**, otwórz projekt, a następnie **Raport dla komitetu**. Konto z dostępem wyłącznie do raportu przechodzi do niego bezpośrednio po wybraniu projektu. Na początku tabela opisuje cały obszar badania.
+Raport dla samodzielnie utworzonej kampanii jest dostępny po podłączeniu obu fal. W menu administracyjnym wybierz **Planery kampanii**, otwórz kampanię, a następnie **Raport dla komitetu**. W projekcie założonym z poziomu ankiety konto z dostępem wyłącznie do raportu przechodzi do niego bezpośrednio po wybraniu projektu. Na początku tabela opisuje cały obszar badania.
 
 ## Przygotowanie dwóch fal
 
 1. W każdej anonimowej ankiecie przygotuj zamknięte pytanie jednokrotnego wyboru o obszar, np. „W którym powiecie Pani lub Pan mieszka?”. Obie ankiety powinny mieć taki sam język, treść pytania oraz kody i etykiety opcji. Każda opcja terytorialna powinna odpowiadać rzeczywistej jednostce na tym samym poziomie i mieścić się w obszarze projektu.
 2. Pole kodu odpowiedzi LimeSurvey mieści pięć znaków. Dla województwa i powiatu można wpisać kod bez dwukropka, np. `W22`, `P2204` (powiat gdański) albo `P2205` (powiat kartuski). Dla gminy użyj krótkiego kodu, np. `A01`, i umieść pełny identyfikator na początku etykiety odpowiedzi, np. `G:220404 · gm. Pruszcz Gdański`. Dla dzielnicy Warszawy użyj np. `A01` z etykietą `B:146502 · Bemowo`. Zachowaj te same przypisania w obu ankietach. Kod `REF` oznacza odmowę podania obszaru, a `DK` odpowiedź „nie wiem”.
-3. W **Ustawieniach fal** wpisz kod pytania o obszar osobno dla każdej ankiety. W przykładowych formularzach dostarczonych z wtyczką jest to `AREA` w obu falach, a pytanie o listę ma kod `VOTE`. Pytanie na poziomie gminy pozwala zestawiać również wyniki powiatów i województw. Jeżeli zapisano tylko powiat, dostępne są obliczenia dla powiatu i jego jednostek nadrzędnych.
+3. Przy podłączaniu sondażu lub w **Ustawieniach fal** wpisz kod pytania o obszar osobno dla każdej ankiety. W przykładowych formularzach dostarczonych z wtyczką jest to `AREA` w obu falach, a pytanie o listę ma kod `VOTE`. Pytanie na poziomie gminy pozwala zestawiać również wyniki powiatów i województw. Jeżeli zapisano tylko powiat, dostępne są obliczenia dla powiatu i jego jednostek nadrzędnych.
 4. W raporcie wpisz nazwę lub kod, wybierz jednostki z podpowiedzi i kliknij **Porównaj obszary**. Można zestawić od jednego do czterech rozłącznych obszarów. Powiat i należącą do niego gminę można obejrzeć w osobnych widokach. Wyczyszczenie wszystkich pól przywraca cały projekt. W projektach bez pytania o obszar nadal można porównywać terytorialne koszty i wydarzenia oraz odczytać poparcie dla całego projektu.
 
 Słownik korzysta z geografii PKW 2024. Dla jednostki projektu istniejącej wyłącznie w starszych danych wybiera najnowszy dostępny rocznik zawierający tę jednostkę. Źródłem poparcia są ukończone wywiady w dwóch falach badania.
@@ -36,4 +36,4 @@ Wynik fali dla jednostki wymaga co najmniej 30 ukończonych wywiadów oraz co na
 
 ## Dostęp
 
-Administrator zaznacza globalne uprawnienie odczytu **Raport dla komitetu** i nadaje odczyt ankiety w obu falach. Takie konto może porównywać zagregowane wyniki i działania bez dostępu do odpowiedzi pojedynczych osób, eksportu badawczego czy edycji budżetu. Do edycji planera służy osobne uprawnienie **Planer kampanii wyborczej**. Osoby z badawczym odczytem odpowiedzi obu fal mogą otworzyć raport w swoim dotychczasowym panelu.
+W kampanii założonej w planerze odbiorca raportu potrzebuje również dostępu do tej kampanii. Aby udostępnić mu agregaty, administrator zaznacza globalne uprawnienie odczytu **Raport dla komitetu** i nadaje odczyt ankiety w obu falach. Takie konto może porównywać zagregowane wyniki i działania bez dostępu do odpowiedzi pojedynczych osób, eksportu badawczego czy edycji budżetu. Uprawnienia do edycji planera opisuje [instrukcja dostępu dla komitetu](planner.md#dostęp-osób-z-komitetu). Osoby z badawczym odczytem odpowiedzi obu fal mogą otworzyć raport w swoim dotychczasowym panelu.

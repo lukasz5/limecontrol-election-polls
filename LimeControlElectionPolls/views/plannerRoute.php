@@ -1,0 +1,131 @@
+<?php
+// SPDX-License-Identifier: GPL-2.0-or-later
+$planner = $model['planner'] ?? null;
+if (!$planner): ?>
+    <p>Wybierz kampanię, aby otworzyć jej trasy.</p>
+<?php return; endif;
+$day = $planner['route_day'];
+$savedStops = $planner['route_stops'];
+$draft = $model['routeInput'] ?? [];
+$routeUrl = $url(['tab'=>'routes']);
+parse_str((string)parse_url($routeUrl, PHP_URL_QUERY), $routeQuery);
+$slots = filter_var($model['routeSlots'] ?? null, FILTER_VALIDATE_INT,
+    ['options'=>['min_range'=>1, 'max_range'=>LcEpCampaignRoute::MAX_STOPS]]);
+$slots = $slots ?: ($savedStops ? 1 : 3);
+$events = array_column($planner['events'], null, 'id');
+$available = array_filter($events, static function ($event) use ($day) {
+    return $event['start'] <= $day && $day <= $event['end'];
+});
+?>
+<h2>Trasy kampanii</h2>
+<p><?= $h($planner['title']) ?></p>
+<form class="ep-section" method="get" action="<?= $h($routeUrl) ?>" id="ep-route-picker">
+    <?php foreach ($routeQuery as $name=>$value): ?>
+        <input type="hidden" name="<?= $h($name) ?>" value="<?= $h($value) ?>">
+    <?php endforeach; ?>
+    <div class="ep-grid">
+        <label class="ep-field">Dzień trasy
+            <input class="input" type="date" name="route_date" value="<?= $h($day) ?>" min="1900-01-01" max="9998-12-31" required>
+        </label>
+        <?php if ($canEdit): ?><label class="ep-field">Liczba pól na nowe przystanki
+            <input class="input" type="number" name="route_slots" value="<?= (int)$slots ?>" min="1" max="<?= LcEpCampaignRoute::MAX_STOPS ?>" required>
+        </label><?php endif; ?>
+    </div>
+    <button class="btn" type="submit">Pokaż trasę</button>
+    <?php if ($canEdit): ?><p class="ep-help">Wybierz dzień i liczbę pól przed edycją. W rozpoczętym formularzu użyj przycisku „Dodaj kolejny przystanek”, aby zachować wpisane dane.</p><?php endif; ?>
+</form>
+<?php if ($planner['route_days']): ?>
+<nav class="ep-actions" aria-label="Zapisane trasy">
+    <strong>Zapisane dni</strong>
+    <?php foreach ($planner['route_days'] as $savedDay): ?>
+        <a href="<?= $h($url(['tab'=>'routes', 'route_date'=>$savedDay])) ?>#ep-route"<?= $savedDay === $day ? ' aria-current="date"' : '' ?>><?= $h($date($savedDay)) ?></a>
+    <?php endforeach; ?>
+</nav>
+<?php endif; ?>
+<section class="ep-section" id="ep-route" aria-labelledby="ep-route-title">
+    <h2 id="ep-route-title">Trasa na <?= $h($date($day)) ?></h2>
+    <?php if ($savedStops): ?>
+        <ol class="ep-events" id="ep-route-stops">
+        <?php foreach ($savedStops as $index=>$stop):
+            $event = $available[$stop['event_id']] ?? null;
+            $mapUrl = $index === 0
+                ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($stop['location'])
+                : 'https://www.google.com/maps/dir/?' . http_build_query([
+                    'api'=>1, 'origin'=>$savedStops[$index-1]['location'], 'destination'=>$stop['location'],
+                ], '', '&', PHP_QUERY_RFC3986);
+            ?>
+            <li>
+                <div><strong><?= $index + 1 ?>. <?= $h($stop['location']) ?></strong>
+                    <?php if ($stop['time'] !== ''): ?> · <time datetime="<?= $h($day . 'T' . $stop['time']) ?>"><?= $h($stop['time']) ?></time><?php endif; ?>
+                </div>
+                <?php if ($stop['label'] !== ''): ?><div><?= $h($stop['label']) ?></div><?php endif; ?>
+                <?php if (strlen($mapUrl) <= 2048): ?><div><a href="<?= $h($mapUrl) ?>" target="_blank" rel="noreferrer noopener"><?= $index === 0 ? 'Pokaż miejsce w Google Maps' : 'Dojazd z poprzedniego przystanku w Google Maps' ?></a></div><?php endif; ?>
+                <?php if ($event): ?><div>Wydarzenie · <a href="<?= $h($url(['tab'=>'planner','month'=>substr($day,0,7)])) ?>#ep-planner-item-event-<?= $h($event['id']) ?>"><?= $h($event['title']) ?></a></div><?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+        </ol>
+    <?php else: ?><p>Na ten dzień nie zapisano jeszcze przystanków.</p><?php endif; ?>
+</section>
+<?php if (!$canEdit) { return; }
+$rows = [];
+if ($draft && is_array($draft['stops'] ?? null)) {
+    $rows = array_values(array_filter(array_slice($draft['stops'], 0, LcEpCampaignRoute::MAX_STOPS), 'is_array'));
+}
+if (!$rows) {
+    foreach ($savedStops as $index=>$stop) {
+        $rows[] = $stop + ['position'=>$index + 1, 'existing'=>'1'];
+    }
+    $count = min(LcEpCampaignRoute::MAX_STOPS, count($rows) + $slots);
+    while (count($rows) < $count) {
+        $rows[] = ['position'=>count($rows) + 1];
+    }
+}
+?>
+<form class="ep-section" id="ep-route-form" method="post" action="<?= $h($model['routeSaveUrl']) ?>" aria-labelledby="ep-route-edit-title">
+    <?= $csrf() ?>
+    <input type="hidden" name="route_date" value="<?= $h($day) ?>">
+    <input type="hidden" name="request_id" value="<?= $h($draft['request_id'] ?? bin2hex(random_bytes(16))) ?>">
+    <input type="hidden" name="revision" value="<?= $h($draft['revision'] ?? $planner['revision']) ?>">
+    <h2 id="ep-route-edit-title">Zaplanuj przystanki</h2>
+    <p>Wpisz miejscowość lub adres. Możesz dodać godzinę i wybrać wydarzenie z kalendarza na ten dzień. Aby zmienić kolejność, zmień numery przystanków i sprawdź godziny.</p>
+    <?php foreach ($rows as $index=>$row):
+        $field = 'stops[' . $index . ']'; ?>
+        <fieldset class="ep-section" id="ep-route-row-<?= $index + 1 ?>">
+            <legend>Przystanek <?= $index + 1 ?></legend>
+            <div class="ep-grid">
+                <label class="ep-field">Miejscowość lub adres
+                    <input class="input" name="<?= $field ?>[location]" maxlength="300" value="<?= $h($row['location'] ?? '') ?>">
+                </label>
+                <label class="ep-field">Kolejność
+                    <input class="input" name="<?= $field ?>[position]" type="number" min="1" max="999" value="<?= $h($row['position'] ?? $index + 1) ?>">
+                </label>
+                <label class="ep-field">Planowana godzina
+                    <input class="input" name="<?= $field ?>[time]" type="time" value="<?= $h($row['time'] ?? '') ?>">
+                </label>
+                <label class="ep-field">Nazwa przystanku (opcjonalnie)
+                    <input class="input" name="<?= $field ?>[label]" maxlength="180" value="<?= $h($row['label'] ?? '') ?>">
+                </label>
+                <label class="ep-field">Powiązane wydarzenie
+                    <select class="select" name="<?= $field ?>[event_id]">
+                        <option value="">Bez powiązania</option>
+                        <?php foreach ($available as $event): ?>
+                            <option value="<?= $h($event['id']) ?>"<?= ($row['event_id'] ?? '') === $event['id'] ? ' selected' : '' ?>><?= $h($event['title']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+            </div>
+            <?php if (!empty($row['existing'])): ?>
+                <input type="hidden" name="<?= $field ?>[existing]" value="1">
+                <label><input type="checkbox" name="<?= $field ?>[remove]" value="1"<?= ($row['remove'] ?? '') === '1' ? ' checked' : '' ?>> Usuń ten przystanek</label>
+            <?php endif; ?>
+        </fieldset>
+    <?php endforeach; ?>
+    <input type="hidden" name="form_complete" value="1">
+    <div class="ep-actions"><button class="btn btn-primary" type="submit">Zapisz trasę</button>
+        <?php if (count($rows) < LcEpCampaignRoute::MAX_STOPS): ?>
+            <button class="btn" type="submit" name="route_action" value="add" formnovalidate
+                formaction="<?= $h($model['routeSaveUrl']) ?>#ep-route-row-<?= count($rows) + 1 ?>">Dodaj kolejny przystanek</button>
+        <?php endif; ?>
+        <?php if ($draft): ?><a href="<?= $h($url(['tab'=>'routes', 'route_date'=>$day])) ?>#ep-route">Wczytaj aktualną trasę</a><?php endif; ?>
+    </div>
+</form>

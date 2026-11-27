@@ -1,6 +1,6 @@
-# Budowa i sprawdzenie wydania 0.7.0
+# Budowa i sprawdzenie wydania 0.8.0
 
-Polecenia uruchamiaj z katalogu głównego rozpakowanych źródeł lub klonu. Użytkownik LimeSurvey może pobrać gotowy plik `LimeControlElectionPolls-0.7.0.zip` z wydania i wgrać go w menedżerze wtyczek. [Instrukcja instalacji i pracy z przykładem](README.md)
+Polecenia uruchamiaj z katalogu głównego rozpakowanych źródeł lub klonu. Użytkownik LimeSurvey może pobrać gotowy plik `LimeControlElectionPolls-0.8.0.zip` z wydania i wgrać go w menedżerze wtyczek. [Instrukcja instalacji i pracy z przykładem](README.md)
 
 ## Odtworzenie archiwum
 
@@ -22,7 +22,7 @@ if actual != q["sha256"]:
 PY
 ```
 
-Wynikiem są ZIP i `dist/SHA256SUMS`. Dla wydania 0.7.0 suma ZIP wynosi `609a19955bea6f67391d773736ba7b20f42840889ee1624504b0bcc840a4f25f`. Pakiet odtworzono bajt w bajt przy użyciu CPython 3.12.3 i zlib 1.2.12. Kompresory w innych środowiskach mogą wygenerować inny strumień DEFLATE. Instrukcje deweloperskie przechowujemy w tym pliku, ponieważ treść głównego README wchodzi do archiwum.
+Wynikiem są ZIP i `dist/SHA256SUMS`. Porównaj sumę instalatora z [raportem kwalifikacji](tests/qualification.json). Kompresory w różnych środowiskach mogą wygenerować inny strumień DEFLATE. Główny README wchodzi do archiwum.
 
 ## Dane wejściowe
 
@@ -44,7 +44,7 @@ yii="/pełna/ścieżka/do/limesurvey/vendor/yiisoft/yii/framework/yii.php"
 )
 ```
 
-Polecenie uruchamia 16 testów PHP. Pięć z nich używa Yii dostarczanego przez LimeSurvey, m.in. do testów zapisów na tymczasowej bazie SQLite. Skrypt Pythona sprawdza zapisane porównania planów exit poll za lata 2018 i 2024. Instrukcje odtworzenia samych symulacji znajdują się w [opisie kroku zależnego od wielkości obwodu](docs/adaptive-step.md).
+Polecenie uruchamia testy PHP, w tym zapisy kampanii i tras z użyciem Yii oraz tymczasowej bazy SQLite. Skrypt Pythona sprawdza zapisane porównania planów exit poll za lata 2018 i 2024. Instrukcje odtworzenia samych symulacji znajdują się w [opisie kroku zależnego od wielkości obwodu](docs/adaptive-step.md).
 
 ## Test w przeglądarce na osobnej instalacji
 
@@ -58,7 +58,7 @@ LCEP_TEST_GEO_LEVEL=gmina python3 tests/integration/run.py /pełna/ścieżka/do/
 
 Skrypt sam rozpakowuje LimeSurvey w katalogu tymczasowym, zakłada osobną bazę, tworzy syntetycznych użytkowników i odpowiedzi oraz uruchamia serwer na pętli zwrotnej. Można wskazać istniejącą instalację modułu Playwright zmienną `PLAYWRIGHT` i program Chromium zmienną `CHROMIUM`.
 
-Pierwszym publicznym wydaniem jest 0.7.0. Do **opcjonalnego testu aktualizacji** potrzebna jest istniejąca testowa paczka poprzedniej wersji pod nazwą `dist/LimeControlElectionPolls-0.6.0.zip` i z sumą SHA-256 `904e1845f55037ee97dea778a67fb6f6a04453aa273a8457fc647c0c42b82aa0`. Jeżeli posiadasz tę paczkę, uruchom `LCEP_TEST_UPGRADE_FROM=0.6.0 python3 tests/integration/run.py /pełna/ścieżka/do/archiwum-CE --php /pełna/ścieżka/do/php`. Dla czystej instalacji wystarczy publiczne wydanie. [Zapis kwalifikacji 0.6.0](tests/qualification-0.6.0.json) · [Zapis kwalifikacji 0.7.0](tests/qualification.json)
+Do **testu aktualizacji z 0.7.0** pobierz instalator poprzedniego wydania do `dist/LimeControlElectionPolls-0.7.0.zip`. Jego SHA-256 to `609a19955bea6f67391d773736ba7b20f42840889ee1624504b0bcc840a4f25f`. Uruchom `LCEP_TEST_UPGRADE_FROM=0.7.0 python3 tests/integration/run.py /pełna/ścieżka/do/archiwum-CE --php /pełna/ścieżka/do/php`. Scenariusz czystej instalacji rozpoczyna się bez ankiet. Komitet tworzy kampanię, zadania, budżet i trasę, a po udostępnieniu planera następuje import i podłączenie dwóch przykładowych ankiet. [Wydanie 0.7.0](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.7.0) · [Kwalifikacja poprzedniej paczki](tests/qualification-0.7.0.json)
 
 ## Pochodzenie zależności
 

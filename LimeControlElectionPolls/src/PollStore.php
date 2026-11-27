@@ -3,10 +3,17 @@
 
 require_once __DIR__ . '/PollSurvey.php';
 require_once __DIR__ . '/CampaignPlanner.php';
+require_once __DIR__ . '/IndependentCampaigns.php';
 
-/** One project belongs to the first survey. The second survey keeps its own access boundary. */
+/** Positive storage keys are legacy survey projects. New campaigns retain an independent key for their lifetime. */
 final class LcEpPollStore
 {
+    use LcEpIndependentCampaigns;
+
+    const CAMPAIGN = '{{lcep_campaigns}}';
+    const MEMBER = '{{lcep_campaign_members}}';
+    const ANCHOR = '{{lcep_wave_anchors}}';
+
     const PROJECT = '{{lcep_projects}}';
     const EVENT = '{{lcep_events}}';
     const TASK = '{{lcep_tasks}}';
@@ -28,6 +35,7 @@ final class LcEpPollStore
             ]);
         }
         self::installPlanner();
+        self::installCampaigns();
     }
 
     /** Also supports an in-place file upgrade of an already active plugin. */
@@ -53,7 +61,7 @@ final class LcEpPollStore
         }
     }
 
-    /** Native afterSurveyDelete hook. Retire projects in which the deleted survey served either wave. */
+    /** Keep independent campaigns intact. Legacy survey-owned projects retain their deletion policy. */
     public static function onSurveyDeleted($sid)
     {
         $sid = (int)$sid;
@@ -63,23 +71,40 @@ final class LcEpPollStore
         $db = App()->db;
         $ownTransaction = $db->getCurrentTransaction() === null ? $db->beginTransaction() : null;
         try {
-            $matching = $db->createCommand()->select('sid')->from(self::PROJECT)
-                ->where('sid = :anchor OR wave2_sid = :linked', [':anchor' => $sid, ':linked' => $sid]);
-            $sql = $matching->getText();
-            if (in_array($db->driverName, ['mysql', 'pgsql'], true)) {
-                $sql .= ' FOR UPDATE';
-            }
-            $anchors = $db->createCommand($sql)->queryColumn($matching->params);
-            if ($anchors) {
-                // All planner writes take the same project lock first. An upgraded active
-                // instance may receive this hook before the first visit to its planner.
-                foreach (['lcep_tasks'=>self::TASK, 'lcep_planner_ops'=>self::OPERATION] as $name=>$table) {
-                    if ($db->schema->getTable($db->tablePrefix . $name)) {
-                        $db->createCommand()->delete($table, ['in', 'sid', $anchors]);
+            $key = self::storageKey($sid, true);
+            $query = $db->createCommand()->select('*')->from(self::PROJECT)
+                ->where('sid=:anchor OR wave2_sid=:deleted', [':anchor'=>$key, ':deleted'=>$sid]);
+            $rows = self::lockedRows($query);
+            foreach ($rows as $row) {
+                $projectKey = (int)$row['sid'];
+                if ($projectKey < 0) {
+                    $settings = self::settings($row);
+                    if ((int)($settings['wave1']['sid'] ?? 0) !== $sid && (int)$row['wave2_sid'] !== $sid) {
+                        continue;
+                    }
+                    $settings = ['title'=>$settings['title'], 'area'=>$settings['area'], 'wave1'=>null, 'wave2'=>null];
+                    $db->createCommand()->update(self::PROJECT, ['revision'=>(int)$row['revision']+1, 'wave2_sid'=>0,
+                        'settings'=>json_encode($settings, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)], 'sid=:s', [':s'=>$projectKey]);
+                    // Tasks survive loss of the wave they referenced. Do not silently associate them with a future survey.
+                    $tasks = $db->createCommand()->select('request_id,payload')->from(self::TASK)->where('sid=:s', [':s'=>$projectKey]);
+                    foreach (self::lockedRows($tasks) as $task) {
+                        $entry = json_decode($task['payload'], true, 64, JSON_THROW_ON_ERROR);
+                        if (in_array($entry['link'], ['wave1','wave2'], true)) {
+                            $entry['link'] = 'project';
+                            $db->createCommand()->update(self::TASK, ['payload'=>json_encode($entry, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)],
+                                'sid=:s AND request_id=:id', [':s'=>$projectKey, ':id'=>$task['request_id']]);
+                        }
+                    }
+                } else {
+                    foreach (['lcep_events','lcep_tasks','lcep_planner_ops','lcep_routes','lcep_projects'] as $name) {
+                        if ($db->schema->getTable($db->tablePrefix . $name)) {
+                            $db->createCommand()->delete('{{' . $name . '}}', 'sid=:s', [':s'=>$projectKey]);
+                        }
                     }
                 }
-                $db->createCommand()->delete(self::EVENT, ['in', 'sid', $anchors]);
-                $db->createCommand()->delete(self::PROJECT, ['in', 'sid', $anchors]);
+                if ($db->schema->getTable($db->tablePrefix . 'lcep_wave_anchors')) {
+                    $db->createCommand()->delete(self::ANCHOR, 'project_key=:k', [':k'=>$projectKey]);
+                }
             }
             if ($ownTransaction) {
                 $ownTransaction->commit();
@@ -92,15 +117,39 @@ final class LcEpPollStore
         }
     }
 
-    private static function projectRow($sid, $lock = false)
+    private static function storageKey($sid, $lock = false)
+    {
+        $sid = (int)$sid;
+        $db = App()->db;
+        if ($sid > 0 && $db->schema->getTable($db->tablePrefix . 'lcep_wave_anchors')) {
+            $query = $db->createCommand()->select('project_key')->from(self::ANCHOR)->where('survey_id=:s', [':s'=>$sid]);
+            $key = $lock ? (self::lockedRows($query)[0]['project_key'] ?? false) : $query->queryScalar();
+            if ($key !== false) {
+                return (int)$key;
+            }
+        }
+        return $sid;
+    }
+
+    private static function lockedRows($query)
     {
         $db = App()->db;
-        $query = $db->createCommand()->select('sid, wave2_sid, revision, settings')->from(self::PROJECT)
-            ->where('sid = :s', [':s' => (int)$sid]);
-        if ($lock && in_array($db->driverName, ['mysql', 'pgsql'], true)) {
-            return $db->createCommand($query->getText() . ' FOR UPDATE')->queryRow(true, $query->params);
+        if (in_array($db->driverName, ['mysql', 'pgsql'], true)) {
+            return $db->createCommand($query->getText() . ' FOR UPDATE')->queryAll(true, $query->params);
         }
-        return $query->queryRow();
+        return $query->queryAll();
+    }
+
+    private static function projectRow($sid, $lock = false)
+    {
+        $key = self::storageKey($sid);
+        $query = App()->db->createCommand()->select('sid, wave2_sid, revision, settings')->from(self::PROJECT)
+            ->where('sid = :s', [':s' => $key]);
+        $row = $lock ? (self::lockedRows($query)[0] ?? false) : $query->queryRow();
+        if ($row && $sid > 0 && $key < 0 && (int)(self::settings($row)['wave1']['sid'] ?? 0) !== (int)$sid) {
+            return false;
+        }
+        return $row;
     }
 
     private static function permitted($sid, $area, $action)
@@ -110,7 +159,14 @@ final class LcEpPollStore
 
     private static function canAccess($sid, $row, $editing)
     {
-        return self::permitted($sid, 'responses', 'read')
+        if ($row && (int)$row['sid'] < 0) {
+            $role = self::campaignRole(-(int)$row['sid']);
+            $sid = (int)(self::settings($row)['wave1']['sid'] ?? 0);
+            if (!$role || ($editing && $role === 'read')) {
+                return false;
+            }
+        }
+        return $sid > 0 && self::permitted($sid, 'responses', 'read')
             && (!$editing || self::permitted($sid, 'surveycontent', 'update'))
             && (!$row || self::permitted($row['wave2_sid'], 'responses', 'read'));
     }
@@ -127,6 +183,10 @@ final class LcEpPollStore
 
     private static function plannerAccess($sid, $row, $editing)
     {
+        if ($row && (int)$row['sid'] < 0) {
+            $role = self::campaignRole(-(int)$row['sid']);
+            return $role && (!$editing || $role !== 'read');
+        }
         if (self::canAccess($sid, $row, $editing)) {
             return true;
         }
@@ -151,9 +211,15 @@ final class LcEpPollStore
 
     private static function committeeAccess($sid, $row)
     {
-        return self::canAccess($sid, $row, false) || ($row && !App()->user->isGuest
+        if ($row && (int)$row['sid'] < 0) {
+            if (!self::campaignRole(-(int)$row['sid'])) {
+                return false;
+            }
+            $sid = (int)(self::settings($row)['wave1']['sid'] ?? 0);
+        }
+        return $sid > 0 && (self::canAccess($sid, $row, false) || ($row && !App()->user->isGuest
             && Permission::model()->hasGlobalPermission('lcep_committee_report', 'read')
-            && self::permitted($sid, 'survey', 'read') && self::permitted($row['wave2_sid'], 'survey', 'read'));
+            && self::permitted($sid, 'survey', 'read') && self::permitted($row['wave2_sid'], 'survey', 'read')));
     }
 
     public static function canReadCommittee($sid)
@@ -166,10 +232,31 @@ final class LcEpPollStore
         if (App()->user->isGuest) {
             return [];
         }
-        $rows = App()->db->createCommand()->select('sid, wave2_sid, settings')->from(self::PROJECT)
-            ->order('sid')->queryAll();
+        $db = App()->db;
         $projects = [];
-        foreach ($rows as $row) {
+        $uid = self::userId();
+        if ($uid && $db->schema->getTable($db->tablePrefix . 'lcep_campaigns')) {
+            // This directory also runs while building the native admin menu. Scope by membership before loading settings.
+            $new = $db->createCommand()->select('p.sid, p.settings')->from(self::PROJECT . ' p')
+                ->join(self::CAMPAIGN . ' c', 'p.sid = -c.id')->order('c.id');
+            if (!Permission::model()->hasGlobalPermission('superadmin', 'read')) {
+                $new->leftJoin(self::MEMBER . ' m', 'm.campaign_id=c.id AND m.uid=:member', [':member'=>$uid])
+                    ->where('c.owner_uid=:owner OR m.uid IS NOT NULL', [':owner'=>$uid]);
+            }
+            foreach ($new->queryAll() as $row) {
+                $settings = json_decode($row['settings'], true, 64, JSON_THROW_ON_ERROR);
+                $key = (int)$row['sid'];
+                $project = ['sid'=>$key, 'title'=>$settings['title'], 'area'=>$settings['area'],
+                    'campaign_id'=>-$key, 'wave1_sid'=>$settings['wave1']['sid'] ?? null];
+                if ($includeEntryTab) {
+                    $project['entryTab'] = 'planner';
+                }
+                $projects[] = $project;
+            }
+        }
+        $legacy = $db->createCommand()->select('sid, wave2_sid, settings')->from(self::PROJECT)->where('sid > 0')
+            ->order('sid')->queryAll();
+        foreach ($legacy as $row) {
             $sid = (int)$row['sid'];
             $planner = self::plannerAccess($sid, $row, false);
             if ($planner || self::committeeAccess($sid, $row)) {
@@ -299,14 +386,8 @@ final class LcEpPollStore
         return new CHttpException(409, 'Projekt zmienił się od otwarcia formularza. Odśwież panel i ponów zapis.');
     }
 
-    public static function save($sid, array $input)
+    private static function validatedSettings($sid, array $input)
     {
-        $sid = (int)$sid;
-        $old = self::authorizedRow($sid, true);
-        $revision = self::integer($input['revision'] ?? null, 0);
-        if ($revision !== (int)($old['revision'] ?? 0)) {
-            throw self::conflict();
-        }
         $config = [
             'title' => self::text($input, 'title', 180), 'area' => self::geography($input),
             'sponsor' => self::text($input, 'sponsor', 180), 'method' => self::text($input, 'method', 500),
@@ -344,27 +425,140 @@ final class LcEpPollStore
         }
         $config['question_ids'] = [$one->identity(), $two->identity()];
 
-        $fields = ['wave2_sid' => $second['sid'], 'revision' => $revision + 1,
-            'settings' => json_encode($config, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
-        $db = App()->db;
-        if (!$old) {
-            try {
-                $db->createCommand()->insert(self::PROJECT, ['sid' => $sid] + $fields);
-            } catch (CDbException $error) {
-                if (self::projectRow($sid)) {
-                    throw self::conflict();
-                }
-                throw $error;
-            }
-        } else {
-            $updated = $db->createCommand()->update(self::PROJECT, $fields, 'sid = :s AND revision = :v',
-                [':s' => $sid, ':v' => $revision]);
-            if (!$updated) {
+        return $config;
+    }
+
+    private static function lockWaveSurveys($first, $second, $previousSecond = null)
+    {
+        $surveys = array_values(array_unique(array_filter([$first, $second, $previousSecond])));
+        $query = App()->db->createCommand()->select('sid')->from('{{surveys}}')
+            ->where(['in','sid',$surveys])->order('sid');
+        if (count(self::lockedRows($query)) !== count($surveys)) {
+            throw new DomainException('Jedna z ankiet już nie istnieje. Wybierz dwie dostępne ankiety.');
+        }
+    }
+
+    private static function reserveAnchor($sid, $key)
+    {
+        try {
+            App()->db->createCommand()->insert(self::ANCHOR, ['survey_id'=>$sid, 'project_key'=>$key]);
+        } catch (CDbException $error) {
+            if (in_array($error->errorInfo[0] ?? '', ['23000','23505'], true)) {
                 throw self::conflict();
             }
+            throw $error;
         }
-        $config['revision'] = $revision + 1;
-        return $config;
+    }
+
+    /** Attach both fully validated waves, leaving the key of every planner item unchanged. */
+    public static function attachWaves($id, array $input)
+    {
+        $id = self::integer($id, 1);
+        if (!self::canManageCampaign($id)) {
+            throw new CHttpException(403);
+        }
+        $revision = self::integer($input['revision'] ?? null, 1);
+        $first = self::integer($input['wave1']['sid'] ?? null, 1);
+        $second = self::integer($input['wave2']['sid'] ?? null, 1);
+        if (!self::permitted($first, 'responses', 'read') || !self::permitted($first, 'surveycontent', 'update')
+            || !self::permitted($second, 'responses', 'read')) {
+            throw new CHttpException(403);
+        }
+        $row = self::projectRow(-$id);
+        $settings = self::settings($row);
+        $input['title'] = $settings['title'];
+        $input['area'] = $settings['area'];
+        $config = self::validatedSettings($first, $input);
+        $db = App()->db;
+        $tx = $db->beginTransaction();
+        try {
+            self::lockWaveSurveys($first, $second);
+            $row = self::projectRow(-$id, true);
+            if (!self::canManageCampaign($id) || !self::permitted($first, 'responses', 'read')
+                || !self::permitted($first, 'surveycontent', 'update') || !self::permitted($second, 'responses', 'read')) {
+                throw new CHttpException(403);
+            }
+            if ((int)$row['wave2_sid'] !== 0) {
+                $prior = self::settings($row);
+                unset($prior['revision']);
+                if ($prior !== $config) {
+                    throw self::conflict();
+                }
+                $tx->commit();
+                return $config + ['revision'=>(int)$row['revision']];
+            }
+            self::checkRevision($row, $revision);
+            // The shared registry serializes legacy project creation and campaign attachment for each first survey.
+            self::reserveAnchor($first, -$id);
+            $legacy = $db->createCommand()->select('sid')->from(self::PROJECT)->where('sid=:s', [':s'=>$first])->queryScalar();
+            if ($legacy !== false) {
+                throw new DomainException('Pierwsza ankieta ma już własny projekt.');
+            }
+            self::updateSettings(-$id, $revision, $config);
+            $tx->commit();
+            return $config + ['revision'=>$revision+1];
+        } catch (Throwable $error) {
+            if ($tx->active) {
+                $tx->rollback();
+            }
+            throw $error;
+        }
+    }
+
+    private static function updateSettings($key, $revision, $config)
+    {
+        $fields = ['wave2_sid'=>$config['wave2']['sid'], 'revision'=>$revision+1,
+            'settings'=>json_encode($config, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
+        if (!App()->db->createCommand()->update(self::PROJECT, $fields, 'sid=:s AND revision=:v', [':s'=>$key, ':v'=>$revision])) {
+            throw self::conflict();
+        }
+    }
+
+    public static function save($sid, array $input)
+    {
+        $sid = (int)$sid;
+        $old = self::authorizedRow($sid, true);
+        $revision = self::integer($input['revision'] ?? null, 0);
+        if ($revision !== (int)($old['revision'] ?? 0)) {
+            throw self::conflict();
+        }
+        $first = $sid;
+        if ($old && (int)$old['sid'] < 0) {
+            $project = self::settings($old);
+            $first = (int)$project['wave1']['sid'];
+        }
+        $config = self::validatedSettings($first, $input);
+        self::installCampaigns();
+        $db = App()->db;
+        $tx = $db->beginTransaction();
+        try {
+            self::lockWaveSurveys($first, $config['wave2']['sid'], $old['wave2_sid'] ?? null);
+            $row = self::authorizedRow($sid, true, false, true);
+            if (!self::permitted($config['wave2']['sid'], 'responses', 'read')) {
+                throw new CHttpException(403);
+            }
+            if ($revision !== (int)($row['revision'] ?? 0) || ($old['sid'] ?? null) !== ($row['sid'] ?? null)) {
+                throw self::conflict();
+            }
+            if ($row && (int)$row['sid'] < 0 && (int)$row['wave2_sid'] !== $config['wave2']['sid']
+                && !self::canManageCampaign(-(int)$row['sid'])) {
+                throw new CHttpException(403);
+            }
+            if (!$row) {
+                self::reserveAnchor($first, $first);
+                $db->createCommand()->insert(self::PROJECT, ['sid'=>$first, 'wave2_sid'=>$config['wave2']['sid'],
+                    'revision'=>1, 'settings'=>json_encode($config, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)]);
+            } else {
+                self::updateSettings((int)$row['sid'], $revision, $config);
+            }
+            $tx->commit();
+            return $config + ['revision'=>$revision+1];
+        } catch (Throwable $error) {
+            if ($tx->active) {
+                $tx->rollback();
+            }
+            throw $error;
+        }
     }
 
     private static function plannerId($value)
@@ -458,6 +652,7 @@ final class LcEpPollStore
             if (!$row) {
                 throw new DomainException('Najpierw skonfiguruj projekt i obie fale.');
             }
+            $sid = (int)$row['sid'];
             $receipt = self::itemQuery(self::OPERATION, $sid, $operation)->select('digest')->queryScalar();
             if ($receipt !== false) {
                 if ($receipt !== $digest) {
@@ -488,6 +683,13 @@ final class LcEpPollStore
             }
             if ($kind === 'event' && !self::related(self::settings($row)['area'], $entry['area'])) {
                 throw new DomainException('Obszar wydarzenia musi pokrywać się z obszarem projektu.');
+            }
+            if ($kind === 'event' && !$create) {
+                require_once __DIR__ . '/CampaignRoute.php';
+                LcEpCampaignRoute::checkEventDates($sid, $id, $entry['start'], $entry['end']);
+            }
+            if ($kind === 'task' && in_array($entry['link'], ['wave1','wave2'], true) && !(int)$row['wave2_sid']) {
+                throw new DomainException('Podłącz ankiety, zanim przypiszesz zadanie do fali.');
             }
             if ($kind === 'task' && strncmp($entry['link'], 'event:', 6) === 0
                 && self::itemQuery(self::EVENT, $sid, substr($entry['link'], 6))->select('request_id')->queryScalar() === false) {
@@ -542,9 +744,11 @@ final class LcEpPollStore
     {
         self::installPlanner();
         $project = self::settings($row);
-        $data = ['sid'=>$sid, 'revision'=>$project['revision'], 'title'=>$project['title'], 'area'=>$project['area']];
+        $sid = (int)$row['sid'];
+        $data = ['storage_key'=>$sid, 'campaign_id'=>$sid < 0 ? -$sid : null, 'wave1_sid'=>$project['wave1']['sid'] ?? null,
+            'sid'=>$sid, 'revision'=>$project['revision'], 'title'=>$project['title'], 'area'=>$project['area']];
         foreach (['wave1','wave2'] as $wave) {
-            $data[$wave] = array_intersect_key($project[$wave], ['start'=>true, 'end'=>true]);
+            $data[$wave] = empty($project[$wave]) ? null : array_intersect_key($project[$wave], ['start'=>true, 'end'=>true]);
         }
         foreach ([self::EVENT=>'events', self::TASK=>'tasks'] as $table=>$collection) {
             $records = App()->db->createCommand()->select('request_id, payload')->from($table)
@@ -553,7 +757,10 @@ final class LcEpPollStore
             foreach ($records as $record) {
                 $entry = json_decode($record['payload'], true, 16, JSON_THROW_ON_ERROR);
                 if ($collection === 'events') {
-                    $entry += self::eventDefaults() + LcEpPollAnalysis::eventRelation($entry, $data['wave1'], $data['wave2']);
+                    $entry += self::eventDefaults();
+                    if ($data['wave1']) {
+                        $entry += LcEpPollAnalysis::eventRelation($entry, $data['wave1'], $data['wave2']);
+                    }
                 }
                 $entries[] = $entry + ['id'=>$record['request_id'], 'wave_label'=>LcEpCampaignPlanner::waveLabel(
                     $entry['start'] ?? $entry['due'], $entry['end'] ?? $entry['due'], $data)];
@@ -627,7 +834,7 @@ final class LcEpPollStore
             }
         }
         $records = App()->db->createCommand()->select('payload')->from(self::EVENT)
-            ->where('sid = :s', [':s' => (int)$sid])->order('request_id')->queryColumn();
+            ->where('sid = :s', [':s' => self::storageKey($sid)])->order('request_id')->queryColumn();
         $events = [];
         foreach ($records as $json) {
             $event = json_decode($json, true, 16, JSON_THROW_ON_ERROR);

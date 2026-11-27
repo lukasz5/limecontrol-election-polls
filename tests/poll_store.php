@@ -16,7 +16,8 @@ function App()
 }
 class Permission
 {
-    public static $blocked = [];
+    public static $blocked = [], $global = [];
+    public function hasGlobalPermission($name, $action) { return in_array("$name:$action", self::$global, true); }
     public static function model() { return new self(); }
     public function hasSurveyPermission($sid, $type, $action) { return !in_array("$sid:$type:$action", self::$blocked, true); }
 }
@@ -73,10 +74,12 @@ $db->active = true;
 $fixture = (object)['db' => $db, 'user' => (object)['isGuest' => false]];
 LcEpPollStore::install();
 LcEpPollStore::install();
+$db->createCommand('CREATE TABLE t_surveys(sid integer PRIMARY KEY)')->execute();
 $db->createCommand('CREATE TABLE t_answers(aid integer PRIMARY KEY, qid integer, code text, scale_id integer, sortorder integer)')->execute();
 $db->createCommand('CREATE TABLE t_answer_l10ns(aid integer, language text, answer text)')->execute();
 $db->createCommand('CREATE TABLE t_question_l10ns(qid integer, language text, question text)')->execute();
 foreach ([101, 202, 303] as $sid) {
+    $db->createCommand()->insert('{{surveys}}', ['sid'=>$sid]);
     $qid = $sid * 10 + 1;
     $db->createCommand()->insert('{{question_l10ns}}', ['qid' => $qid, 'language' => 'pl', 'question' => 'Na którą listę?']);
     foreach (['A' => 'Lista A', 'B' => 'Lista B', 'DK' => 'Nie wiem'] as $i => $label) {
@@ -154,3 +157,115 @@ LcEpPollStore::onSurveyDeleted(101);
 LcEpPollStore::onSurveyDeleted(101);
 checkStore(!LcEpPollStore::load(101) && (int)$db->createCommand()->select('COUNT(*)')->from('{{lcep_events}}')->queryScalar() === 0, 'first wave deletion and retry');
 echo "OK — zapis, uprawnienia obu fal, ponowienia, wagi, okna dat i usuwanie ankiet na Yii/SQLite\n";
+
+// Run a standalone campaign through the same DB APIs as a native survey-bound project.
+$fixture->user->id = 11;
+$db->createCommand('CREATE TABLE t_users(uid integer PRIMARY KEY)')->execute();
+foreach ([11,12,13] as $uid) {
+    $db->createCommand()->insert('{{users}}', ['uid'=>$uid]);
+}
+$create = ['request_id'=>str_repeat('1',32), 'title'=>'Kampania bez ankiet'];
+httpError(403, fn()=>LcEpPollStore::createCampaign($create));
+Permission::$global = ['lcep_planner:create'];
+$id = LcEpPollStore::createCampaign($create);
+$key = -$id;
+checkStore($id > 0 && $id === LcEpPollStore::createCampaign($create), 'stable campaign and replay');
+httpError(409, fn()=>LcEpPollStore::createCampaign(array_replace($create, ['title'=>'Inna kampania'])));
+$plan = LcEpPollStore::planner($key);
+checkStore($plan['wave1'] === null && $plan['wave2'] === null && $plan['storage_key'] === $key, 'independent planner');
+checkStore(!LcEpPollStore::canRead($key) && !LcEpPollStore::canReadCommittee($key), 'no research reports before waves');
+$campaignEvent = $event + ['planned_cost'=>'10,00','actual_cost'=>'11,00'];
+LcEpPollStore::saveEvent($key, $campaignEvent);
+LcEpPollStore::saveTask($key, ['request_id'=>str_repeat('b',32),'revision'=>2, 'title'=>'Organizacja',
+    'responsible'=>'Koordynator', 'due'=>'2024-03-08','status'=>'todo','link'=>'event:'.$event['request_id'],'planned_cost'=>'3,00']);
+$plan = LcEpPollStore::planner($key);
+checkStore($plan['events'][0]['wave_label'] === '' && $plan['budget']['planned_cost'] === 1300, 'pre-wave budget and calendar');
+$fixture->user->id = 12;
+checkStore(!LcEpPollStore::plannerProjects() && !LcEpPollStore::canReadPlanner($key), 'generic permissions cannot disclose a campaign');
+httpError(403, fn()=>LcEpPollStore::saveEvent($key, $campaignEvent));
+$fixture->user->id = 11;
+LcEpPollStore::setCampaignMember($id,12,'read',3);
+$fixture->user->id = 12;
+checkStore(LcEpPollStore::canReadPlanner($key) && !LcEpPollStore::canEditPlanner($key), 'campaign-specific read grant');
+httpError(403, fn()=>LcEpPollStore::attachWaves($id,$config));
+httpError(403, fn()=>LcEpPollStore::setCampaignMember($id,13,'edit',4));
+$fixture->user->id = 11;
+LcEpPollStore::setCampaignMember($id,13,'edit',4);
+$fixture->user->id = 13;
+checkStore(LcEpPollStore::canEditPlanner($key), 'campaign-specific editing');
+httpError(403, fn()=>LcEpPollStore::attachWaves($id,$config));
+$fixture->user->id = 11;
+// Earlier legacy test intentionally changed the ballot text. A rejected link must be side-effect free.
+$config['revision'] = 5;
+try {
+    LcEpPollStore::attachWaves($id,$config);
+    throw new RuntimeException('Mismatched questions should fail');
+} catch (DomainException $expected) {}
+checkStore(LcEpPollStore::planner($key)['revision'] === 5 && LcEpPollStore::load(101) === null, 'atomic invalid link');
+$db->createCommand("UPDATE t_question_l10ns SET question='Na którą listę?' WHERE qid=2021")->execute();
+foreach (['101:responses:read','101:surveycontent:update','202:responses:read'] as $required) {
+    Permission::$blocked = [$required];
+    httpError(403, fn()=>LcEpPollStore::attachWaves($id,$config));
+}
+Permission::$blocked = [];
+httpError(409, fn()=>LcEpPollStore::attachWaves($id,array_replace($config,['revision'=>4])));
+$saved = LcEpPollStore::attachWaves($id, $config);
+checkStore($saved['title'] === $create['title'] && $saved['revision'] === 6 && $saved === LcEpPollStore::attachWaves($id,$config),
+    'attach preserves identity and is safe to retry');
+$plan = LcEpPollStore::planner(101);
+checkStore($plan === LcEpPollStore::planner($key) && $plan['storage_key'] === $key && $plan['events'][0]['relation'] === 'between'
+    && $plan['tasks'][0]['link'] === 'event:'.$event['request_id'] && $plan['budget']['planned_cost'] === 1300, 'same calendar after attach');
+checkStore(LcEpPollStore::report(101)['events'][0]['title'] === 'Debata', 'linked survey report uses canonical campaign events');
+$fixture->user->id = 13;
+$config['title'] = $saved['title'];
+$config['revision'] = 6;
+$config['method'] = 'Zmieniona metodologia';
+$updated = LcEpPollStore::save(101, $config);
+checkStore($updated['method'] === $config['method'] && $updated['revision'] === 7, 'editor can edit study settings with the same surveys');
+$replace = $config;
+$replace['revision'] = 7;
+$replace['wave2']['sid'] = 303;
+foreach ([$key,101] as $address) {
+    httpError(403, fn()=>LcEpPollStore::save($address,$replace));
+}
+checkStore(LcEpPollStore::load(101)['revision'] === 7 && LcEpPollStore::load($key)['wave2']['sid'] === 202,
+    'denied swap keeps the link and revision intact through either entry point');
+$fixture->user->id = 11;
+$ownerSwap = LcEpPollStore::save($key,$replace);
+checkStore($ownerSwap['wave2']['sid'] === 303 && LcEpPollStore::load(101) === $ownerSwap, 'owner can change the second wave in place');
+LcEpPollStore::onSurveyDeleted(202);
+checkStore(LcEpPollStore::load($key) === $ownerSwap, 'deleting the previous survey does not detach the replacement');
+$config['revision'] = $ownerSwap['revision'];
+LcEpPollStore::save(101, $config);
+
+$fixture->user->id = 99;
+checkStore(!LcEpPollStore::canRead(101) && !LcEpPollStore::canReadPlanner(101) && !LcEpPollStore::canReadCommittee(101)
+    && !LcEpPollStore::plannerProjects(), 'native survey rights alone do not expose an unrelated managed campaign');
+$fixture->user->id = 12;
+Permission::$blocked = ['202:responses:read','101:survey:read','202:survey:read'];
+checkStore(LcEpPollStore::canReadPlanner($key) && !LcEpPollStore::canReadCommittee($key), 'planner role independent of survey data');
+$fixture->user->id = 11;
+Permission::$blocked = [];
+$otherID = LcEpPollStore::createCampaign(['request_id'=>str_repeat('2',32),'title'=>'Oddzielna kampania']);
+httpError(409, fn()=>LcEpPollStore::attachWaves($otherID,array_replace($config,['revision'=>1])));
+checkStore(LcEpPollStore::planner(-$otherID)['wave1'] === null, 'occupied first survey does not move or duplicate project');
+$waveTask = ['request_id'=>str_repeat('c',32), 'revision'=>LcEpPollStore::planner($key)['revision'],'title'=>'Po badaniu','responsible'=>'Komitet',
+    'due'=>'2024-03-21','status'=>'todo','link'=>'wave2'];
+LcEpPollStore::saveTask(101,$waveTask);
+$db->createCommand('CREATE TABLE t_lcep_routes(sid integer, route_day text, payload text)')->execute();
+$db->createCommand()->insert('{{lcep_routes}}',['sid'=>$key,'route_day'=>'2024-03-08','payload'=>'[]']);
+LcEpPollStore::onSurveyDeleted(202);
+$after = LcEpPollStore::planner($key);
+checkStore($after['wave1'] === null && $after['wave2'] === null && $after['budget']['planned_cost'] === 1300 &&
+    $after['tasks'][1]['link'] === 'project' && count($after['events']) === 1 && !LcEpPollStore::load(101), 'deletion detaches and preserves work');
+checkStore((int)$db->createCommand()->select('COUNT(*)')->from('{{lcep_routes}}')->where('sid=:s',[':s'=>$key])->queryScalar() === 1,
+    'detached campaign retains routes');
+$config['wave1']['sid'] = 303;
+$config['revision'] = $after['revision'];
+LcEpPollStore::attachWaves($id,$config);
+LcEpPollStore::onSurveyDeleted(303);
+checkStore(LcEpPollStore::planner($key)['wave1_sid'] === null && count(LcEpPollStore::planner($key)['tasks']) === 2, 'first survey deletion also preserves work');
+LcEpPollStore::setCampaignMember($id,12,'remove',LcEpPollStore::planner($key)['revision']);
+$fixture->user->id = 12;
+checkStore(!LcEpPollStore::canReadPlanner($key), 'campaign-specific revocation');
+echo "OK — samodzielna kampania, role, późniejsze podłączenie obu ankiet, izolacja i zachowanie kalendarza po usunięciu fali\n";

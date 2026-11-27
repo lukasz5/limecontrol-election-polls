@@ -30,6 +30,13 @@ if (!empty($model['plannerOnly'])) {
 } elseif ($model['canConfigure'] ?? $canEdit) {
     $tabs['setup'] = 'Ustawienia fal';
 }
+if (!empty($model['canReadPlanner']) && $config) {
+    $tabs['routes'] = 'Trasy kampanii';
+}
+if (!empty($model['manageCampaign'])) {
+    if (empty($model['hasWaves'])) $tabs['attach'] = 'Podłącz fale sondażu';
+    $tabs['members'] = 'Dostęp do kampanii';
+}
 if (!empty($model['canReadCommittee'])) {
     $tabs += ['committee' => 'Raport dla komitetu'];
 }
@@ -50,7 +57,7 @@ if (!isset($tabs[$tab])) {
 <a href="#ep-main" class="ep-skip">Przejdź do treści</a>
 <header class="ep-header"><div class="ep-shell ep-masthead">
     <div><strong>Sondaże wyborcze</strong><span class="ep-brand">LimeControl</span></div>
-    <a href="<?= $h($model['backUrl']) ?>"><?= empty($model['plannerOnly']) ? 'Wróć do ankiety' : 'Wróć do listy planerów' ?></a>
+    <a href="<?= $h($model['backUrl']) ?>"><?= !empty($model['plannerOnly']) || !empty($model['isCampaign']) ? 'Wróć do listy planerów' : 'Wróć do ankiety' ?></a>
 </div></header>
 <div class="ep-nav"><nav aria-label="Panel sondażu" class="ep-shell">
     <?php foreach ($tabs as $key => $label): ?>
@@ -62,7 +69,7 @@ if (!isset($tabs[$tab])) {
     <?php if (!empty($model['error'])): ?><p class="alert alert-error ep-notice" role="alert"><?= $h($model['error']) ?></p><?php endif; ?>
     <?php if (!empty($model['notice'])): ?><p class="alert alert-success ep-notice" role="status"><?= $h($model['notice']) ?></p><?php endif; ?>
     <h1><?= $h($tabs[$tab]) ?></h1>
-    <?php require __DIR__ . '/' . $tab . '.php'; ?>
+    <?php require __DIR__ . '/' . (['routes'=>'plannerRoute','attach'=>'setup'][$tab] ?? $tab) . '.php'; ?>
 </main>
 </body>
 </html>

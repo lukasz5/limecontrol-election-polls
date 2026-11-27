@@ -1,13 +1,23 @@
 # Planer kampanii
 
-Po zalogowaniu wybierz **Planery kampanii** w menu administracyjnym LimeSurvey, a następnie nazwę projektu. W klasycznym widoku pierwszej ankiety możesz też użyć **Narzędzia → Planer kampanii**. Jeśli dopiero zakładasz projekt, połącz ankiety i ustaw daty wywiadów w zakładce **Ustawienia fal**. W istniejącym projekcie planer od razu pokazuje obie fale oraz zapisane wcześniej wydarzenia.
+W menu administracyjnym LimeSurvey otwórz **Planery kampanii**. Wpisz nazwę kampanii, pozostaw domyślny obszar Polski lub podaj kod obszaru i kliknij **Utwórz kampanię**. Kalendarz, zadania, budżet i trasy są dostępne od chwili utworzenia kampanii. Administrator może nadać koordynatorowi globalne uprawnienie tworzenia w pozycji **Planer kampanii wyborczej**.
 
 ## Od wydarzenia do rozliczenia
 
 1. Wybierz **Dodaj wydarzenie**. Podaj nazwę, daty rozpoczęcia i zakończenia, obszar, źródło informacji i status. Możesz od razu wpisać osobę odpowiedzialną oraz planowany koszt, np. 1200,10 zł za wynajem sali. W polu kwoty wpisz `1200,10`.
-2. Wybierz **Dodaj zadanie**, wpisz nazwę, osobę odpowiedzialną i termin. Przypisz zadanie do wydarzenia, jednej z fal lub całej kampanii. Na przykład przygotowanie materiałów może należeć do debaty i mieć termin na dzień przed nią. Przygotowanie kwestionariusza może być powiązane z drugą falą, nawet gdy termin zadania przypada między falami.
+2. Wybierz **Dodaj zadanie**, wpisz nazwę, osobę odpowiedzialną i termin. Przypisz zadanie do wydarzenia lub całej kampanii. Po podłączeniu sondażu możesz również przypisać zadanie do wybranej fali. Na przykład przygotowanie materiałów może należeć do debaty i mieć termin na dzień przed nią. Przygotowanie kwestionariusza może być powiązane z drugą falą, nawet gdy termin zadania przypada między falami.
 3. W **Kalendarzu miesięcznym** wybierz dzień z wpisem, aby przejść do jego szczegółów. Obie fale oraz wielodniowe wydarzenia zajmują wszystkie dni od rozpoczęcia do zakończenia włącznie. **Lista terminów** pokazuje cały projekt w kolejności dat. Zmiana dat w ustawieniach fal aktualizuje kalendarz i położenie wpisów względem wywiadów.
 4. Po realizacji edytuj istniejący wpis. Przy wydarzeniu zaznacz **Odbyło się**, a przy zadaniu **Zakończone**. Rzeczywisty koszt możesz uzupełnić, kiedy poznasz kwotę. Edycja wydarzenia aktualizuje również wydarzenie na osi czasu raportu badawczego.
+
+## Trasa kampanii
+
+W sekcji **Trasy kampanii** ustaw **Dzień trasy** i wybierz **Pokaż trasę**. Dla każdego przystanku wpisz miejscowość lub adres. Podaj kolejność, a jeśli godzina jest już ustalona, także czas wizyty. Możesz wybrać zapisane wydarzenie trwające tego dnia, aby w planie przejazdu pojawił się jego tytuł i odnośnik do kalendarza.
+
+Przykładowo o 9.00 zespół odbiera materiały z drukarni, a o 10.30 dociera na spotkanie w bibliotece. Wybierz **Zapisz trasę**. Na zapisanej liście przy drukarni wybierz **Pokaż miejsce w Google Maps**, a przy bibliotece **Dojazd z poprzedniego przystanku w Google Maps**, aby otworzyć mapę przejazdu. Wtyczka zapisuje plan lokalnie. Dopiero otwarcie mapy przekazuje Google Maps lokalizację pierwszego punktu lub adresy obu przystanków wybranego odcinka. Po zmianie planu możesz dopisać przystanek, zmienić kolejność lub usunąć pozycję. Przy zmianie kolejności sprawdź także godziny. Kwoty rozliczasz przy wydarzeniach i zadaniach.
+
+## Późniejsze podłączenie sondażu
+
+W tej samej kampanii wybierz **Podłącz fale sondażu**. Wskaż dwie różne, anonimowe ankiety, porównywalne pytania o wybór i następujące po sobie terminy fal. Fale podłącza właściciel kampanii lub superadministrator. Potrzebne są uprawnienia do odczytu odpowiedzi w obu ankietach i edycji treści pierwszej ankiety. Dane kampanii pozostają dostępne pod tym samym adresem. Po usunięciu podłączonej ankiety można nadal korzystać z planera i ponownie skonfigurować fale.
 
 ## Jak liczyć budżet
 
@@ -23,6 +33,8 @@ W tym przykładzie wydano **199,80 zł ponad plan**. Pole puste oznacza kwotę j
 
 ## Dostęp osób z komitetu
 
-Administrator nadaje osobie z komitetu prawo odczytu ankiety w każdej z dwóch fal projektu. W uprawnieniach globalnych LimeSurvey wybiera **Planer kampanii wyborczej** i zaznacza odczyt. Do dodawania i zmieniania wpisów potrzebna jest także aktualizacja. Taki zestaw uprawnień daje dostęp do kalendarza, osób odpowiedzialnych i budżetu bez udostępniania odpowiedzi ankietowych ani eksportu wyników.
+W samodzielnie utworzonej kampanii właściciel lub superadministrator otwiera **Dostęp do kampanii**, wpisuje ID użytkownika LimeSurvey i wybiera **Odczyt planera** albo **Edycja planera**. Samo członkostwo pozwala korzystać z planera w ustalonym zakresie. Dostęp do odpowiedzi i raportów badawczych zależy dodatkowo od uprawnień do podłączonych ankiet.
+
+W projektach utworzonych wcześniej z poziomu ankiety administrator nadaje osobie z komitetu prawo odczytu ankiety w każdej z dwóch fal projektu. W uprawnieniach globalnych LimeSurvey wybiera **Planer kampanii wyborczej** i zaznacza odczyt. Do dodawania i zmieniania wpisów potrzebna jest także aktualizacja. Taki zestaw uprawnień daje dostęp do kalendarza, osób odpowiedzialnych i budżetu bez udostępniania odpowiedzi ankietowych ani eksportu wyników.
 
 W polu osoby odpowiedzialnej można podać imię i nazwisko lub nazwę zespołu. Dostęp do projektu administrator nadaje osobno w LimeSurvey. Osoby z dotychczasowymi uprawnieniami badawczymi zachowują odpowiedni odczyt lub edycję w planerze. Jeżeli dwie osoby zmienią projekt równocześnie, druga otrzyma komunikat o zmianie wersji i może wczytać aktualny planer przed ponowieniem edycji.

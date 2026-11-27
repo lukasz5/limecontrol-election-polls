@@ -3,7 +3,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { launch, local, login, csrf } = require('./common.cjs');
+const {install} = require('./installer.cjs');
+const { launch, local, login } = require('./common.cjs');
 const [address, first, second] = process.argv.slice(2);
 const base = local(address);
 const folder = path.resolve(__dirname, '../../dist');
@@ -11,34 +12,8 @@ const name = 'LimeControlElectionPolls';
 const config = fs.readFileSync(path.join(folder, '../LimeControlElectionPolls/config.xml'), 'utf8');
 const currentVersion = config.match(/<version>([0-9.]+)<\/version>/)[1];
 const upgradeFrom = process.env.LCEP_TEST_UPGRADE_FROM;
-if (upgradeFrom) assert.ok(['0.5.0','0.6.0'].includes(upgradeFrom), 'Unsupported integration upgrade fixture');
+if (upgradeFrom) assert.ok(['0.5.0','0.6.0','0.7.0'].includes(upgradeFrom), 'Unsupported integration upgrade fixture');
 const panel = (tab, query = {}) => base + '/index.php/plugins/direct?' + new URLSearchParams({plugin: name, function: 'panel', sid: first, tab, ...query});
-
-async function install(page, version, isUpdate = false) {
-  const manager = base + '/index.php/admin/pluginmanager/sa';
-  await page.goto(manager + '/index');
-  const file = name + '-' + version + '.zip';
-  const upload = await page.request.post(manager + '/upload', {multipart: {...await csrf(page),
-    the_file: {name: file, mimeType: 'application/zip', buffer: fs.readFileSync(path.join(folder, file))}}});
-  assert.match(upload.url(), /uploadConfirm/i, 'LimeSurvey did not recognize the package');
-  await page.goto(upload.url());
-  const confirmation = page.locator('form[action*=installUploadedPlugin]');
-  assert.equal(await confirmation.locator('[name=isUpdate]').inputValue(), String(isUpdate));
-  assert.ok((await confirmation.innerText()).includes(version), 'Unexpected ZIP version in the native manager');
-  await confirmation.locator('button[type=submit],input[type=submit]').last().click();
-  await page.goto(manager + '/index?pageSize=100');
-  const plugin = page.locator('tr').filter({hasText: name}).first();
-  await plugin.waitFor();
-  const pluginId = await plugin.getAttribute('data-id');
-  if (isUpdate) {
-    assert.equal((await page.goto(manager + '/configure?id=' + pluginId)).status(), 200);
-    const installed = page.locator('#overview .row').filter({has:page.getByText('Version:',{exact:true})});
-    assert.equal(await installed.locator('.col-md-8').innerText(), version, 'Native plugin registry version after update');
-    return;
-  }
-  const response = await page.request.post(manager + '/activate', {form: {...await csrf(page), pluginId}});
-  assert.equal(response.status(), 200);
-}
 
 async function qualify(page, browser) {
   const guest = await browser.newPage();
@@ -94,8 +69,8 @@ async function qualify(page, browser) {
   assert.equal(data.filter(r => r[0] === 'wydarzenie').length, 2);
 
   if (upgradeFrom) {
-    assert.equal(await page.getByRole('link', {name:'Raport dla komitetu', exact:true}).count(), 0);
-    await install(page, currentVersion, true);
+    if (upgradeFrom !== '0.7.0') assert.equal(await page.getByRole('link', {name:'Raport dla komitetu', exact:true}).count(), 0);
+    await install(page, base, currentVersion, true);
     assert.equal((await page.goto(panel('report'))).status(), 200);
     const exportAfterUpdate = await page.request.get(csv.url());
     assert.equal(exportAfterUpdate.status(), 200);
@@ -146,7 +121,7 @@ async function qualify(page, browser) {
   page.setDefaultTimeout(9000);
   try {
     await login(page,base,process.env.LCEP_TEST_USER,process.env.LCEP_TEST_PASSWORD);
-    await install(page, upgradeFrom || currentVersion);
+    if (!process.env.LCEP_ALREADY_INSTALLED) await install(page, base, upgradeFrom || currentVersion);
     await qualify(page,browser);
   } catch (error) {
     console.error(page.url(), (await page.locator('body').innerText().catch(()=> '')).slice(-1800));

@@ -1,7 +1,7 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
 $h = static function ($value) {
-    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return htmlspecialchars(is_scalar($value) ? (string)$value : '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 };
 ?><!doctype html>
 <html lang="pl" data-theme="light">
@@ -21,17 +21,31 @@ $h = static function ($value) {
 </div></header>
 <main class="ep-shell" id="ep-main" tabindex="-1">
     <h1>Planery kampanii</h1>
+    <?php if ($model['error'] !== ''): ?><p class="alert alert-error" role="alert"><?= $h($model['error']) ?></p><?php endif; ?>
+    <?php if ($model['canCreate']): ?>
+    <form method="post" action="<?= $h($model['createUrl']) ?>" class="ep-section" id="ep-create-campaign" aria-labelledby="ep-create-heading">
+        <h2 id="ep-create-heading">Nowa kampania</h2>
+        <input type="hidden" name="<?= $h($model['csrfName']) ?>" value="<?= $h($model['csrfToken']) ?>">
+        <input type="hidden" name="request_id" value="<?= $h($model['input']['request_id'] ?? bin2hex(random_bytes(16))) ?>">
+        <div class="ep-grid">
+            <label class="ep-field">Nazwa kampanii<input class="input" name="title" required maxlength="180" value="<?= $h($model['input']['title'] ?? '') ?>"></label>
+            <label class="ep-field">Obszar kampanii<input class="input" name="area" maxlength="8" required aria-describedby="ep-create-area" value="<?= $h($model['input']['area'] ?? 'PL') ?>"></label>
+        </div>
+        <p id="ep-create-area" class="ep-help">Pozostaw PL dla kraju lub wpisz kod PKW, np. W:22, P:2204 albo G:220404. Ankiety możesz podłączyć później.</p>
+        <button type="submit" class="btn btn-primary">Utwórz kampanię</button>
+    </form>
+    <?php endif; ?>
     <div class="ep-section">
     <?php if ($model['projects']): ?>
         <ul class="ep-events">
         <?php foreach ($model['projects'] as $project): ?>
             <li><a href="<?= $h($project['url']) ?>"><?= $h($project['title']) ?></a>
-                <div><small><?= $project['area'] === 'PL' ? 'Polska' : $h($project['area']) ?> · Ankieta <?= (int) $project['sid'] ?></small></div>
+                <div><small><?= $project['area'] === 'PL' ? 'Polska' : $h($project['area']) ?> · <?php if (empty($project['campaign_id'])): ?>Ankieta <?= (int)$project['sid'] ?><?php else: ?><?= empty($project['wave1_sid']) ? 'Bez podłączonych fal' : 'Połączone dwie fale' ?><?php endif; ?></small></div>
             </li>
         <?php endforeach; ?>
         </ul>
     <?php else: ?>
-        <p>Na tym koncie nie ma dostępnych planerów. Jeśli uczestniczysz w kampanii, poproś koordynatora o dostęp do planera w ankiecie jej pierwszej fali.</p>
+        <p>Na tym koncie nie ma jeszcze kampanii. Właściciel istniejącej kampanii może udostępnić Ci jej planer.</p>
     <?php endif; ?>
     </div>
 </main>

@@ -19,6 +19,9 @@ final class LcEpCampaignPlanner
     /** Calendar labels use the recorded wave dates even while an event is only planned. */
     public static function waveLabel($start, $end, array $project)
     {
+        if (empty($project['wave1']) || empty($project['wave2'])) {
+            return '';
+        }
         $first = $project['wave1'];
         $second = $project['wave2'];
         if ($end < $first['start']) {

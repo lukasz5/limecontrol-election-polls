@@ -4,8 +4,8 @@ $zone = new DateTimeZone('Europe/Warsaw');
 $today = (new DateTimeImmutable('now', $zone))->format('Y-m-d');
 $monthKey = $model['calendarMonth'] ?? null;
 if ($monthKey === null) {
-    $inProject = $agenda[0]['start'] <= $today && $today <= max(array_column($agenda, 'end'));
-    $monthKey = substr($inProject ? $today : $planner['wave1']['start'], 0, 7);
+    $inProject = $agenda && $agenda[0]['start'] <= $today && $today <= max(array_column($agenda, 'end'));
+    $monthKey = substr($inProject ? $today : ($planner['wave1']['start'] ?? $agenda[0]['start'] ?? $today), 0, 7);
 }
 $firstDay = new DateTimeImmutable($monthKey . '-01', $zone);
 $last = (int) $firstDay->format('t');
@@ -60,6 +60,6 @@ foreach ($agenda as $index => $entry) {
             </tr><?php endfor; ?>
         </tbody>
     </table>
-    <?php if ($days): ?><p class="ep-help ep-month-key">F1 i F2 oznaczają fale, W oznacza wydarzenie, a Z zadanie. Wybierz wpis, aby przejść do szczegółów.</p>
+    <?php if ($days): ?><p class="ep-help ep-month-key"><?= !empty($planner['wave1']) ? 'F1 i F2 oznaczają fale. ' : '' ?>W oznacza wydarzenie, a Z zadanie. Wybierz wpis, aby przejść do szczegółów.</p>
     <?php else: ?><p class="ep-help">Brak wpisów w tym miesiącu.</p><?php endif; ?>
 </section>

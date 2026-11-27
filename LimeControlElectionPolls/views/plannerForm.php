@@ -51,6 +51,7 @@ $formId = 'ep-planner-' . $kind;
             <label class="ep-field">Powiązanie
                 <select class="select" name="link">
                     <?php foreach (['project', 'wave1', 'wave2'] as $key): ?>
+                        <?php if (!isset($linkedTitles[$key])) continue; ?>
                         <option value="<?= $key ?>"<?= ($values['link'] ?? '') === $key ? ' selected' : '' ?>><?= $h($linkedTitles[$key]) ?></option>
                     <?php endforeach; ?>
                     <?php if ($planner['events']): ?><optgroup label="Wydarzenia">
