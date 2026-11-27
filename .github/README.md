@@ -1,10 +1,12 @@
 # LimeControl Elections
 
-LimeControl Elections wspiera pracownie badawcze i komitety wyborcze. Pracownia porównuje dwie fale sondażu. Komitet widzi zmiany poparcia na tle wydarzeń i kosztów kampanii. Odrębny tryb służy do prowadzenia exit poll. Wtyczka działa w instalacji LimeSurvey. [Strona produktu](https://limecontrol.eu/sondaze-wyborcze/)
+LimeControl Elections pomaga komitetowi prowadzić kampanię. Koordynator planuje wydarzenia, wyznacza osoby odpowiedzialne i terminy zadań. Po wydarzeniu wpisuje rzeczywiste koszty i sprawdza, o ile różnią się od planu. Wszystko odbywa się we własnej instalacji LimeSurvey. [Strona produktu](https://limecontrol.eu/sondaze-wyborcze/)
 
 ## Moduł Polska
 
-Pierwszy dostępny moduł zawiera historyczne karty i wyniki wyborów samorządowych z archiwum PKW. Zobacz, jak odczytać zmianę poparcia i koszty w przykładowym raporcie dla dwóch powiatów. [Opis modułu Polska i pilotażu dla pracowni](https://limecontrol.eu/sondaze-wyborcze/polska/)
+Po skonfigurowaniu projektu z dwiema anonimowymi ankietami komitet może korzystać z planera jeszcze przed pierwszym wywiadem. W przykładzie debaty wynajem sali i przygotowanie materiałów kosztowały razem o 199,80 zł więcej, niż zaplanowano. [Zobacz przykład planera i budżetu](https://limecontrol.eu/sondaze-wyborcze/polska/#planner)
+
+Po obu falach komitet może zestawić swój kalendarz i wydatki ze zmianą deklarowanego poparcia w wybranych obszarach. Pracownia ma do dyspozycji archiwum PKW i osobny tryb exit poll. [Przykładowy raport dla dwóch powiatów](https://limecontrol.eu/sondaze-wyborcze/polska/#report)
 
 ## Pobranie i instalacja
 
