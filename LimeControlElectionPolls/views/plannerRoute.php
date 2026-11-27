@@ -72,6 +72,9 @@ $available = array_filter($events, static function ($event) use ($day) {
     <?php else: ?><p>Na ten dzień nie zapisano jeszcze przystanków.</p><?php endif; ?>
 </section>
 <?php if (!$canEdit) { return; }
+if (!empty($model['fieldManageUrl']) && ($savedStops || !empty($model['fieldShare']['active']))) {
+    require __DIR__ . '/fieldShare.php';
+}
 $rows = [];
 if ($draft && is_array($draft['stops'] ?? null)) {
     $rows = array_values(array_filter(array_slice($draft['stops'], 0, LcEpCampaignRoute::MAX_STOPS), 'is_array'));

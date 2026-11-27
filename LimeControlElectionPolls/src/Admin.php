@@ -3,6 +3,7 @@
 require_once __DIR__ . '/ReportCsv.php';
 require_once __DIR__ . '/LocalArchive.php';
 require_once __DIR__ . '/RoutePlanning.php';
+require_once __DIR__ . '/FieldRoutes.php';
 
 class LcepAdmin
 {
@@ -19,6 +20,12 @@ class LcepAdmin
         ] + ($sid < 0 ? ['campaign' => -(int)$sid] : ['sid' => (int)$sid]) + $query);
     }
 
+    private static function fieldUrl($share, $action = 'fieldRoute', $absolute = false)
+    {
+        $params = ['plugin'=>'LimeControlElectionPolls','function'=>$action,'share'=>$share];
+        return $absolute ? App()->createAbsoluteUrl('plugins/direct', $params) : App()->createUrl('plugins/direct', $params);
+    }
+
     public static function takeNotice(string $key): string
     {
         $user = App()->user;
@@ -33,7 +40,8 @@ class LcepAdmin
     {
         $methods = ['panel' => 'GET', 'plannerProjects' => 'GET', 'export' => 'GET', 'ballot' => 'GET', 'save' => 'POST', 'addEvent' => 'POST',
             'savePlannerEvent' => 'POST', 'savePlannerTask' => 'POST', 'saveRoute' => 'POST',
-            'createCampaign' => 'POST', 'attachWaves' => 'POST', 'saveCampaignMember' => 'POST'];
+            'createCampaign' => 'POST', 'attachWaves' => 'POST', 'saveCampaignMember' => 'POST',
+            'fieldRoute'=>'GET','fieldVisit'=>'POST','fieldManage'=>'POST'];
         $request = App()->request;
         header('Cache-Control: private, no-store');
         header('X-Content-Type-Options: nosniff');
@@ -45,6 +53,12 @@ class LcepAdmin
             throw new CHttpException(405);
         }
         if (App()->user->isGuest) {
+            if ($action === 'fieldRoute') {
+                $share = self::fieldId($request);
+                App()->user->setReturnUrl(self::fieldUrl($share));
+                App()->getController()->redirect(App()->createUrl('admin/authentication/sa/login'));
+                return;
+            }
             if (in_array($action, ['panel', 'plannerProjects'], true)) {
                 App()->user->setReturnUrl($request->getUrl());
                 App()->getController()->redirect(App()->createUrl('admin/authentication/sa/login'));
@@ -62,6 +76,11 @@ class LcepAdmin
             App()->end();
             return;
         }
+        if (in_array($action, ['fieldRoute','fieldVisit'], true)) {
+            $this->field($action);
+            App()->end();
+            return;
+        }
         $campaign = $request->getQuery('campaign');
         $isCampaign = $campaign !== null;
         $id = filter_var($isCampaign ? $campaign : $request->getQuery('sid'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -70,7 +89,7 @@ class LcepAdmin
         }
         $sid = $isCampaign ? -$id : $id;
         $tab = $request->getQuery('tab', $isCampaign ? 'planner' : 'report');
-        $planning = ($action === 'panel' && in_array($tab, ['planner','routes'], true)) || in_array($action, ['savePlannerEvent', 'savePlannerTask','saveRoute'], true);
+        $planning = ($action === 'panel' && in_array($tab, ['planner','routes'], true)) || in_array($action, ['savePlannerEvent', 'savePlannerTask','saveRoute','fieldManage'], true);
         $management = ($action === 'panel' && in_array($tab, ['attach','members'], true)) || in_array($action, ['attachWaves','saveCampaignMember'], true);
         if (($management && !$isCampaign) || ($isCampaign && !$management && !$planning)) {
             throw new CHttpException(404);
@@ -95,6 +114,43 @@ class LcepAdmin
             $this->write($sid, $action);
         }
         App()->end();
+    }
+
+    private static function fieldId($request)
+    {
+        $share = $request->getQuery('share');
+        if (!is_string($share) || !preg_match('/^[a-f0-9]{32}$/D', $share)) throw new CHttpException(404);
+        return $share;
+    }
+
+    /** The share URL uses only the field snapshot and grants scoped to that publication. */
+    private function field($action)
+    {
+        $request = App()->request;
+        $share = self::fieldId($request);
+        $url = self::fieldUrl($share);
+        $error = '';
+        if ($action === 'fieldVisit') {
+            try {
+                LcEpFieldRoutes::visit($share, $request->getPost('version'), $request->getPost('stop_index'));
+                App()->user->setState('lcep-field-notice', $share);
+                App()->getController()->redirect($url . '#ep-field-progress');
+                return;
+            } catch (CHttpException $e) {
+                if ($e->statusCode !== 409) throw $e;
+                http_response_code(409);
+                $error = 'Trasa została ponownie zatwierdzona. Sprawdź aktualną listę przed oznaczeniem wizyty.';
+            } catch (DomainException $e) {
+                http_response_code(422);
+                $error = $e->getMessage();
+            }
+        }
+        $model = ['field'=>LcEpFieldRoutes::view($share), 'visitUrl'=>self::fieldUrl($share, 'fieldVisit'),
+            'fieldUrl'=>$url, 'assets'=>App()->assetManager->publish(dirname(__DIR__) . '/assets'),
+            'csrfName'=>$request->csrfTokenName, 'csrfToken'=>$request->csrfToken,
+            'notice'=>self::takeNotice('lcep-field-notice') === $share ? 'Zapisano wizytę.' : '', 'error'=>$error];
+        $this->htmlHeaders();
+        require dirname(__DIR__) . '/views/fieldRoute.php';
     }
 
     private function projects($create)
@@ -234,11 +290,12 @@ class LcepAdmin
             'savePlannerEvent' => array_merge($eventFields, ['id', 'responsible', 'planned_cost', 'actual_cost']),
             'savePlannerTask' => ['id', 'request_id', 'revision', 'title', 'responsible', 'due', 'status', 'link', 'planned_cost', 'actual_cost'],
             'saveRoute' => ['route_date','stops','revision','request_id','form_complete','departure','proposal_token'],
+            'fieldManage' => ['field_action','route_date','revision','version','request_id','recipients'],
             'attachWaves' => ['sponsor','method','design','wave1','wave2','revision'],
             'saveCampaignMember' => ['uid','role','revision'],
         ];
         $tab = ['save' => 'setup', 'addEvent' => 'events', 'savePlannerEvent' => 'planner', 'savePlannerTask' => 'planner',
-            'attachWaves'=>'attach', 'saveCampaignMember'=>'members', 'saveRoute'=>'routes'][$action];
+            'attachWaves'=>'attach', 'saveCampaignMember'=>'members', 'saveRoute'=>'routes', 'fieldManage'=>'routes'][$action];
         $redirectQuery = ['tab'=>['setup'=>'report', 'attach'=>'planner'][$tab] ?? $tab];
         if ($tab === 'planner' && ($month = $this->plannerMonth($request)) !== null) {
             $redirectQuery['month'] = $month;
@@ -284,6 +341,15 @@ class LcepAdmin
                     }
                     $redirectQuery['route_date'] = $input['route_date'];
                     break;
+                case 'fieldManage':
+                    switch ($input['field_action'] ?? '') {
+                        case 'publish': LcEpFieldRoutes::publish($sid, $input); break;
+                        case 'team': LcEpFieldRoutes::audience($sid, $input); break;
+                        case 'revoke': LcEpFieldRoutes::revoke($sid, $input); break;
+                        default: throw new DomainException('Wybierz działanie dla zespołu w terenie.');
+                    }
+                    $redirectQuery['route_date'] = $input['route_date'];
+                    break;
                 case 'attachWaves': LcEpPollStore::attachWaves(-$sid, $input); break;
                 case 'saveCampaignMember':
                     LcEpPollStore::setCampaignMember(-$sid, $input['uid'] ?? null, $input['role'] ?? null, $input['revision'] ?? null);
@@ -291,9 +357,10 @@ class LcepAdmin
             }
             $message = ['save' => 'Zapisano konfigurację fal.', 'addEvent' => 'Zapisano wydarzenie.',
                 'savePlannerEvent' => 'Zapisano wydarzenie.', 'savePlannerTask' => 'Zapisano zadanie.',
-                'saveRoute'=>'Zapisano trasę.', 'attachWaves'=>'Podłączono obie fale do kampanii.', 'saveCampaignMember'=>'Zapisano dostęp do kampanii.'];
+                'fieldManage'=>['publish'=>'Zatwierdzono trasę dla zespołu w terenie.', 'team'=>'Zapisano skład zespołu terenowego.',
+                    'revoke'=>'Wycofano udostępnienie trasy.'][$input['field_action'] ?? ''] ?? '', 'saveRoute'=>'Zapisano trasę.', 'attachWaves'=>'Podłączono obie fale do kampanii.', 'saveCampaignMember'=>'Zapisano dostęp do kampanii.'];
             App()->user->setState('lcep-notice-' . $sid, $message[$action]);
-            App()->getController()->redirect(self::url($sid, 'panel', $redirectQuery) . ($action === 'saveRoute' ? '#ep-route' : ''));
+            App()->getController()->redirect(self::url($sid, 'panel', $redirectQuery) . ($action === 'fieldManage' ? '#ep-field-share' : ($action === 'saveRoute' ? '#ep-route' : '')));
         } catch (DomainException $e) {
             http_response_code(422);
             $this->render($sid, true, $tab, $e->getMessage(), $input, $action);
@@ -348,9 +415,10 @@ class LcepAdmin
         } elseif (in_array($tab, ['planner','routes','attach','members'], true)) {
             $month = $this->plannerMonth($request);
             if ($tab === 'routes') {
-                $routeDate = $action === 'saveRoute' ? ($input['route_date'] ?? null) : $request->getQuery('route_date');
+                $routeWrite = in_array($action, ['saveRoute','fieldManage'], true);
+                $routeDate = $routeWrite ? ($input['route_date'] ?? null) : $request->getQuery('route_date');
                 if ($routeDate !== null && !LcEpCampaignRoute::validDay($routeDate)) {
-                    if ($action !== 'saveRoute') throw new CHttpException(400, 'Wybierz poprawną datę trasy.');
+                    if (!$routeWrite) throw new CHttpException(400, 'Wybierz poprawną datę trasy.');
                     $routeDate = null;
                 }
                 $planner = LcEpCampaignRoute::planner($sid, $routeDate);
@@ -497,6 +565,21 @@ class LcepAdmin
             }
             $model['routeAnalysis'] = LcEpRoutePlanning::overview($planner, $routeMode, $tiles);
             $model['routeCandidates'] = $candidates;
+            if ($canEdit) {
+                $share = LcEpFieldRoutes::manage($sid, $planner['route_day'], $planner);
+                $routeDays = array_unique(array_merge($planner['route_days'], LcEpFieldRoutes::activeDays($sid)));
+                sort($routeDays, SORT_STRING);
+                $model['planner']['route_days'] = $routeDays;
+                if ($share) {
+                    $share['changed'] = $share['draft_changed'];
+                    $share['url'] = $share['active'] ? self::fieldUrl($share['share_id'], 'fieldRoute', true) : null;
+                }
+                $model['fieldShare'] = $share;
+                if (!empty($share['active'])) $model['fieldScriptNonce'] = base64_encode(random_bytes(18));
+                $model['fieldManageUrl'] = self::url($sid, 'fieldManage');
+                $model['fieldAttempt'] = $action === 'fieldManage' ? ($input['field_action'] ?? null) : null;
+                $model['fieldRecipientsInput'] = ($action === 'fieldManage' && is_string($input['recipients'] ?? null)) ? $input['recipients'] : null;
+            }
             $model['routeActionsUrl'] = self::url($sid, 'saveRoute', $tiles ? ['map_tiles'=>'1'] : []);
             $model['routeTileToggleUrl'] = self::url($sid, 'saveRoute', $tiles ? [] : ['map_tiles'=>'1']);
             if ($routeMode !== '') $model['routeInput'] = [];
@@ -504,15 +587,16 @@ class LcepAdmin
         if ($model['plannerOnly']) {
             $model['backUrl'] = self::projectsUrl();
         }
-        $this->htmlHeaders($tiles);
+        $this->htmlHeaders($tiles, $model['fieldScriptNonce'] ?? null);
         require dirname(__DIR__) . '/views/panel.php';
     }
 
-    private function htmlHeaders(bool $tiles = false)
+    private function htmlHeaders(bool $tiles = false, ?string $fieldNonce = null)
     {
         header('Content-Type: text/html; charset=UTF-8');
+        $script = $fieldNonce === null ? '' : " script-src 'nonce-$fieldNonce';";
         $tileOrigin = $tiles ? ' https://tile.openstreetmap.org' : '';
         if ($tiles) header('Referrer-Policy: strict-origin');
-        header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:$tileOrigin; form-action 'self'; frame-ancestors 'self'; base-uri 'none'");
+        header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:$tileOrigin; form-action 'self'; frame-ancestors 'self'; base-uri 'none';$script");
     }
 }

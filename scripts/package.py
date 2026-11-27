@@ -12,6 +12,7 @@ version = ElementTree.parse(plugin / "config.xml").findtext("metadata/version")
 required = [
     "LimeControlElectionPolls.php", "src/PkwCatalog.php", "src/PollStore.php", "src/Admin.php", "src/Ballot.php",
     "src/CampaignPlanner.php", "views/planner.php", "views/plannerCalendar.php", "views/plannerForm.php", "views/plannerProjects.php",
+    "assets/field-share.js", "src/FieldRoutes.php", "src/FieldNavigation.php", "views/fieldRoute.php", "views/fieldShare.php",
     "src/RouteMap.php", "src/RoutePlanning.php", "src/RouteGeography.php", "src/RouteSchedule.php",
     "data/routes/poland-outline.json", "data/route-localities-pl.json", "views/routeAnalysis.php", "views/routeSchedule.php",
     "src/CampaignRoute.php", "src/IndependentCampaigns.php", "views/plannerRoute.php", "views/members.php",

@@ -46,6 +46,9 @@ class ElectionRolesCommand extends CConsoleCommand
             if ($login === 'committeestaff') {
                 echo 'LCEP_TEST_COMMITTEE_UID=' . (int)$uid . PHP_EOL;
             }
+            if ($login === 'campaignoutsider') {
+                echo 'LCEP_FIELD_RECIPIENT=' . (int)$uid . PHP_EOL;
+            }
             if ($login === 'campaignmember') {
                 echo 'LCEP_CAMPAIGN_MEMBER=' . (int)$uid . PHP_EOL;
             }

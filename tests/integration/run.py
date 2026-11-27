@@ -153,12 +153,15 @@ def exercise(base, env, version, tree, php):
 def exercise_campaign(base, env, tree, php, mode):
     fixture = subprocess.run([php, "application/commands/console.php", "electionroles", "campaigns"],
                              cwd=tree, env=env, check=True, stdout=subprocess.PIPE, text=True)
-    uid, = [line.split("=", 1)[1] for line in fixture.stdout.splitlines() if line.startswith("LCEP_CAMPAIGN_MEMBER=")]
-    assert uid.isdigit() and int(uid) > 0
+    identities = {}
+    for key in ["LCEP_CAMPAIGN_MEMBER", "LCEP_FIELD_RECIPIENT"]:
+        uid, = [line.split("=", 1)[1] for line in fixture.stdout.splitlines() if line.startswith(key + "=")]
+        assert uid.isdigit() and int(uid) > 0
+        identities[key] = uid
     if mode == "fresh":
         assert "LCEP_TEST_SURVEYS=0" in fixture.stdout.splitlines()
     subprocess.run(["node", str(ROOT / "tests/integration/campaigns.cjs"), base, mode],
-                   env=dict(env, LCEP_CAMPAIGN_MEMBER=uid), check=True)
+                   env=dict(env, **identities), check=True)
 
 def run(archive, php, work):
     with archive.open("rb") as source_archive:

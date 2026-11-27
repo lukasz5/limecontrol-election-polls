@@ -24,6 +24,15 @@ Przykładowo o 9.00 zespół odbiera materiały z drukarni, a o 10.30 dociera na
 
 Mapa lokalna i szacunki orientacyjne działają offline. Opcjonalne otwarcie podkładu ulic pobiera kafelki widocznego obszaru z OpenStreetMap. Lokalny kontur Polski pochodzi z warstwy Admin 0 Countries 1:50m projektu Natural Earth (public domain). [Dane i konfiguracja dostawców](route-providers.md) · [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/)
 
+### Trasa dla zespołu w terenie
+
+1. W zakładce **Trasy kampanii** wybierz dzień i zapisz kolejność przystanków. Osoba z prawem edycji zatwierdza trasę dla zespołu, wpisując identyfikatory kont LimeSurvey osób, które mają ją realizować. Pustą listę można wykorzystać do pracy w gronie edytorów.
+2. Skopiuj link z planera i przekaż go ekipie zwykłym kanałem. Po otwarciu na telefonie zaloguj się na wskazane konto. Na ekranie masz zatwierdzone miejsca i godziny, postęp całej ekipy oraz pierwszy nieodwiedzony punkt. Sam przydział do trasy daje dostęp do tego planu dnia i oznaczania wizyt.
+3. Otwórz dojazd do wybranego przystanku w nawigacji. Możesz też otworzyć kolejne punkty zatwierdzonej trasy w kolejności przejazdu. Dłuższe trasy są dzielone na części dopasowane do limitu pośrednich punktów w przeglądarce mobilnej. Po zakończeniu wizyty wróć do wtyczki i oznacz punkt jako odwiedzony. Odśwież widok, aby zobaczyć oznaczenia pozostałych osób.
+4. Zmiana planu roboczego trafia do ekipy dopiero po ponownym zatwierdzeniu. Przy zmianie kolejności zachowują się wizyty przy jednoznacznie rozpoznanych, niezmienionych przystankach. Możesz osobno zmienić listę odbiorców. Wycofanie udostępnienia zamyka dotychczasowy link.
+
+Ekran terenowy można otworzyć przez HTTPS z telefonu, jeżeli telefon ma dostęp do danej instalacji LimeSurvey. Otwarcie nawigacji przekazuje wskazane miejsca dostawcy map. Zapisanie wizyty wymaga połączenia z instalacją.
+
 ## Późniejsze podłączenie sondażu
 
 W tej samej kampanii wybierz **Podłącz fale sondażu**. Wskaż dwie różne, anonimowe ankiety, porównywalne pytania o wybór i następujące po sobie terminy fal. Fale podłącza właściciel kampanii lub superadministrator. Potrzebne są uprawnienia do odczytu odpowiedzi w obu ankietach i edycji treści pierwszej ankiety. Dane kampanii pozostają dostępne pod tym samym adresem. Po usunięciu podłączonej ankiety można nadal korzystać z planera i ponownie skonfigurować fale.

@@ -24,7 +24,7 @@ async function submit(form) {
 async function session(browser, user) {
   const context = await browser.newContext();
   const page = await context.newPage();
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(Number(process.env.LCEP_TEST_BROWSER_TIMEOUT_MS || 6000));
   await login(page, base, user, user ? process.env.LCEP_READER_PASSWORD : undefined);
   return page;
 }
@@ -258,6 +258,7 @@ async function qualify(browser) {
   const outsider = await session(browser,'campaignoutsider');
   const project = await createCampaign(owner);
   await share(owner, member, outsider, project);
+  await require('./field.cjs')({browser,owner,reader:member,outsider,project,openRoute:route,eventTitle});
   const rpcContext = await browser.newContext();
   const rpc = async (method, params) => {
     const response = await rpcContext.request.post(base + '/index.php/admin/remotecontrol',{data:{id:1,method,params}});
@@ -319,5 +320,6 @@ async function qualify(browser) {
   const browser = await launch();
   try { await qualify(browser); } finally { await browser.close(); }
   console.log('PASS independent campaign, membership, route, budget, wave attachment and survey removal');
+  console.log('PASS approved field route, login return, navigation, mobile visits, team changes, stale forms and revocation');
   console.log('PASS map, opt-in tiles, estimates, directed road fixture, timed visits, stale preview and accepted order');
 })().catch(error => { console.error(error); process.exitCode=1; });

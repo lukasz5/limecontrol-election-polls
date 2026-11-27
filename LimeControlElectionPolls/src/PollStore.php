@@ -96,7 +96,7 @@ final class LcEpPollStore
                         }
                     }
                 } else {
-                    foreach (['lcep_events','lcep_tasks','lcep_planner_ops','lcep_routes','lcep_projects'] as $name) {
+                    foreach (['lcep_events','lcep_tasks','lcep_planner_ops','lcep_routes','lcep_field_routes','lcep_projects'] as $name) {
                         if ($db->schema->getTable($db->tablePrefix . $name)) {
                             $db->createCommand()->delete('{{' . $name . '}}', 'sid=:s', [':s'=>$projectKey]);
                         }
@@ -131,7 +131,7 @@ final class LcEpPollStore
         return $sid;
     }
 
-    private static function lockedRows($query)
+    public static function lockedRows($query)
     {
         $db = App()->db;
         if (in_array($db->driverName, ['mysql', 'pgsql'], true)) {
@@ -207,6 +207,13 @@ final class LcEpPollStore
     public static function canEditPlanner($sid)
     {
         return self::plannerAccess($sid, self::projectRow($sid), true);
+    }
+
+    /** Canonical signed storage key after checking the editor grant, including native survey aliases. */
+    public static function editablePlannerKey($sid): ?int
+    {
+        $row = self::authorizedRow($sid, true, true);
+        return $row ? (int)$row['sid'] : null;
     }
 
     private static function committeeAccess($sid, $row)

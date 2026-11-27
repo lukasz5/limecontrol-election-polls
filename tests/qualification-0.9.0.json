@@ -1,0 +1,39 @@
+{
+  "package": "LimeControlElectionPolls-0.9.0.zip",
+  "sha256": "9b2463b13223bc07a2c9fd59b36c6be77da92e842447c9f1ec2397c3d441a7fc",
+  "date": "2026-11-28",
+  "previous_qualification": "qualification-0.8.0.json",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": {
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_8_0": "passed"
+    },
+    "7.11.0": {
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_8_0": "passed"
+    }
+  },
+  "environment": "Disposable native installations with synthetic surveys, stops, addresses and meeting times. The browser tests used an isolated OSRM HTTP fixture and intercepted street tiles.",
+  "native_coverage": [
+    "Native upload on an empty install and upgrade from the public 0.8.0 ZIP. An existing date, stop order and linked calendar event survived the upgrade.",
+    "On a 390-pixel-wide viewport, created a route and checked local estimates, unknown locations, appointment timing, service duration, and the full-day map.",
+    "Verified that default route/planner navigation does not request tiles. Opened street tiles explicitly and combined them with road geometry in both orders.",
+    "Checked asymmetric driving estimates, missing provider, road geometry with intermediate vertices and provider error reporting against a deterministic local HTTP fixture.",
+    "Compared a proposed itinerary with the saved one, rejected stale acceptance after editing from a second tab and accepted a current proposal. The fixed start, event links, visit times, durations, membership and campaign budget were preserved.",
+    "Exercised existing committee reports, surveys, data archives and exit poll flows on both CE versions."
+  ],
+  "offline_checks": {
+    "php_suites": 19,
+    "archive_files": 338,
+    "reproducible_zip": true,
+    "coverage": [
+      "WGS84 parsing, ambiguous names, missing points, 80-stop routed geometry, directionality and disconnected legs.",
+      "Schedule feasibility against exhaustive permutation checks on small directed tables, wait, dwell, overnight finish, and an 80-stop itinerary.",
+      "Legacy day payloads, idempotent order acceptance, wrong scope, stale revisions, planner and survey permissions."
+    ]
+  },
+  "external_smoke": "A separate read-only check looked up the published example address in Marki using GUGiK and requested driving distances and geometry for public city centres in Gdańsk, Sopot and Gdynia. No live traffic data was used."
+}

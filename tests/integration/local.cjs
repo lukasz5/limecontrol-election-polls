@@ -62,7 +62,7 @@ module.exports = async function qualifyLocal(page, browser, rpc, key, panel, bas
   assert.match(await page.locator('body').innerText(), /MISZALSKI/i);
 
   const staff = await browser.newPage();
-  staff.setDefaultTimeout(9000);
+  staff.setDefaultTimeout(Number(process.env.LCEP_TEST_BROWSER_TIMEOUT_MS || 9000));
   await login(staff, base, 'fieldstaff', process.env.LCEP_READER_PASSWORD);
   for (const [index, point] of links.entries()) {
     const aVotes = index === 0 ? 6 : 10;

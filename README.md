@@ -1,8 +1,10 @@
-# LimeControl Elections 0.9.0
+# LimeControl Elections 0.10.0
 
 Komitet może od razu założyć kampanię, rozdzielić zadania i zacząć prowadzić kalendarz, budżet oraz trasy przejazdów. Do rozpoczęcia wystarcza konto z prawem tworzenia kampanii. Po zalogowaniu otwórz **Planery kampanii**, wpisz nazwę i utwórz kampanię. [Instrukcja planera i tras](docs/planner.md)
 
 W **Trasach kampanii** zobaczysz na mapie przystanki danego dnia. Planer szacuje dojazdy, dolicza postoje i pokazuje, czy zespół zdąży na spotkanie. Możesz obejrzeć propozycję kolejności i zatwierdzić ją osobno.
+
+Koordynator może zatwierdzić plan dnia i przekazać ekipie link. W mobilnym widoku wskazane osoby logują się na własne konta LimeSurvey, otwierają dojazd i oznaczają odwiedzone przystanki. [Instrukcja dla zespołu w terenie](docs/planner.md#trasa-dla-zespołu-w-terenie)
 
 Jeśli w późniejszym terminie rozpoczniesz badanie, podłącz dwie anonimowe ankiety w tej samej kampanii. W kalendarzu obok wydarzeń pojawią się terminy fal. Pracownia może skorzystać z historycznych kart PKW albo poprowadzić osobny exit poll. Archiwum PKW działa lokalnie.
 
@@ -22,7 +24,7 @@ Obwody dla nowych organów są w pakietach 2018 i 2024. W części obwodów rad 
 
 ## Instalacja i pierwsze badanie
 
-1. Wybierz **Konfiguracja → Wtyczki → Wgraj i zainstaluj**. Wgraj pakiet `dist/LimeControlElectionPolls-0.9.0.zip` i aktywuj wtyczkę. Administrator potrzebuje prawa instalacji wtyczki, PHP zgodnego z używaną wersją LimeSurvey i prawa do utworzenia jej tabel podczas aktywacji. Archiwum PKW jest dostarczone w ZIP i działa bez dostępu do sieci. Pakiet ma około 18 MiB. Limit przesyłanego pliku na serwerze musi pomieścić ZIP, a limit całego żądania także formularz przesyłania. Suma pakietu znajduje się w `dist/SHA256SUMS`.
+1. Wybierz **Konfiguracja → Wtyczki → Wgraj i zainstaluj**. Wgraj pakiet `dist/LimeControlElectionPolls-0.10.0.zip` i aktywuj wtyczkę. Administrator potrzebuje prawa instalacji wtyczki, PHP zgodnego z używaną wersją LimeSurvey i prawa do utworzenia jej tabel podczas aktywacji. Archiwum PKW jest dostarczone w ZIP i działa bez dostępu do sieci. Pakiet ma około 18 MiB. Limit przesyłanego pliku na serwerze musi pomieścić ZIP, a limit całego żądania także formularz przesyłania. Suma pakietu znajduje się w `dist/SHA256SUMS`.
 2. Jeśli chcesz podłączyć sondaż, przygotuj dwie anonimowe ankiety, po jednej na falę. Do ćwiczenia zaimportuj [pierwszą falę](LimeControlElectionPolls/examples/fala-1.lss) i [drugą falę](LimeControlElectionPolls/examples/fala-2.lss), a następnie je aktywuj. Obie mają pytanie `VOTE` z fikcyjnymi listami A i B. Aby odtworzyć rzeczywiste listy, z dowolnej ankiety otwórz **Narzędzia → Sondaże wyborcze → Archiwum PKW**, wybierz rocznik, województwo i okręg, a następnie pobierz osobny LSS dla każdej fali. Oba zawierają te same historyczne listy w kolejności z karty tego okręgu. Zaimportuj pliki do LimeSurvey. Identyfikatory nadane ankietom znajdziesz w panelu.
 3. W istniejącej kampanii otwórz **Podłącz fale sondażu** i wskaż obie ankiety. Jeśli zakładasz osobny projekt badawczy z poziomu ankiety, otwórz **Narzędzia → Sondaże wyborcze** w *pierwszej* ankiecie. W zakładce **Archiwum PKW** wybierz np. Pomorskie i „Użyj tego obszaru w ustawieniach fal”. Wpisz nazwę projektu, zleceniodawcę, sposób rekrutacji, ID drugiej ankiety, kody pytań i rzeczywiste daty obu fal. Przedziały dat obejmują oba końce i muszą następować po sobie.
 4. Użyj listy jednokrotnego wyboru (`L` albo `!`) o tej samej treści, kolejności, etykietach i kodach opcji w obu falach. Kody `DK`, `NOST`, `REF` oznaczają odpowiednio niezdecydowanie, zamiar niegłosowania i odmowę. Pozostałe kody oznaczają opcje na wybranej karcie. Brak odpowiedzi jest osobną kategorią. W badaniu rzeczywistym dostosuj fikcyjne opcje przykładu do karty danego okręgu. Jedno badanie porównuje dwa zgodne pytania i obejmuje zadeklarowaną populację. Badacz odpowiada za rekrutację osób z wybranego obszaru.

@@ -12,7 +12,7 @@ const name = 'LimeControlElectionPolls';
 const config = fs.readFileSync(path.join(folder, '../LimeControlElectionPolls/config.xml'), 'utf8');
 const currentVersion = config.match(/<version>([0-9.]+)<\/version>/)[1];
 const upgradeFrom = process.env.LCEP_TEST_UPGRADE_FROM;
-if (upgradeFrom) assert.ok(['0.5.0','0.6.0','0.7.0','0.8.0'].includes(upgradeFrom), 'Unsupported integration upgrade fixture');
+if (upgradeFrom) assert.ok(['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0'].includes(upgradeFrom), 'Unsupported integration upgrade fixture');
 const panel = (tab, query = {}) => base + '/index.php/plugins/direct?' + new URLSearchParams({plugin: name, function: 'panel', sid: first, tab, ...query});
 
 async function qualify(page, browser) {
@@ -71,7 +71,7 @@ async function qualify(page, browser) {
   if (upgradeFrom) {
     if (['0.5.0','0.6.0'].includes(upgradeFrom)) assert.equal(await page.getByRole('link', {name:'Raport dla komitetu', exact:true}).count(), 0);
     const oldRoute = panel('routes',{route_date:'2024-03-09'});
-    if (upgradeFrom === '0.8.0') {
+    if (['0.8.0','0.9.0'].includes(upgradeFrom)) {
       await page.goto(oldRoute);
       const route = page.locator('#ep-route-form');
       await route.locator('[name="stops[0][location]"]').fill('Warszawa');
@@ -81,10 +81,11 @@ async function qualify(page, browser) {
       await events.selectOption(await events.locator('option').filter({hasText:'Debata testowa'}).getAttribute('value'));
       await route.getByRole('button',{name:'Zapisz trasę',exact:true}).click();
       assert.equal(await page.locator('#ep-route-stops li').count(),2);
-      assert.equal(await page.locator('#ep-saved-schedule').count(),0);
+      assert.equal(await page.locator('#ep-saved-schedule').count(),upgradeFrom === '0.8.0' ? 0 : 1);
+      assert.equal(await page.locator('#ep-field-share').count(),0);
     }
     await install(page, base, currentVersion, true);
-    if (upgradeFrom === '0.8.0') {
+    if (['0.8.0','0.9.0'].includes(upgradeFrom)) {
       assert.equal((await page.goto(oldRoute)).status(),200);
       const stops = page.locator('#ep-route-stops li');
       assert.equal(await stops.count(),2);
@@ -94,6 +95,8 @@ async function qualify(page, browser) {
       assert.ok(await stops.last().getByRole('link',{name:'Debata testowa',exact:true}).isVisible());
       assert.equal(await page.locator('#ep-route-map svg circle').count(),1);
       assert.match(await page.locator('#ep-saved-schedule').innerText(),/Brak danych/);
+      assert.ok(await page.locator('#ep-field-publish').isVisible());
+      assert.equal(await page.locator('#ep-field-link,#ep-field-open').count(),0,'an upgrade must not publish existing routes');
     }
     assert.equal((await page.goto(panel('report'))).status(), 200);
     const exportAfterUpdate = await page.request.get(csv.url());
@@ -142,7 +145,7 @@ async function qualify(page, browser) {
 (async () => {
   const browser = await launch();
   const page = await browser.newPage();
-  page.setDefaultTimeout(9000);
+  page.setDefaultTimeout(Number(process.env.LCEP_TEST_BROWSER_TIMEOUT_MS || 9000));
   try {
     await login(page,base,process.env.LCEP_TEST_USER,process.env.LCEP_TEST_PASSWORD);
     if (!process.env.LCEP_ALREADY_INSTALLED) await install(page, base, upgradeFrom || currentVersion);
