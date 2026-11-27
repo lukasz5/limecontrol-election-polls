@@ -62,4 +62,6 @@ Pierwszym publicznym wydaniem jest 0.7.0. Do **opcjonalnego testu aktualizacji**
 
 ## Pochodzenie zależności
 
+Wtyczka LimeControlElectionPolls jest udostępniona na GPL-2.0-or-later. Plik `config.xml` określa wariant licencji, a główny plik `LICENSE` zawiera jej tekst. W wydaniu 0.7.0 we wstępie do `LICENSE.txt` pozostała nazwa Menu & Orders. Historyczna kopia w `scripts/release-inputs/0.7.0/` pozwala odtworzyć oryginalne bajty tego wydania.
+
 Kod wtyczki oraz lokalne funkcje pomocnicze Playwright w `tests/integration/common.cjs`, wydzielone z testów LimeControl Menu Orders, są objęte [GPL-2.0-or-later](LICENSE). Generator `scripts/lib/lss.mjs` pochodzi z biblioteki szablonów LimeControl na [CC0 1.0](scripts/lib/LICENSE-CC0.txt). Arkusze stylów zawierają komponenty daisyUI z [licencją MIT](LimeControlElectionPolls/assets/daisyUI-LICENSE.txt).

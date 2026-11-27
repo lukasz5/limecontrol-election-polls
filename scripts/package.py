@@ -30,7 +30,9 @@ dist.mkdir(exist_ok=True)
 with TemporaryDirectory(dir=dist) as temp:
     out = Path(temp) / f"{plugin.name}-{version}.zip"
     files = {f.relative_to(plugin): f for f in plugin.rglob("*") if f.is_file() and not any(p.startswith(".") for p in f.relative_to(plugin).parts)}
-    files[Path("LICENSE.txt")] = root / "LICENSE"
+    # Preserve the exact notice shipped in a previously qualified release.
+    release_notice = root / "scripts" / "release-inputs" / version / "LICENSE.txt"
+    files[Path("LICENSE.txt")] = release_notice if release_notice.is_file() else root / "LICENSE"
     files[Path("README.md")] = root / "README.md"
     for doc in ["README.md", "councils.md", "mayors.md"]:
         files[Path("data") / doc] = root / "data" / doc
