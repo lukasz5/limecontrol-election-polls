@@ -1,0 +1,4186 @@
+{
+    "election": "2024-04-07, Polish provincial assemblies",
+    "revision": "2024-417fab40c2d742a2",
+    "source_url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/protokoly_po_obwodach_sejmik_wojewodztwa_csv.zip",
+    "source_sha256": "a4bd284845f3d9630180417714329c278be2ada92798450eb8658b1d13022d3c",
+    "official_result": "https://eli.gov.pl/eli/DU/2024/543/ogl",
+    "design": {
+        "repetitions": 300,
+        "seed": "LimeControl-PKW-2024-coverage-v1",
+        "rng": "PHP Random Xoshiro256StarStar / SHA-256 per district, replication and stage",
+        "stage_one": "SRSWOR in powiat within district",
+        "step": 5,
+        "response_stress_leader": 0.6,
+        "response_stress_others": 0.85
+    },
+    "population": {
+        "districts": 85,
+        "option_district_pairs": 706,
+        "precincts": 31456,
+        "strata_within_districts": 382,
+        "points_per_country_rep_4": 1528,
+        "points_per_country_rep_2": 764,
+        "valid_votes": 14417065
+    },
+    "display_status_by_district_draw": {
+        "census4": {
+            "incomplete": 698,
+            "suppressed": 829,
+            "ready": 23973
+        },
+        "systematic4": {
+            "incomplete": 3963,
+            "suppressed": 3642,
+            "ready": 17895
+        },
+        "differential4": {
+            "incomplete": 6674,
+            "suppressed": 4023,
+            "ready": 14803
+        },
+        "systematic2": {
+            "incomplete": 2057,
+            "suppressed": 8809,
+            "ready": 14634
+        }
+    },
+    "summary": {
+        "census4": {
+            "all": {
+                "planned": 211800,
+                "issued": 198890,
+                "unavailable": 12910,
+                "covered": 183087,
+                "coverage_given_issued_pct": 92.0544,
+                "covered_and_issued_pct": 86.44334,
+                "mean_width_pp": 4.81901,
+                "mean_absolute_error_given_issued_pp": 0.91991,
+                "mean_signed_error_given_issued_pp": 2.0e-5,
+                "coverage_mcse_pp": 0.06989
+            },
+            "under_5_pct": {
+                "planned": 88800,
+                "issued": 83386,
+                "unavailable": 5414,
+                "covered": 76520,
+                "coverage_given_issued_pct": 91.766,
+                "covered_and_issued_pct": 86.17117,
+                "mean_width_pp": 1.39242,
+                "mean_absolute_error_given_issued_pp": 0.26554,
+                "mean_signed_error_given_issued_pp": 0.00323,
+                "coverage_mcse_pp": 0.09565
+            },
+            "at_least_5_pct": {
+                "planned": 123000,
+                "issued": 115504,
+                "unavailable": 7496,
+                "covered": 106567,
+                "coverage_given_issued_pct": 92.26261,
+                "covered_and_issued_pct": 86.63984,
+                "mean_width_pp": 7.29277,
+                "mean_absolute_error_given_issued_pp": 1.39233,
+                "mean_signed_error_given_issued_pp": -0.00231,
+                "coverage_mcse_pp": 0.08575
+            },
+            "district_leader": {
+                "planned": 25500,
+                "issued": 23973,
+                "unavailable": 1527,
+                "covered": 22270,
+                "coverage_given_issued_pct": 92.89617,
+                "covered_and_issued_pct": 87.33333,
+                "mean_width_pp": 11.01339,
+                "mean_absolute_error_given_issued_pp": 2.10292,
+                "mean_signed_error_given_issued_pp": -0.01756,
+                "coverage_mcse_pp": 0.16183
+            }
+        },
+        "systematic4": {
+            "all": {
+                "planned": 211800,
+                "issued": 106503,
+                "unavailable": 105297,
+                "covered": 99415,
+                "coverage_given_issued_pct": 93.34479,
+                "covered_and_issued_pct": 46.93815,
+                "mean_width_pp": 5.76536,
+                "mean_absolute_error_given_issued_pp": 1.08894,
+                "mean_signed_error_given_issued_pp": 0.00062,
+                "coverage_mcse_pp": 0.07986
+            },
+            "under_5_pct": {
+                "planned": 88800,
+                "issued": 44118,
+                "unavailable": 44682,
+                "covered": 41325,
+                "coverage_given_issued_pct": 93.66925,
+                "covered_and_issued_pct": 46.53716,
+                "mean_width_pp": 2.15953,
+                "mean_absolute_error_given_issued_pp": 0.39196,
+                "mean_signed_error_given_issued_pp": 0.01383,
+                "coverage_mcse_pp": 0.11098
+            },
+            "at_least_5_pct": {
+                "planned": 123000,
+                "issued": 62385,
+                "unavailable": 60615,
+                "covered": 58090,
+                "coverage_given_issued_pct": 93.11533,
+                "covered_and_issued_pct": 47.22764,
+                "mean_width_pp": 8.31537,
+                "mean_absolute_error_given_issued_pp": 1.58183,
+                "mean_signed_error_given_issued_pp": -0.00872,
+                "coverage_mcse_pp": 0.10896
+            },
+            "district_leader": {
+                "planned": 25500,
+                "issued": 13118,
+                "unavailable": 12382,
+                "covered": 12259,
+                "coverage_given_issued_pct": 93.45175,
+                "covered_and_issued_pct": 48.07451,
+                "mean_width_pp": 12.00985,
+                "mean_absolute_error_given_issued_pp": 2.29262,
+                "mean_signed_error_given_issued_pp": -0.05763,
+                "coverage_mcse_pp": 0.21478
+            }
+        },
+        "differential4": {
+            "all": {
+                "planned": 211800,
+                "issued": 83388,
+                "unavailable": 128412,
+                "covered": 66506,
+                "coverage_given_issued_pct": 79.75488,
+                "covered_and_issued_pct": 31.40038,
+                "mean_width_pp": 6.42386,
+                "mean_absolute_error_given_issued_pp": 2.17585,
+                "mean_signed_error_given_issued_pp": 0.0009,
+                "coverage_mcse_pp": 0.13658
+            },
+            "under_5_pct": {
+                "planned": 88800,
+                "issued": 34069,
+                "unavailable": 54731,
+                "covered": 30876,
+                "coverage_given_issued_pct": 90.62784,
+                "covered_and_issued_pct": 34.77027,
+                "mean_width_pp": 2.64177,
+                "mean_absolute_error_given_issued_pp": 0.51724,
+                "mean_signed_error_given_issued_pp": 0.30813,
+                "coverage_mcse_pp": 0.17457
+            },
+            "at_least_5_pct": {
+                "planned": 123000,
+                "issued": 49319,
+                "unavailable": 73681,
+                "covered": 35630,
+                "coverage_given_issued_pct": 72.24396,
+                "covered_and_issued_pct": 28.96748,
+                "mean_width_pp": 9.03649,
+                "mean_absolute_error_given_issued_pp": 3.3216,
+                "mean_signed_error_given_issued_pp": -0.21132,
+                "coverage_mcse_pp": 0.19434
+            },
+            "district_leader": {
+                "planned": 25500,
+                "issued": 10358,
+                "unavailable": 15142,
+                "covered": 3327,
+                "coverage_given_issued_pct": 32.1201,
+                "covered_and_issued_pct": 13.04706,
+                "mean_width_pp": 11.79686,
+                "mean_absolute_error_given_issued_pp": 7.61328,
+                "mean_signed_error_given_issued_pp": -7.58928,
+                "coverage_mcse_pp": 0.41385
+            }
+        },
+        "systematic2": {
+            "all": {
+                "planned": 211800,
+                "issued": 98303,
+                "unavailable": 113497,
+                "covered": 91672,
+                "coverage_given_issued_pct": 93.25453,
+                "covered_and_issued_pct": 43.28234,
+                "mean_width_pp": 10.35164,
+                "mean_absolute_error_given_issued_pp": 1.5058,
+                "mean_signed_error_given_issued_pp": 0.00266,
+                "coverage_mcse_pp": 0.08703
+            },
+            "under_5_pct": {
+                "planned": 88800,
+                "issued": 38442,
+                "unavailable": 50358,
+                "covered": 36175,
+                "coverage_given_issued_pct": 94.1028,
+                "covered_and_issued_pct": 40.73761,
+                "mean_width_pp": 4.69253,
+                "mean_absolute_error_given_issued_pp": 0.53708,
+                "mean_signed_error_given_issued_pp": 0.05547,
+                "coverage_mcse_pp": 0.12303
+            },
+            "at_least_5_pct": {
+                "planned": 123000,
+                "issued": 59861,
+                "unavailable": 63139,
+                "covered": 55497,
+                "coverage_given_issued_pct": 92.70978,
+                "covered_and_issued_pct": 45.11951,
+                "mean_width_pp": 13.98585,
+                "mean_absolute_error_given_issued_pp": 2.1279,
+                "mean_signed_error_given_issued_pp": -0.03126,
+                "coverage_mcse_pp": 0.11085
+            },
+            "district_leader": {
+                "planned": 25500,
+                "issued": 12420,
+                "unavailable": 13080,
+                "covered": 11499,
+                "coverage_given_issued_pct": 92.58454,
+                "covered_and_issued_pct": 45.09412,
+                "mean_width_pp": 19.63887,
+                "mean_absolute_error_given_issued_pp": 3.15066,
+                "mean_signed_error_given_issued_pp": -0.13189,
+                "coverage_mcse_pp": 0.21891
+            }
+        }
+    },
+    "unavailable_option_draws_by_reason": {
+        "census4": {
+            "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 16,
+            "incomplete": 5466,
+            "suppressed": 7428
+        },
+        "systematic4": {
+            "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 217,
+            "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 40451,
+            "incomplete": 32804,
+            "suppressed": 31825
+        },
+        "differential4": {
+            "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 224,
+            "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 37318,
+            "incomplete": 55772,
+            "suppressed": 35098
+        },
+        "systematic2": {
+            "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 470,
+            "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 18289,
+            "incomplete": 17022,
+            "suppressed": 77716
+        }
+    },
+    "per_district": {
+        "D:02:1": {
+            "census4": {
+                "planned": 2700,
+                "issued": 1690,
+                "unavailable": 1010,
+                "covered": 1575,
+                "coverage_given_issued_pct": 93.19527,
+                "covered_and_issued_pct": 58.33333,
+                "mean_width_pp": 6.83774,
+                "mean_absolute_error_given_issued_pp": 1.01231,
+                "mean_signed_error_given_issued_pp": 0.00023
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 188,
+                "unavailable": 2512,
+                "covered": 181,
+                "coverage_given_issued_pct": 96.2766,
+                "covered_and_issued_pct": 6.7037,
+                "mean_width_pp": 10.56203,
+                "mean_absolute_error_given_issued_pp": 1.45011,
+                "mean_signed_error_given_issued_pp": 0.03686
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 187,
+                "unavailable": 2513,
+                "covered": 155,
+                "coverage_given_issued_pct": 82.8877,
+                "covered_and_issued_pct": 5.74074,
+                "mean_width_pp": 11.84689,
+                "mean_absolute_error_given_issued_pp": 2.73277,
+                "mean_signed_error_given_issued_pp": 0.04186
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 184,
+                "unavailable": 2516,
+                "covered": 179,
+                "coverage_given_issued_pct": 97.28261,
+                "covered_and_issued_pct": 6.62963,
+                "mean_width_pp": 51.43245,
+                "mean_absolute_error_given_issued_pp": 2.23494,
+                "mean_signed_error_given_issued_pp": 0.09939
+            }
+        },
+        "D:02:2": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2448,
+                "unavailable": 252,
+                "covered": 2223,
+                "coverage_given_issued_pct": 90.80882,
+                "covered_and_issued_pct": 82.33333,
+                "mean_width_pp": 3.53516,
+                "mean_absolute_error_given_issued_pp": 0.72831,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1350,
+                "unavailable": 1350,
+                "covered": 1252,
+                "coverage_given_issued_pct": 92.74074,
+                "covered_and_issued_pct": 46.37037,
+                "mean_width_pp": 4.05425,
+                "mean_absolute_error_given_issued_pp": 0.82073,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 1053,
+                "unavailable": 1647,
+                "covered": 853,
+                "coverage_given_issued_pct": 81.00665,
+                "covered_and_issued_pct": 31.59259,
+                "mean_width_pp": 4.24655,
+                "mean_absolute_error_given_issued_pp": 1.57436,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 1809,
+                "unavailable": 891,
+                "covered": 1649,
+                "coverage_given_issued_pct": 91.15533,
+                "covered_and_issued_pct": 61.07407,
+                "mean_width_pp": 5.98756,
+                "mean_absolute_error_given_issued_pp": 1.18381,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:02:3": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2655,
+                "unavailable": 45,
+                "covered": 2445,
+                "coverage_given_issued_pct": 92.0904,
+                "covered_and_issued_pct": 90.55556,
+                "mean_width_pp": 3.68626,
+                "mean_absolute_error_given_issued_pp": 0.72749,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1071,
+                "unavailable": 1629,
+                "covered": 993,
+                "coverage_given_issued_pct": 92.71709,
+                "covered_and_issued_pct": 36.77778,
+                "mean_width_pp": 4.34522,
+                "mean_absolute_error_given_issued_pp": 0.84446,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 774,
+                "unavailable": 1926,
+                "covered": 594,
+                "coverage_given_issued_pct": 76.74419,
+                "covered_and_issued_pct": 22,
+                "mean_width_pp": 4.62349,
+                "mean_absolute_error_given_issued_pp": 1.84005,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 991,
+                "unavailable": 1709,
+                "covered": 918,
+                "coverage_given_issued_pct": 92.6337,
+                "covered_and_issued_pct": 34,
+                "mean_width_pp": 6.82092,
+                "mean_absolute_error_given_issued_pp": 1.21036,
+                "mean_signed_error_given_issued_pp": 0.00398
+            }
+        },
+        "D:02:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2223,
+                "coverage_given_issued_pct": 92.625,
+                "covered_and_issued_pct": 92.625,
+                "mean_width_pp": 3.62355,
+                "mean_absolute_error_given_issued_pp": 0.72061,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 456,
+                "unavailable": 1944,
+                "covered": 422,
+                "coverage_given_issued_pct": 92.54386,
+                "covered_and_issued_pct": 17.58333,
+                "mean_width_pp": 4.04483,
+                "mean_absolute_error_given_issued_pp": 0.80856,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 312,
+                "unavailable": 2088,
+                "covered": 239,
+                "coverage_given_issued_pct": 76.60256,
+                "covered_and_issued_pct": 9.95833,
+                "mean_width_pp": 4.3341,
+                "mean_absolute_error_given_issued_pp": 1.71857,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1056,
+                "unavailable": 1344,
+                "covered": 986,
+                "coverage_given_issued_pct": 93.37121,
+                "covered_and_issued_pct": 41.08333,
+                "mean_width_pp": 6.39885,
+                "mean_absolute_error_given_issued_pp": 1.1686,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:02:5": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2176,
+                "unavailable": 224,
+                "covered": 1978,
+                "coverage_given_issued_pct": 90.90074,
+                "covered_and_issued_pct": 82.41667,
+                "mean_width_pp": 3.39928,
+                "mean_absolute_error_given_issued_pp": 0.70699,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 976,
+                "unavailable": 1424,
+                "covered": 910,
+                "coverage_given_issued_pct": 93.2377,
+                "covered_and_issued_pct": 37.91667,
+                "mean_width_pp": 4.0536,
+                "mean_absolute_error_given_issued_pp": 0.815,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 656,
+                "unavailable": 1744,
+                "covered": 482,
+                "coverage_given_issued_pct": 73.47561,
+                "covered_and_issued_pct": 20.08333,
+                "mean_width_pp": 4.3042,
+                "mean_absolute_error_given_issued_pp": 1.88511,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1496,
+                "unavailable": 904,
+                "covered": 1398,
+                "coverage_given_issued_pct": 93.4492,
+                "covered_and_issued_pct": 58.25,
+                "mean_width_pp": 6.24314,
+                "mean_absolute_error_given_issued_pp": 1.16361,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:04:1": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1800,
+                "unavailable": 0,
+                "covered": 1678,
+                "coverage_given_issued_pct": 93.22222,
+                "covered_and_issued_pct": 93.22222,
+                "mean_width_pp": 7.25399,
+                "mean_absolute_error_given_issued_pp": 1.06875,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 795,
+                "unavailable": 1005,
+                "covered": 750,
+                "coverage_given_issued_pct": 94.33962,
+                "covered_and_issued_pct": 41.66667,
+                "mean_width_pp": 10.95073,
+                "mean_absolute_error_given_issued_pp": 1.43603,
+                "mean_signed_error_given_issued_pp": 0.00393
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 565,
+                "unavailable": 1235,
+                "covered": 469,
+                "coverage_given_issued_pct": 83.00885,
+                "covered_and_issued_pct": 26.05556,
+                "mean_width_pp": 12.74329,
+                "mean_absolute_error_given_issued_pp": 3.35709,
+                "mean_signed_error_given_issued_pp": 0.00921
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 370,
+                "unavailable": 1430,
+                "covered": 355,
+                "coverage_given_issued_pct": 95.94595,
+                "covered_and_issued_pct": 19.72222,
+                "mean_width_pp": 48.75522,
+                "mean_absolute_error_given_issued_pp": 2.44657,
+                "mean_signed_error_given_issued_pp": 0.08996
+            }
+        },
+        "D:04:2": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1884,
+                "coverage_given_issued_pct": 89.71429,
+                "covered_and_issued_pct": 89.71429,
+                "mean_width_pp": 7.59778,
+                "mean_absolute_error_given_issued_pp": 1.5498,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1316,
+                "unavailable": 784,
+                "covered": 1213,
+                "coverage_given_issued_pct": 92.17325,
+                "covered_and_issued_pct": 57.7619,
+                "mean_width_pp": 8.60553,
+                "mean_absolute_error_given_issued_pp": 1.68986,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1267,
+                "unavailable": 833,
+                "covered": 1083,
+                "coverage_given_issued_pct": 85.47751,
+                "covered_and_issued_pct": 51.57143,
+                "mean_width_pp": 9.13898,
+                "mean_absolute_error_given_issued_pp": 2.71717,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1455,
+                "unavailable": 645,
+                "covered": 1346,
+                "coverage_given_issued_pct": 92.50859,
+                "covered_and_issued_pct": 64.09524,
+                "mean_width_pp": 14.51364,
+                "mean_absolute_error_given_issued_pp": 2.35067,
+                "mean_signed_error_given_issued_pp": 0.0014
+            }
+        },
+        "D:04:3": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1668,
+                "unavailable": 132,
+                "covered": 1571,
+                "coverage_given_issued_pct": 94.18465,
+                "covered_and_issued_pct": 87.27778,
+                "mean_width_pp": 5.06227,
+                "mean_absolute_error_given_issued_pp": 0.99197,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 1020,
+                "unavailable": 780,
+                "covered": 959,
+                "coverage_given_issued_pct": 94.01961,
+                "covered_and_issued_pct": 53.27778,
+                "mean_width_pp": 5.87601,
+                "mean_absolute_error_given_issued_pp": 1.12643,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 924,
+                "unavailable": 876,
+                "covered": 679,
+                "coverage_given_issued_pct": 73.48485,
+                "covered_and_issued_pct": 37.72222,
+                "mean_width_pp": 6.23682,
+                "mean_absolute_error_given_issued_pp": 2.53565,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 1362,
+                "unavailable": 438,
+                "covered": 1277,
+                "coverage_given_issued_pct": 93.75918,
+                "covered_and_issued_pct": 70.94444,
+                "mean_width_pp": 9.29213,
+                "mean_absolute_error_given_issued_pp": 1.66171,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:04:4": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1960,
+                "coverage_given_issued_pct": 93.33333,
+                "covered_and_issued_pct": 93.33333,
+                "mean_width_pp": 3.63238,
+                "mean_absolute_error_given_issued_pp": 0.69552,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1183,
+                "unavailable": 917,
+                "covered": 1113,
+                "coverage_given_issued_pct": 94.08284,
+                "covered_and_issued_pct": 53,
+                "mean_width_pp": 4.82023,
+                "mean_absolute_error_given_issued_pp": 0.92567,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 924,
+                "unavailable": 1176,
+                "covered": 645,
+                "coverage_given_issued_pct": 69.80519,
+                "covered_and_issued_pct": 30.71429,
+                "mean_width_pp": 5.7131,
+                "mean_absolute_error_given_issued_pp": 2.5751,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 627,
+                "unavailable": 1473,
+                "covered": 587,
+                "coverage_given_issued_pct": 93.62041,
+                "covered_and_issued_pct": 27.95238,
+                "mean_width_pp": 8.7997,
+                "mean_absolute_error_given_issued_pp": 1.27275,
+                "mean_signed_error_given_issued_pp": 0.00294
+            }
+        },
+        "D:04:5": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1644,
+                "unavailable": 156,
+                "covered": 1476,
+                "coverage_given_issued_pct": 89.78102,
+                "covered_and_issued_pct": 82,
+                "mean_width_pp": 7.57137,
+                "mean_absolute_error_given_issued_pp": 1.56164,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 1068,
+                "unavailable": 732,
+                "covered": 979,
+                "coverage_given_issued_pct": 91.66667,
+                "covered_and_issued_pct": 54.38889,
+                "mean_width_pp": 8.53714,
+                "mean_absolute_error_given_issued_pp": 1.65399,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 978,
+                "unavailable": 822,
+                "covered": 831,
+                "coverage_given_issued_pct": 84.96933,
+                "covered_and_issued_pct": 46.16667,
+                "mean_width_pp": 8.90008,
+                "mean_absolute_error_given_issued_pp": 2.65028,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 1067,
+                "unavailable": 733,
+                "covered": 980,
+                "coverage_given_issued_pct": 91.8463,
+                "covered_and_issued_pct": 54.44444,
+                "mean_width_pp": 14.33784,
+                "mean_absolute_error_given_issued_pp": 2.33266,
+                "mean_signed_error_given_issued_pp": 0.00128
+            }
+        },
+        "D:04:6": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2249,
+                "coverage_given_issued_pct": 93.70833,
+                "covered_and_issued_pct": 93.70833,
+                "mean_width_pp": 4.45428,
+                "mean_absolute_error_given_issued_pp": 0.84045,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1848,
+                "unavailable": 552,
+                "covered": 1748,
+                "coverage_given_issued_pct": 94.58874,
+                "covered_and_issued_pct": 72.83333,
+                "mean_width_pp": 5.20662,
+                "mean_absolute_error_given_issued_pp": 1.00988,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1344,
+                "unavailable": 1056,
+                "covered": 1085,
+                "coverage_given_issued_pct": 80.72917,
+                "covered_and_issued_pct": 45.20833,
+                "mean_width_pp": 5.63266,
+                "mean_absolute_error_given_issued_pp": 1.91063,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1464,
+                "unavailable": 936,
+                "covered": 1370,
+                "coverage_given_issued_pct": 93.57923,
+                "covered_and_issued_pct": 57.08333,
+                "mean_width_pp": 8.60939,
+                "mean_absolute_error_given_issued_pp": 1.45061,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:06:1": {
+            "census4": {
+                "planned": 2400,
+                "issued": 1343,
+                "unavailable": 1057,
+                "covered": 1259,
+                "coverage_given_issued_pct": 93.74535,
+                "covered_and_issued_pct": 52.45833,
+                "mean_width_pp": 6.68505,
+                "mean_absolute_error_given_issued_pp": 0.98861,
+                "mean_signed_error_given_issued_pp": 0.00017
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 162,
+                "unavailable": 2238,
+                "covered": 159,
+                "coverage_given_issued_pct": 98.14815,
+                "covered_and_issued_pct": 6.625,
+                "mean_width_pp": 11.4357,
+                "mean_absolute_error_given_issued_pp": 1.48609,
+                "mean_signed_error_given_issued_pp": 0.07677
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 126,
+                "unavailable": 2274,
+                "covered": 110,
+                "coverage_given_issued_pct": 87.30159,
+                "covered_and_issued_pct": 4.58333,
+                "mean_width_pp": 13.63159,
+                "mean_absolute_error_given_issued_pp": 2.89364,
+                "mean_signed_error_given_issued_pp": 0.09366
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 208,
+                "unavailable": 2192,
+                "covered": 198,
+                "coverage_given_issued_pct": 95.19231,
+                "covered_and_issued_pct": 8.25,
+                "mean_width_pp": 48.14162,
+                "mean_absolute_error_given_issued_pp": 2.3902,
+                "mean_signed_error_given_issued_pp": 0.15849
+            }
+        },
+        "D:06:2": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2286,
+                "unavailable": 414,
+                "covered": 2116,
+                "coverage_given_issued_pct": 92.56343,
+                "covered_and_issued_pct": 78.37037,
+                "mean_width_pp": 3.54926,
+                "mean_absolute_error_given_issued_pp": 0.75878,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1566,
+                "unavailable": 1134,
+                "covered": 1457,
+                "coverage_given_issued_pct": 93.03959,
+                "covered_and_issued_pct": 53.96296,
+                "mean_width_pp": 4.07397,
+                "mean_absolute_error_given_issued_pp": 0.85861,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 1134,
+                "unavailable": 1566,
+                "covered": 828,
+                "coverage_given_issued_pct": 73.01587,
+                "covered_and_issued_pct": 30.66667,
+                "mean_width_pp": 4.56043,
+                "mean_absolute_error_given_issued_pp": 1.95843,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 708,
+                "unavailable": 1992,
+                "covered": 646,
+                "coverage_given_issued_pct": 91.24294,
+                "covered_and_issued_pct": 23.92593,
+                "mean_width_pp": 6.18243,
+                "mean_absolute_error_given_issued_pp": 1.29973,
+                "mean_signed_error_given_issued_pp": 0.00211
+            }
+        },
+        "D:06:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2136,
+                "coverage_given_issued_pct": 89,
+                "covered_and_issued_pct": 89,
+                "mean_width_pp": 5.01268,
+                "mean_absolute_error_given_issued_pp": 1.03165,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 2048,
+                "unavailable": 352,
+                "covered": 1879,
+                "coverage_given_issued_pct": 91.74805,
+                "covered_and_issued_pct": 78.29167,
+                "mean_width_pp": 5.85946,
+                "mean_absolute_error_given_issued_pp": 1.16948,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1648,
+                "unavailable": 752,
+                "covered": 1325,
+                "coverage_given_issued_pct": 80.40049,
+                "covered_and_issued_pct": 55.20833,
+                "mean_width_pp": 6.56308,
+                "mean_absolute_error_given_issued_pp": 2.30773,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1792,
+                "unavailable": 608,
+                "covered": 1639,
+                "coverage_given_issued_pct": 91.46205,
+                "covered_and_issued_pct": 68.29167,
+                "mean_width_pp": 9.28383,
+                "mean_absolute_error_given_issued_pp": 1.63757,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:06:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2194,
+                "coverage_given_issued_pct": 91.41667,
+                "covered_and_issued_pct": 91.41667,
+                "mean_width_pp": 4.13339,
+                "mean_absolute_error_given_issued_pp": 0.84364,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 2096,
+                "unavailable": 304,
+                "covered": 1949,
+                "coverage_given_issued_pct": 92.98664,
+                "covered_and_issued_pct": 81.20833,
+                "mean_width_pp": 4.89556,
+                "mean_absolute_error_given_issued_pp": 0.96073,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1672,
+                "unavailable": 728,
+                "covered": 1291,
+                "coverage_given_issued_pct": 77.21292,
+                "covered_and_issued_pct": 53.79167,
+                "mean_width_pp": 5.57103,
+                "mean_absolute_error_given_issued_pp": 2.18106,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1590,
+                "unavailable": 810,
+                "covered": 1475,
+                "coverage_given_issued_pct": 92.7673,
+                "covered_and_issued_pct": 61.45833,
+                "mean_width_pp": 7.73983,
+                "mean_absolute_error_given_issued_pp": 1.41489,
+                "mean_signed_error_given_issued_pp": 0.00098
+            }
+        },
+        "D:06:5": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2304,
+                "unavailable": 96,
+                "covered": 2107,
+                "coverage_given_issued_pct": 91.44965,
+                "covered_and_issued_pct": 87.79167,
+                "mean_width_pp": 4.73813,
+                "mean_absolute_error_given_issued_pp": 0.95748,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1824,
+                "unavailable": 576,
+                "covered": 1685,
+                "coverage_given_issued_pct": 92.37939,
+                "covered_and_issued_pct": 70.20833,
+                "mean_width_pp": 5.58094,
+                "mean_absolute_error_given_issued_pp": 1.07407,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1400,
+                "unavailable": 1000,
+                "covered": 1134,
+                "coverage_given_issued_pct": 81,
+                "covered_and_issued_pct": 47.25,
+                "mean_width_pp": 6.37243,
+                "mean_absolute_error_given_issued_pp": 2.17682,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1583,
+                "unavailable": 817,
+                "covered": 1471,
+                "coverage_given_issued_pct": 92.92483,
+                "covered_and_issued_pct": 61.29167,
+                "mean_width_pp": 8.94701,
+                "mean_absolute_error_given_issued_pp": 1.51538,
+                "mean_signed_error_given_issued_pp": 0.00074
+            }
+        },
+        "D:08:1": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2700,
+                "unavailable": 0,
+                "covered": 2467,
+                "coverage_given_issued_pct": 91.37037,
+                "covered_and_issued_pct": 91.37037,
+                "mean_width_pp": 4.62478,
+                "mean_absolute_error_given_issued_pp": 0.89555,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1350,
+                "unavailable": 1350,
+                "covered": 1248,
+                "coverage_given_issued_pct": 92.44444,
+                "covered_and_issued_pct": 46.22222,
+                "mean_width_pp": 5.71202,
+                "mean_absolute_error_given_issued_pp": 1.08197,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 927,
+                "unavailable": 1773,
+                "covered": 773,
+                "coverage_given_issued_pct": 83.38727,
+                "covered_and_issued_pct": 28.62963,
+                "mean_width_pp": 6.20023,
+                "mean_absolute_error_given_issued_pp": 2.03448,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 319,
+                "unavailable": 2381,
+                "covered": 301,
+                "coverage_given_issued_pct": 94.35737,
+                "covered_and_issued_pct": 11.14815,
+                "mean_width_pp": 11.55416,
+                "mean_absolute_error_given_issued_pp": 1.5834,
+                "mean_signed_error_given_issued_pp": 0.03034
+            }
+        },
+        "D:08:2": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1963,
+                "coverage_given_issued_pct": 93.47619,
+                "covered_and_issued_pct": 93.47619,
+                "mean_width_pp": 5.81593,
+                "mean_absolute_error_given_issued_pp": 1.19729,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1323,
+                "unavailable": 777,
+                "covered": 1235,
+                "coverage_given_issued_pct": 93.34845,
+                "covered_and_issued_pct": 58.80952,
+                "mean_width_pp": 6.90989,
+                "mean_absolute_error_given_issued_pp": 1.38579,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1106,
+                "unavailable": 994,
+                "covered": 897,
+                "coverage_given_issued_pct": 81.10307,
+                "covered_and_issued_pct": 42.71429,
+                "mean_width_pp": 7.21718,
+                "mean_absolute_error_given_issued_pp": 2.34028,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1554,
+                "unavailable": 546,
+                "covered": 1449,
+                "coverage_given_issued_pct": 93.24324,
+                "covered_and_issued_pct": 69,
+                "mean_width_pp": 11.54815,
+                "mean_absolute_error_given_issued_pp": 1.93556,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:08:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2136,
+                "unavailable": 264,
+                "covered": 1958,
+                "coverage_given_issued_pct": 91.66667,
+                "covered_and_issued_pct": 81.58333,
+                "mean_width_pp": 8.64978,
+                "mean_absolute_error_given_issued_pp": 1.60241,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1487,
+                "unavailable": 913,
+                "covered": 1390,
+                "coverage_given_issued_pct": 93.4768,
+                "covered_and_issued_pct": 57.91667,
+                "mean_width_pp": 10.29048,
+                "mean_absolute_error_given_issued_pp": 1.82623,
+                "mean_signed_error_given_issued_pp": 0.00122
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1239,
+                "unavailable": 1161,
+                "covered": 1097,
+                "coverage_given_issued_pct": 88.53914,
+                "covered_and_issued_pct": 45.70833,
+                "mean_width_pp": 11.14293,
+                "mean_absolute_error_given_issued_pp": 2.56621,
+                "mean_signed_error_given_issued_pp": 0.00146
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 667,
+                "unavailable": 1733,
+                "covered": 640,
+                "coverage_given_issued_pct": 95.95202,
+                "covered_and_issued_pct": 26.66667,
+                "mean_width_pp": 24.75988,
+                "mean_absolute_error_given_issued_pp": 2.42518,
+                "mean_signed_error_given_issued_pp": 0.0136
+            }
+        },
+        "D:08:4": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1945,
+                "coverage_given_issued_pct": 92.61905,
+                "covered_and_issued_pct": 92.61905,
+                "mean_width_pp": 5.59743,
+                "mean_absolute_error_given_issued_pp": 1.04582,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 2016,
+                "unavailable": 84,
+                "covered": 1897,
+                "coverage_given_issued_pct": 94.09722,
+                "covered_and_issued_pct": 90.33333,
+                "mean_width_pp": 7.4641,
+                "mean_absolute_error_given_issued_pp": 1.2981,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1855,
+                "unavailable": 245,
+                "covered": 1510,
+                "coverage_given_issued_pct": 81.40162,
+                "covered_and_issued_pct": 71.90476,
+                "mean_width_pp": 8.3477,
+                "mean_absolute_error_given_issued_pp": 2.59666,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1785,
+                "unavailable": 315,
+                "covered": 1706,
+                "coverage_given_issued_pct": 95.57423,
+                "covered_and_issued_pct": 81.2381,
+                "mean_width_pp": 17.88644,
+                "mean_absolute_error_given_issued_pp": 1.84595,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:08:5": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2192,
+                "coverage_given_issued_pct": 91.33333,
+                "covered_and_issued_pct": 91.33333,
+                "mean_width_pp": 5.39873,
+                "mean_absolute_error_given_issued_pp": 1.05057,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1728,
+                "unavailable": 672,
+                "covered": 1630,
+                "coverage_given_issued_pct": 94.3287,
+                "covered_and_issued_pct": 67.91667,
+                "mean_width_pp": 6.61764,
+                "mean_absolute_error_given_issued_pp": 1.20209,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1640,
+                "unavailable": 760,
+                "covered": 1400,
+                "coverage_given_issued_pct": 85.36585,
+                "covered_and_issued_pct": 58.33333,
+                "mean_width_pp": 6.97505,
+                "mean_absolute_error_given_issued_pp": 2.11488,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1130,
+                "unavailable": 1270,
+                "covered": 1073,
+                "coverage_given_issued_pct": 94.95575,
+                "covered_and_issued_pct": 44.70833,
+                "mean_width_pp": 12.1309,
+                "mean_absolute_error_given_issued_pp": 1.67581,
+                "mean_signed_error_given_issued_pp": 0.00587
+            }
+        },
+        "D:10:1": {
+            "census4": {
+                "planned": 2700,
+                "issued": 1732,
+                "unavailable": 968,
+                "covered": 1609,
+                "coverage_given_issued_pct": 92.89838,
+                "covered_and_issued_pct": 59.59259,
+                "mean_width_pp": 4.56458,
+                "mean_absolute_error_given_issued_pp": 0.67566,
+                "mean_signed_error_given_issued_pp": 0.00054
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 135,
+                "unavailable": 2565,
+                "covered": 130,
+                "coverage_given_issued_pct": 96.2963,
+                "covered_and_issued_pct": 4.81481,
+                "mean_width_pp": 7.15819,
+                "mean_absolute_error_given_issued_pp": 1.05955,
+                "mean_signed_error_given_issued_pp": 0.02753
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 117,
+                "unavailable": 2583,
+                "covered": 94,
+                "coverage_given_issued_pct": 80.34188,
+                "covered_and_issued_pct": 3.48148,
+                "mean_width_pp": 8.21775,
+                "mean_absolute_error_given_issued_pp": 2.52685,
+                "mean_signed_error_given_issued_pp": 0.04021
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 34,
+                "unavailable": 2666,
+                "covered": 33,
+                "coverage_given_issued_pct": 97.05882,
+                "covered_and_issued_pct": 1.22222,
+                "mean_width_pp": 40.1356,
+                "mean_absolute_error_given_issued_pp": 1.49322,
+                "mean_signed_error_given_issued_pp": 0.16057
+            }
+        },
+        "D:10:2": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2655,
+                "unavailable": 45,
+                "covered": 2464,
+                "coverage_given_issued_pct": 92.80603,
+                "covered_and_issued_pct": 91.25926,
+                "mean_width_pp": 5.24642,
+                "mean_absolute_error_given_issued_pp": 1.07992,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1359,
+                "unavailable": 1341,
+                "covered": 1285,
+                "coverage_given_issued_pct": 94.55482,
+                "covered_and_issued_pct": 47.59259,
+                "mean_width_pp": 5.95265,
+                "mean_absolute_error_given_issued_pp": 1.20309,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 999,
+                "unavailable": 1701,
+                "covered": 837,
+                "coverage_given_issued_pct": 83.78378,
+                "covered_and_issued_pct": 31,
+                "mean_width_pp": 6.41697,
+                "mean_absolute_error_given_issued_pp": 2.02977,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 771,
+                "unavailable": 1929,
+                "covered": 726,
+                "coverage_given_issued_pct": 94.16342,
+                "covered_and_issued_pct": 26.88889,
+                "mean_width_pp": 10.30931,
+                "mean_absolute_error_given_issued_pp": 1.56584,
+                "mean_signed_error_given_issued_pp": 0.00255
+            }
+        },
+        "D:10:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2244,
+                "coverage_given_issued_pct": 93.5,
+                "covered_and_issued_pct": 93.5,
+                "mean_width_pp": 3.76899,
+                "mean_absolute_error_given_issued_pp": 0.74271,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 872,
+                "unavailable": 1528,
+                "covered": 818,
+                "coverage_given_issued_pct": 93.80734,
+                "covered_and_issued_pct": 34.08333,
+                "mean_width_pp": 4.25112,
+                "mean_absolute_error_given_issued_pp": 0.86601,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 568,
+                "unavailable": 1832,
+                "covered": 410,
+                "coverage_given_issued_pct": 72.1831,
+                "covered_and_issued_pct": 17.08333,
+                "mean_width_pp": 4.69002,
+                "mean_absolute_error_given_issued_pp": 2.10339,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1416,
+                "unavailable": 984,
+                "covered": 1308,
+                "coverage_given_issued_pct": 92.37288,
+                "covered_and_issued_pct": 54.5,
+                "mean_width_pp": 6.4926,
+                "mean_absolute_error_given_issued_pp": 1.21537,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:10:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2304,
+                "unavailable": 96,
+                "covered": 2145,
+                "coverage_given_issued_pct": 93.09896,
+                "covered_and_issued_pct": 89.375,
+                "mean_width_pp": 4.23476,
+                "mean_absolute_error_given_issued_pp": 0.82303,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1312,
+                "unavailable": 1088,
+                "covered": 1231,
+                "coverage_given_issued_pct": 93.82622,
+                "covered_and_issued_pct": 51.29167,
+                "mean_width_pp": 4.82911,
+                "mean_absolute_error_given_issued_pp": 0.94177,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 872,
+                "unavailable": 1528,
+                "covered": 641,
+                "coverage_given_issued_pct": 73.50917,
+                "covered_and_issued_pct": 26.70833,
+                "mean_width_pp": 5.31728,
+                "mean_absolute_error_given_issued_pp": 2.21387,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1424,
+                "unavailable": 976,
+                "covered": 1346,
+                "coverage_given_issued_pct": 94.52247,
+                "covered_and_issued_pct": 56.08333,
+                "mean_width_pp": 7.8368,
+                "mean_absolute_error_given_issued_pp": 1.29582,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:10:5": {
+            "census4": {
+                "planned": 3000,
+                "issued": 2680,
+                "unavailable": 320,
+                "covered": 2461,
+                "coverage_given_issued_pct": 91.82836,
+                "covered_and_issued_pct": 82.03333,
+                "mean_width_pp": 3.647,
+                "mean_absolute_error_given_issued_pp": 0.75001,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 3000,
+                "issued": 2040,
+                "unavailable": 960,
+                "covered": 1892,
+                "coverage_given_issued_pct": 92.7451,
+                "covered_and_issued_pct": 63.06667,
+                "mean_width_pp": 4.24042,
+                "mean_absolute_error_given_issued_pp": 0.84808,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 3000,
+                "issued": 1290,
+                "unavailable": 1710,
+                "covered": 1033,
+                "coverage_given_issued_pct": 80.07752,
+                "covered_and_issued_pct": 34.43333,
+                "mean_width_pp": 4.7053,
+                "mean_absolute_error_given_issued_pp": 1.85176,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 3000,
+                "issued": 1498,
+                "unavailable": 1502,
+                "covered": 1373,
+                "coverage_given_issued_pct": 91.65554,
+                "covered_and_issued_pct": 45.76667,
+                "mean_width_pp": 6.55262,
+                "mean_absolute_error_given_issued_pp": 1.19107,
+                "mean_signed_error_given_issued_pp": 0.00075
+            }
+        },
+        "D:12:1": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2131,
+                "coverage_given_issued_pct": 88.79167,
+                "covered_and_issued_pct": 88.79167,
+                "mean_width_pp": 5.00903,
+                "mean_absolute_error_given_issued_pp": 1.02579,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1600,
+                "unavailable": 800,
+                "covered": 1473,
+                "coverage_given_issued_pct": 92.0625,
+                "covered_and_issued_pct": 61.375,
+                "mean_width_pp": 5.75286,
+                "mean_absolute_error_given_issued_pp": 1.172,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1440,
+                "unavailable": 960,
+                "covered": 1168,
+                "coverage_given_issued_pct": 81.11111,
+                "covered_and_issued_pct": 48.66667,
+                "mean_width_pp": 6.27673,
+                "mean_absolute_error_given_issued_pp": 2.15813,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1720,
+                "unavailable": 680,
+                "covered": 1614,
+                "coverage_given_issued_pct": 93.83721,
+                "covered_and_issued_pct": 67.25,
+                "mean_width_pp": 9.78312,
+                "mean_absolute_error_given_issued_pp": 1.55593,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:12:2": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2176,
+                "coverage_given_issued_pct": 90.66667,
+                "covered_and_issued_pct": 90.66667,
+                "mean_width_pp": 6.65669,
+                "mean_absolute_error_given_issued_pp": 1.40025,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1864,
+                "unavailable": 536,
+                "covered": 1715,
+                "coverage_given_issued_pct": 92.00644,
+                "covered_and_issued_pct": 71.45833,
+                "mean_width_pp": 7.79521,
+                "mean_absolute_error_given_issued_pp": 1.59098,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1487,
+                "unavailable": 913,
+                "covered": 1245,
+                "coverage_given_issued_pct": 83.72562,
+                "covered_and_issued_pct": 51.875,
+                "mean_width_pp": 8.46257,
+                "mean_absolute_error_given_issued_pp": 2.51765,
+                "mean_signed_error_given_issued_pp": 0.00056
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 587,
+                "unavailable": 1813,
+                "covered": 536,
+                "coverage_given_issued_pct": 91.31175,
+                "covered_and_issued_pct": 22.33333,
+                "mean_width_pp": 14.27774,
+                "mean_absolute_error_given_issued_pp": 2.20888,
+                "mean_signed_error_given_issued_pp": 0.00711
+            }
+        },
+        "D:12:3": {
+            "census4": {
+                "planned": 2700,
+                "issued": 1845,
+                "unavailable": 855,
+                "covered": 1711,
+                "coverage_given_issued_pct": 92.73713,
+                "covered_and_issued_pct": 63.37037,
+                "mean_width_pp": 7.35573,
+                "mean_absolute_error_given_issued_pp": 1.07913,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 39,
+                "unavailable": 2661,
+                "covered": 38,
+                "coverage_given_issued_pct": 97.4359,
+                "covered_and_issued_pct": 1.40741,
+                "mean_width_pp": 9.78096,
+                "mean_absolute_error_given_issued_pp": 1.28547,
+                "mean_signed_error_given_issued_pp": 0.05707
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 43,
+                "unavailable": 2657,
+                "covered": 36,
+                "coverage_given_issued_pct": 83.72093,
+                "covered_and_issued_pct": 1.33333,
+                "mean_width_pp": 13.58815,
+                "mean_absolute_error_given_issued_pp": 2.39087,
+                "mean_signed_error_given_issued_pp": 0.10958
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 31,
+                "unavailable": 2669,
+                "covered": 29,
+                "coverage_given_issued_pct": 93.54839,
+                "covered_and_issued_pct": 1.07407,
+                "mean_width_pp": 44.93914,
+                "mean_absolute_error_given_issued_pp": 3.23302,
+                "mean_signed_error_given_issued_pp": 0.24063
+            }
+        },
+        "D:12:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2016,
+                "unavailable": 384,
+                "covered": 1867,
+                "coverage_given_issued_pct": 92.60913,
+                "covered_and_issued_pct": 77.79167,
+                "mean_width_pp": 4.34712,
+                "mean_absolute_error_given_issued_pp": 0.8318,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1096,
+                "unavailable": 1304,
+                "covered": 1019,
+                "coverage_given_issued_pct": 92.97445,
+                "covered_and_issued_pct": 42.45833,
+                "mean_width_pp": 4.98177,
+                "mean_absolute_error_given_issued_pp": 1.00247,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 784,
+                "unavailable": 1616,
+                "covered": 612,
+                "coverage_given_issued_pct": 78.06122,
+                "covered_and_issued_pct": 25.5,
+                "mean_width_pp": 5.5398,
+                "mean_absolute_error_given_issued_pp": 2.08501,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1656,
+                "unavailable": 744,
+                "covered": 1556,
+                "coverage_given_issued_pct": 93.96135,
+                "covered_and_issued_pct": 64.83333,
+                "mean_width_pp": 8.22886,
+                "mean_absolute_error_given_issued_pp": 1.37392,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:12:5": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2234,
+                "coverage_given_issued_pct": 93.08333,
+                "covered_and_issued_pct": 93.08333,
+                "mean_width_pp": 4.15451,
+                "mean_absolute_error_given_issued_pp": 0.81016,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1296,
+                "unavailable": 1104,
+                "covered": 1208,
+                "coverage_given_issued_pct": 93.20988,
+                "covered_and_issued_pct": 50.33333,
+                "mean_width_pp": 4.83626,
+                "mean_absolute_error_given_issued_pp": 0.94105,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1056,
+                "unavailable": 1344,
+                "covered": 794,
+                "coverage_given_issued_pct": 75.18939,
+                "covered_and_issued_pct": 33.08333,
+                "mean_width_pp": 5.50633,
+                "mean_absolute_error_given_issued_pp": 2.18621,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1559,
+                "unavailable": 841,
+                "covered": 1453,
+                "coverage_given_issued_pct": 93.20077,
+                "covered_and_issued_pct": 60.54167,
+                "mean_width_pp": 7.59751,
+                "mean_absolute_error_given_issued_pp": 1.31459,
+                "mean_signed_error_given_issued_pp": 0.0006
+            }
+        },
+        "D:12:6": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2700,
+                "unavailable": 0,
+                "covered": 2431,
+                "coverage_given_issued_pct": 90.03704,
+                "covered_and_issued_pct": 90.03704,
+                "mean_width_pp": 4.27828,
+                "mean_absolute_error_given_issued_pp": 0.82336,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1845,
+                "unavailable": 855,
+                "covered": 1716,
+                "coverage_given_issued_pct": 93.00813,
+                "covered_and_issued_pct": 63.55556,
+                "mean_width_pp": 4.87067,
+                "mean_absolute_error_given_issued_pp": 0.92477,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 1278,
+                "unavailable": 1422,
+                "covered": 1032,
+                "coverage_given_issued_pct": 80.75117,
+                "covered_and_issued_pct": 38.22222,
+                "mean_width_pp": 5.61592,
+                "mean_absolute_error_given_issued_pp": 1.93082,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 1259,
+                "unavailable": 1441,
+                "covered": 1170,
+                "coverage_given_issued_pct": 92.9309,
+                "covered_and_issued_pct": 43.33333,
+                "mean_width_pp": 8.10177,
+                "mean_absolute_error_given_issued_pp": 1.28721,
+                "mean_signed_error_given_issued_pp": 0.0006
+            }
+        },
+        "D:14:1": {
+            "census4": {
+                "planned": 3000,
+                "issued": 1968,
+                "unavailable": 1032,
+                "covered": 1837,
+                "coverage_given_issued_pct": 93.3435,
+                "covered_and_issued_pct": 61.23333,
+                "mean_width_pp": 5.40564,
+                "mean_absolute_error_given_issued_pp": 0.7969,
+                "mean_signed_error_given_issued_pp": 0.00017
+            },
+            "systematic4": {
+                "planned": 3000,
+                "issued": 24,
+                "unavailable": 2976,
+                "covered": 20,
+                "coverage_given_issued_pct": 83.33333,
+                "covered_and_issued_pct": 0.66667,
+                "mean_width_pp": 6.59045,
+                "mean_absolute_error_given_issued_pp": 1.23364,
+                "mean_signed_error_given_issued_pp": 0.07032
+            },
+            "differential4": {
+                "planned": 3000,
+                "issued": 23,
+                "unavailable": 2977,
+                "covered": 18,
+                "coverage_given_issued_pct": 78.26087,
+                "covered_and_issued_pct": 0.6,
+                "mean_width_pp": 10.36015,
+                "mean_absolute_error_given_issued_pp": 2.63674,
+                "mean_signed_error_given_issued_pp": 0.08591
+            },
+            "systematic2": {
+                "planned": 3000,
+                "issued": 19,
+                "unavailable": 2981,
+                "covered": 19,
+                "coverage_given_issued_pct": 100,
+                "covered_and_issued_pct": 0.63333,
+                "mean_width_pp": 42.83851,
+                "mean_absolute_error_given_issued_pp": 2.12937,
+                "mean_signed_error_given_issued_pp": 0.19024
+            }
+        },
+        "D:14:2": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2368,
+                "unavailable": 32,
+                "covered": 2194,
+                "coverage_given_issued_pct": 92.65203,
+                "covered_and_issued_pct": 91.41667,
+                "mean_width_pp": 7.28262,
+                "mean_absolute_error_given_issued_pp": 1.03635,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 364,
+                "unavailable": 2036,
+                "covered": 340,
+                "coverage_given_issued_pct": 93.40659,
+                "covered_and_issued_pct": 14.16667,
+                "mean_width_pp": 9.26849,
+                "mean_absolute_error_given_issued_pp": 1.23737,
+                "mean_signed_error_given_issued_pp": 0.01193
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 226,
+                "unavailable": 2174,
+                "covered": 195,
+                "coverage_given_issued_pct": 86.28319,
+                "covered_and_issued_pct": 8.125,
+                "mean_width_pp": 11.76314,
+                "mean_absolute_error_given_issued_pp": 3.01063,
+                "mean_signed_error_given_issued_pp": 0.02373
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 120,
+                "unavailable": 2280,
+                "covered": 113,
+                "coverage_given_issued_pct": 94.16667,
+                "covered_and_issued_pct": 4.70833,
+                "mean_width_pp": 51.26755,
+                "mean_absolute_error_given_issued_pp": 2.10949,
+                "mean_signed_error_given_issued_pp": 0.0923
+            }
+        },
+        "D:14:3": {
+            "census4": {
+                "planned": 3000,
+                "issued": 2209,
+                "unavailable": 791,
+                "covered": 2100,
+                "coverage_given_issued_pct": 95.06564,
+                "covered_and_issued_pct": 70,
+                "mean_width_pp": 6.18796,
+                "mean_absolute_error_given_issued_pp": 0.85974,
+                "mean_signed_error_given_issued_pp": 9.0e-5
+            },
+            "systematic4": {
+                "planned": 3000,
+                "issued": 42,
+                "unavailable": 2958,
+                "covered": 41,
+                "coverage_given_issued_pct": 97.61905,
+                "covered_and_issued_pct": 1.36667,
+                "mean_width_pp": 9.12985,
+                "mean_absolute_error_given_issued_pp": 1.21163,
+                "mean_signed_error_given_issued_pp": 0.04716
+            },
+            "differential4": {
+                "planned": 3000,
+                "issued": 22,
+                "unavailable": 2978,
+                "covered": 21,
+                "coverage_given_issued_pct": 95.45455,
+                "covered_and_issued_pct": 0.7,
+                "mean_width_pp": 13.90609,
+                "mean_absolute_error_given_issued_pp": 1.85327,
+                "mean_signed_error_given_issued_pp": 0.12664
+            },
+            "systematic2": {
+                "planned": 3000,
+                "issued": 31,
+                "unavailable": 2969,
+                "covered": 27,
+                "coverage_given_issued_pct": 87.09677,
+                "covered_and_issued_pct": 0.9,
+                "mean_width_pp": 54.79707,
+                "mean_absolute_error_given_issued_pp": 3.0525,
+                "mean_signed_error_given_issued_pp": 0.25928
+            }
+        },
+        "D:14:4": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2700,
+                "unavailable": 0,
+                "covered": 2560,
+                "coverage_given_issued_pct": 94.81481,
+                "covered_and_issued_pct": 94.81481,
+                "mean_width_pp": 2.12925,
+                "mean_absolute_error_given_issued_pp": 0.42934,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 918,
+                "unavailable": 1782,
+                "covered": 871,
+                "coverage_given_issued_pct": 94.88017,
+                "covered_and_issued_pct": 32.25926,
+                "mean_width_pp": 2.55556,
+                "mean_absolute_error_given_issued_pp": 0.4899,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 513,
+                "unavailable": 2187,
+                "covered": 341,
+                "coverage_given_issued_pct": 66.47173,
+                "covered_and_issued_pct": 12.62963,
+                "mean_width_pp": 2.7467,
+                "mean_absolute_error_given_issued_pp": 1.76568,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 1521,
+                "unavailable": 1179,
+                "covered": 1449,
+                "coverage_given_issued_pct": 95.26627,
+                "covered_and_issued_pct": 53.66667,
+                "mean_width_pp": 3.80312,
+                "mean_absolute_error_given_issued_pp": 0.72066,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:14:5": {
+            "census4": {
+                "planned": 3000,
+                "issued": 3000,
+                "unavailable": 0,
+                "covered": 2815,
+                "coverage_given_issued_pct": 93.83333,
+                "covered_and_issued_pct": 93.83333,
+                "mean_width_pp": 2.55749,
+                "mean_absolute_error_given_issued_pp": 0.49322,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 3000,
+                "issued": 1880,
+                "unavailable": 1120,
+                "covered": 1794,
+                "coverage_given_issued_pct": 95.42553,
+                "covered_and_issued_pct": 59.8,
+                "mean_width_pp": 3.03968,
+                "mean_absolute_error_given_issued_pp": 0.582,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 3000,
+                "issued": 1500,
+                "unavailable": 1500,
+                "covered": 1118,
+                "coverage_given_issued_pct": 74.53333,
+                "covered_and_issued_pct": 37.26667,
+                "mean_width_pp": 3.39755,
+                "mean_absolute_error_given_issued_pp": 1.63018,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 3000,
+                "issued": 2120,
+                "unavailable": 880,
+                "covered": 1996,
+                "coverage_given_issued_pct": 94.15094,
+                "covered_and_issued_pct": 66.53333,
+                "mean_width_pp": 4.69937,
+                "mean_absolute_error_given_issued_pp": 0.81277,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:14:6": {
+            "census4": {
+                "planned": 3600,
+                "issued": 3456,
+                "unavailable": 144,
+                "covered": 3189,
+                "coverage_given_issued_pct": 92.27431,
+                "covered_and_issued_pct": 88.58333,
+                "mean_width_pp": 2.12192,
+                "mean_absolute_error_given_issued_pp": 0.45594,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 3600,
+                "issued": 1296,
+                "unavailable": 2304,
+                "covered": 1208,
+                "coverage_given_issued_pct": 93.20988,
+                "covered_and_issued_pct": 33.55556,
+                "mean_width_pp": 2.4915,
+                "mean_absolute_error_given_issued_pp": 0.52834,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 3600,
+                "issued": 816,
+                "unavailable": 2784,
+                "covered": 627,
+                "coverage_given_issued_pct": 76.83824,
+                "covered_and_issued_pct": 17.41667,
+                "mean_width_pp": 2.80569,
+                "mean_absolute_error_given_issued_pp": 1.39393,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 3600,
+                "issued": 1390,
+                "unavailable": 2210,
+                "covered": 1302,
+                "coverage_given_issued_pct": 93.66906,
+                "covered_and_issued_pct": 36.16667,
+                "mean_width_pp": 3.6382,
+                "mean_absolute_error_given_issued_pp": 0.71348,
+                "mean_signed_error_given_issued_pp": 0.00061
+            }
+        },
+        "D:14:7": {
+            "census4": {
+                "planned": 3300,
+                "issued": 3300,
+                "unavailable": 0,
+                "covered": 3045,
+                "coverage_given_issued_pct": 92.27273,
+                "covered_and_issued_pct": 92.27273,
+                "mean_width_pp": 2.22264,
+                "mean_absolute_error_given_issued_pp": 0.46236,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 3300,
+                "issued": 1276,
+                "unavailable": 2024,
+                "covered": 1202,
+                "coverage_given_issued_pct": 94.20063,
+                "covered_and_issued_pct": 36.42424,
+                "mean_width_pp": 2.61142,
+                "mean_absolute_error_given_issued_pp": 0.52378,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 3300,
+                "issued": 1144,
+                "unavailable": 2156,
+                "covered": 879,
+                "coverage_given_issued_pct": 76.83566,
+                "covered_and_issued_pct": 26.63636,
+                "mean_width_pp": 2.7485,
+                "mean_absolute_error_given_issued_pp": 1.30743,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 3300,
+                "issued": 1881,
+                "unavailable": 1419,
+                "covered": 1769,
+                "coverage_given_issued_pct": 94.04572,
+                "covered_and_issued_pct": 53.60606,
+                "mean_width_pp": 3.95753,
+                "mean_absolute_error_given_issued_pp": 0.71141,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:16:1": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2232,
+                "coverage_given_issued_pct": 93,
+                "covered_and_issued_pct": 93,
+                "mean_width_pp": 9.72088,
+                "mean_absolute_error_given_issued_pp": 1.72735,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1160,
+                "unavailable": 1240,
+                "covered": 1099,
+                "coverage_given_issued_pct": 94.74138,
+                "covered_and_issued_pct": 45.79167,
+                "mean_width_pp": 10.3689,
+                "mean_absolute_error_given_issued_pp": 1.75648,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 943,
+                "unavailable": 1457,
+                "covered": 842,
+                "coverage_given_issued_pct": 89.2895,
+                "covered_and_issued_pct": 35.08333,
+                "mean_width_pp": 11.08718,
+                "mean_absolute_error_given_issued_pp": 2.55091,
+                "mean_signed_error_given_issued_pp": 0.00113
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 684,
+                "unavailable": 1716,
+                "covered": 639,
+                "coverage_given_issued_pct": 93.42105,
+                "covered_and_issued_pct": 26.625,
+                "mean_width_pp": 22.91074,
+                "mean_absolute_error_given_issued_pp": 2.60122,
+                "mean_signed_error_given_issued_pp": 0.00622
+            }
+        },
+        "D:16:2": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1916,
+                "coverage_given_issued_pct": 91.2381,
+                "covered_and_issued_pct": 91.2381,
+                "mean_width_pp": 9.34267,
+                "mean_absolute_error_given_issued_pp": 1.7889,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1155,
+                "unavailable": 945,
+                "covered": 1075,
+                "coverage_given_issued_pct": 93.07359,
+                "covered_and_issued_pct": 51.19048,
+                "mean_width_pp": 10.38499,
+                "mean_absolute_error_given_issued_pp": 1.86733,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 901,
+                "unavailable": 1199,
+                "covered": 748,
+                "coverage_given_issued_pct": 83.01887,
+                "covered_and_issued_pct": 35.61905,
+                "mean_width_pp": 11.35409,
+                "mean_absolute_error_given_issued_pp": 3.16738,
+                "mean_signed_error_given_issued_pp": 0.00293
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 692,
+                "unavailable": 1408,
+                "covered": 642,
+                "coverage_given_issued_pct": 92.77457,
+                "covered_and_issued_pct": 30.57143,
+                "mean_width_pp": 19.54946,
+                "mean_absolute_error_given_issued_pp": 2.66938,
+                "mean_signed_error_given_issued_pp": 0.00191
+            }
+        },
+        "D:16:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 1766,
+                "unavailable": 634,
+                "covered": 1630,
+                "coverage_given_issued_pct": 92.29898,
+                "covered_and_issued_pct": 67.91667,
+                "mean_width_pp": 10.5756,
+                "mean_absolute_error_given_issued_pp": 2.00537,
+                "mean_signed_error_given_issued_pp": 0.0003
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 390,
+                "unavailable": 2010,
+                "covered": 369,
+                "coverage_given_issued_pct": 94.61538,
+                "covered_and_issued_pct": 15.375,
+                "mean_width_pp": 12.83411,
+                "mean_absolute_error_given_issued_pp": 2.24267,
+                "mean_signed_error_given_issued_pp": 0.03357
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 387,
+                "unavailable": 2013,
+                "covered": 351,
+                "coverage_given_issued_pct": 90.69767,
+                "covered_and_issued_pct": 14.625,
+                "mean_width_pp": 13.164,
+                "mean_absolute_error_given_issued_pp": 2.97021,
+                "mean_signed_error_given_issued_pp": 0.03586
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 568,
+                "unavailable": 1832,
+                "covered": 542,
+                "coverage_given_issued_pct": 95.42254,
+                "covered_and_issued_pct": 22.58333,
+                "mean_width_pp": 27.98857,
+                "mean_absolute_error_given_issued_pp": 3.01127,
+                "mean_signed_error_given_issued_pp": 0.03688
+            }
+        },
+        "D:16:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2232,
+                "unavailable": 168,
+                "covered": 2041,
+                "coverage_given_issued_pct": 91.44265,
+                "covered_and_issued_pct": 85.04167,
+                "mean_width_pp": 8.91929,
+                "mean_absolute_error_given_issued_pp": 1.71226,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1248,
+                "unavailable": 1152,
+                "covered": 1171,
+                "coverage_given_issued_pct": 93.83013,
+                "covered_and_issued_pct": 48.79167,
+                "mean_width_pp": 9.83107,
+                "mean_absolute_error_given_issued_pp": 1.85391,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 896,
+                "unavailable": 1504,
+                "covered": 809,
+                "coverage_given_issued_pct": 90.29018,
+                "covered_and_issued_pct": 33.70833,
+                "mean_width_pp": 10.22709,
+                "mean_absolute_error_given_issued_pp": 2.38426,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 871,
+                "unavailable": 1529,
+                "covered": 827,
+                "coverage_given_issued_pct": 94.94834,
+                "covered_and_issued_pct": 34.45833,
+                "mean_width_pp": 17.97723,
+                "mean_absolute_error_given_issued_pp": 2.50315,
+                "mean_signed_error_given_issued_pp": 0.00161
+            }
+        },
+        "D:16:5": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2185,
+                "coverage_given_issued_pct": 91.04167,
+                "covered_and_issued_pct": 91.04167,
+                "mean_width_pp": 7.64173,
+                "mean_absolute_error_given_issued_pp": 1.39278,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1024,
+                "unavailable": 1376,
+                "covered": 956,
+                "coverage_given_issued_pct": 93.35938,
+                "covered_and_issued_pct": 39.83333,
+                "mean_width_pp": 9.32609,
+                "mean_absolute_error_given_issued_pp": 1.59347,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 792,
+                "unavailable": 1608,
+                "covered": 688,
+                "coverage_given_issued_pct": 86.86869,
+                "covered_and_issued_pct": 28.66667,
+                "mean_width_pp": 10.36847,
+                "mean_absolute_error_given_issued_pp": 2.61259,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 256,
+                "unavailable": 2144,
+                "covered": 246,
+                "coverage_given_issued_pct": 96.09375,
+                "covered_and_issued_pct": 10.25,
+                "mean_width_pp": 22.0233,
+                "mean_absolute_error_given_issued_pp": 1.90672,
+                "mean_signed_error_given_issued_pp": 0.04637
+            }
+        },
+        "D:18:1": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1944,
+                "coverage_given_issued_pct": 92.57143,
+                "covered_and_issued_pct": 92.57143,
+                "mean_width_pp": 5.20565,
+                "mean_absolute_error_given_issued_pp": 1.07302,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1134,
+                "unavailable": 966,
+                "covered": 1050,
+                "coverage_given_issued_pct": 92.59259,
+                "covered_and_issued_pct": 50,
+                "mean_width_pp": 5.79642,
+                "mean_absolute_error_given_issued_pp": 1.16516,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 987,
+                "unavailable": 1113,
+                "covered": 742,
+                "coverage_given_issued_pct": 75.1773,
+                "covered_and_issued_pct": 35.33333,
+                "mean_width_pp": 6.36738,
+                "mean_absolute_error_given_issued_pp": 2.39935,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1561,
+                "unavailable": 539,
+                "covered": 1446,
+                "coverage_given_issued_pct": 92.63293,
+                "covered_and_issued_pct": 68.85714,
+                "mean_width_pp": 10.16547,
+                "mean_absolute_error_given_issued_pp": 1.62575,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:18:2": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2145,
+                "coverage_given_issued_pct": 89.375,
+                "covered_and_issued_pct": 89.375,
+                "mean_width_pp": 5.20607,
+                "mean_absolute_error_given_issued_pp": 1.07981,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1968,
+                "unavailable": 432,
+                "covered": 1815,
+                "coverage_given_issued_pct": 92.22561,
+                "covered_and_issued_pct": 75.625,
+                "mean_width_pp": 5.967,
+                "mean_absolute_error_given_issued_pp": 1.22066,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1728,
+                "unavailable": 672,
+                "covered": 1373,
+                "coverage_given_issued_pct": 79.45602,
+                "covered_and_issued_pct": 57.20833,
+                "mean_width_pp": 6.90546,
+                "mean_absolute_error_given_issued_pp": 2.35969,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1616,
+                "unavailable": 784,
+                "covered": 1469,
+                "coverage_given_issued_pct": 90.90347,
+                "covered_and_issued_pct": 61.20833,
+                "mean_width_pp": 9.89698,
+                "mean_absolute_error_given_issued_pp": 1.68703,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:18:3": {
+            "census4": {
+                "planned": 2100,
+                "issued": 1911,
+                "unavailable": 189,
+                "covered": 1747,
+                "coverage_given_issued_pct": 91.41811,
+                "covered_and_issued_pct": 83.19048,
+                "mean_width_pp": 4.88009,
+                "mean_absolute_error_given_issued_pp": 1.01255,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 973,
+                "unavailable": 1127,
+                "covered": 901,
+                "coverage_given_issued_pct": 92.60021,
+                "covered_and_issued_pct": 42.90476,
+                "mean_width_pp": 5.50091,
+                "mean_absolute_error_given_issued_pp": 1.0959,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 756,
+                "unavailable": 1344,
+                "covered": 550,
+                "coverage_given_issued_pct": 72.75132,
+                "covered_and_issued_pct": 26.19048,
+                "mean_width_pp": 6.26106,
+                "mean_absolute_error_given_issued_pp": 2.44714,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1456,
+                "unavailable": 644,
+                "covered": 1356,
+                "coverage_given_issued_pct": 93.13187,
+                "covered_and_issued_pct": 64.57143,
+                "mean_width_pp": 9.06027,
+                "mean_absolute_error_given_issued_pp": 1.56471,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:18:4": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1877,
+                "coverage_given_issued_pct": 89.38095,
+                "covered_and_issued_pct": 89.38095,
+                "mean_width_pp": 5.89916,
+                "mean_absolute_error_given_issued_pp": 1.1899,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1379,
+                "unavailable": 721,
+                "covered": 1274,
+                "coverage_given_issued_pct": 92.38579,
+                "covered_and_issued_pct": 60.66667,
+                "mean_width_pp": 6.41739,
+                "mean_absolute_error_given_issued_pp": 1.27175,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 924,
+                "unavailable": 1176,
+                "covered": 729,
+                "coverage_given_issued_pct": 78.8961,
+                "covered_and_issued_pct": 34.71429,
+                "mean_width_pp": 6.99365,
+                "mean_absolute_error_given_issued_pp": 2.5007,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1687,
+                "unavailable": 413,
+                "covered": 1568,
+                "coverage_given_issued_pct": 92.94606,
+                "covered_and_issued_pct": 74.66667,
+                "mean_width_pp": 10.26653,
+                "mean_absolute_error_given_issued_pp": 1.72428,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:18:5": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1764,
+                "unavailable": 36,
+                "covered": 1590,
+                "coverage_given_issued_pct": 90.13605,
+                "covered_and_issued_pct": 88.33333,
+                "mean_width_pp": 5.4044,
+                "mean_absolute_error_given_issued_pp": 1.14413,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 852,
+                "unavailable": 948,
+                "covered": 783,
+                "coverage_given_issued_pct": 91.90141,
+                "covered_and_issued_pct": 43.5,
+                "mean_width_pp": 5.99535,
+                "mean_absolute_error_given_issued_pp": 1.24099,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 588,
+                "unavailable": 1212,
+                "covered": 409,
+                "coverage_given_issued_pct": 69.55782,
+                "covered_and_issued_pct": 22.72222,
+                "mean_width_pp": 6.73235,
+                "mean_absolute_error_given_issued_pp": 2.80273,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 1230,
+                "unavailable": 570,
+                "covered": 1114,
+                "coverage_given_issued_pct": 90.56911,
+                "covered_and_issued_pct": 61.88889,
+                "mean_width_pp": 8.98276,
+                "mean_absolute_error_given_issued_pp": 1.70665,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:20:1": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1935,
+                "coverage_given_issued_pct": 92.14286,
+                "covered_and_issued_pct": 92.14286,
+                "mean_width_pp": 6.54036,
+                "mean_absolute_error_given_issued_pp": 0.99353,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1081,
+                "unavailable": 1019,
+                "covered": 1032,
+                "coverage_given_issued_pct": 95.46716,
+                "covered_and_issued_pct": 49.14286,
+                "mean_width_pp": 10.19235,
+                "mean_absolute_error_given_issued_pp": 1.33327,
+                "mean_signed_error_given_issued_pp": 0.00459
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 740,
+                "unavailable": 1360,
+                "covered": 659,
+                "coverage_given_issued_pct": 89.05405,
+                "covered_and_issued_pct": 31.38095,
+                "mean_width_pp": 11.29262,
+                "mean_absolute_error_given_issued_pp": 2.7482,
+                "mean_signed_error_given_issued_pp": 0.00335
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 251,
+                "unavailable": 1849,
+                "covered": 246,
+                "coverage_given_issued_pct": 98.00797,
+                "covered_and_issued_pct": 11.71429,
+                "mean_width_pp": 52.47728,
+                "mean_absolute_error_given_issued_pp": 1.86312,
+                "mean_signed_error_given_issued_pp": 0.08063
+            }
+        },
+        "D:20:2": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2183,
+                "coverage_given_issued_pct": 90.95833,
+                "covered_and_issued_pct": 90.95833,
+                "mean_width_pp": 3.92636,
+                "mean_absolute_error_given_issued_pp": 0.81468,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1096,
+                "unavailable": 1304,
+                "covered": 1013,
+                "coverage_given_issued_pct": 92.42701,
+                "covered_and_issued_pct": 42.20833,
+                "mean_width_pp": 4.4618,
+                "mean_absolute_error_given_issued_pp": 0.91396,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 904,
+                "unavailable": 1496,
+                "covered": 672,
+                "coverage_given_issued_pct": 74.33628,
+                "covered_and_issued_pct": 28,
+                "mean_width_pp": 5.05981,
+                "mean_absolute_error_given_issued_pp": 2.16504,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1400,
+                "unavailable": 1000,
+                "covered": 1297,
+                "coverage_given_issued_pct": 92.64286,
+                "covered_and_issued_pct": 54.04167,
+                "mean_width_pp": 7.1228,
+                "mean_absolute_error_given_issued_pp": 1.33996,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:20:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2256,
+                "coverage_given_issued_pct": 94,
+                "covered_and_issued_pct": 94,
+                "mean_width_pp": 3.7031,
+                "mean_absolute_error_given_issued_pp": 0.70096,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1768,
+                "unavailable": 632,
+                "covered": 1686,
+                "coverage_given_issued_pct": 95.36199,
+                "covered_and_issued_pct": 70.25,
+                "mean_width_pp": 4.42988,
+                "mean_absolute_error_given_issued_pp": 0.82754,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1648,
+                "unavailable": 752,
+                "covered": 1230,
+                "coverage_given_issued_pct": 74.63592,
+                "covered_and_issued_pct": 51.25,
+                "mean_width_pp": 5.08778,
+                "mean_absolute_error_given_issued_pp": 2.11312,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1262,
+                "unavailable": 1138,
+                "covered": 1206,
+                "coverage_given_issued_pct": 95.5626,
+                "covered_and_issued_pct": 50.25,
+                "mean_width_pp": 7.37461,
+                "mean_absolute_error_given_issued_pp": 1.15883,
+                "mean_signed_error_given_issued_pp": 0.00142
+            }
+        },
+        "D:20:4": {
+            "census4": {
+                "planned": 2100,
+                "issued": 1981,
+                "unavailable": 119,
+                "covered": 1806,
+                "coverage_given_issued_pct": 91.16608,
+                "covered_and_issued_pct": 86,
+                "mean_width_pp": 6.90081,
+                "mean_absolute_error_given_issued_pp": 1.32136,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1148,
+                "unavailable": 952,
+                "covered": 1067,
+                "coverage_given_issued_pct": 92.94425,
+                "covered_and_issued_pct": 50.80952,
+                "mean_width_pp": 7.63469,
+                "mean_absolute_error_given_issued_pp": 1.45188,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 889,
+                "unavailable": 1211,
+                "covered": 728,
+                "coverage_given_issued_pct": 81.88976,
+                "covered_and_issued_pct": 34.66667,
+                "mean_width_pp": 8.14307,
+                "mean_absolute_error_given_issued_pp": 2.51823,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1533,
+                "unavailable": 567,
+                "covered": 1385,
+                "coverage_given_issued_pct": 90.34573,
+                "covered_and_issued_pct": 65.95238,
+                "mean_width_pp": 12.05893,
+                "mean_absolute_error_given_issued_pp": 2.08614,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:22:1": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1959,
+                "coverage_given_issued_pct": 93.28571,
+                "covered_and_issued_pct": 93.28571,
+                "mean_width_pp": 3.93505,
+                "mean_absolute_error_given_issued_pp": 0.79743,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1526,
+                "unavailable": 574,
+                "covered": 1440,
+                "coverage_given_issued_pct": 94.36435,
+                "covered_and_issued_pct": 68.57143,
+                "mean_width_pp": 4.87521,
+                "mean_absolute_error_given_issued_pp": 0.97832,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1064,
+                "unavailable": 1036,
+                "covered": 781,
+                "coverage_given_issued_pct": 73.40226,
+                "covered_and_issued_pct": 37.19048,
+                "mean_width_pp": 5.28868,
+                "mean_absolute_error_given_issued_pp": 2.33814,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1813,
+                "unavailable": 287,
+                "covered": 1705,
+                "coverage_given_issued_pct": 94.04302,
+                "covered_and_issued_pct": 81.19048,
+                "mean_width_pp": 7.73675,
+                "mean_absolute_error_given_issued_pp": 1.34359,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:22:2": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2234,
+                "coverage_given_issued_pct": 93.08333,
+                "covered_and_issued_pct": 93.08333,
+                "mean_width_pp": 3.59529,
+                "mean_absolute_error_given_issued_pp": 0.71344,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1952,
+                "unavailable": 448,
+                "covered": 1816,
+                "coverage_given_issued_pct": 93.03279,
+                "covered_and_issued_pct": 75.66667,
+                "mean_width_pp": 4.46089,
+                "mean_absolute_error_given_issued_pp": 0.88338,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1456,
+                "unavailable": 944,
+                "covered": 1047,
+                "coverage_given_issued_pct": 71.90934,
+                "covered_and_issued_pct": 43.625,
+                "mean_width_pp": 4.95552,
+                "mean_absolute_error_given_issued_pp": 2.20175,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1912,
+                "unavailable": 488,
+                "covered": 1758,
+                "coverage_given_issued_pct": 91.94561,
+                "covered_and_issued_pct": 73.25,
+                "mean_width_pp": 7.62606,
+                "mean_absolute_error_given_issued_pp": 1.28494,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:22:3": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2037,
+                "unavailable": 63,
+                "covered": 1870,
+                "coverage_given_issued_pct": 91.80167,
+                "covered_and_issued_pct": 89.04762,
+                "mean_width_pp": 6.61144,
+                "mean_absolute_error_given_issued_pp": 1.0141,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1792,
+                "unavailable": 308,
+                "covered": 1688,
+                "coverage_given_issued_pct": 94.19643,
+                "covered_and_issued_pct": 80.38095,
+                "mean_width_pp": 8.72766,
+                "mean_absolute_error_given_issued_pp": 1.22257,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1666,
+                "unavailable": 434,
+                "covered": 1371,
+                "coverage_given_issued_pct": 82.29292,
+                "covered_and_issued_pct": 65.28571,
+                "mean_width_pp": 10.42547,
+                "mean_absolute_error_given_issued_pp": 2.80178,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1285,
+                "unavailable": 815,
+                "covered": 1248,
+                "coverage_given_issued_pct": 97.12062,
+                "covered_and_issued_pct": 59.42857,
+                "mean_width_pp": 46.38542,
+                "mean_absolute_error_given_issued_pp": 1.69357,
+                "mean_signed_error_given_issued_pp": 0.00464
+            }
+        },
+        "D:22:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2211,
+                "coverage_given_issued_pct": 92.125,
+                "covered_and_issued_pct": 92.125,
+                "mean_width_pp": 5.17179,
+                "mean_absolute_error_given_issued_pp": 1.03448,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1984,
+                "unavailable": 416,
+                "covered": 1864,
+                "coverage_given_issued_pct": 93.95161,
+                "covered_and_issued_pct": 77.66667,
+                "mean_width_pp": 5.97487,
+                "mean_absolute_error_given_issued_pp": 1.17392,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1784,
+                "unavailable": 616,
+                "covered": 1471,
+                "coverage_given_issued_pct": 82.45516,
+                "covered_and_issued_pct": 61.29167,
+                "mean_width_pp": 6.23468,
+                "mean_absolute_error_given_issued_pp": 2.09257,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1364,
+                "unavailable": 1036,
+                "covered": 1285,
+                "coverage_given_issued_pct": 94.20821,
+                "covered_and_issued_pct": 53.54167,
+                "mean_width_pp": 10.16006,
+                "mean_absolute_error_given_issued_pp": 1.75438,
+                "mean_signed_error_given_issued_pp": 0.00195
+            }
+        },
+        "D:22:5": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1956,
+                "coverage_given_issued_pct": 93.14286,
+                "covered_and_issued_pct": 93.14286,
+                "mean_width_pp": 4.18832,
+                "mean_absolute_error_given_issued_pp": 0.85824,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1267,
+                "unavailable": 833,
+                "covered": 1174,
+                "coverage_given_issued_pct": 92.65983,
+                "covered_and_issued_pct": 55.90476,
+                "mean_width_pp": 5.24183,
+                "mean_absolute_error_given_issued_pp": 1.06539,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 959,
+                "unavailable": 1141,
+                "covered": 680,
+                "coverage_given_issued_pct": 70.90719,
+                "covered_and_issued_pct": 32.38095,
+                "mean_width_pp": 5.68819,
+                "mean_absolute_error_given_issued_pp": 2.39973,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1568,
+                "unavailable": 532,
+                "covered": 1473,
+                "coverage_given_issued_pct": 93.94133,
+                "covered_and_issued_pct": 70.14286,
+                "mean_width_pp": 8.51502,
+                "mean_absolute_error_given_issued_pp": 1.48624,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:24:1": {
+            "census4": {
+                "planned": 3900,
+                "issued": 3900,
+                "unavailable": 0,
+                "covered": 3642,
+                "coverage_given_issued_pct": 93.38462,
+                "covered_and_issued_pct": 93.38462,
+                "mean_width_pp": 2.86288,
+                "mean_absolute_error_given_issued_pp": 0.56867,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 3900,
+                "issued": 2353,
+                "unavailable": 1547,
+                "covered": 2231,
+                "coverage_given_issued_pct": 94.81513,
+                "covered_and_issued_pct": 57.20513,
+                "mean_width_pp": 3.36328,
+                "mean_absolute_error_given_issued_pp": 0.64072,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 3900,
+                "issued": 1690,
+                "unavailable": 2210,
+                "covered": 1441,
+                "coverage_given_issued_pct": 85.26627,
+                "covered_and_issued_pct": 36.94872,
+                "mean_width_pp": 3.6126,
+                "mean_absolute_error_given_issued_pp": 1.26951,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 3900,
+                "issued": 778,
+                "unavailable": 3122,
+                "covered": 731,
+                "coverage_given_issued_pct": 93.95887,
+                "covered_and_issued_pct": 18.74359,
+                "mean_width_pp": 6.04084,
+                "mean_absolute_error_given_issued_pp": 0.91045,
+                "mean_signed_error_given_issued_pp": 0.00159
+            }
+        },
+        "D:24:2": {
+            "census4": {
+                "planned": 3600,
+                "issued": 3600,
+                "unavailable": 0,
+                "covered": 3355,
+                "coverage_given_issued_pct": 93.19444,
+                "covered_and_issued_pct": 93.19444,
+                "mean_width_pp": 2.28932,
+                "mean_absolute_error_given_issued_pp": 0.46368,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 3600,
+                "issued": 2136,
+                "unavailable": 1464,
+                "covered": 1987,
+                "coverage_given_issued_pct": 93.02434,
+                "covered_and_issued_pct": 55.19444,
+                "mean_width_pp": 2.95995,
+                "mean_absolute_error_given_issued_pp": 0.57606,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 3600,
+                "issued": 1740,
+                "unavailable": 1860,
+                "covered": 1391,
+                "coverage_given_issued_pct": 79.94253,
+                "covered_and_issued_pct": 38.63889,
+                "mean_width_pp": 3.23649,
+                "mean_absolute_error_given_issued_pp": 1.30442,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 3600,
+                "issued": 839,
+                "unavailable": 2761,
+                "covered": 759,
+                "coverage_given_issued_pct": 90.46484,
+                "covered_and_issued_pct": 21.08333,
+                "mean_width_pp": 4.67009,
+                "mean_absolute_error_given_issued_pp": 0.83669,
+                "mean_signed_error_given_issued_pp": 0.00043
+            }
+        },
+        "D:24:3": {
+            "census4": {
+                "planned": 3900,
+                "issued": 3900,
+                "unavailable": 0,
+                "covered": 3626,
+                "coverage_given_issued_pct": 92.97436,
+                "covered_and_issued_pct": 92.97436,
+                "mean_width_pp": 1.96552,
+                "mean_absolute_error_given_issued_pp": 0.38801,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 3900,
+                "issued": 1495,
+                "unavailable": 2405,
+                "covered": 1398,
+                "coverage_given_issued_pct": 93.51171,
+                "covered_and_issued_pct": 35.84615,
+                "mean_width_pp": 2.38703,
+                "mean_absolute_error_given_issued_pp": 0.46371,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 3900,
+                "issued": 1053,
+                "unavailable": 2847,
+                "covered": 848,
+                "coverage_given_issued_pct": 80.53181,
+                "covered_and_issued_pct": 21.74359,
+                "mean_width_pp": 2.61133,
+                "mean_absolute_error_given_issued_pp": 1.21568,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 3900,
+                "issued": 1729,
+                "unavailable": 2171,
+                "covered": 1621,
+                "coverage_given_issued_pct": 93.75361,
+                "covered_and_issued_pct": 41.5641,
+                "mean_width_pp": 3.86705,
+                "mean_absolute_error_given_issued_pp": 0.67707,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:24:4": {
+            "census4": {
+                "planned": 3000,
+                "issued": 3000,
+                "unavailable": 0,
+                "covered": 2786,
+                "coverage_given_issued_pct": 92.86667,
+                "covered_and_issued_pct": 92.86667,
+                "mean_width_pp": 2.86783,
+                "mean_absolute_error_given_issued_pp": 0.57002,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 3000,
+                "issued": 1070,
+                "unavailable": 1930,
+                "covered": 1007,
+                "coverage_given_issued_pct": 94.11215,
+                "covered_and_issued_pct": 33.56667,
+                "mean_width_pp": 3.5191,
+                "mean_absolute_error_given_issued_pp": 0.66529,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 3000,
+                "issued": 720,
+                "unavailable": 2280,
+                "covered": 561,
+                "coverage_given_issued_pct": 77.91667,
+                "covered_and_issued_pct": 18.7,
+                "mean_width_pp": 3.76518,
+                "mean_absolute_error_given_issued_pp": 1.55786,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 3000,
+                "issued": 1039,
+                "unavailable": 1961,
+                "covered": 976,
+                "coverage_given_issued_pct": 93.93648,
+                "covered_and_issued_pct": 32.53333,
+                "mean_width_pp": 5.73341,
+                "mean_absolute_error_given_issued_pp": 0.88696,
+                "mean_signed_error_given_issued_pp": 0.00047
+            }
+        },
+        "D:24:5": {
+            "census4": {
+                "planned": 3300,
+                "issued": 3300,
+                "unavailable": 0,
+                "covered": 3085,
+                "coverage_given_issued_pct": 93.48485,
+                "covered_and_issued_pct": 93.48485,
+                "mean_width_pp": 1.89271,
+                "mean_absolute_error_given_issued_pp": 0.38036,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 3300,
+                "issued": 1056,
+                "unavailable": 2244,
+                "covered": 997,
+                "coverage_given_issued_pct": 94.41288,
+                "covered_and_issued_pct": 30.21212,
+                "mean_width_pp": 2.57878,
+                "mean_absolute_error_given_issued_pp": 0.49529,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 3300,
+                "issued": 638,
+                "unavailable": 2662,
+                "covered": 485,
+                "coverage_given_issued_pct": 76.01881,
+                "covered_and_issued_pct": 14.69697,
+                "mean_width_pp": 2.85829,
+                "mean_absolute_error_given_issued_pp": 1.36145,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 3300,
+                "issued": 1584,
+                "unavailable": 1716,
+                "covered": 1490,
+                "coverage_given_issued_pct": 94.06566,
+                "covered_and_issued_pct": 45.15152,
+                "mean_width_pp": 4.09072,
+                "mean_absolute_error_given_issued_pp": 0.72253,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:24:6": {
+            "census4": {
+                "planned": 3000,
+                "issued": 2970,
+                "unavailable": 30,
+                "covered": 2791,
+                "coverage_given_issued_pct": 93.97306,
+                "covered_and_issued_pct": 93.03333,
+                "mean_width_pp": 3.62704,
+                "mean_absolute_error_given_issued_pp": 0.71366,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 3000,
+                "issued": 2080,
+                "unavailable": 920,
+                "covered": 1964,
+                "coverage_given_issued_pct": 94.42308,
+                "covered_and_issued_pct": 65.46667,
+                "mean_width_pp": 4.46264,
+                "mean_absolute_error_given_issued_pp": 0.83386,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 3000,
+                "issued": 1720,
+                "unavailable": 1280,
+                "covered": 1416,
+                "coverage_given_issued_pct": 82.32558,
+                "covered_and_issued_pct": 47.2,
+                "mean_width_pp": 4.83301,
+                "mean_absolute_error_given_issued_pp": 1.67594,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 3000,
+                "issued": 799,
+                "unavailable": 2201,
+                "covered": 758,
+                "coverage_given_issued_pct": 94.86859,
+                "covered_and_issued_pct": 25.26667,
+                "mean_width_pp": 7.52607,
+                "mean_absolute_error_given_issued_pp": 1.13831,
+                "mean_signed_error_given_issued_pp": 0.00083
+            }
+        },
+        "D:24:7": {
+            "census4": {
+                "planned": 4200,
+                "issued": 3976,
+                "unavailable": 224,
+                "covered": 3578,
+                "coverage_given_issued_pct": 89.98994,
+                "covered_and_issued_pct": 85.19048,
+                "mean_width_pp": 2.18797,
+                "mean_absolute_error_given_issued_pp": 0.43607,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 4200,
+                "issued": 1958,
+                "unavailable": 2242,
+                "covered": 1840,
+                "coverage_given_issued_pct": 93.97344,
+                "covered_and_issued_pct": 43.80952,
+                "mean_width_pp": 2.7557,
+                "mean_absolute_error_given_issued_pp": 0.51703,
+                "mean_signed_error_given_issued_pp": 0.00036
+            },
+            "differential4": {
+                "planned": 4200,
+                "issued": 1189,
+                "unavailable": 3011,
+                "covered": 962,
+                "coverage_given_issued_pct": 80.90833,
+                "covered_and_issued_pct": 22.90476,
+                "mean_width_pp": 2.98467,
+                "mean_absolute_error_given_issued_pp": 1.25794,
+                "mean_signed_error_given_issued_pp": 0.0003
+            },
+            "systematic2": {
+                "planned": 4200,
+                "issued": 194,
+                "unavailable": 4006,
+                "covered": 183,
+                "coverage_given_issued_pct": 94.3299,
+                "covered_and_issued_pct": 4.35714,
+                "mean_width_pp": 4.31995,
+                "mean_absolute_error_given_issued_pp": 0.70218,
+                "mean_signed_error_given_issued_pp": 0.00364
+            }
+        },
+        "D:26:1": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1939,
+                "coverage_given_issued_pct": 92.33333,
+                "covered_and_issued_pct": 92.33333,
+                "mean_width_pp": 5.8147,
+                "mean_absolute_error_given_issued_pp": 1.13288,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1519,
+                "unavailable": 581,
+                "covered": 1432,
+                "coverage_given_issued_pct": 94.27255,
+                "covered_and_issued_pct": 68.19048,
+                "mean_width_pp": 6.7875,
+                "mean_absolute_error_given_issued_pp": 1.31911,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1169,
+                "unavailable": 931,
+                "covered": 938,
+                "coverage_given_issued_pct": 80.23952,
+                "covered_and_issued_pct": 44.66667,
+                "mean_width_pp": 7.51915,
+                "mean_absolute_error_given_issued_pp": 2.54901,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1218,
+                "unavailable": 882,
+                "covered": 1150,
+                "coverage_given_issued_pct": 94.41708,
+                "covered_and_issued_pct": 54.7619,
+                "mean_width_pp": 11.26148,
+                "mean_absolute_error_given_issued_pp": 1.78937,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:26:2": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2212,
+                "coverage_given_issued_pct": 92.16667,
+                "covered_and_issued_pct": 92.16667,
+                "mean_width_pp": 5.47619,
+                "mean_absolute_error_given_issued_pp": 1.07292,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1880,
+                "unavailable": 520,
+                "covered": 1779,
+                "coverage_given_issued_pct": 94.62766,
+                "covered_and_issued_pct": 74.125,
+                "mean_width_pp": 6.48197,
+                "mean_absolute_error_given_issued_pp": 1.2495,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1672,
+                "unavailable": 728,
+                "covered": 1404,
+                "coverage_given_issued_pct": 83.97129,
+                "covered_and_issued_pct": 58.5,
+                "mean_width_pp": 7.07359,
+                "mean_absolute_error_given_issued_pp": 2.17058,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1632,
+                "unavailable": 768,
+                "covered": 1555,
+                "coverage_given_issued_pct": 95.28186,
+                "covered_and_issued_pct": 64.79167,
+                "mean_width_pp": 12.09244,
+                "mean_absolute_error_given_issued_pp": 1.71334,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:26:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2209,
+                "coverage_given_issued_pct": 92.04167,
+                "covered_and_issued_pct": 92.04167,
+                "mean_width_pp": 6.30284,
+                "mean_absolute_error_given_issued_pp": 1.1988,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1544,
+                "unavailable": 856,
+                "covered": 1454,
+                "coverage_given_issued_pct": 94.17098,
+                "covered_and_issued_pct": 60.58333,
+                "mean_width_pp": 7.46957,
+                "mean_absolute_error_given_issued_pp": 1.29551,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1176,
+                "unavailable": 1224,
+                "covered": 979,
+                "coverage_given_issued_pct": 83.2483,
+                "covered_and_issued_pct": 40.79167,
+                "mean_width_pp": 8.05823,
+                "mean_absolute_error_given_issued_pp": 2.40204,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 486,
+                "unavailable": 1914,
+                "covered": 463,
+                "coverage_given_issued_pct": 95.26749,
+                "covered_and_issued_pct": 19.29167,
+                "mean_width_pp": 17.1187,
+                "mean_absolute_error_given_issued_pp": 1.66017,
+                "mean_signed_error_given_issued_pp": 0.0042
+            }
+        },
+        "D:26:4": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2583,
+                "unavailable": 117,
+                "covered": 2399,
+                "coverage_given_issued_pct": 92.8765,
+                "covered_and_issued_pct": 88.85185,
+                "mean_width_pp": 4.23022,
+                "mean_absolute_error_given_issued_pp": 0.85315,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1512,
+                "unavailable": 1188,
+                "covered": 1435,
+                "coverage_given_issued_pct": 94.90741,
+                "covered_and_issued_pct": 53.14815,
+                "mean_width_pp": 4.96636,
+                "mean_absolute_error_given_issued_pp": 0.9489,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 1116,
+                "unavailable": 1584,
+                "covered": 903,
+                "coverage_given_issued_pct": 80.91398,
+                "covered_and_issued_pct": 33.44444,
+                "mean_width_pp": 5.43577,
+                "mean_absolute_error_given_issued_pp": 2.02643,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 954,
+                "unavailable": 1746,
+                "covered": 899,
+                "coverage_given_issued_pct": 94.2348,
+                "covered_and_issued_pct": 33.2963,
+                "mean_width_pp": 7.92406,
+                "mean_absolute_error_given_issued_pp": 1.3864,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:28:1": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1752,
+                "unavailable": 48,
+                "covered": 1623,
+                "coverage_given_issued_pct": 92.63699,
+                "covered_and_issued_pct": 90.16667,
+                "mean_width_pp": 6.29602,
+                "mean_absolute_error_given_issued_pp": 1.21821,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 1230,
+                "unavailable": 570,
+                "covered": 1138,
+                "coverage_given_issued_pct": 92.52033,
+                "covered_and_issued_pct": 63.22222,
+                "mean_width_pp": 8.14486,
+                "mean_absolute_error_given_issued_pp": 1.49593,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 1038,
+                "unavailable": 762,
+                "covered": 810,
+                "coverage_given_issued_pct": 78.03468,
+                "covered_and_issued_pct": 45,
+                "mean_width_pp": 8.97701,
+                "mean_absolute_error_given_issued_pp": 3.07962,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 1278,
+                "unavailable": 522,
+                "covered": 1222,
+                "coverage_given_issued_pct": 95.61815,
+                "covered_and_issued_pct": 67.88889,
+                "mean_width_pp": 18.60962,
+                "mean_absolute_error_given_issued_pp": 1.9544,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:28:2": {
+            "census4": {
+                "planned": 2100,
+                "issued": 2100,
+                "unavailable": 0,
+                "covered": 1918,
+                "coverage_given_issued_pct": 91.33333,
+                "covered_and_issued_pct": 91.33333,
+                "mean_width_pp": 7.10601,
+                "mean_absolute_error_given_issued_pp": 1.38729,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1687,
+                "unavailable": 413,
+                "covered": 1562,
+                "coverage_given_issued_pct": 92.5904,
+                "covered_and_issued_pct": 74.38095,
+                "mean_width_pp": 7.97461,
+                "mean_absolute_error_given_issued_pp": 1.57801,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 1512,
+                "unavailable": 588,
+                "covered": 1254,
+                "coverage_given_issued_pct": 82.93651,
+                "covered_and_issued_pct": 59.71429,
+                "mean_width_pp": 8.5967,
+                "mean_absolute_error_given_issued_pp": 2.53065,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1820,
+                "unavailable": 280,
+                "covered": 1697,
+                "coverage_given_issued_pct": 93.24176,
+                "covered_and_issued_pct": 80.80952,
+                "mean_width_pp": 13.16427,
+                "mean_absolute_error_given_issued_pp": 2.22637,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:28:3": {
+            "census4": {
+                "planned": 2100,
+                "issued": 1953,
+                "unavailable": 147,
+                "covered": 1802,
+                "coverage_given_issued_pct": 92.26831,
+                "covered_and_issued_pct": 85.80952,
+                "mean_width_pp": 3.94518,
+                "mean_absolute_error_given_issued_pp": 0.77109,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1050,
+                "unavailable": 1050,
+                "covered": 981,
+                "coverage_given_issued_pct": 93.42857,
+                "covered_and_issued_pct": 46.71429,
+                "mean_width_pp": 4.8181,
+                "mean_absolute_error_given_issued_pp": 0.91908,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 826,
+                "unavailable": 1274,
+                "covered": 633,
+                "coverage_given_issued_pct": 76.63438,
+                "covered_and_issued_pct": 30.14286,
+                "mean_width_pp": 5.11676,
+                "mean_absolute_error_given_issued_pp": 2.15229,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1442,
+                "unavailable": 658,
+                "covered": 1365,
+                "coverage_given_issued_pct": 94.66019,
+                "covered_and_issued_pct": 65,
+                "mean_width_pp": 8.04941,
+                "mean_absolute_error_given_issued_pp": 1.31912,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:28:4": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1194,
+                "unavailable": 606,
+                "covered": 1095,
+                "coverage_given_issued_pct": 91.70854,
+                "covered_and_issued_pct": 60.83333,
+                "mean_width_pp": 5.20076,
+                "mean_absolute_error_given_issued_pp": 1.03813,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 312,
+                "unavailable": 1488,
+                "covered": 295,
+                "coverage_given_issued_pct": 94.55128,
+                "covered_and_issued_pct": 16.38889,
+                "mean_width_pp": 6.03391,
+                "mean_absolute_error_given_issued_pp": 1.19795,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 270,
+                "unavailable": 1530,
+                "covered": 192,
+                "coverage_given_issued_pct": 71.11111,
+                "covered_and_issued_pct": 10.66667,
+                "mean_width_pp": 6.58383,
+                "mean_absolute_error_given_issued_pp": 2.68273,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 768,
+                "unavailable": 1032,
+                "covered": 711,
+                "coverage_given_issued_pct": 92.57813,
+                "covered_and_issued_pct": 39.5,
+                "mean_width_pp": 9.78642,
+                "mean_absolute_error_given_issued_pp": 1.69984,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:28:5": {
+            "census4": {
+                "planned": 1800,
+                "issued": 1800,
+                "unavailable": 0,
+                "covered": 1656,
+                "coverage_given_issued_pct": 92,
+                "covered_and_issued_pct": 92,
+                "mean_width_pp": 6.29274,
+                "mean_absolute_error_given_issued_pp": 1.2605,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 1800,
+                "issued": 948,
+                "unavailable": 852,
+                "covered": 881,
+                "coverage_given_issued_pct": 92.93249,
+                "covered_and_issued_pct": 48.94444,
+                "mean_width_pp": 7.14935,
+                "mean_absolute_error_given_issued_pp": 1.37323,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 1800,
+                "issued": 726,
+                "unavailable": 1074,
+                "covered": 544,
+                "coverage_given_issued_pct": 74.93113,
+                "covered_and_issued_pct": 30.22222,
+                "mean_width_pp": 7.64192,
+                "mean_absolute_error_given_issued_pp": 2.67912,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 1800,
+                "issued": 1326,
+                "unavailable": 474,
+                "covered": 1237,
+                "coverage_given_issued_pct": 93.28808,
+                "covered_and_issued_pct": 68.72222,
+                "mean_width_pp": 11.82209,
+                "mean_absolute_error_given_issued_pp": 1.89025,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:30:1": {
+            "census4": {
+                "planned": 2700,
+                "issued": 1779,
+                "unavailable": 921,
+                "covered": 1665,
+                "coverage_given_issued_pct": 93.59191,
+                "covered_and_issued_pct": 61.66667,
+                "mean_width_pp": 5.54117,
+                "mean_absolute_error_given_issued_pp": 0.70734,
+                "mean_signed_error_given_issued_pp": 0.00035
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 145,
+                "unavailable": 2555,
+                "covered": 139,
+                "coverage_given_issued_pct": 95.86207,
+                "covered_and_issued_pct": 5.14815,
+                "mean_width_pp": 8.77787,
+                "mean_absolute_error_given_issued_pp": 1.03504,
+                "mean_signed_error_given_issued_pp": 0.03042
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 87,
+                "unavailable": 2613,
+                "covered": 81,
+                "coverage_given_issued_pct": 93.10345,
+                "covered_and_issued_pct": 3,
+                "mean_width_pp": 10.5359,
+                "mean_absolute_error_given_issued_pp": 2.25895,
+                "mean_signed_error_given_issued_pp": 0.0339
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 43,
+                "unavailable": 2657,
+                "covered": 43,
+                "coverage_given_issued_pct": 100,
+                "covered_and_issued_pct": 1.59259,
+                "mean_width_pp": 53.37247,
+                "mean_absolute_error_given_issued_pp": 1.34514,
+                "mean_signed_error_given_issued_pp": 0.11277
+            }
+        },
+        "D:30:2": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2700,
+                "unavailable": 0,
+                "covered": 2487,
+                "coverage_given_issued_pct": 92.11111,
+                "covered_and_issued_pct": 92.11111,
+                "mean_width_pp": 3.9034,
+                "mean_absolute_error_given_issued_pp": 0.79401,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 1062,
+                "unavailable": 1638,
+                "covered": 984,
+                "coverage_given_issued_pct": 92.65537,
+                "covered_and_issued_pct": 36.44444,
+                "mean_width_pp": 4.45072,
+                "mean_absolute_error_given_issued_pp": 0.93517,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 774,
+                "unavailable": 1926,
+                "covered": 604,
+                "coverage_given_issued_pct": 78.03618,
+                "covered_and_issued_pct": 22.37037,
+                "mean_width_pp": 4.6909,
+                "mean_absolute_error_given_issued_pp": 1.86927,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 1782,
+                "unavailable": 918,
+                "covered": 1636,
+                "coverage_given_issued_pct": 91.80696,
+                "covered_and_issued_pct": 60.59259,
+                "mean_width_pp": 6.60444,
+                "mean_absolute_error_given_issued_pp": 1.25254,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:30:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2123,
+                "coverage_given_issued_pct": 88.45833,
+                "covered_and_issued_pct": 88.45833,
+                "mean_width_pp": 5.98866,
+                "mean_absolute_error_given_issued_pp": 1.25363,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1648,
+                "unavailable": 752,
+                "covered": 1480,
+                "coverage_given_issued_pct": 89.80583,
+                "covered_and_issued_pct": 61.66667,
+                "mean_width_pp": 6.71833,
+                "mean_absolute_error_given_issued_pp": 1.36189,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1400,
+                "unavailable": 1000,
+                "covered": 1111,
+                "coverage_given_issued_pct": 79.35714,
+                "covered_and_issued_pct": 46.29167,
+                "mean_width_pp": 7.05928,
+                "mean_absolute_error_given_issued_pp": 2.34628,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 2000,
+                "unavailable": 400,
+                "covered": 1749,
+                "coverage_given_issued_pct": 87.45,
+                "covered_and_issued_pct": 72.875,
+                "mean_width_pp": 10.31644,
+                "mean_absolute_error_given_issued_pp": 1.95014,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:30:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2256,
+                "unavailable": 144,
+                "covered": 2028,
+                "coverage_given_issued_pct": 89.89362,
+                "covered_and_issued_pct": 84.5,
+                "mean_width_pp": 4.12802,
+                "mean_absolute_error_given_issued_pp": 0.82326,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1600,
+                "unavailable": 800,
+                "covered": 1469,
+                "coverage_given_issued_pct": 91.8125,
+                "covered_and_issued_pct": 61.20833,
+                "mean_width_pp": 4.85509,
+                "mean_absolute_error_given_issued_pp": 0.96354,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1176,
+                "unavailable": 1224,
+                "covered": 887,
+                "coverage_given_issued_pct": 75.42517,
+                "covered_and_issued_pct": 36.95833,
+                "mean_width_pp": 5.33802,
+                "mean_absolute_error_given_issued_pp": 2.17738,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1984,
+                "unavailable": 416,
+                "covered": 1831,
+                "coverage_given_issued_pct": 92.28831,
+                "covered_and_issued_pct": 76.29167,
+                "mean_width_pp": 7.86636,
+                "mean_absolute_error_given_issued_pp": 1.35844,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:30:5": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2430,
+                "unavailable": 270,
+                "covered": 2226,
+                "coverage_given_issued_pct": 91.60494,
+                "covered_and_issued_pct": 82.44444,
+                "mean_width_pp": 4.08473,
+                "mean_absolute_error_given_issued_pp": 0.81203,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 936,
+                "unavailable": 1764,
+                "covered": 866,
+                "coverage_given_issued_pct": 92.52137,
+                "covered_and_issued_pct": 32.07407,
+                "mean_width_pp": 4.67493,
+                "mean_absolute_error_given_issued_pp": 0.90857,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 693,
+                "unavailable": 2007,
+                "covered": 562,
+                "coverage_given_issued_pct": 81.09668,
+                "covered_and_issued_pct": 20.81481,
+                "mean_width_pp": 5.00445,
+                "mean_absolute_error_given_issued_pp": 1.7349,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 1449,
+                "unavailable": 1251,
+                "covered": 1342,
+                "coverage_given_issued_pct": 92.6156,
+                "covered_and_issued_pct": 49.7037,
+                "mean_width_pp": 7.17787,
+                "mean_absolute_error_given_issued_pp": 1.33748,
+                "mean_signed_error_given_issued_pp": 0
+            }
+        },
+        "D:30:6": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2237,
+                "coverage_given_issued_pct": 93.20833,
+                "covered_and_issued_pct": 93.20833,
+                "mean_width_pp": 3.48891,
+                "mean_absolute_error_given_issued_pp": 0.69019,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 808,
+                "unavailable": 1592,
+                "covered": 757,
+                "coverage_given_issued_pct": 93.68812,
+                "covered_and_issued_pct": 31.54167,
+                "mean_width_pp": 4.01847,
+                "mean_absolute_error_given_issued_pp": 0.77765,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 696,
+                "unavailable": 1704,
+                "covered": 523,
+                "coverage_given_issued_pct": 75.14368,
+                "covered_and_issued_pct": 21.79167,
+                "mean_width_pp": 4.17319,
+                "mean_absolute_error_given_issued_pp": 1.81591,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1408,
+                "unavailable": 992,
+                "covered": 1333,
+                "coverage_given_issued_pct": 94.6733,
+                "covered_and_issued_pct": 55.54167,
+                "mean_width_pp": 6.14323,
+                "mean_absolute_error_given_issued_pp": 1.14645,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:32:1": {
+            "census4": {
+                "planned": 2700,
+                "issued": 2556,
+                "unavailable": 144,
+                "covered": 2338,
+                "coverage_given_issued_pct": 91.47105,
+                "covered_and_issued_pct": 86.59259,
+                "mean_width_pp": 4.15298,
+                "mean_absolute_error_given_issued_pp": 0.75477,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2700,
+                "issued": 399,
+                "unavailable": 2301,
+                "covered": 362,
+                "coverage_given_issued_pct": 90.72682,
+                "covered_and_issued_pct": 13.40741,
+                "mean_width_pp": 6.01786,
+                "mean_absolute_error_given_issued_pp": 1.08479,
+                "mean_signed_error_given_issued_pp": 0.01091
+            },
+            "differential4": {
+                "planned": 2700,
+                "issued": 299,
+                "unavailable": 2401,
+                "covered": 245,
+                "coverage_given_issued_pct": 81.9398,
+                "covered_and_issued_pct": 9.07407,
+                "mean_width_pp": 6.84413,
+                "mean_absolute_error_given_issued_pp": 2.23381,
+                "mean_signed_error_given_issued_pp": 0.01667
+            },
+            "systematic2": {
+                "planned": 2700,
+                "issued": 312,
+                "unavailable": 2388,
+                "covered": 284,
+                "coverage_given_issued_pct": 91.02564,
+                "covered_and_issued_pct": 10.51852,
+                "mean_width_pp": 15.67173,
+                "mean_absolute_error_given_issued_pp": 1.45735,
+                "mean_signed_error_given_issued_pp": 0.027
+            }
+        },
+        "D:32:2": {
+            "census4": {
+                "planned": 2100,
+                "issued": 1687,
+                "unavailable": 413,
+                "covered": 1525,
+                "coverage_given_issued_pct": 90.39715,
+                "covered_and_issued_pct": 72.61905,
+                "mean_width_pp": 6.02433,
+                "mean_absolute_error_given_issued_pp": 1.19313,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2100,
+                "issued": 1057,
+                "unavailable": 1043,
+                "covered": 961,
+                "coverage_given_issued_pct": 90.91769,
+                "covered_and_issued_pct": 45.7619,
+                "mean_width_pp": 6.85807,
+                "mean_absolute_error_given_issued_pp": 1.35583,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2100,
+                "issued": 903,
+                "unavailable": 1197,
+                "covered": 706,
+                "coverage_given_issued_pct": 78.18383,
+                "covered_and_issued_pct": 33.61905,
+                "mean_width_pp": 7.32949,
+                "mean_absolute_error_given_issued_pp": 2.39749,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2100,
+                "issued": 1498,
+                "unavailable": 602,
+                "covered": 1374,
+                "coverage_given_issued_pct": 91.7223,
+                "covered_and_issued_pct": 65.42857,
+                "mean_width_pp": 10.96194,
+                "mean_absolute_error_given_issued_pp": 1.87346,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:32:3": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2080,
+                "unavailable": 320,
+                "covered": 1866,
+                "coverage_given_issued_pct": 89.71154,
+                "covered_and_issued_pct": 77.75,
+                "mean_width_pp": 4.79441,
+                "mean_absolute_error_given_issued_pp": 1.00086,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1280,
+                "unavailable": 1120,
+                "covered": 1181,
+                "coverage_given_issued_pct": 92.26563,
+                "covered_and_issued_pct": 49.20833,
+                "mean_width_pp": 5.70237,
+                "mean_absolute_error_given_issued_pp": 1.17191,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1048,
+                "unavailable": 1352,
+                "covered": 811,
+                "coverage_given_issued_pct": 77.3855,
+                "covered_and_issued_pct": 33.79167,
+                "mean_width_pp": 6.03462,
+                "mean_absolute_error_given_issued_pp": 2.13617,
+                "mean_signed_error_given_issued_pp": 0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1504,
+                "unavailable": 896,
+                "covered": 1396,
+                "coverage_given_issued_pct": 92.81915,
+                "covered_and_issued_pct": 58.16667,
+                "mean_width_pp": 9.26028,
+                "mean_absolute_error_given_issued_pp": 1.56965,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:32:4": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2153,
+                "coverage_given_issued_pct": 89.70833,
+                "covered_and_issued_pct": 89.70833,
+                "mean_width_pp": 4.45905,
+                "mean_absolute_error_given_issued_pp": 0.95344,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1248,
+                "unavailable": 1152,
+                "covered": 1151,
+                "coverage_given_issued_pct": 92.22756,
+                "covered_and_issued_pct": 47.95833,
+                "mean_width_pp": 5.18675,
+                "mean_absolute_error_given_issued_pp": 1.07508,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 824,
+                "unavailable": 1576,
+                "covered": 642,
+                "coverage_given_issued_pct": 77.91262,
+                "covered_and_issued_pct": 26.75,
+                "mean_width_pp": 5.53036,
+                "mean_absolute_error_given_issued_pp": 2.15064,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1704,
+                "unavailable": 696,
+                "covered": 1580,
+                "coverage_given_issued_pct": 92.723,
+                "covered_and_issued_pct": 65.83333,
+                "mean_width_pp": 8.44509,
+                "mean_absolute_error_given_issued_pp": 1.51757,
+                "mean_signed_error_given_issued_pp": -0
+            }
+        },
+        "D:32:5": {
+            "census4": {
+                "planned": 2400,
+                "issued": 2400,
+                "unavailable": 0,
+                "covered": 2194,
+                "coverage_given_issued_pct": 91.41667,
+                "covered_and_issued_pct": 91.41667,
+                "mean_width_pp": 6.13498,
+                "mean_absolute_error_given_issued_pp": 1.24709,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic4": {
+                "planned": 2400,
+                "issued": 1464,
+                "unavailable": 936,
+                "covered": 1361,
+                "coverage_given_issued_pct": 92.96448,
+                "covered_and_issued_pct": 56.70833,
+                "mean_width_pp": 7.08712,
+                "mean_absolute_error_given_issued_pp": 1.40027,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "differential4": {
+                "planned": 2400,
+                "issued": 1312,
+                "unavailable": 1088,
+                "covered": 1112,
+                "coverage_given_issued_pct": 84.7561,
+                "covered_and_issued_pct": 46.33333,
+                "mean_width_pp": 7.54736,
+                "mean_absolute_error_given_issued_pp": 2.17809,
+                "mean_signed_error_given_issued_pp": -0
+            },
+            "systematic2": {
+                "planned": 2400,
+                "issued": 1470,
+                "unavailable": 930,
+                "covered": 1373,
+                "coverage_given_issued_pct": 93.40136,
+                "covered_and_issued_pct": 57.20833,
+                "mean_width_pp": 12.00334,
+                "mean_absolute_error_given_issued_pp": 1.87466,
+                "mean_signed_error_given_issued_pp": 0.00207
+            }
+        }
+    }
+}

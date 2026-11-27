@@ -1,0 +1,153 @@
+{
+  "2018": {
+    "prior_year": 2015,
+    "source_prior": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2015/obwody2015parl.xlsx",
+      "sha256": "83321dcb71931455b94c192cb2aab49dbf834726065440ac93b242edf8032d9f"
+    },
+    "source_frame": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2018/samorzad/obwody_glosowania.zip",
+      "sha256": "c9ad830983d3de328bc3276c0bacfd77cc0237980f5f04a3ab9eb034ac083090"
+    },
+    "prior_domiciled_precincts": 27604,
+    "prior_missing_sizes": 26,
+    "prior_zero_sizes": 78,
+    "prior_suspect_sizes": {
+      "O:080402:2": 22113
+    },
+    "precincts": 26983,
+    "methods": {
+      "matched": 17155,
+      "median_gmina": 9694,
+      "median_kraj": 6,
+      "median_powiat": 34,
+      "median_wojewodztwo": 94
+    },
+    "fallback_reasons": {
+      "different_type": 478,
+      "missing_id": 217,
+      "missing_size": 19,
+      "suspect_size": 1,
+      "unconfirmed_address": 9071,
+      "zero_size": 42
+    },
+    "type_sizes": {
+      "areszt śledczy": {
+        "count": 51,
+        "min": 70,
+        "median_low": 344,
+        "max": 1250
+      },
+      "dom pomocy społecznej": {
+        "count": 622,
+        "min": 11,
+        "median_low": 65,
+        "max": 435
+      },
+      "oddział zewnętrzny aresztu śledczego": {
+        "count": 15,
+        "min": 65,
+        "median_low": 120,
+        "max": 446
+      },
+      "oddział zewnętrzny zakładu karnego": {
+        "count": 12,
+        "min": 86,
+        "median_low": 110,
+        "max": 350
+      },
+      "stały": {
+        "count": 25417,
+        "min": 31,
+        "median_low": 1155,
+        "max": 2535
+      },
+      "zakład karny": {
+        "count": 91,
+        "min": 13,
+        "median_low": 485,
+        "max": 1400
+      },
+      "zakład leczniczy": {
+        "count": 775,
+        "min": 20,
+        "median_low": 150,
+        "max": 894
+      }
+    },
+    "sha256": "a6559d9b16e8bb6034156e5caef8ac929d474c49aaf891053440a00506449670"
+  },
+  "2024": {
+    "prior_year": 2023,
+    "source_prior": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2023/sejmsenat/obwody_glosowania_csv.zip",
+      "sha256": "11baa64be4f76253efd772f6fecca4acbddedc17e4db849cce40f391910e4476"
+    },
+    "source_frame": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/obwody_glosowania_csv.zip",
+      "sha256": "ff63cd5b6a253845104d73eb24216c4186ce89d904456714a9e10dd5cffd4211"
+    },
+    "prior_domiciled_precincts": 31073,
+    "prior_missing_sizes": 0,
+    "prior_zero_sizes": 0,
+    "prior_suspect_sizes": {},
+    "precincts": 31456,
+    "methods": {
+      "matched": 29705,
+      "median_gmina": 1723,
+      "median_kraj": 1,
+      "median_powiat": 21,
+      "median_wojewodztwo": 6
+    },
+    "fallback_reasons": {
+      "different_type": 259,
+      "missing_id": 453,
+      "unconfirmed_address": 1039
+    },
+    "type_sizes": {
+      "areszt śledczy": {
+        "count": 45,
+        "min": 71,
+        "median_low": 344,
+        "max": 1503
+      },
+      "dom pomocy społecznej": {
+        "count": 694,
+        "min": 14,
+        "median_low": 61,
+        "max": 455
+      },
+      "oddział zewnętrzny aresztu śledczego": {
+        "count": 20,
+        "min": 47,
+        "median_low": 131,
+        "max": 443
+      },
+      "oddział zewnętrzny zakładu karnego": {
+        "count": 22,
+        "min": 39,
+        "median_low": 114,
+        "max": 569
+      },
+      "stały": {
+        "count": 29707,
+        "min": 40,
+        "median_low": 877,
+        "max": 4102
+      },
+      "zakład karny": {
+        "count": 81,
+        "min": 19,
+        "median_low": 526,
+        "max": 1380
+      },
+      "zakład leczniczy": {
+        "count": 887,
+        "min": 3,
+        "median_low": 78,
+        "max": 712
+      }
+    },
+    "sha256": "ee84b34a1c98037bce18aa9c5d7c1da6f3089232a2e0f517b253d14254069083"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "basis_year": 2018,
+  "validation_year": 2024,
+  "repetitions": 100,
+  "plans": [
+    {
+      "role": "coverage",
+      "n": 8,
+      "k": 5,
+      "years": {
+        "2018": {
+          "conditional": 94.081732,
+          "available": 30.764141,
+          "joint": 28.943436,
+          "stations": 35.953,
+          "invited": 3882.753
+        },
+        "2024": {
+          "conditional": 93.965281,
+          "available": 25.865439,
+          "joint": 24.304533,
+          "stations": 35.953,
+          "invited": 3141.137
+        }
+      }
+    },
+    {
+      "role": "limited",
+      "n": 4,
+      "k": 10,
+      "years": {
+        "2018": {
+          "conditional": 94.557164,
+          "available": 18.72572,
+          "joint": 17.70651,
+          "stations": 17.976,
+          "invited": 970.454
+        },
+        "2024": {
+          "conditional": 94.242068,
+          "available": 18.080737,
+          "joint": 17.03966,
+          "stations": 17.976,
+          "invited": 786.091
+        }
+      }
+    },
+    {
+      "role": "joint",
+      "n": 4,
+      "k": 1,
+      "years": {
+        "2018": {
+          "conditional": 92.377466,
+          "available": 92.127001,
+          "joint": 85.104589,
+          "stations": 17.976,
+          "invited": 9704.825
+        },
+        "2024": {
+          "conditional": 92.078142,
+          "available": 86.86119,
+          "joint": 79.98017,
+          "stations": 17.976,
+          "invited": 7860.912
+        }
+      }
+    }
+  ]
+}

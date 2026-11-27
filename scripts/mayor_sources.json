@@ -1,0 +1,73 @@
+{
+  "2014": {
+    "candidates": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2014/samorzad/1579520736_samo2014_kandydaci_na_WBP.xls",
+      "filename": "2014-1579520736_samo2014_kandydaci_na_WBP.xls",
+      "sha256": "a9246a0b5d28bf42382e6e0dc961e55557f23022585aa6a500a5f55a7197906e"
+    },
+    "statistics": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2014/samorzad/samo2014-statystyki-wed%c5%82ug-gmin.zip",
+      "filename": "2014-samo2014-statystyki-wed%c5%82ug-gmin.zip",
+      "sha256": "12b33489da8db81d08d97ec5bb7b8433f7bf497d3d562b30417177a6bcce4f5e"
+    },
+    "elected": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2014/samorzad/1461141888_67c91a2322635813753677cf19709292.xls",
+      "filename": "2014-1461141888_67c91a2322635813753677cf19709292.xls",
+      "sha256": "c8c172e8bf725843ffb01501cb92a30c14870b07fcb0f2c80e5d1cf417ddaf14"
+    }
+  },
+  "2018": {
+    "candidates": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2018/samorzad/2018-wybbp.zip",
+      "filename": "2018-2018-wybbp.zip",
+      "sha256": "7c8c5dde7b7f6b5b5527f89d4ca4f8c71e30dedb685ef7e42a23d247c8447434"
+    },
+    "registry": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2018/samorzad/kandydaci_wbp.zip",
+      "filename": "2018-kandydaci_wbp.zip",
+      "sha256": "1fdbdc7ad20577338a6fdd7dfbab203e76cf02cddd23aaa164ddeef1a4d92b7d"
+    },
+    "precinct1": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2018/samorzad/wbp/Itura.xlsx",
+      "filename": "2018-Itura.xlsx",
+      "sha256": "b261932a256099eeaf36bed0d00335a4099e2daab1709e8c4ce7ab30c8825f00"
+    },
+    "precinct2": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2018/samorzad/wbp/IItura.xlsx",
+      "filename": "2018-IItura.xlsx",
+      "sha256": "6091a51687a06095f0d1606faf80e1add496fb57505584b98a83a4433917d88f"
+    }
+  },
+  "2024": {
+    "districts": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/okregi_wojt_burmistrz_prezydent_csv.zip",
+      "filename": "2024-okregi_wojt_burmistrz_prezydent_csv.zip",
+      "sha256": "72d9c1402575bc758a47b56b97b843554517a04a580fb1586fc031dd157f7937"
+    },
+    "candidates1": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/kandydaci_wbp_csv.zip",
+      "filename": "2024-kandydaci_wbp_csv.zip",
+      "sha256": "490d5a9012402e96889380f9ed61fd5a9f0a8b460574e414569f5dc7db434902"
+    },
+    "candidates2": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/kandydaci_wbp2_csv.zip",
+      "filename": "2024-kandydaci_wbp2_csv.zip",
+      "sha256": "537917583bd5792315f1206e13caeca43ddd4758a648d2561e8fbeb6e8c3e517"
+    },
+    "precinct1": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/protokoly_po_obwodach_wbp_csv.zip",
+      "filename": "2024-protokoly_po_obwodach_wbp_csv.zip",
+      "sha256": "605745b69d2166a25c6300f0e72211ab461652da513157941d04e8b77531a580"
+    },
+    "precinct2": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/protokoly_po_obwodach_wbp2_csv.zip",
+      "filename": "2024-protokoly_po_obwodach_wbp2_csv.zip",
+      "sha256": "d93bc9be4004145206739544fa5c7598adfc776a7de8f663b7825d3ac1aa74c0"
+    },
+    "elected": {
+      "url": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/wybrani_wojt_burmistrz_prezydent_csv.zip",
+      "filename": "2024-wybrani_wojt_burmistrz_prezydent_csv.zip",
+      "sha256": "adee75733696009a88e14bf70cda01e18680997ea4e5f2f52693aa74571596a1"
+    }
+  }
+}

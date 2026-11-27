@@ -1,0 +1,83 @@
+{
+  "package": "LimeControlElectionPolls-0.7.0.zip",
+  "sha256": "609a19955bea6f67391d773736ba7b20f42840889ee1624504b0bcc840a4f25f",
+  "date": "2026-11-27",
+  "environment": "Local disposable native LimeSurvey CE installs. Example ballots, votes, fieldwork periods and campaign expenses are synthetic.",
+  "previous_qualification": "qualification-0.6.0.json",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": {
+      "fresh_install_with_gmina_level_question": "passed",
+      "upgrade_from_0_6_0_with_powiat_level_question": "passed"
+    },
+    "7.11.0": {
+      "fresh_install_with_gmina_level_question": "passed",
+      "upgrade_from_0_6_0_with_powiat_level_question": "passed"
+    }
+  },
+  "committee_report": {
+    "project": "W:22",
+    "dates": [
+      "2024-03-01/2024-03-05",
+      "2024-03-12/2024-03-17"
+    ],
+    "whole_project_list_a": [
+      40,
+      60
+    ],
+    "counties": {
+      "P:2204": {
+        "votes_a": [
+          5,
+          20
+        ],
+        "completed": [
+          40,
+          40
+        ],
+        "decided": [
+          25,
+          25
+        ],
+        "delta_pp": 60,
+        "planned_pln": "1450.35",
+        "actual_pln": "1650.15"
+      },
+      "P:2205": {
+        "votes_a": [
+          15,
+          10
+        ],
+        "completed": [
+          40,
+          40
+        ],
+        "decided": [
+          25,
+          25
+        ],
+        "delta_pp": -20,
+        "planned_pln": "90.16",
+        "actual_pln": null
+      }
+    },
+    "shared": {
+      "planned_pln": "700.13",
+      "actual_pln": "740.15"
+    },
+    "native_scenarios": [
+      "Configured the archived 0.6.0 project and the new report, verified preservation of its CSV on upgrade. Without geographic questions, the committee report matched the original full-project margin and withheld county-level estimates.",
+      "Mapped both native questionnaire fields through the researcher's configuration form. Verified that the form rejected a one-sided mapping. Checked two independent area estimates, sample sizes, list shares, percentage-point changes and the displayed confidence interval.",
+      "Exercised PKW selection via the rendered form. Read event and linked task costs together, kept a larger regional event in the shared section, distinguished missing amounts, rejected overlap and out-of-scope requests.",
+      "Logged in with the dedicated report-only privilege, navigated from the native dashboard, and verified denial of planner editing, research report, research CSV, individual response IDs and native answer export. A planner-only account and a report user with access to only one wave were denied the committee report.",
+      "Verified the native gmina-level short answer keys A01 and A02 with labels pointing to G:220404 and G:220503. The same two waves produced the expected county rollups and separate municipal estimates."
+    ]
+  },
+  "offline_checks": [
+    "Ran 16 PHP tests for the PKW archives, vote cards, two waves, permissions, exit poll estimates and the two new territorial modules. Tested dated and undated responses, quota exclusions, encrypted fields, weights, ward/city and historical boundaries, stale mappings and complementary suppression across separately queried areas.",
+    "Checked Chrome at widths 320, 390 and 1200 CSS pixels, including keyboard navigation, missing results and read-only presentation.",
+    "Verified that 311 installable files and all guides match the ZIP, its integrity check succeeds and the seven archived release checksums match."
+  ]
+}

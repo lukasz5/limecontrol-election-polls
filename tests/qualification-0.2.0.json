@@ -1,0 +1,41 @@
+{
+  "package": "LimeControlElectionPolls-0.2.0.zip",
+  "sha256": "1dede99977680b4906b29f5733b2520d4ab4659b6f25916ac11690aee438ebc5",
+  "date": "2026-11-27",
+  "environment": "local, disposable",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": "passed",
+    "7.11.0": "passed"
+  },
+  "integration": [
+    "Installed ZIP and activated through the native plugin manager",
+    "Imported and activated two anonymous example surveys",
+    "Submitted a synthetic vote through the respondent page; completed each native wave with 80 synthetic responses",
+    "Verified 2018 and 2024 country totals in the archive and transferred the Pomorskie scope to the project",
+    "Saved the two-wave configuration, registered two events, verified between-wave and overlapping relations",
+    "Read the aggregate CSV: A had 20/50 and 30/50 decided responses, change +20 percentage points",
+    "Verified first-wave-only account denied, both-wave reader can read but cannot edit or export",
+    "Downloaded both 2024 Pomorskie district 4 LSS files, imported and activated both in LimeSurvey",
+    "Deleted the second test survey and verified that the project was retired",
+    "Browsed gmina, powiat and Warsaw district council constituencies in 2014, 2018 and 2024",
+    "Opened both rounds in Kraków 2024, imported and activated the second-round wave in native LimeSurvey",
+    "Created an exit poll from the actual second-round ballot and station frame; drew one station and opened a paper questionnaire",
+    "A field-only user submitted two synthetic shift packages; repeated delivery was idempotent, the user could not freeze or view estimates",
+    "The coordinator froze the exit poll, observed a 40/60 result, then entered a synthetic 55/45 protocol and verified both estimates remained visible and distinct"
+  ],
+  "offline_checks": [
+    "Independent rebuild of PKW packs; territorial sums, Warsaw and ambiguous committee names",
+    "340 district wave templates (85 districts x 2 years x 2 waves)",
+    "Weighted and unweighted estimates, suppression, event dates",
+    "Store permissions, optimistic concurrency, idempotency and deletion within a rollback on Yii/SQLite",
+    "109342 council constituencies; 134226 station-by-constituency records checked in 2018 and 2024",
+    "All WBP races and available station results in three elections, country/region/county/municipality controls, legal no-vote cases and yes/no runoffs",
+    "Ballot-specific frame, no-vote and missing runoff cases, valid votes unassigned to individual council candidates",
+    "Exit poll weights, nonresponse, missing shifts, thresholds, protocol substitution, source comparison, retries, rights, frozen paper form and transactions",
+    "ZIP members verified against local installable plugin files"
+  ],
+  "scope": "Disposable CE instances, synthetic interviews and protocols; no field validation with electors."
+}

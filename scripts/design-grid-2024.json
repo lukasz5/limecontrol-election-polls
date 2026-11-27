@@ -1,0 +1,2599 @@
+{
+    "year": 2024,
+    "population": {
+        "districts": 85,
+        "option_district_pairs": 706,
+        "valid_votes": 14417065,
+        "precincts": 31456,
+        "strata": 382
+    },
+    "source": {
+        "revision": "2024-417fab40c2d742a2",
+        "official": "https://eli.gov.pl/eli/DU/2024/543/ogl",
+        "archive": "https://danewyborcze.kbw.gov.pl/dane/2024/samorzad/protokoly_po_obwodach_sejmik_wojewodztwa_csv.zip",
+        "sha256": "a4bd284845f3d9630180417714329c278be2ada92798450eb8658b1d13022d3c"
+    },
+    "design": {
+        "master_seed": "lcep-sejmiki-grid-2018-validation-2024-v1",
+        "rng": "Xoshiro256StarStar, SHA-256 per year / district / country replication / stage",
+        "country_reps": 100,
+        "target": "valid votes per ballot option and district",
+        "strata": "powiat within district",
+        "n_per_stratum": [
+            2,
+            4,
+            8,
+            12
+        ],
+        "step": [
+            1,
+            2,
+            5,
+            10
+        ],
+        "response_mcar": 0.8,
+        "response_mnar": {
+            "district_leader": 0.6,
+            "other": 0.85
+        },
+        "planned_selection": "Choose on 2018 MCAR, validate on 2024. Among designs with conditional coverage 94 to 96%, maximize joint issuance and coverage; if none, minimize distance to this band, then maximize joint. Ties: fewer precincts, fewer invitations, smaller n, larger step. Budget subset n<=4 and k>=5."
+    },
+    "cells": {
+        "n2_k1": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 333368.23,
+                    "mean_invited_district": 3921.979,
+                    "mean_completed_country": 266664.28,
+                    "mean_completed_district": 3137.227
+                },
+                "report_status": {
+                    "incomplete": 174,
+                    "ready": 7478,
+                    "suppressed": 848
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 49,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 1290,
+                    "incomplete": 1402,
+                    "suppressed": 7526
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 60333,
+                        "covered": 55386,
+                        "available_pct": 85.457507,
+                        "mcse_available_pp": 0.23797,
+                        "coverage_pct": 91.800507,
+                        "mcse_coverage_pp": 0.117914,
+                        "joint_pct": 78.450425,
+                        "mcse_joint_pp": 0.237416,
+                        "mean_width_pp": 9.344346,
+                        "mean_bias_pp": 0.000212,
+                        "mean_mae_pp": 1.317182
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 25189,
+                        "covered": 23172,
+                        "available_pct": 85.097973,
+                        "mcse_available_pp": 0.245029,
+                        "coverage_pct": 91.992536,
+                        "mcse_coverage_pp": 0.167464,
+                        "joint_pct": 78.283784,
+                        "mcse_joint_pp": 0.272779,
+                        "mean_width_pp": 3.702606,
+                        "mean_bias_pp": 0.008357,
+                        "mean_mae_pp": 0.388128
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 35144,
+                        "covered": 32214,
+                        "available_pct": 85.717073,
+                        "mcse_available_pp": 0.248112,
+                        "coverage_pct": 91.662873,
+                        "mcse_coverage_pp": 0.167078,
+                        "joint_pct": 78.570732,
+                        "mcse_joint_pp": 0.256628,
+                        "mean_width_pp": 13.387989,
+                        "mean_bias_pp": -0.005627,
+                        "mean_mae_pp": 1.983068
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 7320,
+                        "covered": 6738,
+                        "available_pct": 86.117647,
+                        "mcse_available_pp": 0.241163,
+                        "coverage_pct": 92.04918,
+                        "mcse_coverage_pp": 0.312229,
+                        "joint_pct": 79.270588,
+                        "mcse_joint_pp": 0.360109,
+                        "mean_width_pp": 19.372634,
+                        "mean_bias_pp": -0.055835,
+                        "mean_mae_pp": 3.002546
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 333368.23,
+                    "mean_invited_district": 3921.979,
+                    "mean_completed_country": 250213.3,
+                    "mean_completed_district": 2943.686
+                },
+                "report_status": {
+                    "incomplete": 203,
+                    "ready": 7479,
+                    "suppressed": 818
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 47,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 1434,
+                    "incomplete": 1646,
+                    "suppressed": 7276
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 60197,
+                        "covered": 50062,
+                        "available_pct": 85.264873,
+                        "mcse_available_pp": 0.227721,
+                        "coverage_pct": 83.163613,
+                        "mcse_coverage_pp": 0.161122,
+                        "joint_pct": 70.909348,
+                        "mcse_joint_pp": 0.260631,
+                        "mean_width_pp": 9.786244,
+                        "mean_bias_pp": 0.000203,
+                        "mean_mae_pp": 2.213533
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 25130,
+                        "covered": 22556,
+                        "available_pct": 84.898649,
+                        "mcse_available_pp": 0.239297,
+                        "coverage_pct": 89.757262,
+                        "mcse_coverage_pp": 0.207515,
+                        "joint_pct": 76.202703,
+                        "mcse_joint_pp": 0.28054,
+                        "mean_width_pp": 4.065203,
+                        "mean_bias_pp": 0.275422,
+                        "mean_mae_pp": 0.469579
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 35067,
+                        "covered": 27506,
+                        "available_pct": 85.529268,
+                        "mcse_available_pp": 0.235812,
+                        "coverage_pct": 78.438418,
+                        "mcse_coverage_pp": 0.230235,
+                        "joint_pct": 67.087805,
+                        "mcse_joint_pp": 0.306753,
+                        "mean_width_pp": 13.886103,
+                        "mean_bias_pp": -0.197027,
+                        "mean_mae_pp": 3.4633
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 7304,
+                        "covered": 3837,
+                        "available_pct": 85.929412,
+                        "mcse_available_pp": 0.226774,
+                        "coverage_pct": 52.532859,
+                        "mcse_coverage_pp": 0.575808,
+                        "joint_pct": 45.141176,
+                        "mcse_joint_pp": 0.540462,
+                        "mean_width_pp": 18.283833,
+                        "mean_bias_pp": -7.524675,
+                        "mean_mae_pp": 7.632477
+                    }
+                }
+            }
+        },
+        "n2_k2": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 166685.23,
+                    "mean_invited_district": 1961.003,
+                    "mean_completed_country": 133330.22,
+                    "mean_completed_district": 1568.591
+                },
+                "report_status": {
+                    "incomplete": 416,
+                    "ready": 6722,
+                    "suppressed": 1362
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 93,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 4055,
+                    "incomplete": 3474,
+                    "suppressed": 11912
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 51066,
+                        "covered": 47262,
+                        "available_pct": 72.331445,
+                        "mcse_available_pp": 0.380256,
+                        "coverage_pct": 92.550817,
+                        "mcse_coverage_pp": 0.128195,
+                        "joint_pct": 66.943343,
+                        "mcse_joint_pp": 0.370482,
+                        "mean_width_pp": 9.407465,
+                        "mean_bias_pp": 0.000622,
+                        "mean_mae_pp": 1.37911
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 21171,
+                        "covered": 19683,
+                        "available_pct": 71.523649,
+                        "mcse_available_pp": 0.408812,
+                        "coverage_pct": 92.971518,
+                        "mcse_coverage_pp": 0.185993,
+                        "joint_pct": 66.496622,
+                        "mcse_joint_pp": 0.399275,
+                        "mean_width_pp": 3.86054,
+                        "mean_bias_pp": 0.018237,
+                        "mean_mae_pp": 0.438874
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 29895,
+                        "covered": 27579,
+                        "available_pct": 72.914634,
+                        "mcse_available_pp": 0.383384,
+                        "coverage_pct": 92.252885,
+                        "mcse_coverage_pp": 0.162834,
+                        "joint_pct": 67.265854,
+                        "mcse_joint_pp": 0.382299,
+                        "mean_width_pp": 13.335678,
+                        "mean_bias_pp": -0.011852,
+                        "mean_mae_pp": 2.044965
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 6235,
+                        "covered": 5735,
+                        "available_pct": 73.352941,
+                        "mcse_available_pp": 0.378136,
+                        "coverage_pct": 91.980754,
+                        "mcse_coverage_pp": 0.36123,
+                        "joint_pct": 67.470588,
+                        "mcse_joint_pp": 0.477189,
+                        "mean_width_pp": 19.048558,
+                        "mean_bias_pp": -0.071787,
+                        "mean_mae_pp": 3.062798
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 166685.23,
+                    "mean_invited_district": 1961.003,
+                    "mean_completed_country": 125106.65,
+                    "mean_completed_district": 1471.843
+                },
+                "report_status": {
+                    "incomplete": 439,
+                    "ready": 6778,
+                    "suppressed": 1283
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 90,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 4822,
+                    "incomplete": 3649,
+                    "suppressed": 11250
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 50789,
+                        "covered": 42884,
+                        "available_pct": 71.939093,
+                        "mcse_available_pp": 0.409121,
+                        "coverage_pct": 84.435606,
+                        "mcse_coverage_pp": 0.170918,
+                        "joint_pct": 60.74221,
+                        "mcse_joint_pp": 0.381865,
+                        "mean_width_pp": 9.961497,
+                        "mean_bias_pp": 0.000595,
+                        "mean_mae_pp": 2.269466
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 21030,
+                        "covered": 19188,
+                        "available_pct": 71.047297,
+                        "mcse_available_pp": 0.441023,
+                        "coverage_pct": 91.241084,
+                        "mcse_coverage_pp": 0.211363,
+                        "joint_pct": 64.824324,
+                        "mcse_joint_pp": 0.43438,
+                        "mean_width_pp": 4.291694,
+                        "mean_bias_pp": 0.291849,
+                        "mean_mae_pp": 0.522768
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 29759,
+                        "covered": 23696,
+                        "available_pct": 72.582927,
+                        "mcse_available_pp": 0.405869,
+                        "coverage_pct": 79.626332,
+                        "mcse_coverage_pp": 0.243561,
+                        "joint_pct": 57.795122,
+                        "mcse_joint_pp": 0.390397,
+                        "mean_width_pp": 13.968217,
+                        "mean_bias_pp": -0.205228,
+                        "mean_mae_pp": 3.503816
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 6202,
+                        "covered": 3325,
+                        "available_pct": 72.964706,
+                        "mcse_available_pp": 0.401312,
+                        "coverage_pct": 53.611738,
+                        "mcse_coverage_pp": 0.638533,
+                        "joint_pct": 39.117647,
+                        "mcse_joint_pp": 0.53519,
+                        "mean_width_pp": 18.115914,
+                        "mean_bias_pp": -7.557149,
+                        "mean_mae_pp": 7.673506
+                    }
+                }
+            }
+        },
+        "n2_k5": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 66672.49,
+                    "mean_invited_district": 784.382,
+                    "mean_completed_country": 53325.78,
+                    "mean_completed_district": 627.362
+                },
+                "report_status": {
+                    "incomplete": 1068,
+                    "ready": 3891,
+                    "suppressed": 3541
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 164,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 5194,
+                    "incomplete": 8960,
+                    "suppressed": 31073
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 25209,
+                        "covered": 23525,
+                        "available_pct": 35.706799,
+                        "mcse_available_pp": 0.424872,
+                        "coverage_pct": 93.319846,
+                        "mcse_coverage_pp": 0.156812,
+                        "joint_pct": 33.32153,
+                        "mcse_joint_pp": 0.401099,
+                        "mean_width_pp": 10.868028,
+                        "mean_bias_pp": 0.004097,
+                        "mean_mae_pp": 1.567599
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 9525,
+                        "covered": 8940,
+                        "available_pct": 32.179054,
+                        "mcse_available_pp": 0.443106,
+                        "coverage_pct": 93.858268,
+                        "mcse_coverage_pp": 0.233827,
+                        "joint_pct": 30.202703,
+                        "mcse_joint_pp": 0.423595,
+                        "mean_width_pp": 5.156587,
+                        "mean_bias_pp": 0.099131,
+                        "mean_mae_pp": 0.593594
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 15684,
+                        "covered": 14585,
+                        "available_pct": 38.253659,
+                        "mcse_available_pp": 0.44081,
+                        "coverage_pct": 92.992859,
+                        "mcse_coverage_pp": 0.210876,
+                        "joint_pct": 35.573171,
+                        "mcse_joint_pp": 0.417089,
+                        "mean_width_pp": 14.336625,
+                        "mean_bias_pp": -0.053617,
+                        "mean_mae_pp": 2.159119
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 3239,
+                        "covered": 3002,
+                        "available_pct": 38.105882,
+                        "mcse_available_pp": 0.440796,
+                        "coverage_pct": 92.682927,
+                        "mcse_coverage_pp": 0.502939,
+                        "joint_pct": 35.317647,
+                        "mcse_joint_pp": 0.460674,
+                        "mean_width_pp": 19.801822,
+                        "mean_bias_pp": -0.167049,
+                        "mean_mae_pp": 3.188069
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 66672.49,
+                    "mean_invited_district": 784.382,
+                    "mean_completed_country": 50039.06,
+                    "mean_completed_district": 588.695
+                },
+                "report_status": {
+                    "incomplete": 1161,
+                    "ready": 4028,
+                    "suppressed": 3311
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 159,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 5472,
+                    "incomplete": 9742,
+                    "suppressed": 29108
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 26119,
+                        "covered": 22388,
+                        "available_pct": 36.995751,
+                        "mcse_available_pp": 0.418033,
+                        "coverage_pct": 85.71538,
+                        "mcse_coverage_pp": 0.229055,
+                        "joint_pct": 31.711048,
+                        "mcse_joint_pp": 0.371419,
+                        "mean_width_pp": 11.404819,
+                        "mean_bias_pp": 0.003584,
+                        "mean_mae_pp": 2.487271
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 9939,
+                        "covered": 9130,
+                        "available_pct": 33.577703,
+                        "mcse_available_pp": 0.427844,
+                        "coverage_pct": 91.860348,
+                        "mcse_coverage_pp": 0.259445,
+                        "joint_pct": 30.844595,
+                        "mcse_joint_pp": 0.405021,
+                        "mean_width_pp": 5.625347,
+                        "mean_bias_pp": 0.393447,
+                        "mean_mae_pp": 0.691558
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 16180,
+                        "covered": 13258,
+                        "available_pct": 39.463415,
+                        "mcse_available_pp": 0.440705,
+                        "coverage_pct": 81.940667,
+                        "mcse_coverage_pp": 0.329234,
+                        "joint_pct": 32.336585,
+                        "mcse_joint_pp": 0.386409,
+                        "mean_width_pp": 14.955015,
+                        "mean_bias_pp": -0.235899,
+                        "mean_mae_pp": 3.590336
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 3343,
+                        "covered": 1918,
+                        "available_pct": 39.329412,
+                        "mcse_available_pp": 0.429344,
+                        "coverage_pct": 57.373617,
+                        "mcse_coverage_pp": 0.888652,
+                        "joint_pct": 22.564706,
+                        "mcse_joint_pp": 0.444109,
+                        "mean_width_pp": 18.894904,
+                        "mean_bias_pp": -7.644625,
+                        "mean_mae_pp": 7.777916
+                    }
+                }
+            }
+        },
+        "n2_k10": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 33336.03,
+                    "mean_invited_district": 392.189,
+                    "mean_completed_country": 26661.41,
+                    "mean_completed_district": 313.664
+                },
+                "report_status": {
+                    "incomplete": 1890,
+                    "ready": 1557,
+                    "suppressed": 5053
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 224,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 2337,
+                    "incomplete": 15927,
+                    "suppressed": 43053
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 9059,
+                        "covered": 8470,
+                        "available_pct": 12.831445,
+                        "mcse_available_pp": 0.306488,
+                        "coverage_pct": 93.498179,
+                        "mcse_coverage_pp": 0.27473,
+                        "joint_pct": 11.997167,
+                        "mcse_joint_pp": 0.291101,
+                        "mean_width_pp": 13.506455,
+                        "mean_bias_pp": 0.020696,
+                        "mean_mae_pp": 1.905762
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 2904,
+                        "covered": 2724,
+                        "available_pct": 9.810811,
+                        "mcse_available_pp": 0.2664,
+                        "coverage_pct": 93.801653,
+                        "mcse_coverage_pp": 0.415266,
+                        "joint_pct": 9.202703,
+                        "mcse_joint_pp": 0.257161,
+                        "mean_width_pp": 7.031841,
+                        "mean_bias_pp": 0.276201,
+                        "mean_mae_pp": 0.856703
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 6155,
+                        "covered": 5746,
+                        "available_pct": 15.012195,
+                        "mcse_available_pp": 0.353319,
+                        "coverage_pct": 93.354996,
+                        "mcse_coverage_pp": 0.356492,
+                        "joint_pct": 14.014634,
+                        "mcse_joint_pp": 0.33443,
+                        "mean_width_pp": 16.561253,
+                        "mean_bias_pp": -0.099854,
+                        "mean_mae_pp": 2.40072
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1246,
+                        "covered": 1160,
+                        "available_pct": 14.658824,
+                        "mcse_available_pp": 0.345301,
+                        "coverage_pct": 93.097913,
+                        "mcse_coverage_pp": 0.670686,
+                        "joint_pct": 13.647059,
+                        "mcse_joint_pp": 0.328102,
+                        "mean_width_pp": 22.227661,
+                        "mean_bias_pp": -0.479097,
+                        "mean_mae_pp": 3.525672
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 764,
+                    "mean_points_district": 8.988,
+                    "mean_invited_country": 33336.03,
+                    "mean_invited_district": 392.189,
+                    "mean_completed_country": 25025.32,
+                    "mean_completed_district": 294.416
+                },
+                "report_status": {
+                    "incomplete": 2008,
+                    "ready": 1646,
+                    "suppressed": 4846
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 204,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 2625,
+                    "incomplete": 16922,
+                    "suppressed": 41351
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 9498,
+                        "covered": 8264,
+                        "available_pct": 13.453258,
+                        "mcse_available_pp": 0.309913,
+                        "coverage_pct": 87.007791,
+                        "mcse_coverage_pp": 0.345715,
+                        "joint_pct": 11.705382,
+                        "mcse_joint_pp": 0.27266,
+                        "mean_width_pp": 13.967102,
+                        "mean_bias_pp": 0.016975,
+                        "mean_mae_pp": 2.828143
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 3078,
+                        "covered": 2808,
+                        "available_pct": 10.398649,
+                        "mcse_available_pp": 0.272335,
+                        "coverage_pct": 91.22807,
+                        "mcse_coverage_pp": 0.517085,
+                        "joint_pct": 9.486486,
+                        "mcse_joint_pp": 0.246847,
+                        "mean_width_pp": 7.788273,
+                        "mean_bias_pp": 0.62992,
+                        "mean_mae_pp": 0.998354
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 6420,
+                        "covered": 5456,
+                        "available_pct": 15.658537,
+                        "mcse_available_pp": 0.352529,
+                        "coverage_pct": 84.984424,
+                        "mcse_coverage_pp": 0.443719,
+                        "joint_pct": 13.307317,
+                        "mcse_joint_pp": 0.310443,
+                        "mean_width_pp": 16.929475,
+                        "mean_bias_pp": -0.276895,
+                        "mean_mae_pp": 3.705416
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1298,
+                        "covered": 820,
+                        "available_pct": 15.270588,
+                        "mcse_available_pp": 0.346739,
+                        "coverage_pct": 63.174114,
+                        "mcse_coverage_pp": 1.333314,
+                        "joint_pct": 9.647059,
+                        "mcse_joint_pp": 0.306968,
+                        "mean_width_pp": 21.099338,
+                        "mean_bias_pp": -7.790126,
+                        "mean_mae_pp": 8.003176
+                    }
+                }
+            }
+        },
+        "n4_k1": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 668177.5,
+                    "mean_invited_district": 7860.912,
+                    "mean_completed_country": 534529.74,
+                    "mean_completed_district": 6288.585
+                },
+                "report_status": {
+                    "incomplete": 372,
+                    "ready": 7707,
+                    "suppressed": 421
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 11,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 2490,
+                    "incomplete": 3015,
+                    "suppressed": 3760
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 61324,
+                        "covered": 56466,
+                        "available_pct": 86.86119,
+                        "mcse_available_pp": 0.332878,
+                        "coverage_pct": 92.078142,
+                        "mcse_coverage_pp": 0.139128,
+                        "joint_pct": 79.98017,
+                        "mcse_joint_pp": 0.347065,
+                        "mean_width_pp": 4.872817,
+                        "mean_bias_pp": 3.8e-5,
+                        "mean_mae_pp": 0.937987
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 25731,
+                        "covered": 23639,
+                        "available_pct": 86.929054,
+                        "mcse_available_pp": 0.353633,
+                        "coverage_pct": 91.869729,
+                        "mcse_coverage_pp": 0.178648,
+                        "joint_pct": 79.861486,
+                        "mcse_joint_pp": 0.368362,
+                        "mean_width_pp": 1.456262,
+                        "mean_bias_pp": 0.005305,
+                        "mean_mae_pp": 0.277419
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 35593,
+                        "covered": 32827,
+                        "available_pct": 86.812195,
+                        "mcse_available_pp": 0.333635,
+                        "coverage_pct": 92.228809,
+                        "mcse_coverage_pp": 0.173398,
+                        "joint_pct": 80.065854,
+                        "mcse_joint_pp": 0.362029,
+                        "mean_width_pp": 7.342723,
+                        "mean_bias_pp": -0.003771,
+                        "mean_mae_pp": 1.415528
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 7407,
+                        "covered": 6889,
+                        "available_pct": 87.141176,
+                        "mcse_available_pp": 0.325215,
+                        "coverage_pct": 93.006615,
+                        "mcse_coverage_pp": 0.290306,
+                        "joint_pct": 81.047059,
+                        "mcse_joint_pp": 0.41431,
+                        "mean_width_pp": 11.055413,
+                        "mean_bias_pp": -0.029196,
+                        "mean_mae_pp": 2.135628
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 668177.5,
+                    "mean_invited_district": 7860.912,
+                    "mean_completed_country": 501544.23,
+                    "mean_completed_district": 5900.52
+                },
+                "report_status": {
+                    "incomplete": 434,
+                    "ready": 7687,
+                    "suppressed": 379
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 10,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 3003,
+                    "incomplete": 3517,
+                    "suppressed": 3389
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 60681,
+                        "covered": 44962,
+                        "available_pct": 85.950425,
+                        "mcse_available_pp": 0.344642,
+                        "coverage_pct": 74.095681,
+                        "mcse_coverage_pp": 0.133328,
+                        "joint_pct": 63.685552,
+                        "mcse_joint_pp": 0.292256,
+                        "mean_width_pp": 5.129822,
+                        "mean_bias_pp": 3.5e-5,
+                        "mean_mae_pp": 2.009648
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 25485,
+                        "covered": 22039,
+                        "available_pct": 86.097973,
+                        "mcse_available_pp": 0.360148,
+                        "coverage_pct": 86.478321,
+                        "mcse_coverage_pp": 0.204178,
+                        "joint_pct": 74.456081,
+                        "mcse_joint_pp": 0.368143,
+                        "mean_width_pp": 1.620459,
+                        "mean_bias_pp": 0.267741,
+                        "mean_mae_pp": 0.373571
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 35196,
+                        "covered": 22923,
+                        "available_pct": 85.843902,
+                        "mcse_available_pp": 0.351127,
+                        "coverage_pct": 65.12956,
+                        "mcse_coverage_pp": 0.21507,
+                        "joint_pct": 55.909756,
+                        "mcse_joint_pp": 0.307966,
+                        "mean_width_pp": 7.670909,
+                        "mean_bias_pp": -0.193808,
+                        "mean_mae_pp": 3.194311
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 7325,
+                        "covered": 1760,
+                        "available_pct": 86.176471,
+                        "mcse_available_pp": 0.337087,
+                        "coverage_pct": 24.027304,
+                        "mcse_coverage_pp": 0.47193,
+                        "joint_pct": 20.705882,
+                        "mcse_joint_pp": 0.414008,
+                        "mean_width_pp": 10.35581,
+                        "mean_bias_pp": -7.554973,
+                        "mean_mae_pp": 7.573661
+                    }
+                }
+            }
+        },
+        "n4_k2": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 334089.2,
+                    "mean_invited_district": 3930.461,
+                    "mean_completed_country": 267273.97,
+                    "mean_completed_district": 3144.4
+                },
+                "report_status": {
+                    "incomplete": 832,
+                    "ready": 6867,
+                    "suppressed": 801
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 48,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 8318,
+                    "incomplete": 6943,
+                    "suppressed": 7136
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 48155,
+                        "covered": 44598,
+                        "available_pct": 68.208215,
+                        "mcse_available_pp": 0.390023,
+                        "coverage_pct": 92.613436,
+                        "mcse_coverage_pp": 0.125808,
+                        "joint_pct": 63.169972,
+                        "mcse_joint_pp": 0.38802,
+                        "mean_width_pp": 5.185619,
+                        "mean_bias_pp": 0.000225,
+                        "mean_mae_pp": 0.999242
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 20082,
+                        "covered": 18554,
+                        "available_pct": 67.844595,
+                        "mcse_available_pp": 0.427426,
+                        "coverage_pct": 92.391196,
+                        "mcse_coverage_pp": 0.192689,
+                        "joint_pct": 62.682432,
+                        "mcse_joint_pp": 0.427265,
+                        "mean_width_pp": 1.718945,
+                        "mean_bias_pp": 0.003984,
+                        "mean_mae_pp": 0.32561
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 28073,
+                        "covered": 26044,
+                        "available_pct": 68.470732,
+                        "mcse_available_pp": 0.395245,
+                        "coverage_pct": 92.772415,
+                        "mcse_coverage_pp": 0.152945,
+                        "joint_pct": 63.521951,
+                        "mcse_joint_pp": 0.406243,
+                        "mean_width_pp": 7.665501,
+                        "mean_bias_pp": -0.002464,
+                        "mean_mae_pp": 1.481123
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 5879,
+                        "covered": 5486,
+                        "available_pct": 69.164706,
+                        "mcse_available_pp": 0.390476,
+                        "coverage_pct": 93.31519,
+                        "mcse_coverage_pp": 0.323101,
+                        "joint_pct": 64.541176,
+                        "mcse_joint_pp": 0.47,
+                        "mean_width_pp": 11.31106,
+                        "mean_bias_pp": -0.033617,
+                        "mean_mae_pp": 2.197286
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 334089.2,
+                    "mean_invited_district": 3930.461,
+                    "mean_completed_country": 250775.06,
+                    "mean_completed_district": 2950.295
+                },
+                "report_status": {
+                    "incomplete": 906,
+                    "ready": 6820,
+                    "suppressed": 774
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 46,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 9143,
+                    "incomplete": 7552,
+                    "suppressed": 6908
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 46951,
+                        "covered": 35564,
+                        "available_pct": 66.502833,
+                        "mcse_available_pp": 0.41035,
+                        "coverage_pct": 75.747055,
+                        "mcse_coverage_pp": 0.180731,
+                        "joint_pct": 50.373938,
+                        "mcse_joint_pp": 0.3574,
+                        "mean_width_pp": 5.465139,
+                        "mean_bias_pp": 0.000221,
+                        "mean_mae_pp": 2.059327
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 19516,
+                        "covered": 17200,
+                        "available_pct": 65.932432,
+                        "mcse_available_pp": 0.448005,
+                        "coverage_pct": 88.132814,
+                        "mcse_coverage_pp": 0.193694,
+                        "joint_pct": 58.108108,
+                        "mcse_joint_pp": 0.422178,
+                        "mean_width_pp": 1.923518,
+                        "mean_bias_pp": 0.279059,
+                        "mean_mae_pp": 0.420742
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 27435,
+                        "covered": 18364,
+                        "available_pct": 66.914634,
+                        "mcse_available_pp": 0.411402,
+                        "coverage_pct": 66.936395,
+                        "mcse_coverage_pp": 0.273372,
+                        "joint_pct": 44.790244,
+                        "mcse_joint_pp": 0.366067,
+                        "mean_width_pp": 7.984487,
+                        "mean_bias_pp": -0.198132,
+                        "mean_mae_pp": 3.224941
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 5737,
+                        "covered": 1452,
+                        "available_pct": 67.494118,
+                        "mcse_available_pp": 0.408109,
+                        "coverage_pct": 25.309395,
+                        "mcse_coverage_pp": 0.496596,
+                        "joint_pct": 17.082353,
+                        "mcse_joint_pp": 0.358436,
+                        "mean_width_pp": 10.620463,
+                        "mean_bias_pp": -7.546608,
+                        "mean_mae_pp": 7.566214
+                    }
+                }
+            }
+        },
+        "n4_k5": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 133631.1,
+                    "mean_invited_district": 1572.131,
+                    "mean_completed_country": 106905.13,
+                    "mean_completed_district": 1257.707
+                },
+                "report_status": {
+                    "incomplete": 2032,
+                    "ready": 5020,
+                    "suppressed": 1448
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 70,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 12325,
+                    "incomplete": 17081,
+                    "suppressed": 12800
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 28324,
+                        "covered": 26533,
+                        "available_pct": 40.11898,
+                        "mcse_available_pp": 0.494144,
+                        "coverage_pct": 93.676741,
+                        "mcse_coverage_pp": 0.169081,
+                        "joint_pct": 37.582153,
+                        "mcse_joint_pp": 0.473143,
+                        "mean_width_pp": 6.100623,
+                        "mean_bias_pp": 0.000992,
+                        "mean_mae_pp": 1.159761
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 11486,
+                        "covered": 10818,
+                        "available_pct": 38.804054,
+                        "mcse_available_pp": 0.505333,
+                        "coverage_pct": 94.184224,
+                        "mcse_coverage_pp": 0.205302,
+                        "joint_pct": 36.547297,
+                        "mcse_joint_pp": 0.48366,
+                        "mean_width_pp": 2.397196,
+                        "mean_bias_pp": 0.021816,
+                        "mean_mae_pp": 0.423952
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 16838,
+                        "covered": 15715,
+                        "available_pct": 41.068293,
+                        "mcse_available_pp": 0.51255,
+                        "coverage_pct": 93.330562,
+                        "mcse_coverage_pp": 0.231041,
+                        "joint_pct": 38.329268,
+                        "mcse_joint_pp": 0.493602,
+                        "mean_width_pp": 8.626906,
+                        "mean_bias_pp": -0.013212,
+                        "mean_mae_pp": 1.661691
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 3539,
+                        "covered": 3311,
+                        "available_pct": 41.635294,
+                        "mcse_available_pp": 0.505783,
+                        "coverage_pct": 93.557502,
+                        "mcse_coverage_pp": 0.383549,
+                        "joint_pct": 38.952941,
+                        "mcse_joint_pp": 0.507163,
+                        "mean_width_pp": 12.309086,
+                        "mean_bias_pp": -0.15461,
+                        "mean_mae_pp": 2.417466
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 133631.1,
+                    "mean_invited_district": 1572.131,
+                    "mean_completed_country": 100300.63,
+                    "mean_completed_district": 1180.007
+                },
+                "report_status": {
+                    "incomplete": 2196,
+                    "ready": 4957,
+                    "suppressed": 1347
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 71,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 12301,
+                    "incomplete": 18487,
+                    "suppressed": 11838
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 27903,
+                        "covered": 22225,
+                        "available_pct": 39.522663,
+                        "mcse_available_pp": 0.502644,
+                        "coverage_pct": 79.650934,
+                        "mcse_coverage_pp": 0.230691,
+                        "joint_pct": 31.48017,
+                        "mcse_joint_pp": 0.413204,
+                        "mean_width_pp": 6.450522,
+                        "mean_bias_pp": 0.001008,
+                        "mean_mae_pp": 2.208251
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 11314,
+                        "covered": 10311,
+                        "available_pct": 38.222973,
+                        "mcse_available_pp": 0.525772,
+                        "coverage_pct": 91.134877,
+                        "mcse_coverage_pp": 0.236532,
+                        "joint_pct": 34.834459,
+                        "mcse_joint_pp": 0.496353,
+                        "mean_width_pp": 2.652144,
+                        "mean_bias_pp": 0.305384,
+                        "mean_mae_pp": 0.517795
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 16589,
+                        "covered": 11914,
+                        "available_pct": 40.460976,
+                        "mcse_available_pp": 0.516452,
+                        "coverage_pct": 71.818675,
+                        "mcse_coverage_pp": 0.348525,
+                        "joint_pct": 29.058537,
+                        "mcse_joint_pp": 0.398502,
+                        "mean_width_pp": 9.041086,
+                        "mean_bias_pp": -0.206582,
+                        "mean_mae_pp": 3.361172
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 3481,
+                        "covered": 1093,
+                        "available_pct": 40.952941,
+                        "mcse_available_pp": 0.505728,
+                        "coverage_pct": 31.399023,
+                        "mcse_coverage_pp": 0.832314,
+                        "joint_pct": 12.858824,
+                        "mcse_joint_pp": 0.379199,
+                        "mean_width_pp": 11.729826,
+                        "mean_bias_pp": -7.662307,
+                        "mean_mae_pp": 7.684641
+                    }
+                }
+            }
+        },
+        "n4_k10": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 66817.75,
+                    "mean_invited_district": 786.091,
+                    "mean_completed_country": 53451.31,
+                    "mean_completed_district": 628.839
+                },
+                "report_status": {
+                    "incomplete": 3303,
+                    "ready": 2555,
+                    "suppressed": 2642
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 124,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 6974,
+                    "incomplete": 27795,
+                    "suppressed": 22942
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 12765,
+                        "covered": 12030,
+                        "available_pct": 18.080737,
+                        "mcse_available_pp": 0.402552,
+                        "coverage_pct": 94.242068,
+                        "mcse_coverage_pp": 0.216533,
+                        "joint_pct": 17.03966,
+                        "mcse_joint_pp": 0.38514,
+                        "mean_width_pp": 7.422813,
+                        "mean_bias_pp": 0.00549,
+                        "mean_mae_pp": 1.363628
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 4723,
+                        "covered": 4468,
+                        "available_pct": 15.956081,
+                        "mcse_available_pp": 0.38339,
+                        "coverage_pct": 94.600889,
+                        "mcse_coverage_pp": 0.299789,
+                        "joint_pct": 15.094595,
+                        "mcse_joint_pp": 0.360516,
+                        "mean_width_pp": 3.429498,
+                        "mean_bias_pp": 0.093176,
+                        "mean_mae_pp": 0.568054
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 8042,
+                        "covered": 7562,
+                        "available_pct": 19.614634,
+                        "mcse_available_pp": 0.440257,
+                        "coverage_pct": 94.031335,
+                        "mcse_coverage_pp": 0.261008,
+                        "joint_pct": 18.443902,
+                        "mcse_joint_pp": 0.42668,
+                        "mean_width_pp": 9.768054,
+                        "mean_bias_pp": -0.046007,
+                        "mean_mae_pp": 1.830863
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1673,
+                        "covered": 1579,
+                        "available_pct": 19.682353,
+                        "mcse_available_pp": 0.433105,
+                        "coverage_pct": 94.381351,
+                        "mcse_coverage_pp": 0.55459,
+                        "joint_pct": 18.576471,
+                        "mcse_joint_pp": 0.433569,
+                        "mean_width_pp": 13.57318,
+                        "mean_bias_pp": -0.238299,
+                        "mean_mae_pp": 2.573975
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 1528,
+                    "mean_points_district": 17.976,
+                    "mean_invited_country": 66817.75,
+                    "mean_invited_district": 786.091,
+                    "mean_completed_country": 50155.24,
+                    "mean_completed_district": 590.062
+                },
+                "report_status": {
+                    "incomplete": 3491,
+                    "ready": 2565,
+                    "suppressed": 2444
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 117,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 7116,
+                    "incomplete": 29370,
+                    "suppressed": 21218
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 12779,
+                        "covered": 10475,
+                        "available_pct": 18.100567,
+                        "mcse_available_pp": 0.372323,
+                        "coverage_pct": 81.97042,
+                        "mcse_coverage_pp": 0.338261,
+                        "joint_pct": 14.83711,
+                        "mcse_joint_pp": 0.310529,
+                        "mean_width_pp": 7.842173,
+                        "mean_bias_pp": 0.005201,
+                        "mean_mae_pp": 2.409949
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 4735,
+                        "covered": 4326,
+                        "available_pct": 15.996622,
+                        "mcse_available_pp": 0.354437,
+                        "coverage_pct": 91.362196,
+                        "mcse_coverage_pp": 0.392615,
+                        "joint_pct": 14.614865,
+                        "mcse_joint_pp": 0.328236,
+                        "mean_width_pp": 3.76841,
+                        "mean_bias_pp": 0.411405,
+                        "mean_mae_pp": 0.680803
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 8044,
+                        "covered": 6149,
+                        "available_pct": 19.619512,
+                        "mcse_available_pp": 0.408014,
+                        "coverage_pct": 76.442069,
+                        "mcse_coverage_pp": 0.475545,
+                        "joint_pct": 14.997561,
+                        "mcse_joint_pp": 0.323972,
+                        "mean_width_pp": 10.240143,
+                        "mean_bias_pp": -0.233906,
+                        "mean_mae_pp": 3.427789
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1668,
+                        "covered": 632,
+                        "available_pct": 19.623529,
+                        "mcse_available_pp": 0.401973,
+                        "coverage_pct": 37.889688,
+                        "mcse_coverage_pp": 1.19708,
+                        "joint_pct": 7.435294,
+                        "mcse_joint_pp": 0.283223,
+                        "mean_width_pp": 13.071005,
+                        "mean_bias_pp": -7.740814,
+                        "mean_mae_pp": 7.772586
+                    }
+                }
+            }
+        },
+        "n8_k1": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 1335017.63,
+                    "mean_invited_district": 15706.09,
+                    "mean_completed_country": 1068022.81,
+                    "mean_completed_district": 12564.974
+                },
+                "report_status": {
+                    "incomplete": 743,
+                    "ready": 7699,
+                    "suppressed": 58
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 1,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 4825,
+                    "incomplete": 6019,
+                    "suppressed": 510
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 59245,
+                        "covered": 55101,
+                        "available_pct": 83.916431,
+                        "mcse_available_pp": 0.326636,
+                        "coverage_pct": 93.005317,
+                        "mcse_coverage_pp": 0.103738,
+                        "joint_pct": 78.046742,
+                        "mcse_joint_pp": 0.319847,
+                        "mean_width_pp": 3.25652,
+                        "mean_bias_pp": 4.0e-6,
+                        "mean_mae_pp": 0.651391
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 25020,
+                        "covered": 23200,
+                        "available_pct": 84.527027,
+                        "mcse_available_pp": 0.33599,
+                        "coverage_pct": 92.725819,
+                        "mcse_coverage_pp": 0.147257,
+                        "joint_pct": 78.378378,
+                        "mcse_joint_pp": 0.356662,
+                        "mean_width_pp": 0.950791,
+                        "mean_bias_pp": 0.004544,
+                        "mean_mae_pp": 0.191719
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 34225,
+                        "covered": 31901,
+                        "available_pct": 83.47561,
+                        "mcse_available_pp": 0.341611,
+                        "coverage_pct": 93.209642,
+                        "mcse_coverage_pp": 0.138386,
+                        "joint_pct": 77.807317,
+                        "mcse_joint_pp": 0.327844,
+                        "mean_width_pp": 4.94211,
+                        "mean_bias_pp": -0.003315,
+                        "mean_mae_pp": 0.987431
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 7124,
+                        "covered": 6671,
+                        "available_pct": 83.811765,
+                        "mcse_available_pp": 0.332807,
+                        "coverage_pct": 93.641213,
+                        "mcse_coverage_pp": 0.302234,
+                        "joint_pct": 78.482353,
+                        "mcse_joint_pp": 0.399677,
+                        "mean_width_pp": 7.449955,
+                        "mean_bias_pp": 0.001245,
+                        "mean_mae_pp": 1.486969
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 1335017.63,
+                    "mean_invited_district": 15706.09,
+                    "mean_completed_country": 1001997.21,
+                    "mean_completed_district": 11788.202
+                },
+                "report_status": {
+                    "incomplete": 849,
+                    "ready": 7605,
+                    "suppressed": 46
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 1,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 5763,
+                    "incomplete": 6878,
+                    "suppressed": 403
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 57555,
+                        "covered": 35429,
+                        "available_pct": 81.522663,
+                        "mcse_available_pp": 0.369653,
+                        "coverage_pct": 61.556772,
+                        "mcse_coverage_pp": 0.174222,
+                        "joint_pct": 50.18272,
+                        "mcse_joint_pp": 0.272971,
+                        "mean_width_pp": 3.43153,
+                        "mean_bias_pp": 4.0e-6,
+                        "mean_mae_pp": 1.89143
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 24275,
+                        "covered": 19232,
+                        "available_pct": 82.010135,
+                        "mcse_available_pp": 0.382141,
+                        "coverage_pct": 79.225541,
+                        "mcse_coverage_pp": 0.254838,
+                        "joint_pct": 64.972973,
+                        "mcse_joint_pp": 0.366133,
+                        "mean_width_pp": 1.059949,
+                        "mean_bias_pp": 0.262532,
+                        "mean_mae_pp": 0.310655
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 33280,
+                        "covered": 16197,
+                        "available_pct": 81.170732,
+                        "mcse_available_pp": 0.38636,
+                        "coverage_pct": 48.66887,
+                        "mcse_coverage_pp": 0.20862,
+                        "joint_pct": 39.504878,
+                        "mcse_joint_pp": 0.263067,
+                        "mean_width_pp": 5.161402,
+                        "mean_bias_pp": -0.191488,
+                        "mean_mae_pp": 3.044474
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 6920,
+                        "covered": 466,
+                        "available_pct": 81.411765,
+                        "mcse_available_pp": 0.374654,
+                        "coverage_pct": 6.734104,
+                        "mcse_coverage_pp": 0.263527,
+                        "joint_pct": 5.482353,
+                        "mcse_joint_pp": 0.214936,
+                        "mean_width_pp": 6.972655,
+                        "mean_bias_pp": -7.565051,
+                        "mean_mae_pp": 7.567613
+                    }
+                }
+            }
+        },
+        "n8_k2": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 667507.73,
+                    "mean_invited_district": 7853.032,
+                    "mean_completed_country": 533994.61,
+                    "mean_completed_district": 6282.29
+                },
+                "report_status": {
+                    "incomplete": 1564,
+                    "ready": 6535,
+                    "suppressed": 401
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 11,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 14277,
+                    "incomplete": 12989,
+                    "suppressed": 3607
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 39716,
+                        "covered": 37044,
+                        "available_pct": 56.254958,
+                        "mcse_available_pp": 0.436577,
+                        "coverage_pct": 93.272233,
+                        "mcse_coverage_pp": 0.126931,
+                        "joint_pct": 52.470255,
+                        "mcse_joint_pp": 0.410946,
+                        "mean_width_pp": 3.549865,
+                        "mean_bias_pp": 6.0e-5,
+                        "mean_mae_pp": 0.708376
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 16619,
+                        "covered": 15442,
+                        "available_pct": 56.14527,
+                        "mcse_available_pp": 0.453809,
+                        "coverage_pct": 92.917745,
+                        "mcse_coverage_pp": 0.188554,
+                        "joint_pct": 52.168919,
+                        "mcse_joint_pp": 0.44541,
+                        "mean_width_pp": 1.141359,
+                        "mean_bias_pp": 0.005461,
+                        "mean_mae_pp": 0.228977
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 23097,
+                        "covered": 21602,
+                        "available_pct": 56.334146,
+                        "mcse_available_pp": 0.455145,
+                        "coverage_pct": 93.527298,
+                        "mcse_coverage_pp": 0.163953,
+                        "joint_pct": 52.687805,
+                        "mcse_joint_pp": 0.420926,
+                        "mean_width_pp": 5.282859,
+                        "mean_bias_pp": -0.003827,
+                        "mean_mae_pp": 1.053318
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 4843,
+                        "covered": 4548,
+                        "available_pct": 56.976471,
+                        "mcse_available_pp": 0.448144,
+                        "coverage_pct": 93.908734,
+                        "mcse_coverage_pp": 0.333805,
+                        "joint_pct": 53.505882,
+                        "mcse_joint_pp": 0.460218,
+                        "mean_width_pp": 7.779667,
+                        "mean_bias_pp": 0.016871,
+                        "mean_mae_pp": 1.543845
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 667507.73,
+                    "mean_invited_district": 7853.032,
+                    "mean_completed_country": 500995.23,
+                    "mean_completed_district": 5894.062
+                },
+                "report_status": {
+                    "incomplete": 1711,
+                    "ready": 6438,
+                    "suppressed": 351
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 9,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 14796,
+                    "incomplete": 14246,
+                    "suppressed": 3154
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 38395,
+                        "covered": 25142,
+                        "available_pct": 54.383853,
+                        "mcse_available_pp": 0.45175,
+                        "coverage_pct": 65.482485,
+                        "mcse_coverage_pp": 0.21709,
+                        "joint_pct": 35.611898,
+                        "mcse_joint_pp": 0.324174,
+                        "mean_width_pp": 3.760454,
+                        "mean_bias_pp": 4.8e-5,
+                        "mean_mae_pp": 1.942533
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 15969,
+                        "covered": 13303,
+                        "available_pct": 53.949324,
+                        "mcse_available_pp": 0.466758,
+                        "coverage_pct": 83.305154,
+                        "mcse_coverage_pp": 0.303466,
+                        "joint_pct": 44.942568,
+                        "mcse_joint_pp": 0.424288,
+                        "mean_width_pp": 1.27779,
+                        "mean_bias_pp": 0.272443,
+                        "mean_mae_pp": 0.342429
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 22426,
+                        "covered": 11839,
+                        "available_pct": 54.697561,
+                        "mcse_available_pp": 0.468446,
+                        "coverage_pct": 52.791403,
+                        "mcse_coverage_pp": 0.279026,
+                        "joint_pct": 28.87561,
+                        "mcse_joint_pp": 0.308415,
+                        "mean_width_pp": 5.528297,
+                        "mean_bias_pp": -0.193917,
+                        "mean_mae_pp": 3.081927
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 4686,
+                        "covered": 344,
+                        "available_pct": 55.129412,
+                        "mcse_available_pp": 0.461898,
+                        "coverage_pct": 7.341016,
+                        "mcse_coverage_pp": 0.329698,
+                        "joint_pct": 4.047059,
+                        "mcse_joint_pp": 0.184181,
+                        "mean_width_pp": 7.344613,
+                        "mean_bias_pp": -7.596503,
+                        "mean_mae_pp": 7.598852
+                    }
+                }
+            }
+        },
+        "n8_k5": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 266996.63,
+                    "mean_invited_district": 3141.137,
+                    "mean_completed_country": 213610.93,
+                    "mean_completed_district": 2513.07
+                },
+                "report_status": {
+                    "incomplete": 3498,
+                    "ready": 4236,
+                    "suppressed": 766
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 51,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 16106,
+                    "incomplete": 29350,
+                    "suppressed": 6832
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 18261,
+                        "covered": 17159,
+                        "available_pct": 25.865439,
+                        "mcse_available_pp": 0.412888,
+                        "coverage_pct": 93.965281,
+                        "mcse_coverage_pp": 0.194078,
+                        "joint_pct": 24.304533,
+                        "mcse_joint_pp": 0.392729,
+                        "mean_width_pp": 4.302505,
+                        "mean_bias_pp": 0.000641,
+                        "mean_mae_pp": 0.854803
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 7405,
+                        "covered": 6947,
+                        "available_pct": 25.016892,
+                        "mcse_available_pp": 0.419668,
+                        "coverage_pct": 93.81499,
+                        "mcse_coverage_pp": 0.288262,
+                        "joint_pct": 23.469595,
+                        "mcse_joint_pp": 0.403994,
+                        "mean_width_pp": 1.650321,
+                        "mean_bias_pp": 0.004537,
+                        "mean_mae_pp": 0.314761
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 10856,
+                        "covered": 10212,
+                        "available_pct": 26.478049,
+                        "mcse_available_pp": 0.435704,
+                        "coverage_pct": 94.067797,
+                        "mcse_coverage_pp": 0.251986,
+                        "joint_pct": 24.907317,
+                        "mcse_joint_pp": 0.413572,
+                        "mean_width_pp": 6.111589,
+                        "mean_bias_pp": -0.002017,
+                        "mean_mae_pp": 1.223171
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 2303,
+                        "covered": 2176,
+                        "available_pct": 27.094118,
+                        "mcse_available_pp": 0.435872,
+                        "coverage_pct": 94.485454,
+                        "mcse_coverage_pp": 0.490701,
+                        "joint_pct": 25.6,
+                        "mcse_joint_pp": 0.435122,
+                        "mean_width_pp": 8.692829,
+                        "mean_bias_pp": -0.02502,
+                        "mean_mae_pp": 1.756575
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 266996.63,
+                    "mean_invited_district": 3141.137,
+                    "mean_completed_country": 200401.89,
+                    "mean_completed_district": 2357.669
+                },
+                "report_status": {
+                    "incomplete": 3775,
+                    "ready": 3981,
+                    "suppressed": 744
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 51,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 14969,
+                    "incomplete": 31691,
+                    "suppressed": 6644
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 17245,
+                        "covered": 12245,
+                        "available_pct": 24.426346,
+                        "mcse_available_pp": 0.439218,
+                        "coverage_pct": 71.006089,
+                        "mcse_coverage_pp": 0.291332,
+                        "joint_pct": 17.344193,
+                        "mcse_joint_pp": 0.321243,
+                        "mean_width_pp": 4.578301,
+                        "mean_bias_pp": 0.000672,
+                        "mean_mae_pp": 2.070282
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 6940,
+                        "covered": 6100,
+                        "available_pct": 23.445946,
+                        "mcse_available_pp": 0.45346,
+                        "coverage_pct": 87.896254,
+                        "mcse_coverage_pp": 0.371139,
+                        "joint_pct": 20.608108,
+                        "mcse_joint_pp": 0.419905,
+                        "mean_width_pp": 1.841146,
+                        "mean_bias_pp": 0.293071,
+                        "mean_mae_pp": 0.423788
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 10305,
+                        "covered": 6145,
+                        "available_pct": 25.134146,
+                        "mcse_available_pp": 0.453372,
+                        "coverage_pct": 59.631247,
+                        "mcse_coverage_pp": 0.423379,
+                        "joint_pct": 14.987805,
+                        "mcse_joint_pp": 0.288285,
+                        "mean_width_pp": 6.421663,
+                        "mean_bias_pp": -0.196247,
+                        "mean_mae_pp": 3.179129
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 2177,
+                        "covered": 233,
+                        "available_pct": 25.611765,
+                        "mcse_available_pp": 0.452058,
+                        "coverage_pct": 10.702802,
+                        "mcse_coverage_pp": 0.664056,
+                        "joint_pct": 2.741176,
+                        "mcse_joint_pp": 0.174623,
+                        "mean_width_pp": 8.316437,
+                        "mean_bias_pp": -7.625362,
+                        "mean_mae_pp": 7.626996
+                    }
+                }
+            }
+        },
+        "n8_k10": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 133503.75,
+                    "mean_invited_district": 1570.632,
+                    "mean_completed_country": 106806.3,
+                    "mean_completed_district": 1256.545
+                },
+                "report_status": {
+                    "incomplete": 5102,
+                    "ready": 2411,
+                    "suppressed": 987
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 50,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 9999,
+                    "incomplete": 42747,
+                    "suppressed": 8615
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 9189,
+                        "covered": 8673,
+                        "available_pct": 13.015581,
+                        "mcse_available_pp": 0.337069,
+                        "coverage_pct": 94.38459,
+                        "mcse_coverage_pp": 0.249162,
+                        "joint_pct": 12.284703,
+                        "mcse_joint_pp": 0.326552,
+                        "mean_width_pp": 5.243074,
+                        "mean_bias_pp": 0.002019,
+                        "mean_mae_pp": 1.014693
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 3656,
+                        "covered": 3490,
+                        "available_pct": 12.351351,
+                        "mcse_available_pp": 0.346674,
+                        "coverage_pct": 95.459519,
+                        "mcse_coverage_pp": 0.345708,
+                        "joint_pct": 11.790541,
+                        "mcse_joint_pp": 0.336282,
+                        "mean_width_pp": 2.283518,
+                        "mean_bias_pp": 0.023773,
+                        "mean_mae_pp": 0.411143
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 5533,
+                        "covered": 5183,
+                        "available_pct": 13.495122,
+                        "mcse_available_pp": 0.352581,
+                        "coverage_pct": 93.674318,
+                        "mcse_coverage_pp": 0.359455,
+                        "joint_pct": 12.641463,
+                        "mcse_joint_pp": 0.340601,
+                        "mean_width_pp": 7.198639,
+                        "mean_bias_pp": -0.012354,
+                        "mean_mae_pp": 1.413496
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1181,
+                        "covered": 1101,
+                        "available_pct": 13.894118,
+                        "mcse_available_pp": 0.35578,
+                        "coverage_pct": 93.22608,
+                        "mcse_coverage_pp": 0.778844,
+                        "joint_pct": 12.952941,
+                        "mcse_joint_pp": 0.354126,
+                        "mean_width_pp": 9.94183,
+                        "mean_bias_pp": -0.107591,
+                        "mean_mae_pp": 1.96525
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 3056,
+                    "mean_points_district": 35.953,
+                    "mean_invited_country": 133503.75,
+                    "mean_invited_district": 1570.632,
+                    "mean_completed_country": 100209.32,
+                    "mean_completed_district": 1178.933
+                },
+                "report_status": {
+                    "incomplete": 5300,
+                    "ready": 2272,
+                    "suppressed": 928
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 45,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 9626,
+                    "incomplete": 44399,
+                    "suppressed": 8132
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 8398,
+                        "covered": 6374,
+                        "available_pct": 11.895184,
+                        "mcse_available_pp": 0.318115,
+                        "coverage_pct": 75.899024,
+                        "mcse_coverage_pp": 0.365394,
+                        "joint_pct": 9.028329,
+                        "mcse_joint_pp": 0.246113,
+                        "mean_width_pp": 5.60589,
+                        "mean_bias_pp": 0.001949,
+                        "mean_mae_pp": 2.202073
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 3314,
+                        "covered": 3023,
+                        "available_pct": 11.195946,
+                        "mcse_available_pp": 0.322974,
+                        "coverage_pct": 91.219071,
+                        "mcse_coverage_pp": 0.548339,
+                        "joint_pct": 10.212838,
+                        "mcse_joint_pp": 0.30656,
+                        "mean_width_pp": 2.55381,
+                        "mean_bias_pp": 0.327166,
+                        "mean_mae_pp": 0.522153
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 5084,
+                        "covered": 3351,
+                        "available_pct": 12.4,
+                        "mcse_available_pp": 0.334507,
+                        "coverage_pct": 65.912667,
+                        "mcse_coverage_pp": 0.533521,
+                        "joint_pct": 8.173171,
+                        "mcse_joint_pp": 0.22842,
+                        "mean_width_pp": 7.595385,
+                        "mean_bias_pp": -0.210042,
+                        "mean_mae_pp": 3.297128
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1081,
+                        "covered": 190,
+                        "available_pct": 12.717647,
+                        "mcse_available_pp": 0.339698,
+                        "coverage_pct": 17.576318,
+                        "mcse_coverage_pp": 1.168566,
+                        "joint_pct": 2.235294,
+                        "mcse_joint_pp": 0.16169,
+                        "mean_width_pp": 9.655882,
+                        "mean_bias_pp": -7.675513,
+                        "mean_mae_pp": 7.678944
+                    }
+                }
+            }
+        },
+        "n12_k1": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 2003831.1,
+                    "mean_invited_district": 23574.484,
+                    "mean_completed_country": 1603047.81,
+                    "mean_completed_district": 18859.386
+                },
+                "report_status": {
+                    "incomplete": 1086,
+                    "ready": 7413,
+                    "suppressed": 1
+                },
+                "unavailable": {
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 6785,
+                    "incomplete": 8794,
+                    "suppressed": 9
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 55012,
+                        "covered": 51313,
+                        "available_pct": 77.92068,
+                        "mcse_available_pp": 0.392049,
+                        "coverage_pct": 93.276013,
+                        "mcse_coverage_pp": 0.122339,
+                        "joint_pct": 72.681303,
+                        "mcse_joint_pp": 0.377241,
+                        "mean_width_pp": 2.593467,
+                        "mean_bias_pp": -0,
+                        "mean_mae_pp": 0.520481
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 23301,
+                        "covered": 21628,
+                        "available_pct": 78.719595,
+                        "mcse_available_pp": 0.419672,
+                        "coverage_pct": 92.820051,
+                        "mcse_coverage_pp": 0.164458,
+                        "joint_pct": 73.067568,
+                        "mcse_joint_pp": 0.421032,
+                        "mean_width_pp": 0.750447,
+                        "mean_bias_pp": 0.002997,
+                        "mean_mae_pp": 0.155199
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 31711,
+                        "covered": 29685,
+                        "available_pct": 77.343902,
+                        "mcse_available_pp": 0.39948,
+                        "coverage_pct": 93.61105,
+                        "mcse_coverage_pp": 0.156743,
+                        "joint_pct": 72.402439,
+                        "mcse_joint_pp": 0.388954,
+                        "mean_width_pp": 3.947703,
+                        "mean_bias_pp": -0.002202,
+                        "mean_mae_pp": 0.788887
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 6608,
+                        "covered": 6232,
+                        "available_pct": 77.741176,
+                        "mcse_available_pp": 0.389538,
+                        "coverage_pct": 94.309927,
+                        "mcse_coverage_pp": 0.241781,
+                        "joint_pct": 73.317647,
+                        "mcse_joint_pp": 0.412614,
+                        "mean_width_pp": 5.939672,
+                        "mean_bias_pp": 0.001343,
+                        "mean_mae_pp": 1.17511
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 2003831.1,
+                    "mean_invited_district": 23574.484,
+                    "mean_completed_country": 1503941.21,
+                    "mean_completed_district": 17693.426
+                },
+                "report_status": {
+                    "incomplete": 1235,
+                    "ready": 7265,
+                    "suppressed": 0
+                },
+                "unavailable": {
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 7855,
+                    "incomplete": 10001
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 52744,
+                        "covered": 27280,
+                        "available_pct": 74.708215,
+                        "mcse_available_pp": 0.398163,
+                        "coverage_pct": 51.721523,
+                        "mcse_coverage_pp": 0.190644,
+                        "joint_pct": 38.640227,
+                        "mcse_joint_pp": 0.250669,
+                        "mean_width_pp": 2.737828,
+                        "mean_bias_pp": -0,
+                        "mean_mae_pp": 1.858591
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 22328,
+                        "covered": 15964,
+                        "available_pct": 75.432432,
+                        "mcse_available_pp": 0.42863,
+                        "coverage_pct": 71.497671,
+                        "mcse_coverage_pp": 0.285182,
+                        "joint_pct": 53.932432,
+                        "mcse_joint_pp": 0.381602,
+                        "mean_width_pp": 0.836832,
+                        "mean_bias_pp": 0.259366,
+                        "mean_mae_pp": 0.287793
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 30416,
+                        "covered": 11316,
+                        "available_pct": 74.185366,
+                        "mcse_available_pp": 0.403637,
+                        "coverage_pct": 37.204103,
+                        "mcse_coverage_pp": 0.230894,
+                        "joint_pct": 27.6,
+                        "mcse_joint_pp": 0.230781,
+                        "mean_width_pp": 4.133326,
+                        "mean_bias_pp": -0.190398,
+                        "mean_mae_pp": 3.011693
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 6329,
+                        "covered": 124,
+                        "available_pct": 74.458824,
+                        "mcse_available_pp": 0.396868,
+                        "coverage_pct": 1.959235,
+                        "mcse_coverage_pp": 0.149896,
+                        "joint_pct": 1.458824,
+                        "mcse_joint_pp": 0.11107,
+                        "mean_width_pp": 5.570473,
+                        "mean_bias_pp": -7.58847,
+                        "mean_mae_pp": 7.58847
+                    }
+                }
+            }
+        },
+        "n12_k2": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 1001914.3,
+                    "mean_invited_district": 11787.227,
+                    "mean_completed_country": 801501.22,
+                    "mean_completed_district": 9429.426
+                },
+                "report_status": {
+                    "incomplete": 2199,
+                    "ready": 6157,
+                    "suppressed": 144
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 2,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 17421,
+                    "incomplete": 18245,
+                    "suppressed": 1275
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 33657,
+                        "covered": 31530,
+                        "available_pct": 47.672805,
+                        "mcse_available_pp": 0.470954,
+                        "coverage_pct": 93.680364,
+                        "mcse_coverage_pp": 0.140224,
+                        "joint_pct": 44.660057,
+                        "mcse_joint_pp": 0.452728,
+                        "mean_width_pp": 2.873042,
+                        "mean_bias_pp": 1.3e-5,
+                        "mean_mae_pp": 0.572945
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 14162,
+                        "covered": 13190,
+                        "available_pct": 47.844595,
+                        "mcse_available_pp": 0.507286,
+                        "coverage_pct": 93.136563,
+                        "mcse_coverage_pp": 0.205333,
+                        "joint_pct": 44.560811,
+                        "mcse_joint_pp": 0.488076,
+                        "mean_width_pp": 0.900266,
+                        "mean_bias_pp": 0.004411,
+                        "mean_mae_pp": 0.182734
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 19495,
+                        "covered": 18340,
+                        "available_pct": 47.54878,
+                        "mcse_available_pp": 0.469685,
+                        "coverage_pct": 94.075404,
+                        "mcse_coverage_pp": 0.197222,
+                        "joint_pct": 44.731707,
+                        "mcse_joint_pp": 0.464367,
+                        "mean_width_pp": 4.306151,
+                        "mean_bias_pp": -0.003181,
+                        "mean_mae_pp": 0.856412
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 4081,
+                        "covered": 3859,
+                        "available_pct": 48.011765,
+                        "mcse_available_pp": 0.475228,
+                        "coverage_pct": 94.560157,
+                        "mcse_coverage_pp": 0.375412,
+                        "joint_pct": 45.4,
+                        "mcse_joint_pp": 0.494094,
+                        "mean_width_pp": 6.361544,
+                        "mean_bias_pp": 0.012268,
+                        "mean_mae_pp": 1.256104
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 1001914.3,
+                    "mean_invited_district": 11787.227,
+                    "mean_completed_country": 751944.02,
+                    "mean_completed_district": 8846.4
+                },
+                "report_status": {
+                    "incomplete": 2408,
+                    "ready": 5970,
+                    "suppressed": 122
+                },
+                "unavailable": {
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 17671,
+                    "incomplete": 19998,
+                    "suppressed": 1080
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 31851,
+                        "covered": 18475,
+                        "available_pct": 45.114731,
+                        "mcse_available_pp": 0.463092,
+                        "coverage_pct": 58.004458,
+                        "mcse_coverage_pp": 0.228238,
+                        "joint_pct": 26.168555,
+                        "mcse_joint_pp": 0.279856,
+                        "mean_width_pp": 3.043253,
+                        "mean_bias_pp": -0,
+                        "mean_mae_pp": 1.907302
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 13336,
+                        "covered": 10510,
+                        "available_pct": 45.054054,
+                        "mcse_available_pp": 0.498639,
+                        "coverage_pct": 78.809238,
+                        "mcse_coverage_pp": 0.31585,
+                        "joint_pct": 35.506757,
+                        "mcse_joint_pp": 0.431857,
+                        "mean_width_pp": 1.006673,
+                        "mean_bias_pp": 0.263875,
+                        "mean_mae_pp": 0.307191
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 18515,
+                        "covered": 7965,
+                        "available_pct": 45.158537,
+                        "mcse_available_pp": 0.463802,
+                        "coverage_pct": 43.019174,
+                        "mcse_coverage_pp": 0.345513,
+                        "joint_pct": 19.426829,
+                        "mcse_joint_pp": 0.240288,
+                        "mean_width_pp": 4.510162,
+                        "mean_bias_pp": -0.190064,
+                        "mean_mae_pp": 3.059831
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 3861,
+                        "covered": 87,
+                        "available_pct": 45.423529,
+                        "mcse_available_pp": 0.465479,
+                        "coverage_pct": 2.253302,
+                        "mcse_coverage_pp": 0.235471,
+                        "joint_pct": 1.023529,
+                        "mcse_joint_pp": 0.106619,
+                        "mean_width_pp": 6.001756,
+                        "mean_bias_pp": -7.670759,
+                        "mean_mae_pp": 7.670759
+                    }
+                }
+            }
+        },
+        "n12_k5": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 400756.71,
+                    "mean_invited_district": 4714.785,
+                    "mean_completed_country": 320608.46,
+                    "mean_completed_district": 3771.864
+                },
+                "report_status": {
+                    "incomplete": 4528,
+                    "ready": 3397,
+                    "suppressed": 575
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 25,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 15597,
+                    "incomplete": 37778,
+                    "suppressed": 5197
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 12003,
+                        "covered": 11289,
+                        "available_pct": 17.001416,
+                        "mcse_available_pp": 0.341676,
+                        "coverage_pct": 94.051487,
+                        "mcse_coverage_pp": 0.225414,
+                        "joint_pct": 15.990085,
+                        "mcse_joint_pp": 0.319069,
+                        "mean_width_pp": 3.533326,
+                        "mean_bias_pp": 0.000485,
+                        "mean_mae_pp": 0.702127
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 4842,
+                        "covered": 4559,
+                        "available_pct": 16.358108,
+                        "mcse_available_pp": 0.368997,
+                        "coverage_pct": 94.155308,
+                        "mcse_coverage_pp": 0.30211,
+                        "joint_pct": 15.402027,
+                        "mcse_joint_pp": 0.343459,
+                        "mean_width_pp": 1.330722,
+                        "mean_bias_pp": 0.010846,
+                        "mean_mae_pp": 0.258134
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 7161,
+                        "covered": 6730,
+                        "available_pct": 17.465854,
+                        "mcse_available_pp": 0.343689,
+                        "coverage_pct": 93.981288,
+                        "mcse_coverage_pp": 0.311139,
+                        "joint_pct": 16.414634,
+                        "mcse_joint_pp": 0.323694,
+                        "mean_width_pp": 5.022644,
+                        "mean_bias_pp": -0.00652,
+                        "mean_mae_pp": 1.002338
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1511,
+                        "covered": 1415,
+                        "available_pct": 17.776471,
+                        "mcse_available_pp": 0.348314,
+                        "coverage_pct": 93.646592,
+                        "mcse_coverage_pp": 0.6446,
+                        "joint_pct": 16.647059,
+                        "mcse_joint_pp": 0.344472,
+                        "mean_width_pp": 7.165831,
+                        "mean_bias_pp": 0.000177,
+                        "mean_mae_pp": 1.435129
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 400756.71,
+                    "mean_invited_district": 4714.785,
+                    "mean_completed_country": 300778.05,
+                    "mean_completed_district": 3538.565
+                },
+                "report_status": {
+                    "incomplete": 4813,
+                    "ready": 3137,
+                    "suppressed": 550
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 23,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 14110,
+                    "incomplete": 40181,
+                    "suppressed": 4981
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 11305,
+                        "covered": 7371,
+                        "available_pct": 16.012748,
+                        "mcse_available_pp": 0.358566,
+                        "coverage_pct": 65.201238,
+                        "mcse_coverage_pp": 0.325409,
+                        "joint_pct": 10.44051,
+                        "mcse_joint_pp": 0.234576,
+                        "mean_width_pp": 3.7727,
+                        "mean_bias_pp": 0.000467,
+                        "mean_mae_pp": 2.024139
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 4543,
+                        "covered": 3853,
+                        "available_pct": 15.347973,
+                        "mcse_available_pp": 0.393552,
+                        "coverage_pct": 84.811798,
+                        "mcse_coverage_pp": 0.565746,
+                        "joint_pct": 13.016892,
+                        "mcse_joint_pp": 0.34216,
+                        "mean_width_pp": 1.477889,
+                        "mean_bias_pp": 0.291215,
+                        "mean_mae_pp": 0.378197
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 6762,
+                        "covered": 3518,
+                        "available_pct": 16.492683,
+                        "mcse_available_pp": 0.355732,
+                        "coverage_pct": 52.026028,
+                        "mcse_coverage_pp": 0.451546,
+                        "joint_pct": 8.580488,
+                        "mcse_joint_pp": 0.188843,
+                        "mean_width_pp": 5.314451,
+                        "mean_bias_pp": -0.194869,
+                        "mean_mae_pp": 3.129953
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 1422,
+                        "covered": 43,
+                        "available_pct": 16.729412,
+                        "mcse_available_pp": 0.358475,
+                        "coverage_pct": 3.02391,
+                        "mcse_coverage_pp": 0.459292,
+                        "joint_pct": 0.505882,
+                        "mcse_joint_pp": 0.077092,
+                        "mean_width_pp": 6.898515,
+                        "mean_bias_pp": -7.719125,
+                        "mean_mae_pp": 7.719125
+                    }
+                }
+            }
+        },
+        "n12_k10": {
+            "mcar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 200382.7,
+                    "mean_invited_district": 2357.444,
+                    "mean_completed_country": 160297.04,
+                    "mean_completed_district": 1885.848
+                },
+                "report_status": {
+                    "incomplete": 6145,
+                    "ready": 1666,
+                    "suppressed": 689
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 31,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 8013,
+                    "incomplete": 51203,
+                    "suppressed": 6099
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 5254,
+                        "covered": 4949,
+                        "available_pct": 7.441926,
+                        "mcse_available_pp": 0.236221,
+                        "coverage_pct": 94.194899,
+                        "mcse_coverage_pp": 0.387682,
+                        "joint_pct": 7.009915,
+                        "mcse_joint_pp": 0.2234,
+                        "mean_width_pp": 4.43521,
+                        "mean_bias_pp": 0.001768,
+                        "mean_mae_pp": 0.858695
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 2060,
+                        "covered": 1943,
+                        "available_pct": 6.959459,
+                        "mcse_available_pp": 0.252997,
+                        "coverage_pct": 94.320388,
+                        "mcse_coverage_pp": 0.554352,
+                        "joint_pct": 6.564189,
+                        "mcse_joint_pp": 0.2389,
+                        "mean_width_pp": 1.8983,
+                        "mean_bias_pp": 0.026118,
+                        "mean_mae_pp": 0.359135
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 3194,
+                        "covered": 3006,
+                        "available_pct": 7.790244,
+                        "mcse_available_pp": 0.242836,
+                        "coverage_pct": 94.113964,
+                        "mcse_coverage_pp": 0.504632,
+                        "joint_pct": 7.331707,
+                        "mcse_joint_pp": 0.23203,
+                        "mean_width_pp": 6.071414,
+                        "mean_bias_pp": -0.013937,
+                        "mean_mae_pp": 1.18089
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 682,
+                        "covered": 633,
+                        "available_pct": 8.023529,
+                        "mcse_available_pp": 0.247672,
+                        "coverage_pct": 92.815249,
+                        "mcse_coverage_pp": 1.053698,
+                        "joint_pct": 7.447059,
+                        "mcse_joint_pp": 0.253626,
+                        "mean_width_pp": 8.414963,
+                        "mean_bias_pp": -0.109612,
+                        "mean_mae_pp": 1.656135
+                    }
+                }
+            },
+            "mnar": {
+                "fieldwork": {
+                    "mean_points_country": 4584,
+                    "mean_points_district": 53.929,
+                    "mean_invited_country": 200382.7,
+                    "mean_invited_district": 2357.444,
+                    "mean_completed_country": 150390.48,
+                    "mean_completed_district": 1769.3
+                },
+                "report_status": {
+                    "incomplete": 6305,
+                    "ready": 1553,
+                    "suppressed": 642
+                },
+                "unavailable": {
+                    "Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.": 29,
+                    "W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.": 7499,
+                    "incomplete": 52551,
+                    "suppressed": 5697
+                },
+                "groups": {
+                    "all": {
+                        "planned": 70600,
+                        "issued": 4824,
+                        "covered": 3400,
+                        "available_pct": 6.832861,
+                        "mcse_available_pp": 0.23792,
+                        "coverage_pct": 70.480929,
+                        "mcse_coverage_pp": 0.477902,
+                        "joint_pct": 4.815864,
+                        "mcse_joint_pp": 0.166417,
+                        "mean_width_pp": 4.780008,
+                        "mean_bias_pp": 0.001793,
+                        "mean_mae_pp": 2.168659
+                    },
+                    "under5": {
+                        "planned": 29600,
+                        "issued": 1869,
+                        "covered": 1649,
+                        "available_pct": 6.314189,
+                        "mcse_available_pp": 0.251566,
+                        "coverage_pct": 88.228999,
+                        "mcse_coverage_pp": 0.813097,
+                        "joint_pct": 5.570946,
+                        "mcse_joint_pp": 0.226425,
+                        "mean_width_pp": 2.118993,
+                        "mean_bias_pp": 0.330224,
+                        "mean_mae_pp": 0.479763
+                    },
+                    "atleast5": {
+                        "planned": 41000,
+                        "issued": 2955,
+                        "covered": 1751,
+                        "available_pct": 7.207317,
+                        "mcse_available_pp": 0.245728,
+                        "coverage_pct": 59.255499,
+                        "mcse_coverage_pp": 0.685592,
+                        "joint_pct": 4.270732,
+                        "mcse_joint_pp": 0.149168,
+                        "mean_width_pp": 6.463067,
+                        "mean_bias_pp": -0.205936,
+                        "mean_mae_pp": 3.236864
+                    },
+                    "leader": {
+                        "planned": 8500,
+                        "issued": 627,
+                        "covered": 46,
+                        "available_pct": 7.376471,
+                        "mcse_available_pp": 0.249065,
+                        "coverage_pct": 7.336523,
+                        "mcse_coverage_pp": 0.988212,
+                        "joint_pct": 0.541176,
+                        "mcse_joint_pp": 0.075563,
+                        "mean_width_pp": 8.193686,
+                        "mean_bias_pp": -7.807298,
+                        "mean_mae_pp": 7.807298
+                    }
+                }
+            }
+        }
+    }
+}

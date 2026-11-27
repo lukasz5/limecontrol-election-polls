@@ -1,0 +1,99 @@
+{
+  "package": "LimeControlElectionPolls-0.4.0.zip",
+  "sha256": "ec1ea18b6a624911e450fd6593e0b693a0a374e7809b6df4125a8d7f7582e69b",
+  "date": "2026-11-27",
+  "environment": "local, disposable",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": "passed",
+    "7.11.0": "passed"
+  },
+  "integration": [
+    "Installed ZIP and activated through the native plugin manager",
+    "Imported and activated two anonymous example surveys",
+    "Submitted a synthetic vote through the respondent page; completed each native wave with 80 synthetic responses",
+    "Verified 2018 and 2024 country totals in the archive and transferred the Pomorskie scope to the project",
+    "Saved the two-wave configuration, registered two events, verified between-wave and overlapping relations",
+    "Read the aggregate CSV: A had 20/50 and 30/50 decided responses, change +20 percentage points",
+    "Verified first-wave-only account denied, both-wave reader can read but cannot edit or export",
+    "Downloaded both 2024 Pomorskie district 4 LSS files, imported and activated both in LimeSurvey",
+    "Deleted the second test survey and verified that the project was retired",
+    "Browsed gmina, powiat and Warsaw district council constituencies in 2014, 2018 and 2024",
+    "Opened both rounds in Kraków 2024, imported and activated the second-round wave in native LimeSurvey",
+    "Created an exit poll from the actual second-round ballot and station frame; drew two stations and opened a paper questionnaire",
+    "A field-only user submitted four synthetic shift packages; repeated delivery was idempotent, the user could not freeze or view estimates",
+    "The coordinator froze the exit poll, observed 40/60 shares and verified that a nondegenerate 95% stratum-based interval bracketed the 40% estimate; two synthetic precinct protocols generated a 55/45 late poll with a separate point estimate and no interval column",
+    "Field-only user could not read the interval after closure. Both protocols preserved the single confidence-interval column on the frozen exit-poll report.",
+    "Opened the guide on the historical runoff setup form before drawing points and verified the 2024 four-precinct / step-10 conditional coverage, availability and joint frequency displayed in the browser.",
+    "Verified no refusal analysis before freeze. The frozen first option at 40.0% produced 37.7%, 38.6%, 40.0%, 41.6%, 43.0% across the five odds scenarios.",
+    "The five scenarios remained unchanged after the two late-poll protocols were added, and the field-only account had no access to the scenario region or heading."
+  ],
+  "offline_checks": [
+    "Executed PHP tests for both waves, historical ballots, sejmik totals for both elections, council and mayor records, exit-poll sampling frames, persistence, permissions and estimation.",
+    "Compared Taylor/logit-t intervals against the checked-in R survey reference fixture, including small shifts, singleton strata, census and suppression.",
+    "Verified neutral and reweighted refusal estimates against hand calculations, zero refusals, misses, item nonresponse, multiple options, small or disclosive groups and protocol isolation.",
+    "Reran the design selector, checked its planning table and compact data file, and compared all 296 installable files plus both new documents with their packaged bytes.",
+    "All PHP files in the plugin passed syntax checks. The four local ZIPs matched dist/SHA256SUMS."
+  ],
+  "scope": "Disposable LimeSurvey installations, aggregated official sejmik results, simulated station samples and voter arrivals and refusals, synthetic web-test interviews and protocols.",
+  "previous_qualification": "qualification-0.3.0.json",
+  "design_validation": {
+    "training_year": 2018,
+    "transfer_check_year": 2024,
+    "country_replications_per_year": 100,
+    "nominal_ci_pct": 95,
+    "target_coverage_band_pct": [
+      94,
+      96
+    ],
+    "precincts_per_stratum": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "invitation_steps": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "response_scenarios": {
+      "constant": 0.8,
+      "differential_district_leader": 0.6,
+      "differential_other": 0.85
+    },
+    "identical_full_runs_per_year": 2,
+    "sources": [
+      {
+        "file": "scripts/design-grid-2018.json",
+        "sha256": "74d38bf23b6ce26fd0494fb09cbad9a70bc3aa858dbb4174addcda1b21c83989",
+        "population": {
+          "districts": 85,
+          "option_district_pairs": 937,
+          "valid_votes": 15433536,
+          "precincts": 26983,
+          "strata": 382
+        }
+      },
+      {
+        "file": "scripts/design-grid-2024.json",
+        "sha256": "c32ecc845b0a17887c5b32437f669f761d5b1a19607888435f73df869c420c8c",
+        "population": {
+          "districts": 85,
+          "option_district_pairs": 706,
+          "valid_votes": 14417065,
+          "precincts": 31456,
+          "strata": 382
+        }
+      }
+    ],
+    "ui_selection": {
+      "file": "LimeControlElectionPolls/data/design-selection.json",
+      "sha256": "39a9a86ff15ea5d6c02b593200ee03363cdfef4d2b0f02c1fb589aa553f7cdf6"
+    },
+    "report": "docs/design-2018-2024.md"
+  }
+}

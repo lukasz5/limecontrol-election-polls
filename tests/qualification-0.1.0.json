@@ -1,0 +1,30 @@
+{
+  "package": "LimeControlElectionPolls-0.1.0.zip",
+  "sha256": "9d8561dae0fdf98a2af18b2cff550d1d2868515d4257e45173d8eb5f0d117511",
+  "date": "2026-11-27",
+  "environment": "local, disposable",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": "passed",
+    "7.11.0": "passed"
+  },
+  "integration": [
+    "Installed ZIP and activated through the native plugin manager",
+    "Imported and activated two anonymous example surveys",
+    "Submitted a synthetic vote through the respondent page; completed each native wave with 80 synthetic responses",
+    "Verified 2018 and 2024 country totals in the archive and transferred the Pomorskie scope to the project",
+    "Saved the two-wave configuration, registered two events, verified between-wave and overlapping relations",
+    "Read the aggregate CSV: A had 20/50 and 30/50 decided responses, change +20 percentage points",
+    "Verified first-wave-only account denied, both-wave reader can read but cannot edit or export",
+    "Downloaded both 2024 Pomorskie district 4 LSS files, imported and activated both in LimeSurvey",
+    "Deleted the second test survey and verified that the project was retired"
+  ],
+  "offline_checks": [
+    "Independent rebuild of PKW packs; territorial sums, Warsaw and ambiguous committee names",
+    "340 district wave templates (85 districts x 2 years x 2 waves)",
+    "Weighted and unweighted estimates, suppression, event dates",
+    "Store permissions, optimistic concurrency, idempotency and deletion within a rollback on Yii/SQLite"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "package": "LimeControlElectionPolls-0.3.0.zip",
+  "sha256": "3403ffacdf31e3a1f58efd83040b9e225339b29c338125ac0b2f1e880c432c13",
+  "date": "2026-11-27",
+  "environment": "local, disposable",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": "passed",
+    "7.11.0": "passed"
+  },
+  "integration": [
+    "Installed ZIP and activated through the native plugin manager",
+    "Imported and activated two anonymous example surveys",
+    "Submitted a synthetic vote through the respondent page; completed each native wave with 80 synthetic responses",
+    "Verified 2018 and 2024 country totals in the archive and transferred the Pomorskie scope to the project",
+    "Saved the two-wave configuration, registered two events, verified between-wave and overlapping relations",
+    "Read the aggregate CSV: A had 20/50 and 30/50 decided responses, change +20 percentage points",
+    "Verified first-wave-only account denied, both-wave reader can read but cannot edit or export",
+    "Downloaded both 2024 Pomorskie district 4 LSS files, imported and activated both in LimeSurvey",
+    "Deleted the second test survey and verified that the project was retired",
+    "Browsed gmina, powiat and Warsaw district council constituencies in 2014, 2018 and 2024",
+    "Opened both rounds in Kraków 2024, imported and activated the second-round wave in native LimeSurvey",
+    "Created an exit poll from the actual second-round ballot and station frame; drew two stations and opened a paper questionnaire",
+    "A field-only user submitted four synthetic shift packages; repeated delivery was idempotent, the user could not freeze or view estimates",
+    "The coordinator froze the exit poll, observed 40/60 shares and verified that a nondegenerate 95% stratum-based interval bracketed the 40% estimate; two synthetic precinct protocols generated a 55/45 late poll with a separate point estimate and no interval column",
+    "Field-only user could not read the interval after closure. Both protocols preserved the single confidence-interval column on the frozen exit-poll report."
+  ],
+  "offline_checks": [
+    "Independent rebuild of PKW packs; territorial sums, Warsaw and ambiguous committee names",
+    "340 district wave templates (85 districts x 2 years x 2 waves)",
+    "Weighted and unweighted estimates, suppression, event dates",
+    "Store permissions, optimistic concurrency, idempotency and deletion within a rollback on Yii/SQLite",
+    "109342 council constituencies; 134226 station-by-constituency records checked in 2018 and 2024",
+    "All WBP races and available station results in three elections, country/region/county/municipality controls, legal no-vote cases and yes/no runoffs",
+    "Ballot-specific frame, no-vote and missing runoff cases, valid votes unassigned to individual council candidates",
+    "Exit poll weights, nonresponse, missing shifts, thresholds, protocol substitution, source comparison, retries, rights, frozen paper form and transactions",
+    "ZIP members verified against local installable plugin files",
+    "Two-stage Taylor variance and logit-t CI matched an independent R survey reference (two unequal strata, five sampled precincts, ten shifts)",
+    "Full enumeration, singleton strata, responses missing within a shift, zero sample variance, extreme shares, privacy suppression and mixed protocol data were checked."
+  ],
+  "scope": "Disposable CE instances, synthetic interviews and protocols; no field validation with electors.",
+  "coverage_validation": {
+    "file": "scripts/coverage-2024.json",
+    "sha256": "4c525cfe44f042ea37fe4dda268fb9713ddf669d46de92c5d5589b39b4dfbf01",
+    "identical_full_runs": 2,
+    "repetitions_per_district": 300,
+    "districts": 85,
+    "district_list_pairs": 706,
+    "nominal_ci_pct": 95,
+    "scenarios": {
+      "census4": {
+        "planned": 211800,
+        "issued": 198890,
+        "covered": 183087,
+        "coverage_given_issued_pct": 92.0544,
+        "coverage_mcse_pp": 0.06989
+      },
+      "systematic4": {
+        "planned": 211800,
+        "issued": 106503,
+        "covered": 99415,
+        "coverage_given_issued_pct": 93.34479,
+        "coverage_mcse_pp": 0.07986
+      },
+      "differential4": {
+        "planned": 211800,
+        "issued": 83388,
+        "covered": 66506,
+        "coverage_given_issued_pct": 79.75488,
+        "coverage_mcse_pp": 0.13658
+      },
+      "systematic2": {
+        "planned": 211800,
+        "issued": 98303,
+        "covered": 91672,
+        "coverage_given_issued_pct": 93.25453,
+        "coverage_mcse_pp": 0.08703
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "package": "LimeControlElectionPolls-0.5.0.zip",
+  "sha256": "c0ec9ddbb18f761b28e290266c7dedf71833429c8c1eca3e2f5c24c2dd2800b6",
+  "date": "2026-11-27",
+  "environment": "local, disposable",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": "passed",
+    "7.11.0": "passed"
+  },
+  "integration": [
+    "Installed ZIP and activated through the native plugin manager",
+    "Imported and activated two anonymous example surveys",
+    "Submitted a synthetic vote through the respondent page; completed each native wave with 80 synthetic responses",
+    "Verified 2018 and 2024 country totals in the archive and transferred the Pomorskie scope to the project",
+    "Saved the two-wave configuration, registered two events, verified between-wave and overlapping relations",
+    "Read the aggregate CSV: A had 20/50 and 30/50 decided responses, change +20 percentage points",
+    "Verified first-wave-only account denied, both-wave reader can read but cannot edit or export",
+    "Downloaded both 2024 Pomorskie district 4 LSS files, imported and activated both in LimeSurvey",
+    "Deleted the second test survey and verified that the project was retired",
+    "Browsed gmina, powiat and Warsaw district council constituencies in 2014, 2018 and 2024",
+    "Opened both rounds in Kraków 2024, imported and activated the second-round wave in native LimeSurvey",
+    "Created an exit poll from the actual second-round ballot and station frame; drew two stations and opened a paper questionnaire",
+    "A field-only user submitted four synthetic shift packages; repeated delivery was idempotent, the user could not freeze or view estimates",
+    "The coordinator froze the exit poll, observed 40/60 shares and verified that a nondegenerate 95% stratum-based interval bracketed the 40% estimate; two synthetic precinct protocols generated a 55/45 late poll with a separate point estimate and no interval column",
+    "Field-only user could not read the interval after closure. Both protocols preserved the single confidence-interval column on the frozen exit-poll report.",
+    "Opened the guide on the historical runoff setup form before drawing points and verified the 2024 four-precinct / step-10 conditional coverage, availability and joint frequency displayed in the browser.",
+    "Verified no refusal analysis before freeze. The frozen first option at 40.0% produced 37.7%, 38.6%, 40.0%, 41.6%, 43.0% across the five odds scenarios.",
+    "The five scenarios remained unchanged after the two late-poll protocols were added, and the field-only account had no access to the scenario region or heading.",
+    "In the native planning form on both versions, verified the historical size map for each precinct of a sejmik district in both election years, including prior-year source labels. Compared all six rendered rows of the new evidence table to the 500-replicate results.",
+    "Selected proportional steps, submitted an incomplete size list, verified rejection and preserved form selection, then created a two-precinct plan with verified sizes 100 and 900, reference step 5 and both local steps visible in the field forms.",
+    "Submitted four synthetic shift packages with unequal preferences, froze the project, and verified the weighted 74.0% estimate and its nondegenerate interval against a calculation using the visible local steps (1 and 9)."
+  ],
+  "offline_checks": [
+    "Fixed and adaptive design tests verified legacy start positions and estimates, step allocation on the entire frame, separate local starts, Taylor variance, finite-population corrections, refusal odds scenarios, mixed late poll and matched official precinct totals.",
+    "Tested invalid, missing, duplicate, zero and extreme frame sizes. Checked all sejmik frames, the two Warsaw precinct ID formats and split council ballots.",
+    "Verified unchanged archives, 340 district LSS ballots, two waves and campaign events, Yii/SQLite storage, permissions, idempotency, confidence intervals and refusal handling.",
+    "Compared all 303 installable source files and both new documents to their ZIP members. All PHP files passed syntax checks. All five local ZIP checksums passed.",
+    "Fixed-step arm reproduced every benchmark cell of 0.4.0, including scenario and subgroup counts. Paired effects, interview counts and percentages in the planning table were checked against the raw evidence."
+  ],
+  "scope": "Local disposable LimeSurvey CE installations, Polish historical election frames and official valid votes, simulated arrivals and refusals, synthetic web-test field interviews. The archive describing the 2015 electorate was last modified in 2022.",
+  "previous_qualification": "qualification-0.4.0.json",
+  "adaptive_validation": {
+    "report": "docs/adaptive-step.md",
+    "planning_frame": "docs/exit-frame-sizes.md",
+    "planning_sources": {
+      "2018": 2015,
+      "2024": 2023
+    },
+    "matched_priors": {
+      "2018": 17155,
+      "2024": 29705
+    },
+    "main_replicates": [
+      0,
+      99
+    ],
+    "independent_primary_check_replicates": [
+      100,
+      599
+    ],
+    "nominal_coverage_pct": 95,
+    "acceptable_coverage_pct": [
+      94,
+      96
+    ],
+    "interview_tolerance_pct": 5,
+    "annual_districts": 85,
+    "benchmarks": [
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "primary": [
+      4,
+      10
+    ],
+    "rules": [
+      "fixed",
+      "size",
+      "size_small"
+    ],
+    "response": {
+      "uniform": 0.8,
+      "selective_leader": 0.6,
+      "selective_other": 0.85
+    },
+    "identical_executions_per_file": 2,
+    "files": {
+      "LimeControlElectionPolls/data/adaptive-evidence.json": "5024540b5902642a3c29d853c5b5d90d3a91779465b399cf951254674eb568d7",
+      "LimeControlElectionPolls/data/frame-size/2018.json": "a6559d9b16e8bb6034156e5caef8ac929d474c49aaf891053440a00506449670",
+      "LimeControlElectionPolls/data/frame-size/2024.json": "ee84b34a1c98037bce18aa9c5d7c1da6f3089232a2e0f517b253d14254069083",
+      "LimeControlElectionPolls/data/frame-size/manifest.json": "663153f5915a7caae1eea757ef346420241da5741e5fafd3016d5c10b3d2d0a0",
+      "scripts/adaptive-grid-2018.json": "1e182985584146bed5d655cf514aa4bffe08d7422418962c564d18f8108a33c7",
+      "scripts/adaptive-grid-2024.json": "be2993b1bac4f418f15809abe9ab2448608790a2f19759c040e22e9201cc3f6a",
+      "scripts/adaptive-precision-2018.json": "14b7b79980075bbb397f0f480a3989ab6bcbb9a29faa6e540904103654c4584f",
+      "scripts/adaptive-precision-2024.json": "92bef469cbe1364a0d52b4160f7ec5b5291cd91578c2150f7118cd9e3cfb9278"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "replications": 500,
+  "rows": [
+    {
+      "year": 2018,
+      "mode": "fixed",
+      "completed": 777.666,
+      "available": 18.983565,
+      "coverage": 94.225191,
+      "joint": 17.8873
+    },
+    {
+      "year": 2018,
+      "mode": "size",
+      "completed": 770.187,
+      "available": 47.615368,
+      "coverage": 93.885098,
+      "joint": 44.703735
+    },
+    {
+      "year": 2018,
+      "mode": "size_small",
+      "completed": 781.761,
+      "available": 31.416222,
+      "coverage": 94.13731,
+      "joint": 29.574386
+    },
+    {
+      "year": 2024,
+      "mode": "fixed",
+      "completed": 629.639,
+      "available": 17.98102,
+      "coverage": 94.032108,
+      "joint": 16.907932
+    },
+    {
+      "year": 2024,
+      "mode": "size",
+      "completed": 628.046,
+      "available": 48.525496,
+      "coverage": 93.59526,
+      "joint": 45.417564
+    },
+    {
+      "year": 2024,
+      "mode": "size_small",
+      "completed": 633.472,
+      "available": 29.449292,
+      "coverage": 93.915695,
+      "joint": 27.657507
+    }
+  ]
+}

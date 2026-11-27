@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Install the plugin ZIP and exercise it in a disposable local LimeSurvey + MariaDB."""
+import argparse
+import base64
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import socket
+import subprocess
+import tarfile
+import tempfile
+import time
+import urllib.request
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+ARCHIVES = {
+    "2f33d1d3f7a2ca2a0910ae7abd017838850949d7f0606c89ee885adfa6797c31": "6.17.19",
+    "cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f": "7.11.0",
+}
+
+@contextlib.contextmanager
+def running(command, log, **kwargs):
+    with log.open("w") as out:
+        proc = subprocess.Popen(command, stdout=out, stderr=out, **kwargs)
+        try:
+            yield proc
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                proc.wait(timeout=30)
+
+def retry(test, process):
+    for _ in range(120):
+        if process.poll() is not None:
+            raise RuntimeError("Isolated server exited")
+        try:
+            if test():
+                return
+        except OSError:
+            pass
+        time.sleep(.25)
+    raise RuntimeError("Timed out starting isolated server")
+
+def rpc(base, method, params):
+    data = json.dumps({"id": 1, "method": method, "params": params}).encode()
+    req = urllib.request.Request(base + "/index.php/admin/remotecontrol", data, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as response:
+        answer = json.load(response)
+    if answer.get("error"):
+        raise RuntimeError(f"RPC {method}: {answer['error']}")
+    return answer["result"]
+
+def exercise(base, env, version, tree, php):
+    key = rpc(base, "get_session_key", [env["LCEP_TEST_USER"], env["LCEP_TEST_PASSWORD"]])
+    sids = []
+    for wave in [1, 2]:
+        form = ROOT / f"LimeControlElectionPolls/examples/fala-{wave}.lss"
+        xml = form.read_text()
+        codes = ['P2204', 'P2205']
+        if env.get('LCEP_TEST_GEO_LEVEL') == 'gmina':
+            # Alternative native interview fixture with LimeSurvey's five-character answer-code limit.
+            for old, new in [('P2204','A01'), ('P2205','A02'), ('Powiat gdański','G:220404 · gm. Pruszcz Gdański'),
+                             ('Powiat kartuski','G:220503 · gm. Przodkowo'), ('W którym powiecie','W której gminie')]:
+                assert old in xml
+                xml = xml.replace(old, new)
+            codes = ['A01', 'A02']
+        sid = rpc(base, "import_survey", [key, base64.b64encode(xml.encode()).decode(), "lss"])
+        assert isinstance(sid, int), sid
+        assert rpc(base, "activate_survey", [key, sid]).get("status") == "OK"
+        questions = rpc(base, "list_questions", [key, sid])
+        fields = {q['title']: f"Q{q['qid']}" if version.startswith("7") else f"{sid}X{q['gid']}X{q['qid']}" for q in questions}
+        # Synthetic only. The last A in the first county of wave 1 is submitted in the browser.
+        counts = [(4, 20), (15, 10)] if wave == 1 else [(20, 5), (10, 15)]
+        for area, (a, b) in zip(codes, counts):
+            for answer, count in {'A': a, 'B': b, 'DK': 5, 'REF': 5, 'NOST': 5}.items():
+                for _ in range(count):
+                    added = rpc(base, "add_response", [key, sid, {fields['VOTE']: answer, fields['AREA']: area,
+                                                      "submitdate": "1980-01-01 00:00:00"}])
+                    assert str(added).isdigit() and int(added) > 0, added
+        sids.append(sid)
+    rpc(base, "release_session_key", [key])
+    fixture = subprocess.run([php, "application/commands/console.php", "electionroles", *map(str, sids)],
+                             cwd=tree, env=env, check=True, stdout=subprocess.PIPE, text=True)
+    committee_uid, = [line.split("=", 1)[1] for line in fixture.stdout.splitlines() if line.startswith("LCEP_TEST_COMMITTEE_UID=")]
+    assert committee_uid.isdigit() and int(committee_uid) > 0
+    env["LCEP_TEST_COMMITTEE_UID"] = committee_uid
+    subprocess.run(["node", str(ROOT / "tests/integration/browser.cjs"), base, *map(str, sids)], env=env, check=True)
+
+def run(archive, php, work):
+    with archive.open("rb") as source_archive:
+        version = ARCHIVES[hashlib.file_digest(source_archive, "sha256").hexdigest()]
+    source = work / "src"
+    source.mkdir()
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as f:
+            f.extractall(source)
+    else:
+        with tarfile.open(archive) as f:
+            f.extractall(source, filter="data")
+    tree, = source.iterdir()
+    for sub in ["tmp/runtime", "tmp/assets", "tmp/upload", "upload/plugins", "upload/surveys"]:
+        (tree / sub).mkdir(exist_ok=True, parents=True)
+    db = work / "db"
+    sock = str(work / "db.sock")
+    db_tmp = work / "db-tmp"
+    db_tmp.mkdir()
+    tmp_arg = "--tmpdir=" + str(db_tmp)
+    with (work / "db-install.log").open("w") as out:
+        subprocess.run(["mariadb-install-db", "--no-defaults", "--datadir=" + str(db), tmp_arg, "--auth-root-authentication-method=normal"],
+                       stdout=out, stderr=out, check=True)
+    cli = ["mariadb", "--no-defaults", "--user=root", "--socket=" + sock]
+    db_server = ["mariadbd", "--no-defaults", "--datadir=" + str(db), tmp_arg, "--socket=" + sock,
+                 "--pid-file=" + str(work / "db.pid"), "--skip-networking"]
+    with running(db_server, work / "db.log") as dbproc:
+        retry(lambda: subprocess.run(cli + ["-e", "SELECT 1"], capture_output=True).returncode == 0, dbproc)
+        subprocess.run(cli + ["-e", "CREATE DATABASE election_test CHARACTER SET utf8mb4"], check=True)
+        cfg = tree / "application/config"
+        shutil.copyfile(ROOT / "tests/integration/config.php", cfg / "config.php")
+        (cfg / "security.php").write_text("<?php return ['encryptionnonce'=>'" + secrets.token_hex(24)
+                                         + "','encryptionsecretboxkey'=>'" + secrets.token_hex(32) + "'];")
+        env = dict(os.environ, LCEP_DSN="mysql:unix_socket=" + sock + ";dbname=election_test",
+                   YII_CONSOLE_COMMANDS=str(ROOT / "tests/integration"), LCEP_READER_PASSWORD=secrets.token_urlsafe(20),
+                   LCEP_TEST_USER="testadmin", LCEP_TEST_PASSWORD=secrets.token_urlsafe(20))
+        subprocess.run([php, "-d", "memory_limit=768M", "application/commands/console.php", "install",
+                        env["LCEP_TEST_USER"], env["LCEP_TEST_PASSWORD"], "Synthetic Admin", "test@example.invalid", "verbose"],
+                       cwd=tree, env=env, stdout=subprocess.DEVNULL, check=True)
+        with socket.socket() as test_socket:
+            test_socket.bind(("127.0.0.1", 0))
+            port = test_socket.getsockname()[1]
+        host = "127.0.0.1:" + str(port)
+        base = "http://" + host
+        with running([php, "-d", "memory_limit=768M", "-d", "upload_max_filesize=64M", "-d", "post_max_size=66M",
+                      "-d", "opcache.revalidate_freq=0", "-d", "opcache.file_update_protection=0",
+                      "-S", host, "-t", str(tree)], work / "php.log", env=env, cwd=tree) as webproc:
+            retry(lambda: urllib.request.urlopen(base + "/index.php/admin", timeout=8).close() is None, webproc)
+            exercise(base, env, version, tree, php)
+    upgrade_from = os.environ.get("LCEP_TEST_UPGRADE_FROM")
+    installation = f"native ZIP upgrade from {upgrade_from}" if upgrade_from else "native ZIP installation"
+    level = os.environ.get('LCEP_TEST_GEO_LEVEL', 'powiat')
+    print(f"PASS {version}: {installation}, two waves, territorial committee report ({level}), calendar, local and common budgets, report-only permission, election archives and exit polls.")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--php", default="php")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="lcep-", dir="/tmp") as path:
+        try:
+            run(args.archive, args.php, Path(path))
+        except Exception:
+            for name in (["php.log"] if (Path(path) / "php.log").exists() else ["db.log", "db-install.log"]):
+                log = Path(path) / name
+                if log.exists():
+                    print(name, log.read_text(errors="replace")[-1500:])
+            raise

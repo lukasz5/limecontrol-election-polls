@@ -1,0 +1,26 @@
+{
+  "2014": {
+    "2014-kand-rady.xlsx": "411b36c351eb8a6eb2ed65f7a44148606cc56a9cba23dd0d42ec4e46ed09083e"
+  },
+  "2018": {
+    "2018-kand-rady.xlsx": "ec01a6c60304fba9dfb83ddbeefeed87685da51d00bbaa18d2f449ca7f3f82bf",
+    "okregi.zip": "e6d3210e5007688fceb3ca833019a31d62f9a7ccf33f441a4fa3c928844ac664",
+    "samo2018-gminy-do-20-tys.xlsx": "07760015b31bf0fc6dee9581d2acf086cae73785e09c0347cfbdcb8cebb5bfd8",
+    "2018-du%c5%bce-gminy-po-obwodach.xlsx": "c342e3f29b16d64e57dd91567a3acf3432fd1b33e75c508ac20ae5a11fb73d2d",
+    "samo2018-dz-obw.zip": "47a78e4855eac7291caed5a749783ef082f61031a11bba65a129c387736a0414",
+    "wyniki_gl_na_kand_po_obwodach_rp_xlsx.zip": "7cef4eeb9f02cf2d9bdeeba85d794876f6ef036bc32076b7d1025e57b53317ca"
+  },
+  "2024": {
+    "kandydaci_rady_dzielnic_csv.zip": "73f36122ed0af48333dbe069730a44a78aec2476e554a99e5aa5579ce7e35e62",
+    "kandydaci_rady_gmin_do_20k_xlsx.zip": "e3611c2bc2789abe56d4687c20056f1d020e6a5694f8fe45deb04e331e9ba7ad",
+    "kandydaci_rady_gmin_powyzej_20k_csv.zip": "12170d5d36c93cffe46528de8332512a420436687524707cabaed4d02d89437c",
+    "kandydaci_rady_powiatow_csv.zip": "a8020286b03659d91c42b88caa9673bb9d29c4b370e9d994634efd9bfaa95994",
+    "okregi_rady_dzielnic_csv.zip": "9964add77f77720e46d1ade15715b89c1d5ddf1d9af4181a3e1e291ee0d77710",
+    "okregi_rady_gmin_csv.zip": "d81ea6e393ec756c2558ef2917ed273c492b2f9b7bdbcd4eb5ac6ee656dbf3f2",
+    "okregi_rady_powiatow_csv.zip": "8266baaa097ae6d596e559e90b28bd16af4c473905130accade84ec4eb527a81",
+    "protokoly_po_obwodach_rada_dzielnicy_csv.zip": "0e542f4085a28471cfcb4029141a468c274153115661b2e75c0f277a909578a5",
+    "protokoly_po_obwodach_rada_powiatu_csv.zip": "47aa9cea989c4153d9659554c40c523a70ad71de2d6911d4f0792e2d8856890e",
+    "protokoly_po_obwodach_rady_gmin_do_20k_csv.zip": "a2cbd69b4d5bf2b1df3a6504acd7f3e2c42dc4b295e9dd24ea8be597cb6139a6",
+    "protokoly_po_obwodach_rady_gmin_powyzej_20k_csv.zip": "945b332fe0e9cc8b73656ce3a3118283fe3736418cce5ecf9cbafd6267cccbe7"
+  }
+}

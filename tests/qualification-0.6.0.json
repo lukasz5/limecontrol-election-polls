@@ -1,0 +1,50 @@
+{
+  "package": "LimeControlElectionPolls-0.6.0.zip",
+  "sha256": "904e1845f55037ee97dea778a67fb6f6a04453aa273a8457fc647c0c42b82aa0",
+  "date": "2026-11-27",
+  "environment": "Local disposable installations with synthetic survey, campaign and budget data.",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": {
+      "fresh_install": "passed",
+      "upgrade_from_0_5_0": "passed"
+    },
+    "7.11.0": {
+      "fresh_install": "passed",
+      "upgrade_from_0_5_0": "passed"
+    }
+  },
+  "planner_workflow": [
+    "Logged in as a committee member, opened the project picker from the native LimeSurvey dashboard and selected the two-wave project. Tested project visibility for accounts with access to one or both waves and authentication for a bookmarked URL.",
+    "Edited both pre-existing campaign events in place. Created a dated event and a linked task, assigned owners, moved the task deadline, updated statuses, recorded planned and actual costs, and attached another task to wave 2.",
+    "Verified inclusive start and end dates of both waves, campaign event days and task deadlines in the monthly calendar. Used next/previous month navigation. Moved the start of wave 2, checked event reclassification and restored the original dates. Checked the edited event on the research report's timeline.",
+    "Checked that exact retries do not duplicate entries, stale revisions are rejected, cross-project event IDs cannot be used for a task, and read-only accounts cannot change the planner. Verified native global read and update permission controls and that a committee-only account is denied the report, configuration, legacy event editor and CSV.",
+    "During the native upgrade, compared the complete two-wave aggregate CSV with two existing events before and after replacing the active 0.5.0 ZIP via the plugin manager. The local PHP web server revalidates changed opcodes immediately during this test."
+  ],
+  "budget_example_pln": {
+    "event": {
+      "planned": "1200.10",
+      "actual": "1300.05"
+    },
+    "task": {
+      "planned": "250.25",
+      "actual": "350.10"
+    },
+    "total": {
+      "planned": "1450.35",
+      "actual": "1650.15",
+      "actual_minus_planned": "199.80"
+    },
+    "incomplete": "An unspecified cost is counted as missing. An explicit zero is included as recorded. The overall difference is displayed after all planned and actual amounts are known."
+  },
+  "offline_checks": [
+    "Yii/SQLite schema upgrade and read/write regression on data shaped as in 0.5.0; exact old creation request replay after an edit; scoped permissions and project listing; missing vs explicit zero costs; optimistic concurrency; rollback and cleanup on survey deletion.",
+    "Ran 14 PHP test scripts covering PKW, local council and mayoral ballots, the two-wave research report, exit poll storage, intervals and refusals, adaptive sampling, and the new planner.",
+    "Confirmed that all 308 installable source files and all project guides match the ZIP. The ZIP passed its integrity check and the historical packages passed SHA-256 verification.",
+    "Rendered the planner at 320, 390 and 1200 CSS pixels in Chrome; checked widths, form labels, focus navigation and read-only controls."
+  ],
+  "previous_qualification": "qualification-0.5.0.json",
+  "existing_workflows": "The same native browser runs also covered the two-wave report and export, PKW navigation and ballot imports, fixed and adaptive exit polls, refusal scenarios, field-only submissions and late poll."
+}
