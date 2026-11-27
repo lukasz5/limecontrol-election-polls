@@ -1,0 +1,38 @@
+{
+  "package": "LimeControlElectionPolls-0.8.0.zip",
+  "sha256": "c5a9855932cbc0a0bdcf053c8c0267351b15941b79b20f4b4c0f85ee1d0ba7c3",
+  "date": "2026-11-27",
+  "previous_qualification": "qualification-0.7.0.json",
+  "environment": "Local disposable native LimeSurvey installations, synthetic accounts, surveys, responses and addresses.",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "limesurvey": {
+    "6.17.19": {
+      "native_clean_install_without_surveys": "passed",
+      "native_upgrade_from_0_7_0": "passed"
+    },
+    "7.11.0": {
+      "native_clean_install_without_surveys": "passed",
+      "native_upgrade_from_0_7_0": "passed"
+    }
+  },
+  "campaign_scenarios": [
+    "Created an independent campaign as an account with only planner creation rights, before any survey existed on fresh installations. Created a dated event and linked task and checked planned and actual costs.",
+    "At 390 CSS pixels added a fourth stop to an unsaved itinerary, preserving all three earlier addresses and the calendar event. Saved, reordered and removed stops. Checked the map links locally without opening a mapping service.",
+    "Shared planner read access with a second user and denied access to an outsider. Attached two active anonymous surveys afterwards. Verified the same campaign identifier, route, event, budget and membership after attachment.",
+    "Verified that native survey permissions allow the administrator to open both reports and that the planner-only member cannot use those report links.",
+    "Removed an attached survey and verified the saved itinerary, calendar event and budget remained available.",
+    "On upgrade, verified the previously configured two-wave project, original events and identical report CSV before exercising the new campaign workflow.",
+    "Ran the existing research and committee report, budget, PKW archive and exit poll browser scenarios with native gmina questions on fresh installs and powiat questions on upgrades."
+  ],
+  "offline_checks": {
+    "php_suites": 17,
+    "archive_files": 329,
+    "reproducible_build": true,
+    "details": [
+      "SQLite/Yii persistence, access rights and duplicate or stale requests, including wave replacement by the owner and protected route updates.",
+      "PHP syntax check for plugin and tests, archive integrity and adaptive exit-poll evidence checks."
+    ]
+  }
+}

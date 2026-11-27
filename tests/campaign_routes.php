@@ -80,7 +80,8 @@ routeCheck($revision($key) === $before + 1, 'retry saves only once');
 routeReject(fn()=>$save([$first], 5), 409);
 routeReject(fn()=>$save([$first], 6, ['revision'=>$before]), 409);
 routeReject(fn()=>$save([$first,$first], 6), 422);
-routeReject(fn()=>$save([$first, ['time'=>'07:00']+$second], 6), 422);
+routeReject(fn()=>$save([$first, ['dwell'=>-1]+$second], 6), 422);
+routeReject(fn()=>$save([$first], 6, ['departure'=>'24:05']), 422);
 routeReject(fn()=>$save([['time'=>'24:00']+$first], 6), 422);
 routeReject(fn()=>$save([['location'=>'']+$second], 6), 422);
 routeReject(fn()=>$save([['event_id'=>routeToken(4)]+$second], 6), 422);
@@ -109,4 +110,18 @@ routeReject(fn()=>LcEpCampaignRoute::save($key, []),403);
 App()->user->id = 11;
 $save([['remove'=>'1']+$first,['remove'=>'1']+$third], 10);
 routeCheck($read() === [] && LcEpCampaignRoute::planner($key,$day)['route_days'] === [], 'last stop removes that day');
+// Store a route in the old 0.8 list format and apply a preview under a single campaign revision.
+$old = [['location'=>'Gdańsk','label'=>'Start','event_id'=>'','time'=>''],
+    ['location'=>'Sopot','label'=>'Sala','event_id'=>routeToken(3),'time'=>'12:40'],
+    ['location'=>'Gdynia','label'=>'Drukarnia','event_id'=>'','time'=>'']];
+$db->createCommand()->insert(LcEpCampaignRoute::TABLE, ['sid'=>$key,'route_day'=>$day,'payload'=>json_encode($old)]);
+routeCheck($read() === $old && LcEpCampaignRoute::planner($key,$day)['departure'] === '08:00','0.8 list reads unchanged');
+$rev = $revision($key);
+LcEpCampaignRoute::applyOrder($key,$day,[0,2,1],$rev,routeToken(70));
+LcEpCampaignRoute::applyOrder($key,$day,[0,2,1],$rev,routeToken(70));
+routeCheck($revision($key) === $rev+1 && $read() === [$old[0],$old[2],$old[1]],'proposal replay keeps event and time exactly once');
+routeReject(fn()=>LcEpCampaignRoute::applyOrder($key,$day,[1,2,0],$revision($key),routeToken(71)),422);
+routeReject(fn()=>LcEpCampaignRoute::applyOrder($key,$day,[0,1,2],$rev,routeToken(72)),409);
+routeCheck($revision($key) === $rev+1,'invalid or stale proposal rolls back');
+
 echo "OK — itinerary scope, authorization, dates, event links, ordering, deletion, retries and concurrency\n";

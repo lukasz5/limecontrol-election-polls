@@ -4,6 +4,7 @@ import argparse
 import base64
 import contextlib
 import hashlib
+import http.server
 import json
 import os
 from pathlib import Path
@@ -13,8 +14,10 @@ import socket
 import subprocess
 import tarfile
 import tempfile
+import threading
 import time
 import urllib.request
+import urllib.parse
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +36,62 @@ def running(command, log, **kwargs):
             if proc.poll() is None:
                 proc.terminate()
                 proc.wait(timeout=30)
+
+
+@contextlib.contextmanager
+def road_fixture():
+    """A loopback OSRM API with directed costs and a vertex between every pair of stops."""
+    class Osrm(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def reply(self, data, status=200):
+            body = json.dumps(data).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_POST(self):
+            if self.path not in ("/test/fail", "/test/recover"):
+                return self.reply({}, 404)
+            self.server.fail_requests = self.path.endswith("/fail")
+            self.reply({"ok": True})
+
+        def do_GET(self):
+            path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
+            if path == "/test/calls":
+                return self.reply(self.server.calls)
+            if self.server.fail_requests:
+                return self.reply({"code": "Unavailable"}, 503)
+            prefix, profile, vehicle, points_text = path.strip("/").split("/")
+            assert (profile, vehicle) == ("v1", "driving")
+            points = [list(map(float, coord.split(","))) for coord in points_text.split(";")]
+            self.server.calls.append(prefix)
+            if prefix == "table":
+                # Distinct westbound and eastbound times. All points in this fixture share the same latitude.
+                minutes = [[0 if a == b else round(abs(a[0] - b[0]) * 100) + (1 if a[0] < b[0] else 2)
+                            for b in points] for a in points]
+                self.reply({"code": "Ok", "durations": [[v * 60 for v in row] for row in minutes],
+                            "distances": [[v * 1000 for v in row] for row in minutes]})
+            elif prefix == "route":
+                vertices = [points[0]]
+                for a, b in zip(points, points[1:]):
+                    vertices.extend([[(a[0]+b[0])/2, (a[1]+b[1])/2 + 0.001], b])
+                self.reply({"code": "Ok", "routes": [{"geometry": {"type":"LineString", "coordinates": vertices}}]})
+            else:
+                self.reply({}, 404)
+
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Osrm) as server:
+        server.calls, server.fail_requests = [], False
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield "http://127.0.0.1:" + str(server.server_port)
+        finally:
+            server.shutdown()
+            thread.join()
 
 def retry(test, process):
     for _ in range(120):
@@ -126,14 +185,14 @@ def run(archive, php, work):
     cli = ["mariadb", "--no-defaults", "--user=root", "--socket=" + sock]
     db_server = ["mariadbd", "--no-defaults", "--datadir=" + str(db), tmp_arg, "--socket=" + sock,
                  "--pid-file=" + str(work / "db.pid"), "--skip-networking"]
-    with running(db_server, work / "db.log") as dbproc:
+    with running(db_server, work / "db.log") as dbproc, road_fixture() as road:
         retry(lambda: subprocess.run(cli + ["-e", "SELECT 1"], capture_output=True).returncode == 0, dbproc)
         subprocess.run(cli + ["-e", "CREATE DATABASE election_test CHARACTER SET utf8mb4"], check=True)
         cfg = tree / "application/config"
         shutil.copyfile(ROOT / "tests/integration/config.php", cfg / "config.php")
         (cfg / "security.php").write_text("<?php return ['encryptionnonce'=>'" + secrets.token_hex(24)
                                          + "','encryptionsecretboxkey'=>'" + secrets.token_hex(32) + "'];")
-        env = dict(os.environ, LCEP_DSN="mysql:unix_socket=" + sock + ";dbname=election_test",
+        env = dict(os.environ, LCEP_OSRM_URL=road, LCEP_DSN="mysql:unix_socket=" + sock + ";dbname=election_test",
                    YII_CONSOLE_COMMANDS=str(ROOT / "tests/integration"), LCEP_READER_PASSWORD=secrets.token_urlsafe(20),
                    LCEP_TEST_USER="testadmin", LCEP_TEST_PASSWORD=secrets.token_urlsafe(20))
         subprocess.run([php, "-d", "memory_limit=768M", "application/commands/console.php", "install",

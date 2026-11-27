@@ -12,6 +12,8 @@ version = ElementTree.parse(plugin / "config.xml").findtext("metadata/version")
 required = [
     "LimeControlElectionPolls.php", "src/PkwCatalog.php", "src/PollStore.php", "src/Admin.php", "src/Ballot.php",
     "src/CampaignPlanner.php", "views/planner.php", "views/plannerCalendar.php", "views/plannerForm.php", "views/plannerProjects.php",
+    "src/RouteMap.php", "src/RoutePlanning.php", "src/RouteGeography.php", "src/RouteSchedule.php",
+    "data/routes/poland-outline.json", "data/route-localities-pl.json", "views/routeAnalysis.php", "views/routeSchedule.php",
     "src/CampaignRoute.php", "src/IndependentCampaigns.php", "views/plannerRoute.php", "views/members.php",
     "src/CommitteeAreas.php", "src/CommitteeSupport.php", "views/committee.php",
     "src/MayorCatalog.php", "src/CouncilCatalog.php", "src/LocalArchive.php", "src/ExitArchive.php",
@@ -37,7 +39,7 @@ with TemporaryDirectory(dir=dist) as temp:
     files[Path("README.md")] = root / "README.md"
     for doc in ["README.md", "councils.md", "mayors.md"]:
         files[Path("data") / doc] = root / "data" / doc
-    for doc in ["plan.md", "planner.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
+    for doc in ["plan.md", "planner.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
         files[Path("docs") / doc] = root / "docs" / doc
     with ZipFile(out, "w", ZIP_DEFLATED) as archive:
         for key, file in sorted(files.items()):

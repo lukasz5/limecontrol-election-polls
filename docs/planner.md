@@ -15,6 +15,15 @@ W sekcji **Trasy kampanii** ustaw **Dzień trasy** i wybierz **Pokaż trasę**. 
 
 Przykładowo o 9.00 zespół odbiera materiały z drukarni, a o 10.30 dociera na spotkanie w bibliotece. Wybierz **Zapisz trasę**. Na zapisanej liście przy drukarni wybierz **Pokaż miejsce w Google Maps**, a przy bibliotece **Dojazd z poprzedniego przystanku w Google Maps**, aby otworzyć mapę przejazdu. Wtyczka zapisuje plan lokalnie. Dopiero otwarcie mapy przekazuje Google Maps lokalizację pierwszego punktu lub adresy obu przystanków wybranego odcinka. Po zmianie planu możesz dopisać przystanek, zmienić kolejność lub usunąć pozycję. Przy zmianie kolejności sprawdź także godziny. Kwoty rozliczasz przy wydarzeniach i zadaniach.
 
+### Mapa dnia i propozycja przejazdu
+
+1. Wybierz dzień i wpisz **Początek trasy**. Pierwszy punkt jest miejscem startu. Przy drukarni możesz wpisać 15 minut postoju, przy bibliotece godzinę spotkania 10.30 i 45 minut na jego przebieg. Pozostaw godzinę pustą przy wizytach, których porę można przesunąć.
+2. Wybierz **Zapisz trasę**. Jednoznaczna nazwa miejscowości wskazuje jej punkt orientacyjny. Do konkretnego budynku wpisz współrzędne albo użyj **Szukaj adresu w GUGiK**, wybierz trafienie i zapisz. Planer wskazuje numery przystanków, których jeszcze nie udało się umieścić na mapie.
+3. Pod mapą odczytaj długość i czas poszczególnych odcinków, oczekiwanie, godzinę rozpoczęcia i zakończenia wizyty. Model lokalny mnoży odległość w linii prostej przez 1,30 i zakłada średnią 45 km/h. Jeśli administrator podłączył serwer OSRM, przycisk **Oblicz przejazd po drogach** wyznacza szacunki dla sieci drogowej. Oba tryby pomijają bieżący ruch.
+4. Wybierz **Zaproponuj kolejność przejazdu**. Porównaj układ i godziny z zapisanym planem. Planer pozostawia pierwszy punkt na miejscu, zachowuje godziny spotkań i sprawdza, czy pozostałe wizyty mieszczą się między nimi. Pokazuje też przewidywane spóźnienia. Wykonalny zmieniony układ zapiszesz przyciskiem **Zastosuj proponowaną kolejność**. Powiązane wydarzenia i zadania nadal należą do tej samej kampanii.
+
+Mapa lokalna i szacunki orientacyjne działają offline. Opcjonalne otwarcie podkładu ulic pobiera kafelki widocznego obszaru z OpenStreetMap. Lokalny kontur Polski pochodzi z warstwy Admin 0 Countries 1:50m projektu Natural Earth (public domain). [Dane i konfiguracja dostawców](route-providers.md) · [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/)
+
 ## Późniejsze podłączenie sondażu
 
 W tej samej kampanii wybierz **Podłącz fale sondażu**. Wskaż dwie różne, anonimowe ankiety, porównywalne pytania o wybór i następujące po sobie terminy fal. Fale podłącza właściciel kampanii lub superadministrator. Potrzebne są uprawnienia do odczytu odpowiedzi w obu ankietach i edycji treści pierwszej ankiety. Dane kampanii pozostają dostępne pod tym samym adresem. Po usunięciu podłączonej ankiety można nadal korzystać z planera i ponownie skonfigurować fale.

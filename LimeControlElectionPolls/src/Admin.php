@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 require_once __DIR__ . '/ReportCsv.php';
 require_once __DIR__ . '/LocalArchive.php';
-require_once __DIR__ . '/CampaignRoute.php';
+require_once __DIR__ . '/RoutePlanning.php';
 
 class LcepAdmin
 {
@@ -233,7 +233,7 @@ class LcepAdmin
             'addEvent' => $eventFields,
             'savePlannerEvent' => array_merge($eventFields, ['id', 'responsible', 'planned_cost', 'actual_cost']),
             'savePlannerTask' => ['id', 'request_id', 'revision', 'title', 'responsible', 'due', 'status', 'link', 'planned_cost', 'actual_cost'],
-            'saveRoute' => ['route_date','stops','revision','request_id','form_complete'],
+            'saveRoute' => ['route_date','stops','revision','request_id','form_complete','departure','proposal_token'],
             'attachWaves' => ['sponsor','method','design','wave1','wave2','revision'],
             'saveCampaignMember' => ['uid','role','revision'],
         ];
@@ -257,12 +257,31 @@ class LcepAdmin
                 case 'savePlannerEvent': LcEpPollStore::saveEvent($sid, $input); break;
                 case 'savePlannerTask': LcEpPollStore::saveTask($sid, $input); break;
                 case 'saveRoute':
-                    if ($request->getPost('route_action') === 'add') {
+                    $op = $request->getPost('route_action', 'save');
+                    $locate = $request->getPost('locate_index');
+                    $choice = $request->getPost('geocoded_point');
+                    if ($locate !== null || $choice !== null) {
+                        $candidates = LcEpRoutePlanning::locate($input, $locate, $choice, $request->getPost('candidate_index'));
+                        $this->render($sid, true, 'routes', '', $input, $action, '', $candidates);
+                        return;
+                    }
+                    if ($op === 'add') {
                         $input = LcEpCampaignRoute::appendStop($input);
                         $this->render($sid, true, 'routes', '', $input, $action);
                         return;
                     }
-                    LcEpCampaignRoute::save($sid, $input);
+                    if (in_array($op, ['suggest','road'], true)) {
+                        LcEpCampaignRoute::submittedDay($input);
+                        $this->render($sid, true, 'routes', '', $input, $action, $op);
+                        return;
+                    }
+                    if ($op === 'apply') {
+                        LcEpRoutePlanning::apply($sid, $input);
+                    } elseif ($op === 'save') {
+                        LcEpCampaignRoute::save($sid, $input);
+                    } else {
+                        throw new DomainException('Wybierz działanie dla trasy.');
+                    }
                     $redirectQuery['route_date'] = $input['route_date'];
                     break;
                 case 'attachWaves': LcEpPollStore::attachWaves(-$sid, $input); break;
@@ -309,7 +328,7 @@ class LcepAdmin
         throw new CHttpException(404, 'Brak wpisu w tym projekcie.');
     }
 
-    private function render($sid, $canEdit, $tab, $error = '', array $input = [], $action = '')
+    private function render($sid, $canEdit, $tab, $error = '', array $input = [], $action = '', $routeMode = '', $candidates = null)
     {
         if (!in_array($tab, ['report', 'setup', 'events', 'history', 'planner', 'committee','routes','attach','members'], true)) {
             throw new CHttpException(404);
@@ -471,16 +490,29 @@ class LcepAdmin
             'saveUrl' => self::url($sid, $tab === 'attach' ? 'attachWaves' : 'save'), 'eventUrl' => self::url($sid, 'addEvent'),
             'backUrl' => $isCampaign ? self::projectsUrl() : App()->createUrl('surveyAdministration/view', ['surveyid' => $sid]),
         ];
+        $tiles = $tab === 'routes' && $request->getQuery('map_tiles') === '1';
+        if ($tab === 'routes') {
+            if ($routeMode !== '' && (string)$planner['revision'] !== ($input['revision'] ?? null)) {
+                throw new CHttpException(409, 'Trasa uległa zmianie. Wczytaj jej aktualną wersję.');
+            }
+            $model['routeAnalysis'] = LcEpRoutePlanning::overview($planner, $routeMode, $tiles);
+            $model['routeCandidates'] = $candidates;
+            $model['routeActionsUrl'] = self::url($sid, 'saveRoute', $tiles ? ['map_tiles'=>'1'] : []);
+            $model['routeTileToggleUrl'] = self::url($sid, 'saveRoute', $tiles ? [] : ['map_tiles'=>'1']);
+            if ($routeMode !== '') $model['routeInput'] = [];
+        }
         if ($model['plannerOnly']) {
             $model['backUrl'] = self::projectsUrl();
         }
-        $this->htmlHeaders();
+        $this->htmlHeaders($tiles);
         require dirname(__DIR__) . '/views/panel.php';
     }
 
-    private function htmlHeaders()
+    private function htmlHeaders(bool $tiles = false)
     {
         header('Content-Type: text/html; charset=UTF-8');
-        header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'self'; base-uri 'none'");
+        $tileOrigin = $tiles ? ' https://tile.openstreetmap.org' : '';
+        if ($tiles) header('Referrer-Policy: strict-origin');
+        header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:$tileOrigin; form-action 'self'; frame-ancestors 'self'; base-uri 'none'");
     }
 }

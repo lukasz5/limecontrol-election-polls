@@ -7,6 +7,10 @@ if (!$planner): ?>
 $day = $planner['route_day'];
 $savedStops = $planner['route_stops'];
 $draft = $model['routeInput'] ?? [];
+$analysis = $model['routeAnalysis'] ?? null;
+$candidates = $model['routeCandidates'] ?? null;
+$geocodeAvailable = !empty($analysis['geocodeAvailable']) || !empty($model['geocodeAvailable']);
+$departure = $draft['departure'] ?? $planner['route_departure'] ?? $analysis['departure'] ?? '08:00';
 $routeUrl = $url(['tab'=>'routes']);
 parse_str((string)parse_url($routeUrl, PHP_URL_QUERY), $routeQuery);
 $slots = filter_var($model['routeSlots'] ?? null, FILTER_VALIDATE_INT,
@@ -17,8 +21,7 @@ $available = array_filter($events, static function ($event) use ($day) {
     return $event['start'] <= $day && $day <= $event['end'];
 });
 ?>
-<h2>Trasy kampanii</h2>
-<p><?= $h($planner['title']) ?></p>
+<p class="ep-committee-context"><strong><?= $h($planner['title']) ?></strong></p>
 <form class="ep-section" method="get" action="<?= $h($routeUrl) ?>" id="ep-route-picker">
     <?php foreach ($routeQuery as $name=>$value): ?>
         <input type="hidden" name="<?= $h($name) ?>" value="<?= $h($value) ?>">
@@ -45,6 +48,8 @@ $available = array_filter($events, static function ($event) use ($day) {
 <section class="ep-section" id="ep-route" aria-labelledby="ep-route-title">
     <h2 id="ep-route-title">Trasa na <?= $h($date($day)) ?></h2>
     <?php if ($savedStops): ?>
+        <?php if ($analysis) { require __DIR__ . '/routeAnalysis.php'; } ?>
+        <h3>Adresy i wydarzenia</h3>
         <ol class="ep-events" id="ep-route-stops">
         <?php foreach ($savedStops as $index=>$stop):
             $event = $available[$stop['event_id']] ?? null;
@@ -86,8 +91,14 @@ if (!$rows) {
     <input type="hidden" name="route_date" value="<?= $h($day) ?>">
     <input type="hidden" name="request_id" value="<?= $h($draft['request_id'] ?? bin2hex(random_bytes(16))) ?>">
     <input type="hidden" name="revision" value="<?= $h($draft['revision'] ?? $planner['revision']) ?>">
+    <!-- Pressing Enter in an input must never trigger an external address lookup. -->
+    <button type="submit" hidden tabindex="-1">Zapisz trasę</button>
     <h2 id="ep-route-edit-title">Zaplanuj przystanki</h2>
-    <p>Wpisz miejscowość lub adres. Możesz dodać godzinę i wybrać wydarzenie z kalendarza na ten dzień. Aby zmienić kolejność, zmień numery przystanków i sprawdź godziny.</p>
+    <p>Wybierz punkt startowy jako pierwszy przystanek. Przy spotkaniach o stałej porze podaj godzinę rozpoczęcia. Czas postoju obejmuje spotkanie i przygotowanie do dalszej drogi.</p>
+    <label class="ep-field ep-departure">Początek trasy
+        <input class="input" type="time" name="departure" value="<?= $h($departure) ?>" required>
+    </label>
+    <p class="ep-help" id="ep-address-lookup-help">Wpisane współrzędne wyznaczają pozycję na mapie. Przy zmianie miejsca zaktualizuj także współrzędne.<?php if ($geocodeAvailable): ?> Wyszukanie w GUGiK wysyła adres wybranego przystanku do Geoportalu.<?php endif; ?></p>
     <?php foreach ($rows as $index=>$row):
         $field = 'stops[' . $index . ']'; ?>
         <fieldset class="ep-section" id="ep-route-row-<?= $index + 1 ?>">
@@ -96,11 +107,18 @@ if (!$rows) {
                 <label class="ep-field">Miejscowość lub adres
                     <input class="input" name="<?= $field ?>[location]" maxlength="300" value="<?= $h($row['location'] ?? '') ?>">
                 </label>
+                <label class="ep-field">Współrzędne na mapie
+                    <input class="input" name="<?= $field ?>[point]" maxlength="64" placeholder="np. 52.2297, 21.0122"
+                        value="<?= $h($row['point'] ?? '') ?>">
+                </label>
                 <label class="ep-field">Kolejność
                     <input class="input" name="<?= $field ?>[position]" type="number" min="1" max="999" value="<?= $h($row['position'] ?? $index + 1) ?>">
                 </label>
-                <label class="ep-field">Planowana godzina
+                <label class="ep-field">Godzina spotkania
                     <input class="input" name="<?= $field ?>[time]" type="time" value="<?= $h($row['time'] ?? '') ?>">
+                </label>
+                <label class="ep-field">Czas postoju w minutach
+                    <input class="input" type="number" name="<?= $field ?>[dwell]" min="0" max="1440" value="<?= $h($row['dwell'] ?? '') ?>">
                 </label>
                 <label class="ep-field">Nazwa przystanku (opcjonalnie)
                     <input class="input" name="<?= $field ?>[label]" maxlength="180" value="<?= $h($row['label'] ?? '') ?>">
@@ -114,6 +132,26 @@ if (!$rows) {
                     </select>
                 </label>
             </div>
+            <?php if ($geocodeAvailable): ?><div class="ep-actions">
+                <button class="btn" type="submit" name="locate_index" value="<?= $index ?>" formnovalidate
+                    formaction="<?= $h($model['routeSaveUrl']) ?>#ep-route-row-<?= $index + 1 ?>"
+                    aria-describedby="ep-address-lookup-help">Szukaj adresu w GUGiK</button>
+            </div><?php endif; ?>
+            <?php if ($candidates && $candidates['index'] === $index): ?>
+                <div class="ep-route-matches">
+                    <?php if ($candidates['choices']): ?>
+                        <p>Wybierz lokalizację przystanku <?= $index + 1 ?>.</p>
+                        <input type="hidden" name="candidate_index" value="<?= $index ?>">
+                        <?php foreach ($candidates['choices'] as $choice):
+                            $point = $choice['lat'] . ', ' . $choice['lon']; ?>
+                            <button class="btn" type="submit" name="geocoded_point" value="<?= $h($point) ?>" formnovalidate
+                                formaction="<?= $h($model['routeSaveUrl']) ?>#ep-route-row-<?= $index + 1 ?>">
+                                <?= $h($choice['label']) ?> (<?= $h($point) ?>)
+                            </button>
+                        <?php endforeach; ?>
+                    <?php else: ?><p>Brak pasującej lokalizacji. Doprecyzuj adres lub wpisz współrzędne.</p><?php endif; ?>
+                </div>
+            <?php endif; ?>
             <?php if (!empty($row['existing'])): ?>
                 <input type="hidden" name="<?= $field ?>[existing]" value="1">
                 <label><input type="checkbox" name="<?= $field ?>[remove]" value="1"<?= ($row['remove'] ?? '') === '1' ? ' checked' : '' ?>> Usuń ten przystanek</label>

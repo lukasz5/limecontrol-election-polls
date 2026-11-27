@@ -1,38 +1,39 @@
 {
-  "package": "LimeControlElectionPolls-0.8.0.zip",
-  "sha256": "c5a9855932cbc0a0bdcf053c8c0267351b15941b79b20f4b4c0f85ee1d0ba7c3",
-  "date": "2026-11-27",
-  "previous_qualification": "qualification-0.7.0.json",
-  "environment": "Local disposable native LimeSurvey installations, synthetic accounts, surveys, responses and addresses.",
+  "package": "LimeControlElectionPolls-0.9.0.zip",
+  "sha256": "9b2463b13223bc07a2c9fd59b36c6be77da92e842447c9f1ec2397c3d441a7fc",
+  "date": "2026-11-28",
+  "previous_qualification": "qualification-0.8.0.json",
   "php": "8.3.28",
   "mariadb": "12.2.2",
   "browser": "Google Chrome 158.0.8127.89",
   "limesurvey": {
     "6.17.19": {
-      "native_clean_install_without_surveys": "passed",
-      "native_upgrade_from_0_7_0": "passed"
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_8_0": "passed"
     },
     "7.11.0": {
-      "native_clean_install_without_surveys": "passed",
-      "native_upgrade_from_0_7_0": "passed"
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_8_0": "passed"
     }
   },
-  "campaign_scenarios": [
-    "Created an independent campaign as an account with only planner creation rights, before any survey existed on fresh installations. Created a dated event and linked task and checked planned and actual costs.",
-    "At 390 CSS pixels added a fourth stop to an unsaved itinerary, preserving all three earlier addresses and the calendar event. Saved, reordered and removed stops. Checked the map links locally without opening a mapping service.",
-    "Shared planner read access with a second user and denied access to an outsider. Attached two active anonymous surveys afterwards. Verified the same campaign identifier, route, event, budget and membership after attachment.",
-    "Verified that native survey permissions allow the administrator to open both reports and that the planner-only member cannot use those report links.",
-    "Removed an attached survey and verified the saved itinerary, calendar event and budget remained available.",
-    "On upgrade, verified the previously configured two-wave project, original events and identical report CSV before exercising the new campaign workflow.",
-    "Ran the existing research and committee report, budget, PKW archive and exit poll browser scenarios with native gmina questions on fresh installs and powiat questions on upgrades."
+  "environment": "Disposable native installations with synthetic surveys, stops, addresses and meeting times. The browser tests used an isolated OSRM HTTP fixture and intercepted street tiles.",
+  "native_coverage": [
+    "Native upload on an empty install and upgrade from the public 0.8.0 ZIP. An existing date, stop order and linked calendar event survived the upgrade.",
+    "On a 390-pixel-wide viewport, created a route and checked local estimates, unknown locations, appointment timing, service duration, and the full-day map.",
+    "Verified that default route/planner navigation does not request tiles. Opened street tiles explicitly and combined them with road geometry in both orders.",
+    "Checked asymmetric driving estimates, missing provider, road geometry with intermediate vertices and provider error reporting against a deterministic local HTTP fixture.",
+    "Compared a proposed itinerary with the saved one, rejected stale acceptance after editing from a second tab and accepted a current proposal. The fixed start, event links, visit times, durations, membership and campaign budget were preserved.",
+    "Exercised existing committee reports, surveys, data archives and exit poll flows on both CE versions."
   ],
   "offline_checks": {
-    "php_suites": 17,
-    "archive_files": 329,
-    "reproducible_build": true,
-    "details": [
-      "SQLite/Yii persistence, access rights and duplicate or stale requests, including wave replacement by the owner and protected route updates.",
-      "PHP syntax check for plugin and tests, archive integrity and adaptive exit-poll evidence checks."
+    "php_suites": 19,
+    "archive_files": 338,
+    "reproducible_zip": true,
+    "coverage": [
+      "WGS84 parsing, ambiguous names, missing points, 80-stop routed geometry, directionality and disconnected legs.",
+      "Schedule feasibility against exhaustive permutation checks on small directed tables, wait, dwell, overnight finish, and an 80-stop itinerary.",
+      "Legacy day payloads, idempotent order acceptance, wrong scope, stale revisions, planner and survey permissions."
     ]
-  }
+  },
+  "external_smoke": "A separate read-only check looked up the published example address in Marki using GUGiK and requested driving distances and geometry for public city centres in Gdańsk, Sopot and Gdynia. No live traffic data was used."
 }
