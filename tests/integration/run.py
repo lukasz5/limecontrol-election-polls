@@ -182,11 +182,12 @@ def run(archive, php, work):
     db_tmp = work / "db-tmp"
     db_tmp.mkdir()
     tmp_arg = "--tmpdir=" + str(db_tmp)
+    db_commit_options = ["--innodb-flush-log-at-trx-commit=2"] if os.environ.get("LCEP_TEST_RELAXED_FSYNC") == "1" else []
     with (work / "db-install.log").open("w") as out:
-        subprocess.run(["mariadb-install-db", "--no-defaults", "--datadir=" + str(db), tmp_arg, "--auth-root-authentication-method=normal"],
+        subprocess.run(["mariadb-install-db", "--no-defaults", "--datadir=" + str(db), tmp_arg, *db_commit_options, "--auth-root-authentication-method=normal"],
                        stdout=out, stderr=out, check=True)
     cli = ["mariadb", "--no-defaults", "--user=root", "--socket=" + sock]
-    db_server = ["mariadbd", "--no-defaults", "--datadir=" + str(db), tmp_arg, "--socket=" + sock,
+    db_server = ["mariadbd", "--no-defaults", "--datadir=" + str(db), tmp_arg, *db_commit_options, "--socket=" + sock,
                  "--pid-file=" + str(work / "db.pid"), "--skip-networking"]
     with running(db_server, work / "db.log") as dbproc, road_fixture() as road:
         retry(lambda: subprocess.run(cli + ["-e", "SELECT 1"], capture_output=True).returncode == 0, dbproc)
@@ -226,7 +227,8 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--php", default="php")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="lcep-", dir="/tmp") as path:
+    scratch = os.environ.get("LCEP_TEST_TMPDIR") or os.environ.get("TMPDIR") or "/tmp"
+    with tempfile.TemporaryDirectory(prefix="lcep-", dir=scratch) as path:
         try:
             run(args.archive, args.php, Path(path))
         except Exception:

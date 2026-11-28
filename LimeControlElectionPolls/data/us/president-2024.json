@@ -1,0 +1,1033 @@
+{
+  "year": 2024,
+  "date": "2024-11-05",
+  "source": {
+    "name": "Federal Election Commission",
+    "pdf": "https://www.fec.gov/documents/5644/2024presgeresults.pdf",
+    "xlsx": "https://www.fec.gov/documents/5645/2024presgeresults.xlsx",
+    "sha256": "68acdee2924d771b92a05cd950dec850b462c633c05563207ac7e206116e7366"
+  },
+  "jurisdictions": {
+    "US": {
+      "name": "Stany Zjednoczone",
+      "popular_total": 155238302,
+      "popular": {
+        "AYYADURAI": 28437,
+        "BOWMAN": 5975,
+        "DE LA CRUZ": 166175,
+        "DUNCAN": 12805,
+        "EBKE": 859,
+        "EVERYLOVE": 2653,
+        "FRUIT": 4118,
+        "GARRITY": 5297,
+        "HARRIS": 75017613,
+        "HUBER": 2196,
+        "KENNEDY": 756393,
+        "KISHORE": 4651,
+        "OLIVER": 650126,
+        "PRESTON": 2857,
+        "SKOUSEN": 12786,
+        "SONSKI": 44000,
+        "STEIN": 862049,
+        "STODDEN": 364,
+        "SUPREME": 921,
+        "TERRY": 41294,
+        "TRUMP": 77302580,
+        "WELLS": 359,
+        "WEST": 82644,
+        "WOOD": 1144,
+        "NONE OF THESE CANDIDATES": 19625,
+        "WRITE-INS (SCATTERED)": 210381
+      },
+      "electoral_total": 538,
+      "electoral": {
+        "TRUMP": 312,
+        "HARRIS": 226
+      }
+    },
+    "AL": {
+      "name": "Alabama",
+      "popular_total": 2265090,
+      "popular": {
+        "HARRIS": 772412,
+        "KENNEDY": 12075,
+        "OLIVER": 4930,
+        "STEIN": 4319,
+        "TRUMP": 1462616,
+        "WRITE-INS (SCATTERED)": 8738
+      },
+      "electoral_total": 9,
+      "electoral": {
+        "TRUMP": 9,
+        "HARRIS": 0
+      }
+    },
+    "AK": {
+      "name": "Alaska",
+      "popular_total": 338177,
+      "popular": {
+        "HARRIS": 140026,
+        "KENNEDY": 5670,
+        "OLIVER": 3040,
+        "SONSKI": 702,
+        "STEIN": 2342,
+        "TERRY": 812,
+        "TRUMP": 184458,
+        "WEST": 1127
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 3,
+        "HARRIS": 0
+      }
+    },
+    "AZ": {
+      "name": "Arizona",
+      "popular_total": 3390161,
+      "popular": {
+        "AYYADURAI": 77,
+        "DE LA CRUZ": 689,
+        "HARRIS": 1582860,
+        "OLIVER": 17898,
+        "SKOUSEN": 53,
+        "STEIN": 18319,
+        "TRUMP": 1770242,
+        "WRITE-INS (SCATTERED)": 23
+      },
+      "electoral_total": 11,
+      "electoral": {
+        "TRUMP": 11,
+        "HARRIS": 0
+      }
+    },
+    "AR": {
+      "name": "Arkansas",
+      "popular_total": 1182676,
+      "popular": {
+        "HARRIS": 396905,
+        "KENNEDY": 13255,
+        "OLIVER": 5715,
+        "SONSKI": 2141,
+        "STEIN": 4275,
+        "TRUMP": 759241,
+        "WOOD": 1144
+      },
+      "electoral_total": 6,
+      "electoral": {
+        "TRUMP": 6,
+        "HARRIS": 0
+      }
+    },
+    "CA": {
+      "name": "California",
+      "popular_total": 15865475,
+      "popular": {
+        "DE LA CRUZ": 72539,
+        "HARRIS": 9276179,
+        "KENNEDY": 197645,
+        "OLIVER": 66662,
+        "SONSKI": 2939,
+        "STEIN": 167814,
+        "TRUMP": 6081697
+      },
+      "electoral_total": 54,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 54
+      }
+    },
+    "CO": {
+      "name": "Colorado",
+      "popular_total": 3192745,
+      "popular": {
+        "AYYADURAI": 15,
+        "DE LA CRUZ": 905,
+        "GARRITY": 30,
+        "HARRIS": 1728159,
+        "HUBER": 2196,
+        "KENNEDY": 35623,
+        "OLIVER": 21439,
+        "SONSKI": 910,
+        "STEIN": 17344,
+        "TERRY": 3522,
+        "TRUMP": 1377441,
+        "WEST": 5149,
+        "WRITE-INS (SCATTERED)": 12
+      },
+      "electoral_total": 10,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 10
+      }
+    },
+    "CT": {
+      "name": "Connecticut",
+      "popular_total": 1759010,
+      "popular": {
+        "AYYADURAI": 21,
+        "DE LA CRUZ": 264,
+        "HARRIS": 992053,
+        "KENNEDY": 8448,
+        "OLIVER": 6729,
+        "SONSKI": 162,
+        "STEIN": 14281,
+        "TRUMP": 736918,
+        "WEST": 128,
+        "WRITE-INS (SCATTERED)": 6
+      },
+      "electoral_total": 7,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 7
+      }
+    },
+    "DE": {
+      "name": "Delaware",
+      "popular_total": 512912,
+      "popular": {
+        "AYYADURAI": 4,
+        "DE LA CRUZ": 87,
+        "HARRIS": 289758,
+        "KENNEDY": 4636,
+        "OLIVER": 2038,
+        "SONSKI": 98,
+        "STEIN": 914,
+        "SUPREME": 914,
+        "TRUMP": 214351,
+        "WEST": 96,
+        "WRITE-INS (SCATTERED)": 16
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 3
+      }
+    },
+    "DC": {
+      "name": "Dystrykt Kolumbii",
+      "popular_total": 325869,
+      "popular": {
+        "HARRIS": 294185,
+        "KENNEDY": 2778,
+        "TRUMP": 21076,
+        "WRITE-INS (SCATTERED)": 7830
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 3
+      }
+    },
+    "FL": {
+      "name": "Florida",
+      "popular_total": 10893752,
+      "popular": {
+        "AYYADURAI": 199,
+        "DE LA CRUZ": 11969,
+        "HARRIS": 4683038,
+        "OLIVER": 31972,
+        "SONSKI": 7454,
+        "STEIN": 43155,
+        "TERRY": 5834,
+        "TRUMP": 6110125,
+        "WRITE-INS (SCATTERED)": 6
+      },
+      "electoral_total": 30,
+      "electoral": {
+        "TRUMP": 30,
+        "HARRIS": 0
+      }
+    },
+    "GA": {
+      "name": "Georgia",
+      "popular_total": 5250905,
+      "popular": {
+        "AYYADURAI": 37,
+        "BOWMAN": 30,
+        "HARRIS": 2548017,
+        "OLIVER": 20684,
+        "SONSKI": 730,
+        "STEIN": 18229,
+        "TRUMP": 2663117,
+        "WRITE-INS (SCATTERED)": 61
+      },
+      "electoral_total": 16,
+      "electoral": {
+        "TRUMP": 16,
+        "HARRIS": 0
+      }
+    },
+    "HI": {
+      "name": "Hawaii",
+      "popular_total": 516701,
+      "popular": {
+        "DE LA CRUZ": 1940,
+        "HARRIS": 313044,
+        "OLIVER": 2733,
+        "SONSKI": 936,
+        "STEIN": 4387,
+        "TRUMP": 193661
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 4
+      }
+    },
+    "ID": {
+      "name": "Idaho",
+      "popular_total": 905057,
+      "popular": {
+        "AYYADURAI": 514,
+        "DE LA CRUZ": 1230,
+        "HARRIS": 274972,
+        "KENNEDY": 12812,
+        "OLIVER": 4462,
+        "SKOUSEN": 1577,
+        "SONSKI": 242,
+        "STEIN": 2973,
+        "TERRY": 1026,
+        "TRUMP": 605246,
+        "WRITE-INS (SCATTERED)": 3
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 4,
+        "HARRIS": 0
+      }
+    },
+    "IL": {
+      "name": "Illinois",
+      "popular_total": 5633310,
+      "popular": {
+        "AYYADURAI": 42,
+        "DE LA CRUZ": 2877,
+        "HARRIS": 3062863,
+        "KENNEDY": 80426,
+        "KISHORE": 12,
+        "OLIVER": 3510,
+        "SONSKI": 1391,
+        "STEIN": 31023,
+        "TRUMP": 2449079,
+        "WEST": 1569,
+        "WRITE-INS (SCATTERED)": 518
+      },
+      "electoral_total": 19,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 19
+      }
+    },
+    "IN": {
+      "name": "Indiana",
+      "popular_total": 2936677,
+      "popular": {
+        "DE LA CRUZ": 832,
+        "HARRIS": 1163603,
+        "KENNEDY": 29325,
+        "OLIVER": 20425,
+        "SONSKI": 1347,
+        "TRUMP": 1720347,
+        "WEST": 722,
+        "WRITE-INS (SCATTERED)": 76
+      },
+      "electoral_total": 11,
+      "electoral": {
+        "TRUMP": 11,
+        "HARRIS": 0
+      }
+    },
+    "IA": {
+      "name": "Iowa",
+      "popular_total": 1663506,
+      "popular": {
+        "AYYADURAI": 424,
+        "DE LA CRUZ": 1427,
+        "HARRIS": 707278,
+        "KENNEDY": 13122,
+        "OLIVER": 7218,
+        "STODDEN": 361,
+        "TRUMP": 927019,
+        "WRITE-INS (SCATTERED)": 6657
+      },
+      "electoral_total": 6,
+      "electoral": {
+        "TRUMP": 6,
+        "HARRIS": 0
+      }
+    },
+    "KS": {
+      "name": "Kansas",
+      "popular_total": 1327591,
+      "popular": {
+        "HARRIS": 544853,
+        "KENNEDY": 16322,
+        "OLIVER": 7614,
+        "TRUMP": 758802
+      },
+      "electoral_total": 6,
+      "electoral": {
+        "TRUMP": 6,
+        "HARRIS": 0
+      }
+    },
+    "KY": {
+      "name": "Kentucky",
+      "popular_total": 2074530,
+      "popular": {
+        "AYYADURAI": 1015,
+        "BOWMAN": 10,
+        "DE LA CRUZ": 391,
+        "HARRIS": 704043,
+        "KENNEDY": 16769,
+        "KISHORE": 8,
+        "OLIVER": 6422,
+        "SONSKI": 611,
+        "STEIN": 7566,
+        "TRUMP": 1337494,
+        "WEST": 177,
+        "WRITE-INS (SCATTERED)": 24
+      },
+      "electoral_total": 8,
+      "electoral": {
+        "TRUMP": 8,
+        "HARRIS": 0
+      }
+    },
+    "LA": {
+      "name": "Louisiana",
+      "popular_total": 2006975,
+      "popular": {
+        "DE LA CRUZ": 1481,
+        "FRUIT": 361,
+        "HARRIS": 766870,
+        "KENNEDY": 6641,
+        "OLIVER": 6835,
+        "PRESTON": 2857,
+        "SONSKI": 2240,
+        "STEIN": 7138,
+        "TERRY": 1424,
+        "TRUMP": 1208505,
+        "WEST": 2623
+      },
+      "electoral_total": 8,
+      "electoral": {
+        "TRUMP": 8,
+        "HARRIS": 0
+      }
+    },
+    "ME": {
+      "name": "Maine",
+      "popular_total": 831375,
+      "popular": {
+        "HARRIS": 435652,
+        "OLIVER": 5286,
+        "STEIN": 8967,
+        "TRUMP": 377977,
+        "WEST": 2912,
+        "WRITE-INS (SCATTERED)": 581
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 1,
+        "HARRIS": 3
+      }
+    },
+    "MD": {
+      "name": "Maryland",
+      "popular_total": 3038334,
+      "popular": {
+        "AYYADURAI": 31,
+        "DE LA CRUZ": 1136,
+        "HARRIS": 1902577,
+        "KENNEDY": 28819,
+        "KISHORE": 12,
+        "OLIVER": 15570,
+        "SONSKI": 1012,
+        "STEIN": 33134,
+        "STODDEN": 3,
+        "TRUMP": 1035550,
+        "WEST": 918,
+        "WRITE-INS (SCATTERED)": 19572
+      },
+      "electoral_total": 10,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 10
+      }
+    },
+    "MA": {
+      "name": "Massachusetts",
+      "popular_total": 3473668,
+      "popular": {
+        "AYYADURAI": 18418,
+        "DE LA CRUZ": 12889,
+        "HARRIS": 2126518,
+        "OLIVER": 17735,
+        "SONSKI": 280,
+        "STEIN": 26545,
+        "TRUMP": 1251303,
+        "WEST": 243,
+        "WRITE-INS (SCATTERED)": 19737
+      },
+      "electoral_total": 11,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 11
+      }
+    },
+    "MI": {
+      "name": "Michigan",
+      "popular_total": 5664186,
+      "popular": {
+        "BOWMAN": 4,
+        "DE LA CRUZ": 458,
+        "HARRIS": 2736533,
+        "KENNEDY": 26785,
+        "KISHORE": 2330,
+        "OLIVER": 22440,
+        "SONSKI": 1212,
+        "STEIN": 44607,
+        "TERRY": 6509,
+        "TRUMP": 2816636,
+        "WEST": 6664,
+        "WRITE-INS (SCATTERED)": 8
+      },
+      "electoral_total": 15,
+      "electoral": {
+        "TRUMP": 15,
+        "HARRIS": 0
+      }
+    },
+    "MN": {
+      "name": "Minnesota",
+      "popular_total": 3253920,
+      "popular": {
+        "AYYADURAI": 2885,
+        "DE LA CRUZ": 2996,
+        "FRUIT": 457,
+        "GARRITY": 3,
+        "HARRIS": 1656979,
+        "KENNEDY": 24001,
+        "KISHORE": 1,
+        "OLIVER": 15155,
+        "SONSKI": 882,
+        "STEIN": 16275,
+        "TRUMP": 1519032,
+        "WEST": 3136,
+        "WRITE-INS (SCATTERED)": 12118
+      },
+      "electoral_total": 10,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 10
+      }
+    },
+    "MS": {
+      "name": "Mississippi",
+      "popular_total": 1228008,
+      "popular": {
+        "AYYADURAI": 688,
+        "DE LA CRUZ": 1075,
+        "HARRIS": 466668,
+        "KENNEDY": 5387,
+        "OLIVER": 2536,
+        "SONSKI": 1007,
+        "STEIN": 1873,
+        "TERRY": 1030,
+        "TRUMP": 747744
+      },
+      "electoral_total": 6,
+      "electoral": {
+        "TRUMP": 6,
+        "HARRIS": 0
+      }
+    },
+    "MO": {
+      "name": "Missouri",
+      "popular_total": 2995327,
+      "popular": {
+        "AYYADURAI": 34,
+        "DE LA CRUZ": 618,
+        "HARRIS": 1200599,
+        "OLIVER": 23876,
+        "SONSKI": 1069,
+        "STEIN": 17135,
+        "TRUMP": 1751986,
+        "WRITE-INS (SCATTERED)": 10
+      },
+      "electoral_total": 10,
+      "electoral": {
+        "TRUMP": 10,
+        "HARRIS": 0
+      }
+    },
+    "MT": {
+      "name": "Montana",
+      "popular_total": 602990,
+      "popular": {
+        "AYYADURAI": 21,
+        "HARRIS": 231906,
+        "KENNEDY": 11825,
+        "OLIVER": 4275,
+        "STEIN": 2878,
+        "TRUMP": 352079,
+        "WRITE-INS (SCATTERED)": 6
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 4,
+        "HARRIS": 0
+      }
+    },
+    "NE": {
+      "name": "Nebraska",
+      "popular_total": 952182,
+      "popular": {
+        "HARRIS": 369995,
+        "OLIVER": 6399,
+        "STEIN": 2887,
+        "TRUMP": 564816,
+        "WEST": 3062,
+        "WRITE-INS (SCATTERED)": 5023
+      },
+      "electoral_total": 5,
+      "electoral": {
+        "TRUMP": 4,
+        "HARRIS": 1
+      }
+    },
+    "NV": {
+      "name": "Nevada",
+      "popular_total": 1484840,
+      "popular": {
+        "HARRIS": 705197,
+        "OLIVER": 6059,
+        "SKOUSEN": 2754,
+        "TRUMP": 751205,
+        "NONE OF THESE CANDIDATES": 19625
+      },
+      "electoral_total": 6,
+      "electoral": {
+        "TRUMP": 6,
+        "HARRIS": 0
+      }
+    },
+    "NH": {
+      "name": "New Hampshire",
+      "popular_total": 826189,
+      "popular": {
+        "HARRIS": 418488,
+        "OLIVER": 4425,
+        "STEIN": 3680,
+        "TRUMP": 395523,
+        "WRITE-INS (SCATTERED)": 4073
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 4
+      }
+    },
+    "NJ": {
+      "name": "New Jersey",
+      "popular_total": 4272725,
+      "popular": {
+        "DE LA CRUZ": 5105,
+        "FRUIT": 1277,
+        "HARRIS": 2220713,
+        "KENNEDY": 23479,
+        "KISHORE": 1371,
+        "OLIVER": 10500,
+        "STEIN": 39041,
+        "TERRY": 3024,
+        "TRUMP": 1968215
+      },
+      "electoral_total": 14,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 14
+      }
+    },
+    "NM": {
+      "name": "New Mexico",
+      "popular_total": 923403,
+      "popular": {
+        "DE LA CRUZ": 2442,
+        "EBKE": 859,
+        "HARRIS": 478802,
+        "KENNEDY": 9553,
+        "OLIVER": 3745,
+        "STEIN": 4611,
+        "TRUMP": 423391
+      },
+      "electoral_total": 5,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 5
+      }
+    },
+    "NY": {
+      "name": "New York",
+      "popular_total": 8262495,
+      "popular": {
+        "AYYADURAI": 134,
+        "DE LA CRUZ": 6327,
+        "GARRITY": 108,
+        "HARRIS": 4619195,
+        "OLIVER": 5338,
+        "SONSKI": 1544,
+        "STEIN": 46698,
+        "TRUMP": 3578899,
+        "WEST": 4152,
+        "WRITE-INS (SCATTERED)": 100
+      },
+      "electoral_total": 28,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 28
+      }
+    },
+    "NC": {
+      "name": "North Carolina",
+      "popular_total": 5699141,
+      "popular": {
+        "AYYADURAI": 30,
+        "DE LA CRUZ": 528,
+        "HARRIS": 2715375,
+        "OLIVER": 22125,
+        "STEIN": 24762,
+        "TERRY": 6863,
+        "TRUMP": 2898423,
+        "WEST": 12099,
+        "WRITE-INS (SCATTERED)": 18936
+      },
+      "electoral_total": 16,
+      "electoral": {
+        "TRUMP": 16,
+        "HARRIS": 0
+      }
+    },
+    "ND": {
+      "name": "North Dakota",
+      "popular_total": 368155,
+      "popular": {
+        "HARRIS": 112327,
+        "OLIVER": 6227,
+        "TRUMP": 246505,
+        "WRITE-INS (SCATTERED)": 3096
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 3,
+        "HARRIS": 0
+      }
+    },
+    "OH": {
+      "name": "Ohio",
+      "popular_total": 5767788,
+      "popular": {
+        "AYYADURAI": 74,
+        "BOWMAN": 7,
+        "DE LA CRUZ": 1794,
+        "DUNCAN": 12805,
+        "GARRITY": 13,
+        "HARRIS": 2533699,
+        "OLIVER": 28200,
+        "SONSKI": 10197,
+        "TRUMP": 3180116,
+        "WEST": 852,
+        "WRITE-INS (SCATTERED)": 31
+      },
+      "electoral_total": 17,
+      "electoral": {
+        "TRUMP": 17,
+        "HARRIS": 0
+      }
+    },
+    "OK": {
+      "name": "Oklahoma",
+      "popular_total": 1566173,
+      "popular": {
+        "GARRITY": 5143,
+        "HARRIS": 499599,
+        "KENNEDY": 16020,
+        "OLIVER": 9198,
+        "TRUMP": 1036213
+      },
+      "electoral_total": 7,
+      "electoral": {
+        "TRUMP": 7,
+        "HARRIS": 0
+      }
+    },
+    "OR": {
+      "name": "Oregon",
+      "popular_total": 2244493,
+      "popular": {
+        "HARRIS": 1240600,
+        "KENNEDY": 33733,
+        "OLIVER": 9061,
+        "STEIN": 19099,
+        "TERRY": 1850,
+        "TRUMP": 919480,
+        "WEST": 5644,
+        "WRITE-INS (SCATTERED)": 15026
+      },
+      "electoral_total": 8,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 8
+      }
+    },
+    "PA": {
+      "name": "Pennsylvania",
+      "popular_total": 7058732,
+      "popular": {
+        "HARRIS": 3423042,
+        "OLIVER": 33318,
+        "STEIN": 34538,
+        "TRUMP": 3543308,
+        "WRITE-INS (SCATTERED)": 24526
+      },
+      "electoral_total": 19,
+      "electoral": {
+        "TRUMP": 19,
+        "HARRIS": 0
+      }
+    },
+    "RI": {
+      "name": "Rhode Island",
+      "popular_total": 513386,
+      "popular": {
+        "DE LA CRUZ": 1176,
+        "HARRIS": 285156,
+        "KENNEDY": 5045,
+        "OLIVER": 1617,
+        "STEIN": 2900,
+        "TRUMP": 214406,
+        "WELLS": 359,
+        "WRITE-INS (SCATTERED)": 2727
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 4
+      }
+    },
+    "SC": {
+      "name": "South Carolina",
+      "popular_total": 2548140,
+      "popular": {
+        "DE LA CRUZ": 3059,
+        "HARRIS": 1028452,
+        "OLIVER": 12669,
+        "STEIN": 8117,
+        "TERRY": 5352,
+        "TRUMP": 1483747,
+        "WEST": 6744
+      },
+      "electoral_total": 9,
+      "electoral": {
+        "TRUMP": 9,
+        "HARRIS": 0
+      }
+    },
+    "SD": {
+      "name": "South Dakota",
+      "popular_total": 428922,
+      "popular": {
+        "HARRIS": 146859,
+        "KENNEDY": 7204,
+        "OLIVER": 2778,
+        "TRUMP": 272081
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 3,
+        "HARRIS": 0
+      }
+    },
+    "TN": {
+      "name": "Tennessee",
+      "popular_total": 3063942,
+      "popular": {
+        "BOWMAN": 5865,
+        "DE LA CRUZ": 3457,
+        "FRUIT": 988,
+        "HARRIS": 1056265,
+        "KENNEDY": 21535,
+        "STEIN": 8967,
+        "TRUMP": 1966865
+      },
+      "electoral_total": 11,
+      "electoral": {
+        "TRUMP": 11,
+        "HARRIS": 0
+      }
+    },
+    "TX": {
+      "name": "Texas",
+      "popular_total": 11388674,
+      "popular": {
+        "AYYADURAI": 433,
+        "DE LA CRUZ": 2374,
+        "HARRIS": 4835250,
+        "OLIVER": 68557,
+        "SONSKI": 3780,
+        "STEIN": 82701,
+        "TRUMP": 6393597,
+        "WEST": 1858,
+        "WRITE-INS (SCATTERED)": 124
+      },
+      "electoral_total": 40,
+      "electoral": {
+        "TRUMP": 40,
+        "HARRIS": 0
+      }
+    },
+    "UT": {
+      "name": "Utah",
+      "popular_total": 1488494,
+      "popular": {
+        "BOWMAN": 59,
+        "DE LA CRUZ": 3189,
+        "EVERYLOVE": 2653,
+        "HARRIS": 562566,
+        "OLIVER": 16902,
+        "SKOUSEN": 8402,
+        "SONSKI": 441,
+        "STEIN": 8222,
+        "TRUMP": 883818,
+        "WEST": 2199,
+        "WRITE-INS (SCATTERED)": 43
+      },
+      "electoral_total": 6,
+      "electoral": {
+        "TRUMP": 6,
+        "HARRIS": 0
+      }
+    },
+    "VT": {
+      "name": "Vermont",
+      "popular_total": 369422,
+      "popular": {
+        "AYYADURAI": 8,
+        "DE LA CRUZ": 1710,
+        "FRUIT": 211,
+        "HARRIS": 235791,
+        "KENNEDY": 5905,
+        "OLIVER": 1828,
+        "SONSKI": 49,
+        "STEIN": 893,
+        "SUPREME": 7,
+        "TERRY": 4,
+        "TRUMP": 119395,
+        "WEST": 1549,
+        "WRITE-INS (SCATTERED)": 2072
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 3
+      }
+    },
+    "VA": {
+      "name": "Virginia",
+      "popular_total": 4503288,
+      "popular": {
+        "DE LA CRUZ": 8408,
+        "HARRIS": 2333778,
+        "OLIVER": 19802,
+        "STEIN": 34880,
+        "TRUMP": 2074097,
+        "WEST": 8975,
+        "WRITE-INS (SCATTERED)": 23348
+      },
+      "electoral_total": 13,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 13
+      }
+    },
+    "WA": {
+      "name": "Washington",
+      "popular_total": 3924243,
+      "popular": {
+        "AYYADURAI": 3323,
+        "DE LA CRUZ": 8695,
+        "FRUIT": 824,
+        "HARRIS": 2245849,
+        "KENNEDY": 54868,
+        "KISHORE": 917,
+        "OLIVER": 16428,
+        "STEIN": 29754,
+        "TRUMP": 1530923,
+        "WEST": 7254,
+        "WRITE-INS (SCATTERED)": 25408
+      },
+      "electoral_total": 12,
+      "electoral": {
+        "TRUMP": 0,
+        "HARRIS": 12
+      }
+    },
+    "WV": {
+      "name": "West Virginia",
+      "popular_total": 762582,
+      "popular": {
+        "AYYADURAI": 10,
+        "DE LA CRUZ": 73,
+        "HARRIS": 214309,
+        "KENNEDY": 8947,
+        "OLIVER": 3047,
+        "SONSKI": 63,
+        "STEIN": 2531,
+        "TRUMP": 533556,
+        "WEST": 39,
+        "WRITE-INS (SCATTERED)": 7
+      },
+      "electoral_total": 4,
+      "electoral": {
+        "TRUMP": 4,
+        "HARRIS": 0
+      }
+    },
+    "WI": {
+      "name": "Wisconsin",
+      "popular_total": 3422918,
+      "popular": {
+        "DE LA CRUZ": 2035,
+        "HARRIS": 1668229,
+        "KENNEDY": 17740,
+        "OLIVER": 10511,
+        "SONSKI": 561,
+        "STEIN": 12275,
+        "TERRY": 4044,
+        "TRUMP": 1697626,
+        "WEST": 2753,
+        "WRITE-INS (SCATTERED)": 7144
+      },
+      "electoral_total": 10,
+      "electoral": {
+        "TRUMP": 10,
+        "HARRIS": 0
+      }
+    },
+    "WY": {
+      "name": "Wyoming",
+      "popular_total": 269048,
+      "popular": {
+        "HARRIS": 69527,
+        "OLIVER": 4193,
+        "TRUMP": 192633,
+        "WRITE-INS (SCATTERED)": 2695
+      },
+      "electoral_total": 3,
+      "electoral": {
+        "TRUMP": 3,
+        "HARRIS": 0
+      }
+    }
+  }
+}

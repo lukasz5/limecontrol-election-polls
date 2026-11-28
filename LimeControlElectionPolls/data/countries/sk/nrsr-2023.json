@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "country": "SK",
+  "election": "Voľby do Národnej rady Slovenskej republiky 2023",
+  "election_date": "2023-09-30",
+  "publisher": "Štatistický úrad Slovenskej republiky",
+  "labels_sk": {
+    "registered_voters": "Počet zapísaných voličov",
+    "participating_voters": "Počet zúčastnených voličov",
+    "submitted_envelopes": "Počet odovzdaných obálok na hlasovanie",
+    "valid_votes": "Počet platných hlasov spolu",
+    "party_votes": "Platné hlasy odovzdané pre politické subjekty",
+    "seats": "Počet získaných mandátov"
+  },
+  "political_subjects": {
+    "1": {
+      "name": "Pirátska strana - Slovensko",
+      "seats": 0
+    },
+    "2": {
+      "name": "PRINCÍP",
+      "seats": 0
+    },
+    "3": {
+      "name": "Progresívne Slovensko",
+      "seats": 32
+    },
+    "4": {
+      "name": "SPOLOČNE OBČANIA SLOVENSKA",
+      "seats": 0
+    },
+    "5": {
+      "name": "OĽANO A PRIATELIA: OBYČAJNÍ ĽUDIA (OĽANO), NEZÁVISLÍ KANDIDÁTI (NEKA), NOVA, SLOBODNÍ A ZODPOVEDNÍ, PAČIVALE ROMA, MAGYAR SZÍVEK a Kresťanská únia a ZA ĽUDÍ",
+      "seats": 16
+    },
+    "6": {
+      "name": "Komunistická strana Slovenska",
+      "seats": 0
+    },
+    "7": {
+      "name": "Maďarské fórum, Občianski demokrati Slovenska, Za regióny, Rómska koalícia, Demokratická strana",
+      "seats": 0
+    },
+    "8": {
+      "name": "Vlastenecký blok",
+      "seats": 0
+    },
+    "9": {
+      "name": "Modrí, Most - Híd",
+      "seats": 0
+    },
+    "10": {
+      "name": "SPRAVODLIVOSŤ",
+      "seats": 0
+    },
+    "11": {
+      "name": "Slovenské Hnutie Obrody",
+      "seats": 0
+    },
+    "12": {
+      "name": "Sloboda a Solidarita",
+      "seats": 11
+    },
+    "13": {
+      "name": "SME RODINA",
+      "seats": 0
+    },
+    "14": {
+      "name": "MySlovensko",
+      "seats": 0
+    },
+    "15": {
+      "name": "Slovenská národná strana",
+      "seats": 10
+    },
+    "16": {
+      "name": "SMER - sociálna demokracia",
+      "seats": 42
+    },
+    "17": {
+      "name": "HLAS - sociálna demokracia",
+      "seats": 27
+    },
+    "18": {
+      "name": "SZÖVETSÉG - Magyarok. Nemzetiségek. Regiók. | ALIANCIA - Maďari. Národnosti. Regióny",
+      "seats": 0
+    },
+    "19": {
+      "name": "SRDCE vlastenci a dôchodcovia - SLOVENSKÁ NÁRODNÁ JEDNOTA",
+      "seats": 0
+    },
+    "20": {
+      "name": "SDKÚ - DS - Slovenská demokratická a kresťanská únia - Demokratická strana",
+      "seats": 0
+    },
+    "21": {
+      "name": "Kotlebovci - Ľudová strana Naše Slovensko",
+      "seats": 0
+    },
+    "22": {
+      "name": "Demokrati",
+      "seats": 0
+    },
+    "23": {
+      "name": "Kresťanskodemokratické hnutie",
+      "seats": 12
+    },
+    "24": {
+      "name": "KARMA",
+      "seats": 0
+    },
+    "25": {
+      "name": "REPUBLIKA",
+      "seats": 0
+    }
+  },
+  "results": {
+    "SK": {
+      "name": "Spolu za SR",
+      "level": "country",
+      "parent": null,
+      "source_code": null,
+      "registered_voters": 4388872,
+      "participating_voters": 3007123,
+      "submitted_envelopes": 3002948,
+      "valid_votes": 2967896,
+      "party_votes": {
+        "1": 9358,
+        "2": 1817,
+        "3": 533136,
+        "4": 2401,
+        "5": 264137,
+        "6": 9867,
+        "7": 3486,
+        "8": 1262,
+        "9": 7935,
+        "10": 1335,
+        "11": 1332,
+        "12": 187645,
+        "13": 65673,
+        "14": 2786,
+        "15": 166995,
+        "16": 681017,
+        "17": 436415,
+        "18": 130183,
+        "19": 2315,
+        "20": 771,
+        "21": 25003,
+        "22": 87006,
+        "23": 202515,
+        "24": 2407,
+        "25": 141099
+      }
+    },
+    "SK:K:1": {
+      "name": "Bratislavský kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "1",
+      "registered_voters": 570456,
+      "participating_voters": 424802,
+      "submitted_envelopes": 423671,
+      "valid_votes": 420252,
+      "party_votes": {
+        "1": 1152,
+        "2": 118,
+        "3": 130315,
+        "4": 254,
+        "5": 25930,
+        "6": 859,
+        "7": 328,
+        "8": 135,
+        "9": 1255,
+        "10": 202,
+        "11": 138,
+        "12": 52568,
+        "13": 7496,
+        "14": 436,
+        "15": 18131,
+        "16": 77921,
+        "17": 43542,
+        "18": 3832,
+        "19": 300,
+        "20": 85,
+        "21": 2414,
+        "22": 18658,
+        "23": 20599,
+        "24": 347,
+        "25": 13237
+      }
+    },
+    "SK:K:2": {
+      "name": "Trnavský kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "2",
+      "registered_voters": 463067,
+      "participating_voters": 313979,
+      "submitted_envelopes": 313584,
+      "valid_votes": 309949,
+      "party_votes": {
+        "1": 874,
+        "2": 98,
+        "3": 52919,
+        "4": 258,
+        "5": 29136,
+        "6": 1244,
+        "7": 781,
+        "8": 207,
+        "9": 1609,
+        "10": 122,
+        "11": 130,
+        "12": 16621,
+        "13": 6813,
+        "14": 318,
+        "15": 13755,
+        "16": 68239,
+        "17": 37548,
+        "18": 39350,
+        "19": 188,
+        "20": 87,
+        "21": 2519,
+        "22": 9065,
+        "23": 14155,
+        "24": 328,
+        "25": 13585
+      }
+    },
+    "SK:K:3": {
+      "name": "Trenčiansky kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "3",
+      "registered_voters": 467471,
+      "participating_voters": 338924,
+      "submitted_envelopes": 338580,
+      "valid_votes": 334778,
+      "party_votes": {
+        "1": 996,
+        "2": 108,
+        "3": 55684,
+        "4": 260,
+        "5": 19869,
+        "6": 1543,
+        "7": 100,
+        "8": 210,
+        "9": 463,
+        "10": 193,
+        "11": 181,
+        "12": 18878,
+        "13": 7460,
+        "14": 389,
+        "15": 24377,
+        "16": 98664,
+        "17": 54928,
+        "18": 104,
+        "19": 255,
+        "20": 88,
+        "21": 3561,
+        "22": 9509,
+        "23": 18238,
+        "24": 449,
+        "25": 18271
+      }
+    },
+    "SK:K:4": {
+      "name": "Nitriansky kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "4",
+      "registered_voters": 549779,
+      "participating_voters": 363905,
+      "submitted_envelopes": 363603,
+      "valid_votes": 359216,
+      "party_votes": {
+        "1": 1060,
+        "2": 130,
+        "3": 51813,
+        "4": 231,
+        "5": 26850,
+        "6": 968,
+        "7": 753,
+        "8": 109,
+        "9": 1253,
+        "10": 143,
+        "11": 185,
+        "12": 17261,
+        "13": 7224,
+        "14": 308,
+        "15": 16235,
+        "16": 90920,
+        "17": 51753,
+        "18": 49987,
+        "19": 296,
+        "20": 67,
+        "21": 2894,
+        "22": 7869,
+        "23": 14607,
+        "24": 258,
+        "25": 16042
+      }
+    },
+    "SK:K:5": {
+      "name": "Žilinský kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "5",
+      "registered_voters": 551349,
+      "participating_voters": 402501,
+      "submitted_envelopes": 402055,
+      "valid_votes": 397472,
+      "party_votes": {
+        "1": 1038,
+        "2": 149,
+        "3": 61652,
+        "4": 464,
+        "5": 27438,
+        "6": 1364,
+        "7": 100,
+        "8": 209,
+        "9": 317,
+        "10": 175,
+        "11": 160,
+        "12": 22130,
+        "13": 8032,
+        "14": 335,
+        "15": 32250,
+        "16": 102512,
+        "17": 63776,
+        "18": 113,
+        "19": 279,
+        "20": 127,
+        "21": 3826,
+        "22": 11139,
+        "23": 37303,
+        "24": 283,
+        "25": 22301
+      }
+    },
+    "SK:K:6": {
+      "name": "Banskobystrický kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "6",
+      "registered_voters": 500280,
+      "participating_voters": 322090,
+      "submitted_envelopes": 321842,
+      "valid_votes": 317559,
+      "party_votes": {
+        "1": 1479,
+        "2": 246,
+        "3": 47532,
+        "4": 298,
+        "5": 23533,
+        "6": 1375,
+        "7": 651,
+        "8": 128,
+        "9": 1142,
+        "10": 146,
+        "11": 165,
+        "12": 16333,
+        "13": 8678,
+        "14": 352,
+        "15": 20768,
+        "16": 72692,
+        "17": 62776,
+        "18": 16444,
+        "19": 559,
+        "20": 84,
+        "21": 4228,
+        "22": 7625,
+        "23": 13631,
+        "24": 231,
+        "25": 16463
+      }
+    },
+    "SK:K:7": {
+      "name": "Prešovský kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "7",
+      "registered_voters": 619348,
+      "participating_voters": 412955,
+      "submitted_envelopes": 412555,
+      "valid_votes": 407201,
+      "party_votes": {
+        "1": 1197,
+        "2": 477,
+        "3": 44128,
+        "4": 340,
+        "5": 60195,
+        "6": 1264,
+        "7": 209,
+        "8": 108,
+        "9": 490,
+        "10": 160,
+        "11": 156,
+        "12": 16717,
+        "13": 9639,
+        "14": 280,
+        "15": 23337,
+        "16": 89786,
+        "17": 65810,
+        "18": 297,
+        "19": 229,
+        "20": 137,
+        "21": 2566,
+        "22": 10830,
+        "23": 57333,
+        "24": 243,
+        "25": 21273
+      }
+    },
+    "SK:K:8": {
+      "name": "Košický kraj",
+      "level": "kraj",
+      "parent": "SK",
+      "source_code": "8",
+      "registered_voters": 607392,
+      "participating_voters": 369188,
+      "submitted_envelopes": 368725,
+      "valid_votes": 363613,
+      "party_votes": {
+        "1": 1472,
+        "2": 483,
+        "3": 53392,
+        "4": 287,
+        "5": 48978,
+        "6": 1223,
+        "7": 526,
+        "8": 143,
+        "9": 1208,
+        "10": 188,
+        "11": 206,
+        "12": 20885,
+        "13": 10008,
+        "14": 298,
+        "15": 15945,
+        "16": 76752,
+        "17": 54854,
+        "18": 19782,
+        "19": 198,
+        "20": 96,
+        "21": 2770,
+        "22": 10863,
+        "23": 24729,
+        "24": 252,
+        "25": 18075
+      }
+    },
+    "SK:CU": {
+      "name": "Cudzina",
+      "level": "postal_abroad",
+      "parent": "SK",
+      "source_code": "9",
+      "registered_voters": 59730,
+      "participating_voters": 58779,
+      "submitted_envelopes": 58333,
+      "valid_votes": 57856,
+      "party_votes": {
+        "1": 90,
+        "2": 8,
+        "3": 35701,
+        "4": 9,
+        "5": 2208,
+        "6": 27,
+        "7": 38,
+        "8": 13,
+        "9": 198,
+        "10": 6,
+        "11": 11,
+        "12": 6252,
+        "13": 323,
+        "14": 70,
+        "15": 2197,
+        "16": 3531,
+        "17": 1428,
+        "18": 274,
+        "19": 11,
+        "20": 0,
+        "21": 225,
+        "22": 1448,
+        "23": 1920,
+        "24": 16,
+        "25": 1852
+      }
+    }
+  },
+  "sources": {
+    "kraje": {
+      "url": "https://volby.statistics.sk/nrsr/nrsr2023/select/tab03/kraje.json",
+      "sha256": "ee6e29dfee93a8ecbdd4ec14c58a26caea25cdfb498ccd229321b9cc36aa455c"
+    },
+    "tab02aa": {
+      "url": "https://volby.statistics.sk/nrsr/nrsr2023/json/tab02aa.json",
+      "sha256": "d9f2f3b16331552f70a6852a8ecc5078acb8567b4a3ba18798974701a4a62091"
+    },
+    "tab02ba": {
+      "url": "https://volby.statistics.sk/nrsr/nrsr2023/json/tab02ba.json",
+      "sha256": "7bb7da3396e25a5a0fb0531488aed72f2d94b0d7ce12b12af9f97f8efadb9960"
+    },
+    "tab03a": {
+      "url": "https://volby.statistics.sk/nrsr/nrsr2023/json/tab03a.json",
+      "sha256": "d1cc9444d3bfd922383ca85b067ca97624071d03af5a3c31a6cb4dd469260cb9"
+    },
+    "tab08a1": {
+      "url": "https://volby.statistics.sk/nrsr/nrsr2023/json/tab08a1.json",
+      "sha256": "792e17cd39ca04299ddbfd911001419b70463d2765adc1427537271a4d8bbf06"
+    }
+  }
+}

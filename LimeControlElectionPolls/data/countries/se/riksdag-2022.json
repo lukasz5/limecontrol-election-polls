@@ -1,0 +1,1516 @@
+{
+  "schema_version": 1,
+  "country": "SE",
+  "election": {
+    "name": "Val till riksdagen",
+    "date": "2022-09-11",
+    "status": "slutligt"
+  },
+  "source": {
+    "authority": "Valmyndigheten",
+    "url": "https://www.val.se/download/18.162047b519a91d05331197bd/1786611369096/slutligt-valresultat-riksdagen-jamforande-statistik-2018-2022.xlsx",
+    "sha256": "a0f1087e3331613cbf5c5327c5b369f696ff014b23b0b52adf0f8c28e12d57dc"
+  },
+  "rike": {
+    "name": "Riket",
+    "totals": {
+      "Giltiga Röster": 6477970,
+      "Ogiltiga röster - inte anmälda partier": 1431,
+      "Ogiltiga röster - blanka": 62833,
+      "Ogiltiga röster - övriga": 5567,
+      "Valdeltagande": 6547801,
+      "Röstberättigade": 7775390
+    },
+    "parties": {
+      "Moderaterna": {
+        "votes": 1237428,
+        "seats": 68
+      },
+      "Centerpartiet": {
+        "votes": 434945,
+        "seats": 24
+      },
+      "Liberalerna (tidigare Folkpartiet)": {
+        "votes": 298542,
+        "seats": 16
+      },
+      "Kristdemokraterna": {
+        "votes": 345712,
+        "seats": 19
+      },
+      "Arbetarepartiet-Socialdemokraterna": {
+        "votes": 1964474,
+        "seats": 107
+      },
+      "Vänsterpartiet": {
+        "votes": 437050,
+        "seats": 24
+      },
+      "Miljöpartiet de gröna": {
+        "votes": 329242,
+        "seats": 18
+      },
+      "Sverigedemokraterna": {
+        "votes": 1330325,
+        "seats": 73
+      },
+      "Övriga anmälda partier": {
+        "votes": 100252,
+        "seats": 0
+      }
+    },
+    "seats_total": 349
+  },
+  "valkrets": {
+    "Blekinge län": {
+      "name": "Blekinge län",
+      "totals": {
+        "Giltiga Röster": 103580,
+        "Ogiltiga röster - inte anmälda partier": 15,
+        "Ogiltiga röster - blanka": 1151,
+        "Ogiltiga röster - övriga": 100,
+        "Valdeltagande": 104846,
+        "Röstberättigade": 121789
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 18500,
+          "seats": 1
+        },
+        "Centerpartiet": {
+          "votes": 5014,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 3637,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 5735,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 32255,
+          "seats": 2
+        },
+        "Vänsterpartiet": {
+          "votes": 4600,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 3015,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 29556,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 1268,
+          "seats": 0
+        }
+      },
+      "seats_total": 5
+    },
+    "Dalarnas län": {
+      "name": "Dalarnas län",
+      "totals": {
+        "Giltiga Röster": 186599,
+        "Ogiltiga röster - inte anmälda partier": 31,
+        "Ogiltiga röster - blanka": 2207,
+        "Ogiltiga röster - övriga": 143,
+        "Valdeltagande": 188980,
+        "Röstberättigade": 221344
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 30664,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 12131,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 5786,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 11231,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 59080,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 9937,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 7087,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 47931,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 2752,
+          "seats": 0
+        }
+      },
+      "seats_total": 11
+    },
+    "Gotlands län": {
+      "name": "Gotlands län",
+      "totals": {
+        "Giltiga Röster": 41459,
+        "Ogiltiga röster - inte anmälda partier": 8,
+        "Ogiltiga röster - blanka": 533,
+        "Ogiltiga röster - övriga": 47,
+        "Valdeltagande": 42047,
+        "Röstberättigade": 48274
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 6969,
+          "seats": 1
+        },
+        "Centerpartiet": {
+          "votes": 4858,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 1169,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 1645,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 14361,
+          "seats": 1
+        },
+        "Vänsterpartiet": {
+          "votes": 2642,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 2683,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 6504,
+          "seats": 0
+        },
+        "Övriga anmälda partier": {
+          "votes": 628,
+          "seats": 0
+        }
+      },
+      "seats_total": 2
+    },
+    "Gävleborgs län": {
+      "name": "Gävleborgs län",
+      "totals": {
+        "Giltiga Röster": 182587,
+        "Ogiltiga röster - inte anmälda partier": 49,
+        "Ogiltiga röster - blanka": 1960,
+        "Ogiltiga röster - övriga": 174,
+        "Valdeltagande": 184770,
+        "Röstberättigade": 221395
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 29661,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 11405,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 5462,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 9303,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 63415,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 10783,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 6308,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 43994,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2256,
+          "seats": 0
+        }
+      },
+      "seats_total": 11
+    },
+    "Göteborgs kommun": {
+      "name": "Göteborgs kommun",
+      "totals": {
+        "Giltiga Röster": 347103,
+        "Ogiltiga röster - inte anmälda partier": 143,
+        "Ogiltiga röster - blanka": 3032,
+        "Ogiltiga röster - övriga": 238,
+        "Valdeltagande": 350516,
+        "Röstberättigade": 434273
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 64157,
+          "seats": 3
+        },
+        "Centerpartiet": {
+          "votes": 20343,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 20317,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 15170,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 95980,
+          "seats": 5
+        },
+        "Vänsterpartiet": {
+          "votes": 44602,
+          "seats": 2
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 27485,
+          "seats": 2
+        },
+        "Sverigedemokraterna": {
+          "votes": 50889,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 8160,
+          "seats": 0
+        }
+      },
+      "seats_total": 18
+    },
+    "Hallands län": {
+      "name": "Hallands län",
+      "totals": {
+        "Giltiga Röster": 221675,
+        "Ogiltiga röster - inte anmälda partier": 41,
+        "Ogiltiga röster - blanka": 2243,
+        "Ogiltiga röster - övriga": 224,
+        "Valdeltagande": 224183,
+        "Röstberättigade": 258794
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 49810,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 15590,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 10739,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 13328,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 62666,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 8963,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 7963,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 50046,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 2570,
+          "seats": 0
+        }
+      },
+      "seats_total": 12
+    },
+    "Jämtlands län": {
+      "name": "Jämtlands län",
+      "totals": {
+        "Giltiga Röster": 85024,
+        "Ogiltiga röster - inte anmälda partier": 19,
+        "Ogiltiga röster - blanka": 1009,
+        "Ogiltiga röster - övriga": 66,
+        "Valdeltagande": 86118,
+        "Röstberättigade": 101363
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 12574,
+          "seats": 1
+        },
+        "Centerpartiet": {
+          "votes": 7771,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 2244,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 4574,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 30666,
+          "seats": 2
+        },
+        "Vänsterpartiet": {
+          "votes": 4749,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 4269,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 17097,
+          "seats": 1
+        },
+        "Övriga anmälda partier": {
+          "votes": 1080,
+          "seats": 0
+        }
+      },
+      "seats_total": 4
+    },
+    "Jönköpings län": {
+      "name": "Jönköpings län",
+      "totals": {
+        "Giltiga Röster": 229125,
+        "Ogiltiga röster - inte anmälda partier": 35,
+        "Ogiltiga röster - blanka": 2335,
+        "Ogiltiga röster - övriga": 174,
+        "Valdeltagande": 231669,
+        "Röstberättigade": 271666
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 42913,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 17078,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 8480,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 21326,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 66568,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 9069,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 7377,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 53338,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 2976,
+          "seats": 0
+        }
+      },
+      "seats_total": 13
+    },
+    "Kalmar län": {
+      "name": "Kalmar län",
+      "totals": {
+        "Giltiga Röster": 161267,
+        "Ogiltiga röster - inte anmälda partier": 35,
+        "Ogiltiga röster - blanka": 1802,
+        "Ogiltiga röster - övriga": 119,
+        "Valdeltagande": 163223,
+        "Röstberättigade": 189781
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 28672,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 10523,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 5126,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 11226,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 51179,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 7484,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 5427,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 39516,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2114,
+          "seats": 0
+        }
+      },
+      "seats_total": 8
+    },
+    "Kronobergs län": {
+      "name": "Kronobergs län",
+      "totals": {
+        "Giltiga Röster": 124992,
+        "Ogiltiga röster - inte anmälda partier": 26,
+        "Ogiltiga röster - blanka": 1231,
+        "Ogiltiga röster - övriga": 136,
+        "Valdeltagande": 126385,
+        "Röstberättigade": 147910
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 24390,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 7559,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 3897,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 8451,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 38712,
+          "seats": 2
+        },
+        "Vänsterpartiet": {
+          "votes": 6281,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 4338,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 29516,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 1848,
+          "seats": 0
+        }
+      },
+      "seats_total": 6
+    },
+    "Malmö kommun": {
+      "name": "Malmö kommun",
+      "totals": {
+        "Giltiga Röster": 192045,
+        "Ogiltiga röster - inte anmälda partier": 36,
+        "Ogiltiga röster - blanka": 1687,
+        "Ogiltiga röster - övriga": 192,
+        "Valdeltagande": 193960,
+        "Röstberättigade": 251172
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 34313,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 10546,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 8706,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 5753,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 56789,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 23986,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 14386,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 31433,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 6133,
+          "seats": 0
+        }
+      },
+      "seats_total": 11
+    },
+    "Norrbottens län": {
+      "name": "Norrbottens län",
+      "totals": {
+        "Giltiga Röster": 161456,
+        "Ogiltiga röster - inte anmälda partier": 33,
+        "Ogiltiga röster - blanka": 1604,
+        "Ogiltiga röster - övriga": 149,
+        "Valdeltagande": 163242,
+        "Röstberättigade": 193011
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 21917,
+          "seats": 1
+        },
+        "Centerpartiet": {
+          "votes": 8533,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 4094,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 8266,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 67235,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 11277,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 5561,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 32780,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 1793,
+          "seats": 0
+        }
+      },
+      "seats_total": 8
+    },
+    "Skåne läns norra och östra": {
+      "name": "Skåne läns norra och östra",
+      "totals": {
+        "Giltiga Röster": 202971,
+        "Ogiltiga röster - inte anmälda partier": 32,
+        "Ogiltiga röster - blanka": 2124,
+        "Ogiltiga röster - övriga": 122,
+        "Valdeltagande": 205249,
+        "Röstberättigade": 244489
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 39595,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 10040,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 7625,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 12480,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 51154,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 7987,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 6006,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 65345,
+          "seats": 4
+        },
+        "Övriga anmälda partier": {
+          "votes": 2739,
+          "seats": 0
+        }
+      },
+      "seats_total": 10
+    },
+    "Skåne läns södra": {
+      "name": "Skåne läns södra",
+      "totals": {
+        "Giltiga Röster": 259372,
+        "Ogiltiga röster - inte anmälda partier": 60,
+        "Ogiltiga röster - blanka": 2214,
+        "Ogiltiga röster - övriga": 174,
+        "Valdeltagande": 261820,
+        "Röstberättigade": 299809
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 57216,
+          "seats": 3
+        },
+        "Centerpartiet": {
+          "votes": 17171,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 15949,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 12341,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 65747,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 12857,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 14386,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 60573,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 3132,
+          "seats": 0
+        }
+      },
+      "seats_total": 14
+    },
+    "Skåne läns västra": {
+      "name": "Skåne läns västra",
+      "totals": {
+        "Giltiga Röster": 191683,
+        "Ogiltiga röster - inte anmälda partier": 51,
+        "Ogiltiga röster - blanka": 1966,
+        "Ogiltiga röster - övriga": 165,
+        "Valdeltagande": 193865,
+        "Röstberättigade": 236712
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 37982,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 9524,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 8592,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 9055,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 52402,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 8832,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 6779,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 55104,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 3413,
+          "seats": 0
+        }
+      },
+      "seats_total": 10
+    },
+    "Stockholms kommun": {
+      "name": "Stockholms kommun",
+      "totals": {
+        "Giltiga Röster": 606754,
+        "Ogiltiga röster - inte anmälda partier": 154,
+        "Ogiltiga röster - blanka": 4311,
+        "Ogiltiga röster - övriga": 689,
+        "Valdeltagande": 611908,
+        "Röstberättigade": 728089
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 115706,
+          "seats": 6
+        },
+        "Centerpartiet": {
+          "votes": 51437,
+          "seats": 3
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 41663,
+          "seats": 3
+        },
+        "Kristdemokraterna": {
+          "votes": 19227,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 170308,
+          "seats": 9
+        },
+        "Vänsterpartiet": {
+          "votes": 71171,
+          "seats": 4
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 60791,
+          "seats": 4
+        },
+        "Sverigedemokraterna": {
+          "votes": 64730,
+          "seats": 4
+        },
+        "Övriga anmälda partier": {
+          "votes": 11721,
+          "seats": 0
+        }
+      },
+      "seats_total": 34
+    },
+    "Stockholms län": {
+      "name": "Stockholms län",
+      "totals": {
+        "Giltiga Röster": 822512,
+        "Ogiltiga röster - inte anmälda partier": 145,
+        "Ogiltiga röster - blanka": 6746,
+        "Ogiltiga röster - övriga": 804,
+        "Valdeltagande": 830207,
+        "Röstberättigade": 1006456
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 197466,
+          "seats": 10
+        },
+        "Centerpartiet": {
+          "votes": 60776,
+          "seats": 3
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 48949,
+          "seats": 3
+        },
+        "Kristdemokraterna": {
+          "votes": 40207,
+          "seats": 2
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 223056,
+          "seats": 11
+        },
+        "Vänsterpartiet": {
+          "votes": 51623,
+          "seats": 3
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 42284,
+          "seats": 3
+        },
+        "Sverigedemokraterna": {
+          "votes": 144315,
+          "seats": 8
+        },
+        "Övriga anmälda partier": {
+          "votes": 13836,
+          "seats": 0
+        }
+      },
+      "seats_total": 43
+    },
+    "Södermanlands län": {
+      "name": "Södermanlands län",
+      "totals": {
+        "Giltiga Röster": 184883,
+        "Ogiltiga röster - inte anmälda partier": 33,
+        "Ogiltiga röster - blanka": 1826,
+        "Ogiltiga röster - övriga": 142,
+        "Valdeltagande": 186884,
+        "Röstberättigade": 223767
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 35513,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 10989,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 6643,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 8772,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 60891,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 9605,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 7409,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 42547,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2514,
+          "seats": 0
+        }
+      },
+      "seats_total": 11
+    },
+    "Uppsala län": {
+      "name": "Uppsala län",
+      "totals": {
+        "Giltiga Röster": 248891,
+        "Ogiltiga röster - inte anmälda partier": 55,
+        "Ogiltiga röster - blanka": 2165,
+        "Ogiltiga röster - övriga": 190,
+        "Valdeltagande": 251301,
+        "Röstberättigade": 292255
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 45457,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 18040,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 12465,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 14766,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 72499,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 19543,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 16750,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 45237,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 4134,
+          "seats": 0
+        }
+      },
+      "seats_total": 13
+    },
+    "Värmlands län": {
+      "name": "Värmlands län",
+      "totals": {
+        "Giltiga Röster": 182237,
+        "Ogiltiga röster - inte anmälda partier": 59,
+        "Ogiltiga röster - blanka": 2152,
+        "Ogiltiga röster - övriga": 159,
+        "Valdeltagande": 184607,
+        "Röstberättigade": 216666
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 31068,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 11557,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 6766,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 10590,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 63034,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 9126,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 6635,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 41555,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 1906,
+          "seats": 0
+        }
+      },
+      "seats_total": 11
+    },
+    "Västerbottens län": {
+      "name": "Västerbottens län",
+      "totals": {
+        "Giltiga Röster": 177543,
+        "Ogiltiga röster - inte anmälda partier": 44,
+        "Ogiltiga röster - blanka": 1978,
+        "Ogiltiga röster - övriga": 147,
+        "Valdeltagande": 179712,
+        "Röstberättigade": 209485
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 25121,
+          "seats": 1
+        },
+        "Centerpartiet": {
+          "votes": 13827,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 5544,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 8368,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 72318,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 15097,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 9653,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 25666,
+          "seats": 1
+        },
+        "Övriga anmälda partier": {
+          "votes": 1949,
+          "seats": 0
+        }
+      },
+      "seats_total": 9
+    },
+    "Västernorrlands län": {
+      "name": "Västernorrlands län",
+      "totals": {
+        "Giltiga Röster": 158723,
+        "Ogiltiga röster - inte anmälda partier": 41,
+        "Ogiltiga röster - blanka": 1654,
+        "Ogiltiga röster - övriga": 142,
+        "Valdeltagande": 160560,
+        "Röstberättigade": 188542
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 22176,
+          "seats": 1
+        },
+        "Centerpartiet": {
+          "votes": 11822,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 4348,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 8591,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 62562,
+          "seats": 4
+        },
+        "Vänsterpartiet": {
+          "votes": 9123,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 5437,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 32829,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 1835,
+          "seats": 0
+        }
+      },
+      "seats_total": 9
+    },
+    "Västmanlands län": {
+      "name": "Västmanlands län",
+      "totals": {
+        "Giltiga Röster": 170749,
+        "Ogiltiga röster - inte anmälda partier": 30,
+        "Ogiltiga röster - blanka": 1932,
+        "Ogiltiga röster - övriga": 131,
+        "Valdeltagande": 172842,
+        "Röstberättigade": 208376
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 32671,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 9224,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 7100,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 8554,
+          "seats": 0
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 54645,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 10475,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 5465,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 40415,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2200,
+          "seats": 0
+        }
+      },
+      "seats_total": 8
+    },
+    "Västra Götalands läns norra": {
+      "name": "Västra Götalands läns norra",
+      "totals": {
+        "Giltiga Röster": 173655,
+        "Ogiltiga röster - inte anmälda partier": 42,
+        "Ogiltiga röster - blanka": 1883,
+        "Ogiltiga röster - övriga": 123,
+        "Valdeltagande": 175703,
+        "Röstberättigade": 208144
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 30443,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 9938,
+          "seats": 0
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 6311,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 10711,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 54311,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 8953,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 6318,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 44165,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2505,
+          "seats": 0
+        }
+      },
+      "seats_total": 8
+    },
+    "Västra Götalands läns södra": {
+      "name": "Västra Götalands läns södra",
+      "totals": {
+        "Giltiga Röster": 141906,
+        "Ogiltiga röster - inte anmälda partier": 32,
+        "Ogiltiga röster - blanka": 1583,
+        "Ogiltiga röster - övriga": 122,
+        "Valdeltagande": 143643,
+        "Röstberättigade": 170107
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 26846,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 10063,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 5445,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 9871,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 41350,
+          "seats": 2
+        },
+        "Vänsterpartiet": {
+          "votes": 7583,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 5053,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 33477,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2218,
+          "seats": 0
+        }
+      },
+      "seats_total": 8
+    },
+    "Västra Götalands läns västra": {
+      "name": "Västra Götalands läns västra",
+      "totals": {
+        "Giltiga Röster": 247863,
+        "Ogiltiga röster - inte anmälda partier": 61,
+        "Ogiltiga röster - blanka": 2263,
+        "Ogiltiga röster - övriga": 174,
+        "Valdeltagande": 250361,
+        "Röstberättigade": 285927
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 50707,
+          "seats": 3
+        },
+        "Centerpartiet": {
+          "votes": 15881,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 13467,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 15571,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 69468,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 14089,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 12846,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 52558,
+          "seats": 3
+        },
+        "Övriga anmälda partier": {
+          "votes": 3276,
+          "seats": 0
+        }
+      },
+      "seats_total": 14
+    },
+    "Västra Götalands läns östra": {
+      "name": "Västra Götalands läns östra",
+      "totals": {
+        "Giltiga Röster": 176526,
+        "Ogiltiga röster - inte anmälda partier": 47,
+        "Ogiltiga röster - blanka": 2053,
+        "Ogiltiga röster - övriga": 164,
+        "Valdeltagande": 178790,
+        "Röstberättigade": 207560
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 32790,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 11667,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 5919,
+          "seats": 0
+        },
+        "Kristdemokraterna": {
+          "votes": 12289,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 55421,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 7856,
+          "seats": 0
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 5748,
+          "seats": 0
+        },
+        "Sverigedemokraterna": {
+          "votes": 42572,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 2264,
+          "seats": 0
+        }
+      },
+      "seats_total": 9
+    },
+    "Örebro län": {
+      "name": "Örebro län",
+      "totals": {
+        "Giltiga Röster": 194190,
+        "Ogiltiga röster - inte anmälda partier": 23,
+        "Ogiltiga röster - blanka": 2169,
+        "Ogiltiga röster - övriga": 122,
+        "Valdeltagande": 196504,
+        "Röstberättigade": 232024
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 32508,
+          "seats": 2
+        },
+        "Centerpartiet": {
+          "votes": 12159,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 8828,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 10368,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 64565,
+          "seats": 3
+        },
+        "Vänsterpartiet": {
+          "votes": 11873,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 7866,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 42904,
+          "seats": 2
+        },
+        "Övriga anmälda partier": {
+          "votes": 3119,
+          "seats": 0
+        }
+      },
+      "seats_total": 12
+    },
+    "Östergötlands län": {
+      "name": "Östergötlands län",
+      "totals": {
+        "Giltiga Röster": 300600,
+        "Ogiltiga röster - inte anmälda partier": 51,
+        "Ogiltiga röster - blanka": 3020,
+        "Ogiltiga röster - övriga": 235,
+        "Valdeltagande": 303906,
+        "Röstberättigade": 356210
+      },
+      "parties": {
+        "Moderaterna": {
+          "votes": 59623,
+          "seats": 3
+        },
+        "Centerpartiet": {
+          "votes": 19479,
+          "seats": 1
+        },
+        "Liberalerna (tidigare Folkpartiet)": {
+          "votes": 13271,
+          "seats": 1
+        },
+        "Kristdemokraterna": {
+          "votes": 17943,
+          "seats": 1
+        },
+        "Arbetarepartiet-Socialdemokraterna": {
+          "votes": 91837,
+          "seats": 5
+        },
+        "Vänsterpartiet": {
+          "votes": 16884,
+          "seats": 1
+        },
+        "Miljöpartiet de gröna": {
+          "votes": 13917,
+          "seats": 1
+        },
+        "Sverigedemokraterna": {
+          "votes": 63733,
+          "seats": 4
+        },
+        "Övriga anmälda partier": {
+          "votes": 3913,
+          "seats": 0
+        }
+      },
+      "seats_total": 17
+    }
+  }
+}

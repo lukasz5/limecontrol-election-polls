@@ -28,7 +28,7 @@ final class LcEpRouteGeography
     }
 
     /** Only exact, unambiguous locality names and explicit coordinates resolve offline. */
-    public static function point(array $stop): ?array
+    public static function point(array $stop, string $country = 'PL'): ?array
     {
         if (isset($stop['point']) && trim($stop['point']) !== '') {
             return self::coordinates($stop['point']);
@@ -43,6 +43,9 @@ final class LcEpRouteGeography
             } catch (DomainException $ignored) {
                 // A postal code or a street number is not an explicit point.
             }
+        }
+        if ($country !== 'PL') {
+            return null;
         }
         static $index;
         if ($index === null) {
@@ -171,13 +174,13 @@ final class LcEpRouteGeography
     }
 
     /** Cells are directed; null means an unknown or unreachable leg and must not cost zero. */
-    public static function matrix(array $stops, bool $road = false): array
+    public static function matrix(array $stops, bool $road = false, string $country = 'PL'): array
     {
         $count = count($stops);
         if ($count > self::MAX_STOPS) {
             throw new DomainException('Można przeliczyć do 80 przystanków.');
         }
-        $points = array_map([self::class,'point'], array_values($stops));
+        $points = array_map(static function ($stop) use ($country) { return self::point($stop, $country); }, array_values($stops));
         $cells = array_fill(0, $count, array_fill(0, $count, null));
         if (!$road) {
             foreach ($points as $i=>$from) {
@@ -233,7 +236,7 @@ final class LcEpRouteGeography
     }
 
     /** Road geometry through the supplied order, as GeoJSON coordinate pairs. */
-    public static function geometry(array $stops, array $order): array
+    public static function geometry(array $stops, array $order, string $country = 'PL'): array
     {
         if (count($stops) > self::MAX_STOPS || count($order) !== count($stops)) {
             throw new DomainException('Sprawdź liczbę przystanków na trasie.');
@@ -251,7 +254,7 @@ final class LcEpRouteGeography
                 throw new DomainException('Sprawdź kolejność przystanków na trasie.');
             }
             $seen[$index] = true;
-            $point = self::point($stops[$index]);
+            $point = self::point($stops[$index], $country);
             if ($point === null) {
                 throw new DomainException('Do narysowania przejazdu po drogach potrzebne są współrzędne wszystkich przystanków.');
             }

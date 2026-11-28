@@ -1,0 +1,4237 @@
+{
+    "schema": 1,
+    "country": "FR",
+    "election": "Élection présidentielle 2022",
+    "publisher": "Ministère de l’Intérieur",
+    "territories": [
+        {
+            "code": "01",
+            "name": "Ain",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "02",
+            "name": "Aisne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "03",
+            "name": "Allier",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "04",
+            "name": "Alpes-de-Haute-Provence",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "05",
+            "name": "Hautes-Alpes",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "06",
+            "name": "Alpes-Maritimes",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "07",
+            "name": "Ardèche",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "08",
+            "name": "Ardennes",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "09",
+            "name": "Ariège",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "10",
+            "name": "Aube",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "11",
+            "name": "Aude",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "12",
+            "name": "Aveyron",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "13",
+            "name": "Bouches-du-Rhône",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "14",
+            "name": "Calvados",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "15",
+            "name": "Cantal",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "16",
+            "name": "Charente",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "17",
+            "name": "Charente-Maritime",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "18",
+            "name": "Cher",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "19",
+            "name": "Corrèze",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "21",
+            "name": "Côte-d'Or",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "22",
+            "name": "Côtes-d'Armor",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "23",
+            "name": "Creuse",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "24",
+            "name": "Dordogne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "25",
+            "name": "Doubs",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "26",
+            "name": "Drôme",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "27",
+            "name": "Eure",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "28",
+            "name": "Eure-et-Loir",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "29",
+            "name": "Finistère",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "2A",
+            "name": "Corse-du-Sud",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "2B",
+            "name": "Haute-Corse",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "30",
+            "name": "Gard",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "31",
+            "name": "Haute-Garonne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "32",
+            "name": "Gers",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "33",
+            "name": "Gironde",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "34",
+            "name": "Hérault",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "35",
+            "name": "Ille-et-Vilaine",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "36",
+            "name": "Indre",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "37",
+            "name": "Indre-et-Loire",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "38",
+            "name": "Isère",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "39",
+            "name": "Jura",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "40",
+            "name": "Landes",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "41",
+            "name": "Loir-et-Cher",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "42",
+            "name": "Loire",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "43",
+            "name": "Haute-Loire",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "44",
+            "name": "Loire-Atlantique",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "45",
+            "name": "Loiret",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "46",
+            "name": "Lot",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "47",
+            "name": "Lot-et-Garonne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "48",
+            "name": "Lozère",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "49",
+            "name": "Maine-et-Loire",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "50",
+            "name": "Manche",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "51",
+            "name": "Marne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "52",
+            "name": "Haute-Marne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "53",
+            "name": "Mayenne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "54",
+            "name": "Meurthe-et-Moselle",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "55",
+            "name": "Meuse",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "56",
+            "name": "Morbihan",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "57",
+            "name": "Moselle",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "58",
+            "name": "Nièvre",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "59",
+            "name": "Nord",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "60",
+            "name": "Oise",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "61",
+            "name": "Orne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "62",
+            "name": "Pas-de-Calais",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "63",
+            "name": "Puy-de-Dôme",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "64",
+            "name": "Pyrénées-Atlantiques",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "65",
+            "name": "Hautes-Pyrénées",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "66",
+            "name": "Pyrénées-Orientales",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "67",
+            "name": "Bas-Rhin",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "68",
+            "name": "Haut-Rhin",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "69",
+            "name": "Rhône",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "70",
+            "name": "Haute-Saône",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "71",
+            "name": "Saône-et-Loire",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "72",
+            "name": "Sarthe",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "73",
+            "name": "Savoie",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "74",
+            "name": "Haute-Savoie",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "75",
+            "name": "Paris",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "76",
+            "name": "Seine-Maritime",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "77",
+            "name": "Seine-et-Marne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "78",
+            "name": "Yvelines",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "79",
+            "name": "Deux-Sèvres",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "80",
+            "name": "Somme",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "81",
+            "name": "Tarn",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "82",
+            "name": "Tarn-et-Garonne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "83",
+            "name": "Var",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "84",
+            "name": "Vaucluse",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "85",
+            "name": "Vendée",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "86",
+            "name": "Vienne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "87",
+            "name": "Haute-Vienne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "88",
+            "name": "Vosges",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "89",
+            "name": "Yonne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "90",
+            "name": "Territoire de Belfort",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "91",
+            "name": "Essonne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "92",
+            "name": "Hauts-de-Seine",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "93",
+            "name": "Seine-Saint-Denis",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "94",
+            "name": "Val-de-Marne",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "95",
+            "name": "Val-d'Oise",
+            "type": "Département métropolitain"
+        },
+        {
+            "code": "ZA",
+            "name": "Guadeloupe",
+            "type": "Département d’outre-mer"
+        },
+        {
+            "code": "ZB",
+            "name": "Martinique",
+            "type": "Département d’outre-mer"
+        },
+        {
+            "code": "ZC",
+            "name": "Guyane",
+            "type": "Département d’outre-mer"
+        },
+        {
+            "code": "ZD",
+            "name": "La Réunion",
+            "type": "Département d’outre-mer"
+        },
+        {
+            "code": "ZM",
+            "name": "Mayotte",
+            "type": "Département d’outre-mer"
+        },
+        {
+            "code": "ZN",
+            "name": "Nouvelle-Calédonie",
+            "type": "Autre territoire d’outre-mer"
+        },
+        {
+            "code": "ZP",
+            "name": "Polynésie française",
+            "type": "Autre territoire d’outre-mer"
+        },
+        {
+            "code": "ZS",
+            "name": "Saint-Pierre-et-Miquelon",
+            "type": "Autre territoire d’outre-mer"
+        },
+        {
+            "code": "ZW",
+            "name": "Wallis et Futuna",
+            "type": "Autre territoire d’outre-mer"
+        },
+        {
+            "code": "ZX",
+            "name": "Saint-Martin/Saint-Barthélemy",
+            "type": "Autre territoire d’outre-mer"
+        },
+        {
+            "code": "ZZ",
+            "name": "Français établis hors de France",
+            "type": "Français établis hors de France"
+        }
+    ],
+    "tours": [
+        {
+            "tour": 1,
+            "source": {
+                "url": "https://www.data.gouv.fr/fr/datasets/r/8b4d68f6-4490-4afc-b632-6c259073a4b9",
+                "sha256": "772da37dd5bbe88b4c064130ab99f93114257a6ac84cc7cab3f5b72bb2b41472"
+            },
+            "national": {
+                "name": "France entière",
+                "Inscrits": 48747876,
+                "Abstentions": 12824169,
+                "Votants": 35923707,
+                "Blancs": 543609,
+                "Nuls": 247151,
+                "Exprimés": 35132947,
+                "Voix": {
+                    "Anne HIDALGO": 616478,
+                    "Emmanuel MACRON": 9783058,
+                    "Fabien ROUSSEL": 802422,
+                    "Jean LASSALLE": 1101387,
+                    "Jean-Luc MÉLENCHON": 7712520,
+                    "Marine LE PEN": 8133828,
+                    "Nathalie ARTHAUD": 197094,
+                    "Nicolas DUPONT-AIGNAN": 725176,
+                    "Philippe POUTOU": 268904,
+                    "Valérie PÉCRESSE": 1679001,
+                    "Yannick JADOT": 1627853,
+                    "Éric ZEMMOUR": 2485226
+                }
+            },
+            "results_by_code": {
+                "01": {
+                    "Inscrits": 438109,
+                    "Abstentions": 97541,
+                    "Votants": 340568,
+                    "Blancs": 5641,
+                    "Nuls": 1903,
+                    "Exprimés": 333024,
+                    "Voix": {
+                        "Anne HIDALGO": 5644,
+                        "Emmanuel MACRON": 92206,
+                        "Fabien ROUSSEL": 5938,
+                        "Jean LASSALLE": 10876,
+                        "Jean-Luc MÉLENCHON": 57832,
+                        "Marine LE PEN": 86755,
+                        "Nathalie ARTHAUD": 1658,
+                        "Nicolas DUPONT-AIGNAN": 8998,
+                        "Philippe POUTOU": 2172,
+                        "Valérie PÉCRESSE": 17572,
+                        "Yannick JADOT": 15843,
+                        "Éric ZEMMOUR": 27530
+                    }
+                },
+                "02": {
+                    "Inscrits": 373544,
+                    "Abstentions": 101089,
+                    "Votants": 272455,
+                    "Blancs": 3767,
+                    "Nuls": 2828,
+                    "Exprimés": 265860,
+                    "Voix": {
+                        "Anne HIDALGO": 2983,
+                        "Emmanuel MACRON": 58721,
+                        "Fabien ROUSSEL": 5968,
+                        "Jean LASSALLE": 6468,
+                        "Jean-Luc MÉLENCHON": 41172,
+                        "Marine LE PEN": 104342,
+                        "Nathalie ARTHAUD": 2038,
+                        "Nicolas DUPONT-AIGNAN": 5790,
+                        "Philippe POUTOU": 2118,
+                        "Valérie PÉCRESSE": 10920,
+                        "Yannick JADOT": 7074,
+                        "Éric ZEMMOUR": 18266
+                    }
+                },
+                "03": {
+                    "Inscrits": 249991,
+                    "Abstentions": 58497,
+                    "Votants": 191494,
+                    "Blancs": 3749,
+                    "Nuls": 1790,
+                    "Exprimés": 185955,
+                    "Voix": {
+                        "Anne HIDALGO": 3280,
+                        "Emmanuel MACRON": 49706,
+                        "Fabien ROUSSEL": 8119,
+                        "Jean LASSALLE": 7782,
+                        "Jean-Luc MÉLENCHON": 31013,
+                        "Marine LE PEN": 50315,
+                        "Nathalie ARTHAUD": 1359,
+                        "Nicolas DUPONT-AIGNAN": 4216,
+                        "Philippe POUTOU": 1503,
+                        "Valérie PÉCRESSE": 10319,
+                        "Yannick JADOT": 5982,
+                        "Éric ZEMMOUR": 12361
+                    }
+                },
+                "04": {
+                    "Inscrits": 128075,
+                    "Abstentions": 29290,
+                    "Votants": 98785,
+                    "Blancs": 1478,
+                    "Nuls": 624,
+                    "Exprimés": 96683,
+                    "Voix": {
+                        "Anne HIDALGO": 1396,
+                        "Emmanuel MACRON": 20800,
+                        "Fabien ROUSSEL": 2721,
+                        "Jean LASSALLE": 4309,
+                        "Jean-Luc MÉLENCHON": 21856,
+                        "Marine LE PEN": 26010,
+                        "Nathalie ARTHAUD": 505,
+                        "Nicolas DUPONT-AIGNAN": 2504,
+                        "Philippe POUTOU": 865,
+                        "Valérie PÉCRESSE": 3834,
+                        "Yannick JADOT": 3957,
+                        "Éric ZEMMOUR": 7926
+                    }
+                },
+                "05": {
+                    "Inscrits": 113519,
+                    "Abstentions": 25357,
+                    "Votants": 88162,
+                    "Blancs": 1395,
+                    "Nuls": 532,
+                    "Exprimés": 86235,
+                    "Voix": {
+                        "Anne HIDALGO": 1459,
+                        "Emmanuel MACRON": 20507,
+                        "Fabien ROUSSEL": 1925,
+                        "Jean LASSALLE": 3871,
+                        "Jean-Luc MÉLENCHON": 19718,
+                        "Marine LE PEN": 19696,
+                        "Nathalie ARTHAUD": 428,
+                        "Nicolas DUPONT-AIGNAN": 2142,
+                        "Philippe POUTOU": 801,
+                        "Valérie PÉCRESSE": 4511,
+                        "Yannick JADOT": 5013,
+                        "Éric ZEMMOUR": 6164
+                    }
+                },
+                "06": {
+                    "Inscrits": 778582,
+                    "Abstentions": 208250,
+                    "Votants": 570332,
+                    "Blancs": 7550,
+                    "Nuls": 4007,
+                    "Exprimés": 558775,
+                    "Voix": {
+                        "Anne HIDALGO": 5414,
+                        "Emmanuel MACRON": 139707,
+                        "Fabien ROUSSEL": 8858,
+                        "Jean LASSALLE": 12767,
+                        "Jean-Luc MÉLENCHON": 92345,
+                        "Marine LE PEN": 148919,
+                        "Nathalie ARTHAUD": 1627,
+                        "Nicolas DUPONT-AIGNAN": 13307,
+                        "Philippe POUTOU": 2989,
+                        "Valérie PÉCRESSE": 31260,
+                        "Yannick JADOT": 23374,
+                        "Éric ZEMMOUR": 78208
+                    }
+                },
+                "07": {
+                    "Inscrits": 255859,
+                    "Abstentions": 54114,
+                    "Votants": 201745,
+                    "Blancs": 3311,
+                    "Nuls": 1459,
+                    "Exprimés": 196975,
+                    "Voix": {
+                        "Anne HIDALGO": 4189,
+                        "Emmanuel MACRON": 45353,
+                        "Fabien ROUSSEL": 5710,
+                        "Jean LASSALLE": 9033,
+                        "Jean-Luc MÉLENCHON": 42837,
+                        "Marine LE PEN": 49594,
+                        "Nathalie ARTHAUD": 1219,
+                        "Nicolas DUPONT-AIGNAN": 4927,
+                        "Philippe POUTOU": 1817,
+                        "Valérie PÉCRESSE": 9553,
+                        "Yannick JADOT": 8544,
+                        "Éric ZEMMOUR": 14199
+                    }
+                },
+                "08": {
+                    "Inscrits": 186197,
+                    "Abstentions": 49368,
+                    "Votants": 136829,
+                    "Blancs": 1909,
+                    "Nuls": 984,
+                    "Exprimés": 133936,
+                    "Voix": {
+                        "Anne HIDALGO": 1741,
+                        "Emmanuel MACRON": 31656,
+                        "Fabien ROUSSEL": 3009,
+                        "Jean LASSALLE": 4084,
+                        "Jean-Luc MÉLENCHON": 22281,
+                        "Marine LE PEN": 48242,
+                        "Nathalie ARTHAUD": 1081,
+                        "Nicolas DUPONT-AIGNAN": 2957,
+                        "Philippe POUTOU": 1112,
+                        "Valérie PÉCRESSE": 5556,
+                        "Yannick JADOT": 3446,
+                        "Éric ZEMMOUR": 8771
+                    }
+                },
+                "09": {
+                    "Inscrits": 119039,
+                    "Abstentions": 25028,
+                    "Votants": 94011,
+                    "Blancs": 1532,
+                    "Nuls": 775,
+                    "Exprimés": 91704,
+                    "Voix": {
+                        "Anne HIDALGO": 3208,
+                        "Emmanuel MACRON": 18071,
+                        "Fabien ROUSSEL": 2701,
+                        "Jean LASSALLE": 7532,
+                        "Jean-Luc MÉLENCHON": 23908,
+                        "Marine LE PEN": 21958,
+                        "Nathalie ARTHAUD": 417,
+                        "Nicolas DUPONT-AIGNAN": 1621,
+                        "Philippe POUTOU": 723,
+                        "Valérie PÉCRESSE": 2724,
+                        "Yannick JADOT": 3020,
+                        "Éric ZEMMOUR": 5821
+                    }
+                },
+                "10": {
+                    "Inscrits": 205551,
+                    "Abstentions": 52384,
+                    "Votants": 153167,
+                    "Blancs": 2339,
+                    "Nuls": 1158,
+                    "Exprimés": 149670,
+                    "Voix": {
+                        "Anne HIDALGO": 1720,
+                        "Emmanuel MACRON": 38321,
+                        "Fabien ROUSSEL": 3094,
+                        "Jean LASSALLE": 3787,
+                        "Jean-Luc MÉLENCHON": 22483,
+                        "Marine LE PEN": 49316,
+                        "Nathalie ARTHAUD": 1005,
+                        "Nicolas DUPONT-AIGNAN": 3966,
+                        "Philippe POUTOU": 1062,
+                        "Valérie PÉCRESSE": 8923,
+                        "Yannick JADOT": 4619,
+                        "Éric ZEMMOUR": 11374
+                    }
+                },
+                "11": {
+                    "Inscrits": 279927,
+                    "Abstentions": 62972,
+                    "Votants": 216955,
+                    "Blancs": 2962,
+                    "Nuls": 1567,
+                    "Exprimés": 212426,
+                    "Voix": {
+                        "Anne HIDALGO": 6166,
+                        "Emmanuel MACRON": 43104,
+                        "Fabien ROUSSEL": 5622,
+                        "Jean LASSALLE": 12382,
+                        "Jean-Luc MÉLENCHON": 42039,
+                        "Marine LE PEN": 64027,
+                        "Nathalie ARTHAUD": 1026,
+                        "Nicolas DUPONT-AIGNAN": 4206,
+                        "Philippe POUTOU": 1748,
+                        "Valérie PÉCRESSE": 7350,
+                        "Yannick JADOT": 6322,
+                        "Éric ZEMMOUR": 18434
+                    }
+                },
+                "12": {
+                    "Inscrits": 219468,
+                    "Abstentions": 43833,
+                    "Votants": 175635,
+                    "Blancs": 3079,
+                    "Nuls": 1654,
+                    "Exprimés": 170902,
+                    "Voix": {
+                        "Anne HIDALGO": 4470,
+                        "Emmanuel MACRON": 47430,
+                        "Fabien ROUSSEL": 4515,
+                        "Jean LASSALLE": 14825,
+                        "Jean-Luc MÉLENCHON": 32734,
+                        "Marine LE PEN": 34357,
+                        "Nathalie ARTHAUD": 894,
+                        "Nicolas DUPONT-AIGNAN": 3477,
+                        "Philippe POUTOU": 1354,
+                        "Valérie PÉCRESSE": 9988,
+                        "Yannick JADOT": 6746,
+                        "Éric ZEMMOUR": 10112
+                    }
+                },
+                "13": {
+                    "Inscrits": 1411184,
+                    "Abstentions": 383816,
+                    "Votants": 1027368,
+                    "Blancs": 13341,
+                    "Nuls": 5407,
+                    "Exprimés": 1008620,
+                    "Voix": {
+                        "Anne HIDALGO": 11760,
+                        "Emmanuel MACRON": 229038,
+                        "Fabien ROUSSEL": 24295,
+                        "Jean LASSALLE": 24256,
+                        "Jean-Luc MÉLENCHON": 237971,
+                        "Marine LE PEN": 264753,
+                        "Nathalie ARTHAUD": 3578,
+                        "Nicolas DUPONT-AIGNAN": 20051,
+                        "Philippe POUTOU": 5963,
+                        "Valérie PÉCRESSE": 36229,
+                        "Yannick JADOT": 42109,
+                        "Éric ZEMMOUR": 108617
+                    }
+                },
+                "14": {
+                    "Inscrits": 512148,
+                    "Abstentions": 117799,
+                    "Votants": 394349,
+                    "Blancs": 5547,
+                    "Nuls": 2571,
+                    "Exprimés": 386231,
+                    "Voix": {
+                        "Anne HIDALGO": 6848,
+                        "Emmanuel MACRON": 120366,
+                        "Fabien ROUSSEL": 8777,
+                        "Jean LASSALLE": 9816,
+                        "Jean-Luc MÉLENCHON": 73950,
+                        "Marine LE PEN": 91774,
+                        "Nathalie ARTHAUD": 2757,
+                        "Nicolas DUPONT-AIGNAN": 7920,
+                        "Philippe POUTOU": 3764,
+                        "Valérie PÉCRESSE": 18383,
+                        "Yannick JADOT": 19621,
+                        "Éric ZEMMOUR": 22255
+                    }
+                },
+                "15": {
+                    "Inscrits": 115745,
+                    "Abstentions": 25019,
+                    "Votants": 90726,
+                    "Blancs": 1803,
+                    "Nuls": 821,
+                    "Exprimés": 88102,
+                    "Voix": {
+                        "Anne HIDALGO": 1810,
+                        "Emmanuel MACRON": 25038,
+                        "Fabien ROUSSEL": 2496,
+                        "Jean LASSALLE": 6848,
+                        "Jean-Luc MÉLENCHON": 12944,
+                        "Marine LE PEN": 21570,
+                        "Nathalie ARTHAUD": 555,
+                        "Nicolas DUPONT-AIGNAN": 1547,
+                        "Philippe POUTOU": 650,
+                        "Valérie PÉCRESSE": 6987,
+                        "Yannick JADOT": 2751,
+                        "Éric ZEMMOUR": 4906
+                    }
+                },
+                "16": {
+                    "Inscrits": 257608,
+                    "Abstentions": 59909,
+                    "Votants": 197699,
+                    "Blancs": 3293,
+                    "Nuls": 1740,
+                    "Exprimés": 192666,
+                    "Voix": {
+                        "Anne HIDALGO": 4003,
+                        "Emmanuel MACRON": 53126,
+                        "Fabien ROUSSEL": 5374,
+                        "Jean LASSALLE": 8482,
+                        "Jean-Luc MÉLENCHON": 37305,
+                        "Marine LE PEN": 50432,
+                        "Nathalie ARTHAUD": 1319,
+                        "Nicolas DUPONT-AIGNAN": 4345,
+                        "Philippe POUTOU": 1763,
+                        "Valérie PÉCRESSE": 8343,
+                        "Yannick JADOT": 7557,
+                        "Éric ZEMMOUR": 10617
+                    }
+                },
+                "17": {
+                    "Inscrits": 519202,
+                    "Abstentions": 116437,
+                    "Votants": 402765,
+                    "Blancs": 5918,
+                    "Nuls": 2780,
+                    "Exprimés": 394067,
+                    "Voix": {
+                        "Anne HIDALGO": 6857,
+                        "Emmanuel MACRON": 113753,
+                        "Fabien ROUSSEL": 10002,
+                        "Jean LASSALLE": 14335,
+                        "Jean-Luc MÉLENCHON": 71633,
+                        "Marine LE PEN": 99790,
+                        "Nathalie ARTHAUD": 2330,
+                        "Nicolas DUPONT-AIGNAN": 9289,
+                        "Philippe POUTOU": 3403,
+                        "Valérie PÉCRESSE": 19316,
+                        "Yannick JADOT": 19012,
+                        "Éric ZEMMOUR": 24347
+                    }
+                },
+                "18": {
+                    "Inscrits": 224570,
+                    "Abstentions": 59808,
+                    "Votants": 164762,
+                    "Blancs": 3146,
+                    "Nuls": 1083,
+                    "Exprimés": 160533,
+                    "Voix": {
+                        "Anne HIDALGO": 2585,
+                        "Emmanuel MACRON": 43497,
+                        "Fabien ROUSSEL": 5749,
+                        "Jean LASSALLE": 5495,
+                        "Jean-Luc MÉLENCHON": 27901,
+                        "Marine LE PEN": 44772,
+                        "Nathalie ARTHAUD": 1304,
+                        "Nicolas DUPONT-AIGNAN": 3770,
+                        "Philippe POUTOU": 1463,
+                        "Valérie PÉCRESSE": 8147,
+                        "Yannick JADOT": 5028,
+                        "Éric ZEMMOUR": 10822
+                    }
+                },
+                "19": {
+                    "Inscrits": 185032,
+                    "Abstentions": 38430,
+                    "Votants": 146602,
+                    "Blancs": 2517,
+                    "Nuls": 1485,
+                    "Exprimés": 142600,
+                    "Voix": {
+                        "Anne HIDALGO": 3605,
+                        "Emmanuel MACRON": 33125,
+                        "Fabien ROUSSEL": 6292,
+                        "Jean LASSALLE": 10177,
+                        "Jean-Luc MÉLENCHON": 27731,
+                        "Marine LE PEN": 31658,
+                        "Nathalie ARTHAUD": 885,
+                        "Nicolas DUPONT-AIGNAN": 2618,
+                        "Philippe POUTOU": 1179,
+                        "Valérie PÉCRESSE": 12278,
+                        "Yannick JADOT": 5040,
+                        "Éric ZEMMOUR": 8012
+                    }
+                },
+                "21": {
+                    "Inscrits": 366859,
+                    "Abstentions": 77886,
+                    "Votants": 288973,
+                    "Blancs": 4577,
+                    "Nuls": 1651,
+                    "Exprimés": 282745,
+                    "Voix": {
+                        "Anne HIDALGO": 5126,
+                        "Emmanuel MACRON": 80734,
+                        "Fabien ROUSSEL": 5721,
+                        "Jean LASSALLE": 8183,
+                        "Jean-Luc MÉLENCHON": 53875,
+                        "Marine LE PEN": 69110,
+                        "Nathalie ARTHAUD": 1775,
+                        "Nicolas DUPONT-AIGNAN": 6478,
+                        "Philippe POUTOU": 2286,
+                        "Valérie PÉCRESSE": 14344,
+                        "Yannick JADOT": 13462,
+                        "Éric ZEMMOUR": 21651
+                    }
+                },
+                "22": {
+                    "Inscrits": 471752,
+                    "Abstentions": 96597,
+                    "Votants": 375155,
+                    "Blancs": 5722,
+                    "Nuls": 3040,
+                    "Exprimés": 366393,
+                    "Voix": {
+                        "Anne HIDALGO": 8279,
+                        "Emmanuel MACRON": 113656,
+                        "Fabien ROUSSEL": 11628,
+                        "Jean LASSALLE": 11949,
+                        "Jean-Luc MÉLENCHON": 74226,
+                        "Marine LE PEN": 79850,
+                        "Nathalie ARTHAUD": 2603,
+                        "Nicolas DUPONT-AIGNAN": 6404,
+                        "Philippe POUTOU": 3895,
+                        "Valérie PÉCRESSE": 17235,
+                        "Yannick JADOT": 19349,
+                        "Éric ZEMMOUR": 17319
+                    }
+                },
+                "23": {
+                    "Inscrits": 90946,
+                    "Abstentions": 21967,
+                    "Votants": 68979,
+                    "Blancs": 1388,
+                    "Nuls": 743,
+                    "Exprimés": 66848,
+                    "Voix": {
+                        "Anne HIDALGO": 1641,
+                        "Emmanuel MACRON": 15542,
+                        "Fabien ROUSSEL": 2430,
+                        "Jean LASSALLE": 4275,
+                        "Jean-Luc MÉLENCHON": 13679,
+                        "Marine LE PEN": 16772,
+                        "Nathalie ARTHAUD": 490,
+                        "Nicolas DUPONT-AIGNAN": 1556,
+                        "Philippe POUTOU": 665,
+                        "Valérie PÉCRESSE": 4391,
+                        "Yannick JADOT": 1906,
+                        "Éric ZEMMOUR": 3501
+                    }
+                },
+                "24": {
+                    "Inscrits": 318168,
+                    "Abstentions": 64856,
+                    "Votants": 253312,
+                    "Blancs": 3636,
+                    "Nuls": 3120,
+                    "Exprimés": 246556,
+                    "Voix": {
+                        "Anne HIDALGO": 5362,
+                        "Emmanuel MACRON": 58532,
+                        "Fabien ROUSSEL": 8855,
+                        "Jean LASSALLE": 15850,
+                        "Jean-Luc MÉLENCHON": 50054,
+                        "Marine LE PEN": 63327,
+                        "Nathalie ARTHAUD": 1294,
+                        "Nicolas DUPONT-AIGNAN": 5416,
+                        "Philippe POUTOU": 2223,
+                        "Valérie PÉCRESSE": 11280,
+                        "Yannick JADOT": 8563,
+                        "Éric ZEMMOUR": 15800
+                    }
+                },
+                "25": {
+                    "Inscrits": 368379,
+                    "Abstentions": 84117,
+                    "Votants": 284262,
+                    "Blancs": 4989,
+                    "Nuls": 2176,
+                    "Exprimés": 277097,
+                    "Voix": {
+                        "Anne HIDALGO": 4902,
+                        "Emmanuel MACRON": 76338,
+                        "Fabien ROUSSEL": 5001,
+                        "Jean LASSALLE": 8688,
+                        "Jean-Luc MÉLENCHON": 55587,
+                        "Marine LE PEN": 66703,
+                        "Nathalie ARTHAUD": 2069,
+                        "Nicolas DUPONT-AIGNAN": 7775,
+                        "Philippe POUTOU": 2345,
+                        "Valérie PÉCRESSE": 15107,
+                        "Yannick JADOT": 13096,
+                        "Éric ZEMMOUR": 19486
+                    }
+                },
+                "26": {
+                    "Inscrits": 382188,
+                    "Abstentions": 84289,
+                    "Votants": 297899,
+                    "Blancs": 4577,
+                    "Nuls": 1898,
+                    "Exprimés": 291424,
+                    "Voix": {
+                        "Anne HIDALGO": 5311,
+                        "Emmanuel MACRON": 72228,
+                        "Fabien ROUSSEL": 6752,
+                        "Jean LASSALLE": 9945,
+                        "Jean-Luc MÉLENCHON": 65258,
+                        "Marine LE PEN": 70574,
+                        "Nathalie ARTHAUD": 2041,
+                        "Nicolas DUPONT-AIGNAN": 7758,
+                        "Philippe POUTOU": 2109,
+                        "Valérie PÉCRESSE": 13204,
+                        "Yannick JADOT": 14234,
+                        "Éric ZEMMOUR": 22010
+                    }
+                },
+                "27": {
+                    "Inscrits": 432198,
+                    "Abstentions": 106463,
+                    "Votants": 325735,
+                    "Blancs": 5085,
+                    "Nuls": 1789,
+                    "Exprimés": 318861,
+                    "Voix": {
+                        "Anne HIDALGO": 4027,
+                        "Emmanuel MACRON": 83058,
+                        "Fabien ROUSSEL": 7056,
+                        "Jean LASSALLE": 7768,
+                        "Jean-Luc MÉLENCHON": 55571,
+                        "Marine LE PEN": 102952,
+                        "Nathalie ARTHAUD": 2197,
+                        "Nicolas DUPONT-AIGNAN": 7563,
+                        "Philippe POUTOU": 2710,
+                        "Valérie PÉCRESSE": 13552,
+                        "Yannick JADOT": 11477,
+                        "Éric ZEMMOUR": 20930
+                    }
+                },
+                "28": {
+                    "Inscrits": 303888,
+                    "Abstentions": 78960,
+                    "Votants": 224928,
+                    "Blancs": 3489,
+                    "Nuls": 1418,
+                    "Exprimés": 220021,
+                    "Voix": {
+                        "Anne HIDALGO": 3076,
+                        "Emmanuel MACRON": 59869,
+                        "Fabien ROUSSEL": 4267,
+                        "Jean LASSALLE": 5694,
+                        "Jean-Luc MÉLENCHON": 40529,
+                        "Marine LE PEN": 61960,
+                        "Nathalie ARTHAUD": 1419,
+                        "Nicolas DUPONT-AIGNAN": 5731,
+                        "Philippe POUTOU": 1766,
+                        "Valérie PÉCRESSE": 13003,
+                        "Yannick JADOT": 7904,
+                        "Éric ZEMMOUR": 14803
+                    }
+                },
+                "29": {
+                    "Inscrits": 709701,
+                    "Abstentions": 154870,
+                    "Votants": 554831,
+                    "Blancs": 8692,
+                    "Nuls": 3220,
+                    "Exprimés": 542919,
+                    "Voix": {
+                        "Anne HIDALGO": 13077,
+                        "Emmanuel MACRON": 174894,
+                        "Fabien ROUSSEL": 15340,
+                        "Jean LASSALLE": 18320,
+                        "Jean-Luc MÉLENCHON": 116591,
+                        "Marine LE PEN": 100890,
+                        "Nathalie ARTHAUD": 3627,
+                        "Nicolas DUPONT-AIGNAN": 8566,
+                        "Philippe POUTOU": 6266,
+                        "Valérie PÉCRESSE": 26541,
+                        "Yannick JADOT": 33200,
+                        "Éric ZEMMOUR": 25607
+                    }
+                },
+                "2A": {
+                    "Inscrits": 113918,
+                    "Abstentions": 42366,
+                    "Votants": 71552,
+                    "Blancs": 1130,
+                    "Nuls": 1561,
+                    "Exprimés": 68861,
+                    "Voix": {
+                        "Anne HIDALGO": 624,
+                        "Emmanuel MACRON": 12932,
+                        "Fabien ROUSSEL": 1850,
+                        "Jean LASSALLE": 6729,
+                        "Jean-Luc MÉLENCHON": 9330,
+                        "Marine LE PEN": 20139,
+                        "Nathalie ARTHAUD": 197,
+                        "Nicolas DUPONT-AIGNAN": 1215,
+                        "Philippe POUTOU": 608,
+                        "Valérie PÉCRESSE": 3772,
+                        "Yannick JADOT": 2266,
+                        "Éric ZEMMOUR": 9199
+                    }
+                },
+                "2B": {
+                    "Inscrits": 129114,
+                    "Abstentions": 48263,
+                    "Votants": 80851,
+                    "Blancs": 1463,
+                    "Nuls": 877,
+                    "Exprimés": 78511,
+                    "Voix": {
+                        "Anne HIDALGO": 959,
+                        "Emmanuel MACRON": 13773,
+                        "Fabien ROUSSEL": 2687,
+                        "Jean LASSALLE": 8601,
+                        "Jean-Luc MÉLENCHON": 10368,
+                        "Marine LE PEN": 21998,
+                        "Nathalie ARTHAUD": 257,
+                        "Nicolas DUPONT-AIGNAN": 1374,
+                        "Philippe POUTOU": 762,
+                        "Valérie PÉCRESSE": 5555,
+                        "Yannick JADOT": 2520,
+                        "Éric ZEMMOUR": 9657
+                    }
+                },
+                "30": {
+                    "Inscrits": 555038,
+                    "Abstentions": 132723,
+                    "Votants": 422315,
+                    "Blancs": 5840,
+                    "Nuls": 2496,
+                    "Exprimés": 413979,
+                    "Voix": {
+                        "Anne HIDALGO": 6585,
+                        "Emmanuel MACRON": 88278,
+                        "Fabien ROUSSEL": 12123,
+                        "Jean LASSALLE": 15162,
+                        "Jean-Luc MÉLENCHON": 88827,
+                        "Marine LE PEN": 121480,
+                        "Nathalie ARTHAUD": 1768,
+                        "Nicolas DUPONT-AIGNAN": 8137,
+                        "Philippe POUTOU": 2706,
+                        "Valérie PÉCRESSE": 15460,
+                        "Yannick JADOT": 14974,
+                        "Éric ZEMMOUR": 38479
+                    }
+                },
+                "31": {
+                    "Inscrits": 930321,
+                    "Abstentions": 183366,
+                    "Votants": 746955,
+                    "Blancs": 10129,
+                    "Nuls": 5847,
+                    "Exprimés": 730979,
+                    "Voix": {
+                        "Anne HIDALGO": 19658,
+                        "Emmanuel MACRON": 196712,
+                        "Fabien ROUSSEL": 16307,
+                        "Jean LASSALLE": 35479,
+                        "Jean-Luc MÉLENCHON": 188867,
+                        "Marine LE PEN": 133254,
+                        "Nathalie ARTHAUD": 3006,
+                        "Nicolas DUPONT-AIGNAN": 12443,
+                        "Philippe POUTOU": 4888,
+                        "Valérie PÉCRESSE": 27153,
+                        "Yannick JADOT": 42599,
+                        "Éric ZEMMOUR": 50613
+                    }
+                },
+                "32": {
+                    "Inscrits": 147278,
+                    "Abstentions": 28267,
+                    "Votants": 119011,
+                    "Blancs": 1762,
+                    "Nuls": 850,
+                    "Exprimés": 116399,
+                    "Voix": {
+                        "Anne HIDALGO": 3861,
+                        "Emmanuel MACRON": 28970,
+                        "Fabien ROUSSEL": 3128,
+                        "Jean LASSALLE": 11720,
+                        "Jean-Luc MÉLENCHON": 21353,
+                        "Marine LE PEN": 26015,
+                        "Nathalie ARTHAUD": 529,
+                        "Nicolas DUPONT-AIGNAN": 2418,
+                        "Philippe POUTOU": 793,
+                        "Valérie PÉCRESSE": 5126,
+                        "Yannick JADOT": 4090,
+                        "Éric ZEMMOUR": 8396
+                    }
+                },
+                "33": {
+                    "Inscrits": 1158548,
+                    "Abstentions": 249014,
+                    "Votants": 909534,
+                    "Blancs": 12367,
+                    "Nuls": 5147,
+                    "Exprimés": 892020,
+                    "Voix": {
+                        "Anne HIDALGO": 19598,
+                        "Emmanuel MACRON": 256179,
+                        "Fabien ROUSSEL": 21522,
+                        "Jean LASSALLE": 37725,
+                        "Jean-Luc MÉLENCHON": 194775,
+                        "Marine LE PEN": 191542,
+                        "Nathalie ARTHAUD": 3679,
+                        "Nicolas DUPONT-AIGNAN": 15693,
+                        "Philippe POUTOU": 8734,
+                        "Valérie PÉCRESSE": 37575,
+                        "Yannick JADOT": 46677,
+                        "Éric ZEMMOUR": 58321
+                    }
+                },
+                "34": {
+                    "Inscrits": 847365,
+                    "Abstentions": 195766,
+                    "Votants": 651599,
+                    "Blancs": 8867,
+                    "Nuls": 4004,
+                    "Exprimés": 638728,
+                    "Voix": {
+                        "Anne HIDALGO": 12150,
+                        "Emmanuel MACRON": 142306,
+                        "Fabien ROUSSEL": 14165,
+                        "Jean LASSALLE": 22068,
+                        "Jean-Luc MÉLENCHON": 154819,
+                        "Marine LE PEN": 165734,
+                        "Nathalie ARTHAUD": 2580,
+                        "Nicolas DUPONT-AIGNAN": 11475,
+                        "Philippe POUTOU": 4393,
+                        "Valérie PÉCRESSE": 23230,
+                        "Yannick JADOT": 28057,
+                        "Éric ZEMMOUR": 57751
+                    }
+                },
+                "35": {
+                    "Inscrits": 771636,
+                    "Abstentions": 161427,
+                    "Votants": 610209,
+                    "Blancs": 9511,
+                    "Nuls": 3866,
+                    "Exprimés": 596832,
+                    "Voix": {
+                        "Anne HIDALGO": 13973,
+                        "Emmanuel MACRON": 205882,
+                        "Fabien ROUSSEL": 12696,
+                        "Jean LASSALLE": 13985,
+                        "Jean-Luc MÉLENCHON": 132510,
+                        "Marine LE PEN": 101797,
+                        "Nathalie ARTHAUD": 3783,
+                        "Nicolas DUPONT-AIGNAN": 10560,
+                        "Philippe POUTOU": 5376,
+                        "Valérie PÉCRESSE": 26194,
+                        "Yannick JADOT": 42613,
+                        "Éric ZEMMOUR": 27463
+                    }
+                },
+                "36": {
+                    "Inscrits": 166100,
+                    "Abstentions": 41406,
+                    "Votants": 124694,
+                    "Blancs": 2451,
+                    "Nuls": 1246,
+                    "Exprimés": 120997,
+                    "Voix": {
+                        "Anne HIDALGO": 2464,
+                        "Emmanuel MACRON": 31498,
+                        "Fabien ROUSSEL": 3702,
+                        "Jean LASSALLE": 4984,
+                        "Jean-Luc MÉLENCHON": 20954,
+                        "Marine LE PEN": 34516,
+                        "Nathalie ARTHAUD": 1085,
+                        "Nicolas DUPONT-AIGNAN": 2886,
+                        "Philippe POUTOU": 1155,
+                        "Valérie PÉCRESSE": 6589,
+                        "Yannick JADOT": 3726,
+                        "Éric ZEMMOUR": 7438
+                    }
+                },
+                "37": {
+                    "Inscrits": 440502,
+                    "Abstentions": 105536,
+                    "Votants": 334966,
+                    "Blancs": 5437,
+                    "Nuls": 2039,
+                    "Exprimés": 327490,
+                    "Voix": {
+                        "Anne HIDALGO": 6216,
+                        "Emmanuel MACRON": 101503,
+                        "Fabien ROUSSEL": 7835,
+                        "Jean LASSALLE": 8520,
+                        "Jean-Luc MÉLENCHON": 68012,
+                        "Marine LE PEN": 70553,
+                        "Nathalie ARTHAUD": 2243,
+                        "Nicolas DUPONT-AIGNAN": 7271,
+                        "Philippe POUTOU": 2882,
+                        "Valérie PÉCRESSE": 16279,
+                        "Yannick JADOT": 16245,
+                        "Éric ZEMMOUR": 19931
+                    }
+                },
+                "38": {
+                    "Inscrits": 885440,
+                    "Abstentions": 198676,
+                    "Votants": 686764,
+                    "Blancs": 10990,
+                    "Nuls": 3478,
+                    "Exprimés": 672296,
+                    "Voix": {
+                        "Anne HIDALGO": 12736,
+                        "Emmanuel MACRON": 180533,
+                        "Fabien ROUSSEL": 14694,
+                        "Jean LASSALLE": 17025,
+                        "Jean-Luc MÉLENCHON": 153474,
+                        "Marine LE PEN": 154799,
+                        "Nathalie ARTHAUD": 3479,
+                        "Nicolas DUPONT-AIGNAN": 14327,
+                        "Philippe POUTOU": 4826,
+                        "Valérie PÉCRESSE": 28575,
+                        "Yannick JADOT": 40378,
+                        "Éric ZEMMOUR": 47450
+                    }
+                },
+                "39": {
+                    "Inscrits": 190597,
+                    "Abstentions": 41634,
+                    "Votants": 148963,
+                    "Blancs": 2625,
+                    "Nuls": 1111,
+                    "Exprimés": 145227,
+                    "Voix": {
+                        "Anne HIDALGO": 2635,
+                        "Emmanuel MACRON": 36139,
+                        "Fabien ROUSSEL": 3166,
+                        "Jean LASSALLE": 6218,
+                        "Jean-Luc MÉLENCHON": 28882,
+                        "Marine LE PEN": 38179,
+                        "Nathalie ARTHAUD": 1053,
+                        "Nicolas DUPONT-AIGNAN": 4143,
+                        "Philippe POUTOU": 1343,
+                        "Valérie PÉCRESSE": 7424,
+                        "Yannick JADOT": 6388,
+                        "Éric ZEMMOUR": 9657
+                    }
+                },
+                "40": {
+                    "Inscrits": 329337,
+                    "Abstentions": 65654,
+                    "Votants": 263683,
+                    "Blancs": 4033,
+                    "Nuls": 1600,
+                    "Exprimés": 258050,
+                    "Voix": {
+                        "Anne HIDALGO": 9071,
+                        "Emmanuel MACRON": 69459,
+                        "Fabien ROUSSEL": 8176,
+                        "Jean LASSALLE": 24308,
+                        "Jean-Luc MÉLENCHON": 44548,
+                        "Marine LE PEN": 58646,
+                        "Nathalie ARTHAUD": 1115,
+                        "Nicolas DUPONT-AIGNAN": 4914,
+                        "Philippe POUTOU": 1975,
+                        "Valérie PÉCRESSE": 10393,
+                        "Yannick JADOT": 8628,
+                        "Éric ZEMMOUR": 16817
+                    }
+                },
+                "41": {
+                    "Inscrits": 244718,
+                    "Abstentions": 59350,
+                    "Votants": 185368,
+                    "Blancs": 3181,
+                    "Nuls": 1377,
+                    "Exprimés": 180810,
+                    "Voix": {
+                        "Anne HIDALGO": 3165,
+                        "Emmanuel MACRON": 50480,
+                        "Fabien ROUSSEL": 4507,
+                        "Jean LASSALLE": 5483,
+                        "Jean-Luc MÉLENCHON": 30377,
+                        "Marine LE PEN": 50212,
+                        "Nathalie ARTHAUD": 1246,
+                        "Nicolas DUPONT-AIGNAN": 4427,
+                        "Philippe POUTOU": 1527,
+                        "Valérie PÉCRESSE": 9586,
+                        "Yannick JADOT": 7097,
+                        "Éric ZEMMOUR": 12703
+                    }
+                },
+                "42": {
+                    "Inscrits": 513794,
+                    "Abstentions": 118592,
+                    "Votants": 395202,
+                    "Blancs": 6664,
+                    "Nuls": 2600,
+                    "Exprimés": 385938,
+                    "Voix": {
+                        "Anne HIDALGO": 6970,
+                        "Emmanuel MACRON": 104003,
+                        "Fabien ROUSSEL": 9017,
+                        "Jean LASSALLE": 11928,
+                        "Jean-Luc MÉLENCHON": 78169,
+                        "Marine LE PEN": 97764,
+                        "Nathalie ARTHAUD": 2390,
+                        "Nicolas DUPONT-AIGNAN": 9029,
+                        "Philippe POUTOU": 2767,
+                        "Valérie PÉCRESSE": 18539,
+                        "Yannick JADOT": 16656,
+                        "Éric ZEMMOUR": 28706
+                    }
+                },
+                "43": {
+                    "Inscrits": 180706,
+                    "Abstentions": 37000,
+                    "Votants": 143706,
+                    "Blancs": 2837,
+                    "Nuls": 1214,
+                    "Exprimés": 139655,
+                    "Voix": {
+                        "Anne HIDALGO": 2491,
+                        "Emmanuel MACRON": 32417,
+                        "Fabien ROUSSEL": 3493,
+                        "Jean LASSALLE": 7817,
+                        "Jean-Luc MÉLENCHON": 24332,
+                        "Marine LE PEN": 38629,
+                        "Nathalie ARTHAUD": 1020,
+                        "Nicolas DUPONT-AIGNAN": 3366,
+                        "Philippe POUTOU": 1205,
+                        "Valérie PÉCRESSE": 9560,
+                        "Yannick JADOT": 5796,
+                        "Éric ZEMMOUR": 9529
+                    }
+                },
+                "44": {
+                    "Inscrits": 1056693,
+                    "Abstentions": 236339,
+                    "Votants": 820354,
+                    "Blancs": 13373,
+                    "Nuls": 4559,
+                    "Exprimés": 802422,
+                    "Voix": {
+                        "Anne HIDALGO": 18369,
+                        "Emmanuel MACRON": 256609,
+                        "Fabien ROUSSEL": 18322,
+                        "Jean LASSALLE": 18298,
+                        "Jean-Luc MÉLENCHON": 187977,
+                        "Marine LE PEN": 135702,
+                        "Nathalie ARTHAUD": 4712,
+                        "Nicolas DUPONT-AIGNAN": 14779,
+                        "Philippe POUTOU": 7280,
+                        "Valérie PÉCRESSE": 37541,
+                        "Yannick JADOT": 60072,
+                        "Éric ZEMMOUR": 42761
+                    }
+                },
+                "45": {
+                    "Inscrits": 457550,
+                    "Abstentions": 114468,
+                    "Votants": 343082,
+                    "Blancs": 5512,
+                    "Nuls": 2148,
+                    "Exprimés": 335422,
+                    "Voix": {
+                        "Anne HIDALGO": 5656,
+                        "Emmanuel MACRON": 97004,
+                        "Fabien ROUSSEL": 7530,
+                        "Jean LASSALLE": 8483,
+                        "Jean-Luc MÉLENCHON": 63486,
+                        "Marine LE PEN": 85832,
+                        "Nathalie ARTHAUD": 1959,
+                        "Nicolas DUPONT-AIGNAN": 7674,
+                        "Philippe POUTOU": 2433,
+                        "Valérie PÉCRESSE": 18086,
+                        "Yannick JADOT": 14401,
+                        "Éric ZEMMOUR": 22878
+                    }
+                },
+                "46": {
+                    "Inscrits": 139278,
+                    "Abstentions": 27164,
+                    "Votants": 112114,
+                    "Blancs": 1767,
+                    "Nuls": 957,
+                    "Exprimés": 109390,
+                    "Voix": {
+                        "Anne HIDALGO": 2766,
+                        "Emmanuel MACRON": 27311,
+                        "Fabien ROUSSEL": 3559,
+                        "Jean LASSALLE": 8032,
+                        "Jean-Luc MÉLENCHON": 25932,
+                        "Marine LE PEN": 21422,
+                        "Nathalie ARTHAUD": 618,
+                        "Nicolas DUPONT-AIGNAN": 2400,
+                        "Philippe POUTOU": 976,
+                        "Valérie PÉCRESSE": 5648,
+                        "Yannick JADOT": 4603,
+                        "Éric ZEMMOUR": 6123
+                    }
+                },
+                "47": {
+                    "Inscrits": 241304,
+                    "Abstentions": 52907,
+                    "Votants": 188397,
+                    "Blancs": 2793,
+                    "Nuls": 1502,
+                    "Exprimés": 184102,
+                    "Voix": {
+                        "Anne HIDALGO": 3357,
+                        "Emmanuel MACRON": 42568,
+                        "Fabien ROUSSEL": 4970,
+                        "Jean LASSALLE": 13600,
+                        "Jean-Luc MÉLENCHON": 34044,
+                        "Marine LE PEN": 50290,
+                        "Nathalie ARTHAUD": 889,
+                        "Nicolas DUPONT-AIGNAN": 3912,
+                        "Philippe POUTOU": 1437,
+                        "Valérie PÉCRESSE": 7703,
+                        "Yannick JADOT": 5686,
+                        "Éric ZEMMOUR": 15646
+                    }
+                },
+                "48": {
+                    "Inscrits": 59812,
+                    "Abstentions": 11680,
+                    "Votants": 48132,
+                    "Blancs": 741,
+                    "Nuls": 395,
+                    "Exprimés": 46996,
+                    "Voix": {
+                        "Anne HIDALGO": 1045,
+                        "Emmanuel MACRON": 10739,
+                        "Fabien ROUSSEL": 1343,
+                        "Jean LASSALLE": 4722,
+                        "Jean-Luc MÉLENCHON": 9153,
+                        "Marine LE PEN": 10497,
+                        "Nathalie ARTHAUD": 235,
+                        "Nicolas DUPONT-AIGNAN": 913,
+                        "Philippe POUTOU": 426,
+                        "Valérie PÉCRESSE": 3039,
+                        "Yannick JADOT": 1736,
+                        "Éric ZEMMOUR": 3148
+                    }
+                },
+                "49": {
+                    "Inscrits": 589263,
+                    "Abstentions": 136866,
+                    "Votants": 452397,
+                    "Blancs": 8072,
+                    "Nuls": 2983,
+                    "Exprimés": 441342,
+                    "Voix": {
+                        "Anne HIDALGO": 8801,
+                        "Emmanuel MACRON": 157063,
+                        "Fabien ROUSSEL": 8362,
+                        "Jean LASSALLE": 11036,
+                        "Jean-Luc MÉLENCHON": 80616,
+                        "Marine LE PEN": 89433,
+                        "Nathalie ARTHAUD": 3071,
+                        "Nicolas DUPONT-AIGNAN": 9420,
+                        "Philippe POUTOU": 3663,
+                        "Valérie PÉCRESSE": 21538,
+                        "Yannick JADOT": 26635,
+                        "Éric ZEMMOUR": 21704
+                    }
+                },
+                "50": {
+                    "Inscrits": 384613,
+                    "Abstentions": 93460,
+                    "Votants": 291153,
+                    "Blancs": 4747,
+                    "Nuls": 1948,
+                    "Exprimés": 284458,
+                    "Voix": {
+                        "Anne HIDALGO": 5853,
+                        "Emmanuel MACRON": 92642,
+                        "Fabien ROUSSEL": 7368,
+                        "Jean LASSALLE": 9421,
+                        "Jean-Luc MÉLENCHON": 46940,
+                        "Marine LE PEN": 69770,
+                        "Nathalie ARTHAUD": 2249,
+                        "Nicolas DUPONT-AIGNAN": 6886,
+                        "Philippe POUTOU": 2720,
+                        "Valérie PÉCRESSE": 14746,
+                        "Yannick JADOT": 11873,
+                        "Éric ZEMMOUR": 13990
+                    }
+                },
+                "51": {
+                    "Inscrits": 380644,
+                    "Abstentions": 101010,
+                    "Votants": 279634,
+                    "Blancs": 3826,
+                    "Nuls": 1702,
+                    "Exprimés": 274106,
+                    "Voix": {
+                        "Anne HIDALGO": 3542,
+                        "Emmanuel MACRON": 78472,
+                        "Fabien ROUSSEL": 5307,
+                        "Jean LASSALLE": 6921,
+                        "Jean-Luc MÉLENCHON": 42858,
+                        "Marine LE PEN": 83756,
+                        "Nathalie ARTHAUD": 1778,
+                        "Nicolas DUPONT-AIGNAN": 6159,
+                        "Philippe POUTOU": 1894,
+                        "Valérie PÉCRESSE": 14357,
+                        "Yannick JADOT": 9561,
+                        "Éric ZEMMOUR": 19501
+                    }
+                },
+                "52": {
+                    "Inscrits": 129389,
+                    "Abstentions": 33273,
+                    "Votants": 96116,
+                    "Blancs": 1489,
+                    "Nuls": 819,
+                    "Exprimés": 93808,
+                    "Voix": {
+                        "Anne HIDALGO": 1305,
+                        "Emmanuel MACRON": 21886,
+                        "Fabien ROUSSEL": 1833,
+                        "Jean LASSALLE": 3327,
+                        "Jean-Luc MÉLENCHON": 13228,
+                        "Marine LE PEN": 34331,
+                        "Nathalie ARTHAUD": 696,
+                        "Nicolas DUPONT-AIGNAN": 2584,
+                        "Philippe POUTOU": 747,
+                        "Valérie PÉCRESSE": 4841,
+                        "Yannick JADOT": 2580,
+                        "Éric ZEMMOUR": 6450
+                    }
+                },
+                "53": {
+                    "Inscrits": 224722,
+                    "Abstentions": 52812,
+                    "Votants": 171910,
+                    "Blancs": 3483,
+                    "Nuls": 1519,
+                    "Exprimés": 166908,
+                    "Voix": {
+                        "Anne HIDALGO": 3468,
+                        "Emmanuel MACRON": 60755,
+                        "Fabien ROUSSEL": 3313,
+                        "Jean LASSALLE": 4673,
+                        "Jean-Luc MÉLENCHON": 25608,
+                        "Marine LE PEN": 37376,
+                        "Nathalie ARTHAUD": 1273,
+                        "Nicolas DUPONT-AIGNAN": 3858,
+                        "Philippe POUTOU": 1372,
+                        "Valérie PÉCRESSE": 9236,
+                        "Yannick JADOT": 7934,
+                        "Éric ZEMMOUR": 8042
+                    }
+                },
+                "54": {
+                    "Inscrits": 492057,
+                    "Abstentions": 130919,
+                    "Votants": 361138,
+                    "Blancs": 5092,
+                    "Nuls": 2246,
+                    "Exprimés": 353800,
+                    "Voix": {
+                        "Anne HIDALGO": 6362,
+                        "Emmanuel MACRON": 95252,
+                        "Fabien ROUSSEL": 7961,
+                        "Jean LASSALLE": 8739,
+                        "Jean-Luc MÉLENCHON": 73892,
+                        "Marine LE PEN": 97243,
+                        "Nathalie ARTHAUD": 2373,
+                        "Nicolas DUPONT-AIGNAN": 7271,
+                        "Philippe POUTOU": 3214,
+                        "Valérie PÉCRESSE": 13387,
+                        "Yannick JADOT": 14588,
+                        "Éric ZEMMOUR": 23518
+                    }
+                },
+                "55": {
+                    "Inscrits": 134805,
+                    "Abstentions": 34092,
+                    "Votants": 100713,
+                    "Blancs": 1509,
+                    "Nuls": 691,
+                    "Exprimés": 98513,
+                    "Voix": {
+                        "Anne HIDALGO": 1483,
+                        "Emmanuel MACRON": 24539,
+                        "Fabien ROUSSEL": 1957,
+                        "Jean LASSALLE": 3500,
+                        "Jean-Luc MÉLENCHON": 13559,
+                        "Marine LE PEN": 34588,
+                        "Nathalie ARTHAUD": 702,
+                        "Nicolas DUPONT-AIGNAN": 2422,
+                        "Philippe POUTOU": 883,
+                        "Valérie PÉCRESSE": 4403,
+                        "Yannick JADOT": 3130,
+                        "Éric ZEMMOUR": 7347
+                    }
+                },
+                "56": {
+                    "Inscrits": 608972,
+                    "Abstentions": 130520,
+                    "Votants": 478452,
+                    "Blancs": 7959,
+                    "Nuls": 3119,
+                    "Exprimés": 467374,
+                    "Voix": {
+                        "Anne HIDALGO": 8267,
+                        "Emmanuel MACRON": 152740,
+                        "Fabien ROUSSEL": 11529,
+                        "Jean LASSALLE": 14399,
+                        "Jean-Luc MÉLENCHON": 84200,
+                        "Marine LE PEN": 102856,
+                        "Nathalie ARTHAUD": 2952,
+                        "Nicolas DUPONT-AIGNAN": 9586,
+                        "Philippe POUTOU": 4376,
+                        "Valérie PÉCRESSE": 22838,
+                        "Yannick JADOT": 27036,
+                        "Éric ZEMMOUR": 26595
+                    }
+                },
+                "57": {
+                    "Inscrits": 745914,
+                    "Abstentions": 210299,
+                    "Votants": 535615,
+                    "Blancs": 7943,
+                    "Nuls": 3353,
+                    "Exprimés": 524319,
+                    "Voix": {
+                        "Anne HIDALGO": 7534,
+                        "Emmanuel MACRON": 136366,
+                        "Fabien ROUSSEL": 8750,
+                        "Jean LASSALLE": 14163,
+                        "Jean-Luc MÉLENCHON": 100159,
+                        "Marine LE PEN": 159254,
+                        "Nathalie ARTHAUD": 3499,
+                        "Nicolas DUPONT-AIGNAN": 12651,
+                        "Philippe POUTOU": 4343,
+                        "Valérie PÉCRESSE": 19300,
+                        "Yannick JADOT": 18931,
+                        "Éric ZEMMOUR": 39369
+                    }
+                },
+                "58": {
+                    "Inscrits": 154186,
+                    "Abstentions": 38850,
+                    "Votants": 115336,
+                    "Blancs": 1957,
+                    "Nuls": 938,
+                    "Exprimés": 112441,
+                    "Voix": {
+                        "Anne HIDALGO": 2160,
+                        "Emmanuel MACRON": 28686,
+                        "Fabien ROUSSEL": 4281,
+                        "Jean LASSALLE": 4106,
+                        "Jean-Luc MÉLENCHON": 19930,
+                        "Marine LE PEN": 32838,
+                        "Nathalie ARTHAUD": 833,
+                        "Nicolas DUPONT-AIGNAN": 2495,
+                        "Philippe POUTOU": 1010,
+                        "Valérie PÉCRESSE": 5172,
+                        "Yannick JADOT": 3552,
+                        "Éric ZEMMOUR": 7378
+                    }
+                },
+                "59": {
+                    "Inscrits": 1813906,
+                    "Abstentions": 514033,
+                    "Votants": 1299873,
+                    "Blancs": 17416,
+                    "Nuls": 7676,
+                    "Exprimés": 1274781,
+                    "Voix": {
+                        "Anne HIDALGO": 18215,
+                        "Emmanuel MACRON": 336138,
+                        "Fabien ROUSSEL": 45902,
+                        "Jean LASSALLE": 22459,
+                        "Jean-Luc MÉLENCHON": 279785,
+                        "Marine LE PEN": 373127,
+                        "Nathalie ARTHAUD": 7673,
+                        "Nicolas DUPONT-AIGNAN": 20617,
+                        "Philippe POUTOU": 8265,
+                        "Valérie PÉCRESSE": 42470,
+                        "Yannick JADOT": 46962,
+                        "Éric ZEMMOUR": 73168
+                    }
+                },
+                "60": {
+                    "Inscrits": 564121,
+                    "Abstentions": 142081,
+                    "Votants": 422040,
+                    "Blancs": 6324,
+                    "Nuls": 4002,
+                    "Exprimés": 411714,
+                    "Voix": {
+                        "Anne HIDALGO": 4251,
+                        "Emmanuel MACRON": 100043,
+                        "Fabien ROUSSEL": 9054,
+                        "Jean LASSALLE": 9179,
+                        "Jean-Luc MÉLENCHON": 79446,
+                        "Marine LE PEN": 132873,
+                        "Nathalie ARTHAUD": 2859,
+                        "Nicolas DUPONT-AIGNAN": 9393,
+                        "Philippe POUTOU": 3048,
+                        "Valérie PÉCRESSE": 17450,
+                        "Yannick JADOT": 13785,
+                        "Éric ZEMMOUR": 30333
+                    }
+                },
+                "61": {
+                    "Inscrits": 205538,
+                    "Abstentions": 50935,
+                    "Votants": 154603,
+                    "Blancs": 2586,
+                    "Nuls": 1067,
+                    "Exprimés": 150950,
+                    "Voix": {
+                        "Anne HIDALGO": 2368,
+                        "Emmanuel MACRON": 46005,
+                        "Fabien ROUSSEL": 3261,
+                        "Jean LASSALLE": 4895,
+                        "Jean-Luc MÉLENCHON": 22993,
+                        "Marine LE PEN": 41804,
+                        "Nathalie ARTHAUD": 1203,
+                        "Nicolas DUPONT-AIGNAN": 3826,
+                        "Philippe POUTOU": 1334,
+                        "Valérie PÉCRESSE": 8838,
+                        "Yannick JADOT": 5513,
+                        "Éric ZEMMOUR": 8910
+                    }
+                },
+                "62": {
+                    "Inscrits": 1093723,
+                    "Abstentions": 286319,
+                    "Votants": 807404,
+                    "Blancs": 10601,
+                    "Nuls": 6150,
+                    "Exprimés": 790653,
+                    "Voix": {
+                        "Anne HIDALGO": 11619,
+                        "Emmanuel MACRON": 194610,
+                        "Fabien ROUSSEL": 26146,
+                        "Jean LASSALLE": 17010,
+                        "Jean-Luc MÉLENCHON": 124741,
+                        "Marine LE PEN": 305816,
+                        "Nathalie ARTHAUD": 5887,
+                        "Nicolas DUPONT-AIGNAN": 13970,
+                        "Philippe POUTOU": 5488,
+                        "Valérie PÉCRESSE": 25307,
+                        "Yannick JADOT": 19295,
+                        "Éric ZEMMOUR": 40764
+                    }
+                },
+                "63": {
+                    "Inscrits": 468103,
+                    "Abstentions": 100869,
+                    "Votants": 367234,
+                    "Blancs": 6938,
+                    "Nuls": 2709,
+                    "Exprimés": 357587,
+                    "Voix": {
+                        "Anne HIDALGO": 8216,
+                        "Emmanuel MACRON": 100134,
+                        "Fabien ROUSSEL": 12713,
+                        "Jean LASSALLE": 16136,
+                        "Jean-Luc MÉLENCHON": 74534,
+                        "Marine LE PEN": 78182,
+                        "Nathalie ARTHAUD": 2556,
+                        "Nicolas DUPONT-AIGNAN": 6922,
+                        "Philippe POUTOU": 3189,
+                        "Valérie PÉCRESSE": 17352,
+                        "Yannick JADOT": 17029,
+                        "Éric ZEMMOUR": 20624
+                    }
+                },
+                "64": {
+                    "Inscrits": 519929,
+                    "Abstentions": 110134,
+                    "Votants": 409795,
+                    "Blancs": 5816,
+                    "Nuls": 2489,
+                    "Exprimés": 401490,
+                    "Voix": {
+                        "Anne HIDALGO": 9276,
+                        "Emmanuel MACRON": 111610,
+                        "Fabien ROUSSEL": 10170,
+                        "Jean LASSALLE": 48246,
+                        "Jean-Luc MÉLENCHON": 76030,
+                        "Marine LE PEN": 69768,
+                        "Nathalie ARTHAUD": 1677,
+                        "Nicolas DUPONT-AIGNAN": 6721,
+                        "Philippe POUTOU": 4982,
+                        "Valérie PÉCRESSE": 17166,
+                        "Yannick JADOT": 19967,
+                        "Éric ZEMMOUR": 25877
+                    }
+                },
+                "65": {
+                    "Inscrits": 177443,
+                    "Abstentions": 39595,
+                    "Votants": 137848,
+                    "Blancs": 2064,
+                    "Nuls": 896,
+                    "Exprimés": 134888,
+                    "Voix": {
+                        "Anne HIDALGO": 3315,
+                        "Emmanuel MACRON": 33692,
+                        "Fabien ROUSSEL": 4539,
+                        "Jean LASSALLE": 14761,
+                        "Jean-Luc MÉLENCHON": 26449,
+                        "Marine LE PEN": 29938,
+                        "Nathalie ARTHAUD": 636,
+                        "Nicolas DUPONT-AIGNAN": 2409,
+                        "Philippe POUTOU": 1003,
+                        "Valérie PÉCRESSE": 4560,
+                        "Yannick JADOT": 4872,
+                        "Éric ZEMMOUR": 8714
+                    }
+                },
+                "66": {
+                    "Inscrits": 362076,
+                    "Abstentions": 87704,
+                    "Votants": 274372,
+                    "Blancs": 3528,
+                    "Nuls": 2276,
+                    "Exprimés": 268568,
+                    "Voix": {
+                        "Anne HIDALGO": 5013,
+                        "Emmanuel MACRON": 55169,
+                        "Fabien ROUSSEL": 6509,
+                        "Jean LASSALLE": 11690,
+                        "Jean-Luc MÉLENCHON": 51556,
+                        "Marine LE PEN": 87930,
+                        "Nathalie ARTHAUD": 1312,
+                        "Nicolas DUPONT-AIGNAN": 5209,
+                        "Philippe POUTOU": 1995,
+                        "Valérie PÉCRESSE": 8815,
+                        "Yannick JADOT": 8588,
+                        "Éric ZEMMOUR": 24782
+                    }
+                },
+                "67": {
+                    "Inscrits": 778712,
+                    "Abstentions": 190224,
+                    "Votants": 588488,
+                    "Blancs": 8335,
+                    "Nuls": 3434,
+                    "Exprimés": 576719,
+                    "Voix": {
+                        "Anne HIDALGO": 8348,
+                        "Emmanuel MACRON": 177069,
+                        "Fabien ROUSSEL": 7015,
+                        "Jean LASSALLE": 14652,
+                        "Jean-Luc MÉLENCHON": 105055,
+                        "Marine LE PEN": 145883,
+                        "Nathalie ARTHAUD": 3687,
+                        "Nicolas DUPONT-AIGNAN": 17009,
+                        "Philippe POUTOU": 4158,
+                        "Valérie PÉCRESSE": 24812,
+                        "Yannick JADOT": 28573,
+                        "Éric ZEMMOUR": 40458
+                    }
+                },
+                "68": {
+                    "Inscrits": 531738,
+                    "Abstentions": 137861,
+                    "Votants": 393877,
+                    "Blancs": 6382,
+                    "Nuls": 2386,
+                    "Exprimés": 385109,
+                    "Voix": {
+                        "Anne HIDALGO": 4881,
+                        "Emmanuel MACRON": 107248,
+                        "Fabien ROUSSEL": 4649,
+                        "Jean LASSALLE": 11063,
+                        "Jean-Luc MÉLENCHON": 66238,
+                        "Marine LE PEN": 106937,
+                        "Nathalie ARTHAUD": 2265,
+                        "Nicolas DUPONT-AIGNAN": 13745,
+                        "Philippe POUTOU": 2842,
+                        "Valérie PÉCRESSE": 15994,
+                        "Yannick JADOT": 18963,
+                        "Éric ZEMMOUR": 30284
+                    }
+                },
+                "69": {
+                    "Inscrits": 1181226,
+                    "Abstentions": 255580,
+                    "Votants": 925646,
+                    "Blancs": 12708,
+                    "Nuls": 3925,
+                    "Exprimés": 909013,
+                    "Voix": {
+                        "Anne HIDALGO": 15895,
+                        "Emmanuel MACRON": 278243,
+                        "Fabien ROUSSEL": 15938,
+                        "Jean LASSALLE": 17572,
+                        "Jean-Luc MÉLENCHON": 229036,
+                        "Marine LE PEN": 150463,
+                        "Nathalie ARTHAUD": 3774,
+                        "Nicolas DUPONT-AIGNAN": 16487,
+                        "Philippe POUTOU": 5267,
+                        "Valérie PÉCRESSE": 50263,
+                        "Yannick JADOT": 51907,
+                        "Éric ZEMMOUR": 74168
+                    }
+                },
+                "70": {
+                    "Inscrits": 177715,
+                    "Abstentions": 39039,
+                    "Votants": 138676,
+                    "Blancs": 2364,
+                    "Nuls": 1573,
+                    "Exprimés": 134739,
+                    "Voix": {
+                        "Anne HIDALGO": 2345,
+                        "Emmanuel MACRON": 30204,
+                        "Fabien ROUSSEL": 2836,
+                        "Jean LASSALLE": 4820,
+                        "Jean-Luc MÉLENCHON": 21089,
+                        "Marine LE PEN": 46618,
+                        "Nathalie ARTHAUD": 1171,
+                        "Nicolas DUPONT-AIGNAN": 3640,
+                        "Philippe POUTOU": 1295,
+                        "Valérie PÉCRESSE": 6754,
+                        "Yannick JADOT": 4292,
+                        "Éric ZEMMOUR": 9675
+                    }
+                },
+                "71": {
+                    "Inscrits": 402992,
+                    "Abstentions": 95369,
+                    "Votants": 307623,
+                    "Blancs": 5923,
+                    "Nuls": 2400,
+                    "Exprimés": 299300,
+                    "Voix": {
+                        "Anne HIDALGO": 6037,
+                        "Emmanuel MACRON": 82633,
+                        "Fabien ROUSSEL": 7419,
+                        "Jean LASSALLE": 10186,
+                        "Jean-Luc MÉLENCHON": 52336,
+                        "Marine LE PEN": 81970,
+                        "Nathalie ARTHAUD": 1979,
+                        "Nicolas DUPONT-AIGNAN": 7745,
+                        "Philippe POUTOU": 2369,
+                        "Valérie PÉCRESSE": 15210,
+                        "Yannick JADOT": 10730,
+                        "Éric ZEMMOUR": 20686
+                    }
+                },
+                "72": {
+                    "Inscrits": 411308,
+                    "Abstentions": 105454,
+                    "Votants": 305854,
+                    "Blancs": 6694,
+                    "Nuls": 2098,
+                    "Exprimés": 297062,
+                    "Voix": {
+                        "Anne HIDALGO": 5409,
+                        "Emmanuel MACRON": 83876,
+                        "Fabien ROUSSEL": 6908,
+                        "Jean LASSALLE": 7546,
+                        "Jean-Luc MÉLENCHON": 54244,
+                        "Marine LE PEN": 82234,
+                        "Nathalie ARTHAUD": 2150,
+                        "Nicolas DUPONT-AIGNAN": 6494,
+                        "Philippe POUTOU": 2505,
+                        "Valérie PÉCRESSE": 15937,
+                        "Yannick JADOT": 13541,
+                        "Éric ZEMMOUR": 16218
+                    }
+                },
+                "73": {
+                    "Inscrits": 320709,
+                    "Abstentions": 68929,
+                    "Votants": 251780,
+                    "Blancs": 3931,
+                    "Nuls": 1491,
+                    "Exprimés": 246358,
+                    "Voix": {
+                        "Anne HIDALGO": 4418,
+                        "Emmanuel MACRON": 64689,
+                        "Fabien ROUSSEL": 5536,
+                        "Jean LASSALLE": 8081,
+                        "Jean-Luc MÉLENCHON": 49858,
+                        "Marine LE PEN": 56733,
+                        "Nathalie ARTHAUD": 1205,
+                        "Nicolas DUPONT-AIGNAN": 6694,
+                        "Philippe POUTOU": 1849,
+                        "Valérie PÉCRESSE": 13608,
+                        "Yannick JADOT": 15642,
+                        "Éric ZEMMOUR": 18045
+                    }
+                },
+                "74": {
+                    "Inscrits": 565665,
+                    "Abstentions": 129384,
+                    "Votants": 436281,
+                    "Blancs": 6918,
+                    "Nuls": 2224,
+                    "Exprimés": 427139,
+                    "Voix": {
+                        "Anne HIDALGO": 6606,
+                        "Emmanuel MACRON": 130422,
+                        "Fabien ROUSSEL": 5997,
+                        "Jean LASSALLE": 13371,
+                        "Jean-Luc MÉLENCHON": 78062,
+                        "Marine LE PEN": 87744,
+                        "Nathalie ARTHAUD": 1880,
+                        "Nicolas DUPONT-AIGNAN": 14175,
+                        "Philippe POUTOU": 3232,
+                        "Valérie PÉCRESSE": 22349,
+                        "Yannick JADOT": 29948,
+                        "Éric ZEMMOUR": 33353
+                    }
+                },
+                "75": {
+                    "Inscrits": 1368025,
+                    "Abstentions": 296668,
+                    "Votants": 1071357,
+                    "Blancs": 11028,
+                    "Nuls": 5267,
+                    "Exprimés": 1055062,
+                    "Voix": {
+                        "Anne HIDALGO": 22901,
+                        "Emmanuel MACRON": 372820,
+                        "Fabien ROUSSEL": 17267,
+                        "Jean LASSALLE": 12139,
+                        "Jean-Luc MÉLENCHON": 317372,
+                        "Marine LE PEN": 58429,
+                        "Nathalie ARTHAUD": 2891,
+                        "Nicolas DUPONT-AIGNAN": 9591,
+                        "Philippe POUTOU": 5732,
+                        "Valérie PÉCRESSE": 69564,
+                        "Yannick JADOT": 80268,
+                        "Éric ZEMMOUR": 86088
+                    }
+                },
+                "76": {
+                    "Inscrits": 879252,
+                    "Abstentions": 222147,
+                    "Votants": 657105,
+                    "Blancs": 10982,
+                    "Nuls": 3158,
+                    "Exprimés": 642965,
+                    "Voix": {
+                        "Anne HIDALGO": 11139,
+                        "Emmanuel MACRON": 179698,
+                        "Fabien ROUSSEL": 19896,
+                        "Jean LASSALLE": 13588,
+                        "Jean-Luc MÉLENCHON": 136136,
+                        "Marine LE PEN": 177806,
+                        "Nathalie ARTHAUD": 4433,
+                        "Nicolas DUPONT-AIGNAN": 12365,
+                        "Philippe POUTOU": 5477,
+                        "Valérie PÉCRESSE": 24281,
+                        "Yannick JADOT": 24785,
+                        "Éric ZEMMOUR": 33361
+                    }
+                },
+                "77": {
+                    "Inscrits": 899303,
+                    "Abstentions": 223172,
+                    "Votants": 676131,
+                    "Blancs": 11057,
+                    "Nuls": 4145,
+                    "Exprimés": 660929,
+                    "Voix": {
+                        "Anne HIDALGO": 7853,
+                        "Emmanuel MACRON": 165208,
+                        "Fabien ROUSSEL": 12843,
+                        "Jean LASSALLE": 13797,
+                        "Jean-Luc MÉLENCHON": 170969,
+                        "Marine LE PEN": 155738,
+                        "Nathalie ARTHAUD": 3440,
+                        "Nicolas DUPONT-AIGNAN": 15042,
+                        "Philippe POUTOU": 4600,
+                        "Valérie PÉCRESSE": 36828,
+                        "Yannick JADOT": 26718,
+                        "Éric ZEMMOUR": 47893
+                    }
+                },
+                "78": {
+                    "Inscrits": 961245,
+                    "Abstentions": 211708,
+                    "Votants": 749537,
+                    "Blancs": 9601,
+                    "Nuls": 3430,
+                    "Exprimés": 736506,
+                    "Voix": {
+                        "Anne HIDALGO": 9046,
+                        "Emmanuel MACRON": 246062,
+                        "Fabien ROUSSEL": 11721,
+                        "Jean LASSALLE": 13687,
+                        "Jean-Luc MÉLENCHON": 168585,
+                        "Marine LE PEN": 101398,
+                        "Nathalie ARTHAUD": 2774,
+                        "Nicolas DUPONT-AIGNAN": 13097,
+                        "Philippe POUTOU": 3963,
+                        "Valérie PÉCRESSE": 61296,
+                        "Yannick JADOT": 40470,
+                        "Éric ZEMMOUR": 64407
+                    }
+                },
+                "79": {
+                    "Inscrits": 273214,
+                    "Abstentions": 59403,
+                    "Votants": 213811,
+                    "Blancs": 3839,
+                    "Nuls": 2168,
+                    "Exprimés": 207804,
+                    "Voix": {
+                        "Anne HIDALGO": 4340,
+                        "Emmanuel MACRON": 68446,
+                        "Fabien ROUSSEL": 4538,
+                        "Jean LASSALLE": 7014,
+                        "Jean-Luc MÉLENCHON": 39120,
+                        "Marine LE PEN": 47903,
+                        "Nathalie ARTHAUD": 1644,
+                        "Nicolas DUPONT-AIGNAN": 4531,
+                        "Philippe POUTOU": 2134,
+                        "Valérie PÉCRESSE": 9257,
+                        "Yannick JADOT": 10074,
+                        "Éric ZEMMOUR": 8803
+                    }
+                },
+                "80": {
+                    "Inscrits": 410056,
+                    "Abstentions": 102687,
+                    "Votants": 307369,
+                    "Blancs": 4837,
+                    "Nuls": 3614,
+                    "Exprimés": 298918,
+                    "Voix": {
+                        "Anne HIDALGO": 3746,
+                        "Emmanuel MACRON": 83107,
+                        "Fabien ROUSSEL": 7706,
+                        "Jean LASSALLE": 7371,
+                        "Jean-Luc MÉLENCHON": 52343,
+                        "Marine LE PEN": 98024,
+                        "Nathalie ARTHAUD": 2486,
+                        "Nicolas DUPONT-AIGNAN": 5616,
+                        "Philippe POUTOU": 2206,
+                        "Valérie PÉCRESSE": 11380,
+                        "Yannick JADOT": 8048,
+                        "Éric ZEMMOUR": 16885
+                    }
+                },
+                "81": {
+                    "Inscrits": 298178,
+                    "Abstentions": 62818,
+                    "Votants": 235360,
+                    "Blancs": 3451,
+                    "Nuls": 2067,
+                    "Exprimés": 229842,
+                    "Voix": {
+                        "Anne HIDALGO": 5818,
+                        "Emmanuel MACRON": 53925,
+                        "Fabien ROUSSEL": 5313,
+                        "Jean LASSALLE": 17010,
+                        "Jean-Luc MÉLENCHON": 48430,
+                        "Marine LE PEN": 56543,
+                        "Nathalie ARTHAUD": 1175,
+                        "Nicolas DUPONT-AIGNAN": 5123,
+                        "Philippe POUTOU": 1829,
+                        "Valérie PÉCRESSE": 10014,
+                        "Yannick JADOT": 8680,
+                        "Éric ZEMMOUR": 15982
+                    }
+                },
+                "82": {
+                    "Inscrits": 188706,
+                    "Abstentions": 39625,
+                    "Votants": 149081,
+                    "Blancs": 2169,
+                    "Nuls": 1092,
+                    "Exprimés": 145820,
+                    "Voix": {
+                        "Anne HIDALGO": 3069,
+                        "Emmanuel MACRON": 31737,
+                        "Fabien ROUSSEL": 3628,
+                        "Jean LASSALLE": 9573,
+                        "Jean-Luc MÉLENCHON": 27881,
+                        "Marine LE PEN": 42183,
+                        "Nathalie ARTHAUD": 679,
+                        "Nicolas DUPONT-AIGNAN": 3412,
+                        "Philippe POUTOU": 1057,
+                        "Valérie PÉCRESSE": 5994,
+                        "Yannick JADOT": 4835,
+                        "Éric ZEMMOUR": 11772
+                    }
+                },
+                "83": {
+                    "Inscrits": 820904,
+                    "Abstentions": 211212,
+                    "Votants": 609692,
+                    "Blancs": 7803,
+                    "Nuls": 3159,
+                    "Exprimés": 598730,
+                    "Voix": {
+                        "Anne HIDALGO": 5703,
+                        "Emmanuel MACRON": 142335,
+                        "Fabien ROUSSEL": 10672,
+                        "Jean LASSALLE": 17784,
+                        "Jean-Luc MÉLENCHON": 89272,
+                        "Marine LE PEN": 183287,
+                        "Nathalie ARTHAUD": 2098,
+                        "Nicolas DUPONT-AIGNAN": 15286,
+                        "Philippe POUTOU": 3578,
+                        "Valérie PÉCRESSE": 28342,
+                        "Yannick JADOT": 21044,
+                        "Éric ZEMMOUR": 79329
+                    }
+                },
+                "84": {
+                    "Inscrits": 411607,
+                    "Abstentions": 101650,
+                    "Votants": 309957,
+                    "Blancs": 4350,
+                    "Nuls": 1742,
+                    "Exprimés": 303865,
+                    "Voix": {
+                        "Anne HIDALGO": 3769,
+                        "Emmanuel MACRON": 66885,
+                        "Fabien ROUSSEL": 6247,
+                        "Jean LASSALLE": 9843,
+                        "Jean-Luc MÉLENCHON": 63049,
+                        "Marine LE PEN": 89413,
+                        "Nathalie ARTHAUD": 1221,
+                        "Nicolas DUPONT-AIGNAN": 6896,
+                        "Philippe POUTOU": 2023,
+                        "Valérie PÉCRESSE": 11918,
+                        "Yannick JADOT": 12128,
+                        "Éric ZEMMOUR": 30473
+                    }
+                },
+                "85": {
+                    "Inscrits": 550963,
+                    "Abstentions": 120547,
+                    "Votants": 430416,
+                    "Blancs": 7312,
+                    "Nuls": 3395,
+                    "Exprimés": 419709,
+                    "Voix": {
+                        "Anne HIDALGO": 7244,
+                        "Emmanuel MACRON": 149587,
+                        "Fabien ROUSSEL": 8153,
+                        "Jean LASSALLE": 13039,
+                        "Jean-Luc MÉLENCHON": 60524,
+                        "Marine LE PEN": 97280,
+                        "Nathalie ARTHAUD": 2647,
+                        "Nicolas DUPONT-AIGNAN": 9664,
+                        "Philippe POUTOU": 3621,
+                        "Valérie PÉCRESSE": 22534,
+                        "Yannick JADOT": 19753,
+                        "Éric ZEMMOUR": 25663
+                    }
+                },
+                "86": {
+                    "Inscrits": 306011,
+                    "Abstentions": 68304,
+                    "Votants": 237707,
+                    "Blancs": 4053,
+                    "Nuls": 2002,
+                    "Exprimés": 231652,
+                    "Voix": {
+                        "Anne HIDALGO": 4542,
+                        "Emmanuel MACRON": 67831,
+                        "Fabien ROUSSEL": 6412,
+                        "Jean LASSALLE": 7741,
+                        "Jean-Luc MÉLENCHON": 49162,
+                        "Marine LE PEN": 54214,
+                        "Nathalie ARTHAUD": 1715,
+                        "Nicolas DUPONT-AIGNAN": 5095,
+                        "Philippe POUTOU": 2315,
+                        "Valérie PÉCRESSE": 9959,
+                        "Yannick JADOT": 10727,
+                        "Éric ZEMMOUR": 11939
+                    }
+                },
+                "87": {
+                    "Inscrits": 263742,
+                    "Abstentions": 55484,
+                    "Votants": 208258,
+                    "Blancs": 3787,
+                    "Nuls": 2353,
+                    "Exprimés": 202118,
+                    "Voix": {
+                        "Anne HIDALGO": 5654,
+                        "Emmanuel MACRON": 54951,
+                        "Fabien ROUSSEL": 8030,
+                        "Jean LASSALLE": 9973,
+                        "Jean-Luc MÉLENCHON": 43137,
+                        "Marine LE PEN": 45357,
+                        "Nathalie ARTHAUD": 1457,
+                        "Nicolas DUPONT-AIGNAN": 3555,
+                        "Philippe POUTOU": 1787,
+                        "Valérie PÉCRESSE": 9544,
+                        "Yannick JADOT": 7877,
+                        "Éric ZEMMOUR": 10796
+                    }
+                },
+                "88": {
+                    "Inscrits": 277913,
+                    "Abstentions": 68914,
+                    "Votants": 208999,
+                    "Blancs": 3431,
+                    "Nuls": 1874,
+                    "Exprimés": 203694,
+                    "Voix": {
+                        "Anne HIDALGO": 3114,
+                        "Emmanuel MACRON": 51432,
+                        "Fabien ROUSSEL": 3847,
+                        "Jean LASSALLE": 7203,
+                        "Jean-Luc MÉLENCHON": 32655,
+                        "Marine LE PEN": 65646,
+                        "Nathalie ARTHAUD": 1569,
+                        "Nicolas DUPONT-AIGNAN": 6152,
+                        "Philippe POUTOU": 1986,
+                        "Valérie PÉCRESSE": 9344,
+                        "Yannick JADOT": 7562,
+                        "Éric ZEMMOUR": 13184
+                    }
+                },
+                "89": {
+                    "Inscrits": 237957,
+                    "Abstentions": 57549,
+                    "Votants": 180408,
+                    "Blancs": 2715,
+                    "Nuls": 1182,
+                    "Exprimés": 176511,
+                    "Voix": {
+                        "Anne HIDALGO": 2286,
+                        "Emmanuel MACRON": 42617,
+                        "Fabien ROUSSEL": 4023,
+                        "Jean LASSALLE": 5356,
+                        "Jean-Luc MÉLENCHON": 31601,
+                        "Marine LE PEN": 55164,
+                        "Nathalie ARTHAUD": 1203,
+                        "Nicolas DUPONT-AIGNAN": 4594,
+                        "Philippe POUTOU": 1487,
+                        "Valérie PÉCRESSE": 9322,
+                        "Yannick JADOT": 5917,
+                        "Éric ZEMMOUR": 12941
+                    }
+                },
+                "90": {
+                    "Inscrits": 93724,
+                    "Abstentions": 22238,
+                    "Votants": 71486,
+                    "Blancs": 1242,
+                    "Nuls": 590,
+                    "Exprimés": 69654,
+                    "Voix": {
+                        "Anne HIDALGO": 1052,
+                        "Emmanuel MACRON": 16768,
+                        "Fabien ROUSSEL": 1485,
+                        "Jean LASSALLE": 2000,
+                        "Jean-Luc MÉLENCHON": 14601,
+                        "Marine LE PEN": 19061,
+                        "Nathalie ARTHAUD": 560,
+                        "Nicolas DUPONT-AIGNAN": 1821,
+                        "Philippe POUTOU": 603,
+                        "Valérie PÉCRESSE": 3322,
+                        "Yannick JADOT": 2798,
+                        "Éric ZEMMOUR": 5583
+                    }
+                },
+                "91": {
+                    "Inscrits": 799500,
+                    "Abstentions": 192200,
+                    "Votants": 607300,
+                    "Blancs": 8954,
+                    "Nuls": 3405,
+                    "Exprimés": 594941,
+                    "Voix": {
+                        "Anne HIDALGO": 7944,
+                        "Emmanuel MACRON": 164503,
+                        "Fabien ROUSSEL": 13480,
+                        "Jean LASSALLE": 11610,
+                        "Jean-Luc MÉLENCHON": 167310,
+                        "Marine LE PEN": 105862,
+                        "Nathalie ARTHAUD": 2831,
+                        "Nicolas DUPONT-AIGNAN": 15203,
+                        "Philippe POUTOU": 4306,
+                        "Valérie PÉCRESSE": 33046,
+                        "Yannick JADOT": 29562,
+                        "Éric ZEMMOUR": 39284
+                    }
+                },
+                "92": {
+                    "Inscrits": 997667,
+                    "Abstentions": 208790,
+                    "Votants": 788877,
+                    "Blancs": 11841,
+                    "Nuls": 2294,
+                    "Exprimés": 774742,
+                    "Voix": {
+                        "Anne HIDALGO": 10518,
+                        "Emmanuel MACRON": 287494,
+                        "Fabien ROUSSEL": 13170,
+                        "Jean LASSALLE": 11260,
+                        "Jean-Luc MÉLENCHON": 199640,
+                        "Marine LE PEN": 64812,
+                        "Nathalie ARTHAUD": 2306,
+                        "Nicolas DUPONT-AIGNAN": 9743,
+                        "Philippe POUTOU": 3704,
+                        "Valérie PÉCRESSE": 62231,
+                        "Yannick JADOT": 47103,
+                        "Éric ZEMMOUR": 62761
+                    }
+                },
+                "93": {
+                    "Inscrits": 793929,
+                    "Abstentions": 239927,
+                    "Votants": 554002,
+                    "Blancs": 7607,
+                    "Nuls": 3244,
+                    "Exprimés": 543151,
+                    "Voix": {
+                        "Anne HIDALGO": 5890,
+                        "Emmanuel MACRON": 110118,
+                        "Fabien ROUSSEL": 11642,
+                        "Jean LASSALLE": 6805,
+                        "Jean-Luc MÉLENCHON": 266632,
+                        "Marine LE PEN": 64543,
+                        "Nathalie ARTHAUD": 2756,
+                        "Nicolas DUPONT-AIGNAN": 6300,
+                        "Philippe POUTOU": 3663,
+                        "Valérie PÉCRESSE": 17481,
+                        "Yannick JADOT": 19352,
+                        "Éric ZEMMOUR": 27969
+                    }
+                },
+                "94": {
+                    "Inscrits": 796086,
+                    "Abstentions": 195409,
+                    "Votants": 600677,
+                    "Blancs": 8501,
+                    "Nuls": 3118,
+                    "Exprimés": 589058,
+                    "Voix": {
+                        "Anne HIDALGO": 8276,
+                        "Emmanuel MACRON": 171409,
+                        "Fabien ROUSSEL": 14954,
+                        "Jean LASSALLE": 8944,
+                        "Jean-Luc MÉLENCHON": 192427,
+                        "Marine LE PEN": 69599,
+                        "Nathalie ARTHAUD": 2504,
+                        "Nicolas DUPONT-AIGNAN": 9359,
+                        "Philippe POUTOU": 3730,
+                        "Valérie PÉCRESSE": 32522,
+                        "Yannick JADOT": 31904,
+                        "Éric ZEMMOUR": 43430
+                    }
+                },
+                "95": {
+                    "Inscrits": 733529,
+                    "Abstentions": 192853,
+                    "Votants": 540676,
+                    "Blancs": 8027,
+                    "Nuls": 3064,
+                    "Exprimés": 529585,
+                    "Voix": {
+                        "Anne HIDALGO": 6094,
+                        "Emmanuel MACRON": 138166,
+                        "Fabien ROUSSEL": 10060,
+                        "Jean LASSALLE": 9101,
+                        "Jean-Luc MÉLENCHON": 175666,
+                        "Marine LE PEN": 91081,
+                        "Nathalie ARTHAUD": 2392,
+                        "Nicolas DUPONT-AIGNAN": 8996,
+                        "Philippe POUTOU": 3352,
+                        "Valérie PÉCRESSE": 26403,
+                        "Yannick JADOT": 20710,
+                        "Éric ZEMMOUR": 37564
+                    }
+                },
+                "ZA": {
+                    "Inscrits": 316023,
+                    "Abstentions": 174592,
+                    "Votants": 141431,
+                    "Blancs": 2719,
+                    "Nuls": 3627,
+                    "Exprimés": 135085,
+                    "Voix": {
+                        "Anne HIDALGO": 2266,
+                        "Emmanuel MACRON": 18137,
+                        "Fabien ROUSSEL": 668,
+                        "Jean LASSALLE": 1033,
+                        "Jean-Luc MÉLENCHON": 75862,
+                        "Marine LE PEN": 24204,
+                        "Nathalie ARTHAUD": 1084,
+                        "Nicolas DUPONT-AIGNAN": 2114,
+                        "Philippe POUTOU": 713,
+                        "Valérie PÉCRESSE": 3979,
+                        "Yannick JADOT": 1927,
+                        "Éric ZEMMOUR": 3098
+                    }
+                },
+                "ZB": {
+                    "Inscrits": 304594,
+                    "Abstentions": 174588,
+                    "Votants": 130006,
+                    "Blancs": 4001,
+                    "Nuls": 3056,
+                    "Exprimés": 122949,
+                    "Voix": {
+                        "Anne HIDALGO": 3935,
+                        "Emmanuel MACRON": 20043,
+                        "Fabien ROUSSEL": 747,
+                        "Jean LASSALLE": 1162,
+                        "Jean-Luc MÉLENCHON": 65292,
+                        "Marine LE PEN": 16495,
+                        "Nathalie ARTHAUD": 1447,
+                        "Nicolas DUPONT-AIGNAN": 2989,
+                        "Philippe POUTOU": 977,
+                        "Valérie PÉCRESSE": 4731,
+                        "Yannick JADOT": 1978,
+                        "Éric ZEMMOUR": 3153
+                    }
+                },
+                "ZC": {
+                    "Inscrits": 102993,
+                    "Abstentions": 65754,
+                    "Votants": 37239,
+                    "Blancs": 825,
+                    "Nuls": 553,
+                    "Exprimés": 35861,
+                    "Voix": {
+                        "Anne HIDALGO": 535,
+                        "Emmanuel MACRON": 5101,
+                        "Fabien ROUSSEL": 246,
+                        "Jean LASSALLE": 516,
+                        "Jean-Luc MÉLENCHON": 18143,
+                        "Marine LE PEN": 6334,
+                        "Nathalie ARTHAUD": 297,
+                        "Nicolas DUPONT-AIGNAN": 717,
+                        "Philippe POUTOU": 462,
+                        "Valérie PÉCRESSE": 997,
+                        "Yannick JADOT": 940,
+                        "Éric ZEMMOUR": 1573
+                    }
+                },
+                "ZD": {
+                    "Inscrits": 675539,
+                    "Abstentions": 313159,
+                    "Votants": 362380,
+                    "Blancs": 7361,
+                    "Nuls": 8253,
+                    "Exprimés": 346766,
+                    "Voix": {
+                        "Anne HIDALGO": 5549,
+                        "Emmanuel MACRON": 62542,
+                        "Fabien ROUSSEL": 3074,
+                        "Jean LASSALLE": 4844,
+                        "Jean-Luc MÉLENCHON": 139604,
+                        "Marine LE PEN": 85770,
+                        "Nathalie ARTHAUD": 3538,
+                        "Nicolas DUPONT-AIGNAN": 8338,
+                        "Philippe POUTOU": 2705,
+                        "Valérie PÉCRESSE": 9738,
+                        "Yannick JADOT": 7994,
+                        "Éric ZEMMOUR": 13070
+                    }
+                },
+                "ZM": {
+                    "Inscrits": 92187,
+                    "Abstentions": 55024,
+                    "Votants": 37163,
+                    "Blancs": 922,
+                    "Nuls": 1191,
+                    "Exprimés": 35050,
+                    "Voix": {
+                        "Anne HIDALGO": 318,
+                        "Emmanuel MACRON": 5936,
+                        "Fabien ROUSSEL": 206,
+                        "Jean LASSALLE": 359,
+                        "Jean-Luc MÉLENCHON": 8398,
+                        "Marine LE PEN": 14958,
+                        "Nathalie ARTHAUD": 430,
+                        "Nicolas DUPONT-AIGNAN": 530,
+                        "Philippe POUTOU": 328,
+                        "Valérie PÉCRESSE": 2810,
+                        "Yannick JADOT": 295,
+                        "Éric ZEMMOUR": 482
+                    }
+                },
+                "ZN": {
+                    "Inscrits": 218773,
+                    "Abstentions": 145807,
+                    "Votants": 72966,
+                    "Blancs": 1777,
+                    "Nuls": 689,
+                    "Exprimés": 70500,
+                    "Voix": {
+                        "Anne HIDALGO": 963,
+                        "Emmanuel MACRON": 28561,
+                        "Fabien ROUSSEL": 399,
+                        "Jean LASSALLE": 1031,
+                        "Jean-Luc MÉLENCHON": 9711,
+                        "Marine LE PEN": 13273,
+                        "Nathalie ARTHAUD": 565,
+                        "Nicolas DUPONT-AIGNAN": 2697,
+                        "Philippe POUTOU": 560,
+                        "Valérie PÉCRESSE": 4144,
+                        "Yannick JADOT": 2161,
+                        "Éric ZEMMOUR": 6435
+                    }
+                },
+                "ZP": {
+                    "Inscrits": 205576,
+                    "Abstentions": 142121,
+                    "Votants": 63455,
+                    "Blancs": 1490,
+                    "Nuls": 1935,
+                    "Exprimés": 60030,
+                    "Voix": {
+                        "Anne HIDALGO": 865,
+                        "Emmanuel MACRON": 24106,
+                        "Fabien ROUSSEL": 368,
+                        "Jean LASSALLE": 610,
+                        "Jean-Luc MÉLENCHON": 7990,
+                        "Marine LE PEN": 11705,
+                        "Nathalie ARTHAUD": 808,
+                        "Nicolas DUPONT-AIGNAN": 1969,
+                        "Philippe POUTOU": 451,
+                        "Valérie PÉCRESSE": 4725,
+                        "Yannick JADOT": 2150,
+                        "Éric ZEMMOUR": 4283
+                    }
+                },
+                "ZS": {
+                    "Inscrits": 5045,
+                    "Abstentions": 2272,
+                    "Votants": 2773,
+                    "Blancs": 47,
+                    "Nuls": 25,
+                    "Exprimés": 2701,
+                    "Voix": {
+                        "Anne HIDALGO": 75,
+                        "Emmanuel MACRON": 534,
+                        "Fabien ROUSSEL": 19,
+                        "Jean LASSALLE": 108,
+                        "Jean-Luc MÉLENCHON": 1105,
+                        "Marine LE PEN": 459,
+                        "Nathalie ARTHAUD": 22,
+                        "Nicolas DUPONT-AIGNAN": 82,
+                        "Philippe POUTOU": 50,
+                        "Valérie PÉCRESSE": 51,
+                        "Yannick JADOT": 116,
+                        "Éric ZEMMOUR": 80
+                    }
+                },
+                "ZW": {
+                    "Inscrits": 9528,
+                    "Abstentions": 4125,
+                    "Votants": 5403,
+                    "Blancs": 27,
+                    "Nuls": 17,
+                    "Exprimés": 5359,
+                    "Voix": {
+                        "Anne HIDALGO": 118,
+                        "Emmanuel MACRON": 2115,
+                        "Fabien ROUSSEL": 34,
+                        "Jean LASSALLE": 78,
+                        "Jean-Luc MÉLENCHON": 501,
+                        "Marine LE PEN": 579,
+                        "Nathalie ARTHAUD": 98,
+                        "Nicolas DUPONT-AIGNAN": 244,
+                        "Philippe POUTOU": 48,
+                        "Valérie PÉCRESSE": 1354,
+                        "Yannick JADOT": 72,
+                        "Éric ZEMMOUR": 118
+                    }
+                },
+                "ZX": {
+                    "Inscrits": 24414,
+                    "Abstentions": 15812,
+                    "Votants": 8602,
+                    "Blancs": 150,
+                    "Nuls": 84,
+                    "Exprimés": 8368,
+                    "Voix": {
+                        "Anne HIDALGO": 92,
+                        "Emmanuel MACRON": 2070,
+                        "Fabien ROUSSEL": 48,
+                        "Jean LASSALLE": 208,
+                        "Jean-Luc MÉLENCHON": 2354,
+                        "Marine LE PEN": 1445,
+                        "Nathalie ARTHAUD": 41,
+                        "Nicolas DUPONT-AIGNAN": 339,
+                        "Philippe POUTOU": 63,
+                        "Valérie PÉCRESSE": 354,
+                        "Yannick JADOT": 247,
+                        "Éric ZEMMOUR": 1107
+                    }
+                },
+                "ZZ": {
+                    "Inscrits": 1435746,
+                    "Abstentions": 931455,
+                    "Votants": 504291,
+                    "Blancs": 3193,
+                    "Nuls": 2147,
+                    "Exprimés": 498951,
+                    "Voix": {
+                        "Anne HIDALGO": 12489,
+                        "Emmanuel MACRON": 224957,
+                        "Fabien ROUSSEL": 3266,
+                        "Jean LASSALLE": 5964,
+                        "Jean-Luc MÉLENCHON": 109394,
+                        "Marine LE PEN": 26380,
+                        "Nathalie ARTHAUD": 1300,
+                        "Nicolas DUPONT-AIGNAN": 7074,
+                        "Philippe POUTOU": 3145,
+                        "Valérie PÉCRESSE": 20956,
+                        "Yannick JADOT": 40774,
+                        "Éric ZEMMOUR": 43252
+                    }
+                }
+            }
+        },
+        {
+            "tour": 2,
+            "source": {
+                "url": "https://www.data.gouv.fr/fr/datasets/r/8986f174-d47e-46e5-a499-5d352d9422b3",
+                "sha256": "313bfeb99f398c8432e5ea610698b27915c91b0a977cff566b1fd6f737659b3e"
+            },
+            "national": {
+                "name": "France entière",
+                "Inscrits": 48752339,
+                "Abstentions": 13655861,
+                "Votants": 35096478,
+                "Blancs": 2233904,
+                "Nuls": 805249,
+                "Exprimés": 32057325,
+                "Voix": {
+                    "Emmanuel MACRON": 18768639,
+                    "Marine LE PEN": 13288686
+                }
+            },
+            "results_by_code": {
+                "01": {
+                    "Inscrits": 438250,
+                    "Abstentions": 109568,
+                    "Votants": 328682,
+                    "Blancs": 19802,
+                    "Nuls": 5875,
+                    "Exprimés": 303005,
+                    "Voix": {
+                        "Emmanuel MACRON": 166635,
+                        "Marine LE PEN": 136370
+                    }
+                },
+                "02": {
+                    "Inscrits": 373621,
+                    "Abstentions": 97965,
+                    "Votants": 275656,
+                    "Blancs": 14465,
+                    "Nuls": 5694,
+                    "Exprimés": 255497,
+                    "Voix": {
+                        "Emmanuel MACRON": 102428,
+                        "Marine LE PEN": 153069
+                    }
+                },
+                "03": {
+                    "Inscrits": 249954,
+                    "Abstentions": 62311,
+                    "Votants": 187643,
+                    "Blancs": 13866,
+                    "Nuls": 6370,
+                    "Exprimés": 167407,
+                    "Voix": {
+                        "Emmanuel MACRON": 87645,
+                        "Marine LE PEN": 79762
+                    }
+                },
+                "04": {
+                    "Inscrits": 128077,
+                    "Abstentions": 31907,
+                    "Votants": 96170,
+                    "Blancs": 7773,
+                    "Nuls": 2599,
+                    "Exprimés": 85798,
+                    "Voix": {
+                        "Emmanuel MACRON": 41659,
+                        "Marine LE PEN": 44139
+                    }
+                },
+                "05": {
+                    "Inscrits": 113540,
+                    "Abstentions": 27296,
+                    "Votants": 86244,
+                    "Blancs": 7377,
+                    "Nuls": 2208,
+                    "Exprimés": 76659,
+                    "Voix": {
+                        "Emmanuel MACRON": 42213,
+                        "Marine LE PEN": 34446
+                    }
+                },
+                "06": {
+                    "Inscrits": 778703,
+                    "Abstentions": 217148,
+                    "Votants": 561555,
+                    "Blancs": 30567,
+                    "Nuls": 8370,
+                    "Exprimés": 522618,
+                    "Voix": {
+                        "Emmanuel MACRON": 261989,
+                        "Marine LE PEN": 260629
+                    }
+                },
+                "07": {
+                    "Inscrits": 255891,
+                    "Abstentions": 62124,
+                    "Votants": 193767,
+                    "Blancs": 15843,
+                    "Nuls": 6166,
+                    "Exprimés": 171758,
+                    "Voix": {
+                        "Emmanuel MACRON": 90053,
+                        "Marine LE PEN": 81705
+                    }
+                },
+                "08": {
+                    "Inscrits": 186220,
+                    "Abstentions": 48099,
+                    "Votants": 138121,
+                    "Blancs": 7808,
+                    "Nuls": 3180,
+                    "Exprimés": 127133,
+                    "Voix": {
+                        "Emmanuel MACRON": 55093,
+                        "Marine LE PEN": 72040
+                    }
+                },
+                "09": {
+                    "Inscrits": 119047,
+                    "Abstentions": 29751,
+                    "Votants": 89296,
+                    "Blancs": 8637,
+                    "Nuls": 3745,
+                    "Exprimés": 76914,
+                    "Voix": {
+                        "Emmanuel MACRON": 39298,
+                        "Marine LE PEN": 37616
+                    }
+                },
+                "10": {
+                    "Inscrits": 205599,
+                    "Abstentions": 51298,
+                    "Votants": 154301,
+                    "Blancs": 8710,
+                    "Nuls": 3126,
+                    "Exprimés": 142465,
+                    "Voix": {
+                        "Emmanuel MACRON": 68840,
+                        "Marine LE PEN": 73625
+                    }
+                },
+                "11": {
+                    "Inscrits": 279959,
+                    "Abstentions": 68610,
+                    "Votants": 211349,
+                    "Blancs": 15224,
+                    "Nuls": 6622,
+                    "Exprimés": 189503,
+                    "Voix": {
+                        "Emmanuel MACRON": 85465,
+                        "Marine LE PEN": 104038
+                    }
+                },
+                "12": {
+                    "Inscrits": 219480,
+                    "Abstentions": 49491,
+                    "Votants": 169989,
+                    "Blancs": 13943,
+                    "Nuls": 6301,
+                    "Exprimés": 149745,
+                    "Voix": {
+                        "Emmanuel MACRON": 89955,
+                        "Marine LE PEN": 59790
+                    }
+                },
+                "13": {
+                    "Inscrits": 1411580,
+                    "Abstentions": 410707,
+                    "Votants": 1000873,
+                    "Blancs": 57930,
+                    "Nuls": 19055,
+                    "Exprimés": 923888,
+                    "Voix": {
+                        "Emmanuel MACRON": 481129,
+                        "Marine LE PEN": 442759
+                    }
+                },
+                "14": {
+                    "Inscrits": 512204,
+                    "Abstentions": 116324,
+                    "Votants": 395880,
+                    "Blancs": 23849,
+                    "Nuls": 9492,
+                    "Exprimés": 362539,
+                    "Voix": {
+                        "Emmanuel MACRON": 218579,
+                        "Marine LE PEN": 143960
+                    }
+                },
+                "15": {
+                    "Inscrits": 115741,
+                    "Abstentions": 25815,
+                    "Votants": 89926,
+                    "Blancs": 6739,
+                    "Nuls": 2911,
+                    "Exprimés": 80276,
+                    "Voix": {
+                        "Emmanuel MACRON": 45015,
+                        "Marine LE PEN": 35261
+                    }
+                },
+                "16": {
+                    "Inscrits": 257508,
+                    "Abstentions": 64403,
+                    "Votants": 193105,
+                    "Blancs": 13410,
+                    "Nuls": 5952,
+                    "Exprimés": 173743,
+                    "Voix": {
+                        "Emmanuel MACRON": 95656,
+                        "Marine LE PEN": 78087
+                    }
+                },
+                "17": {
+                    "Inscrits": 518929,
+                    "Abstentions": 126022,
+                    "Votants": 392907,
+                    "Blancs": 26323,
+                    "Nuls": 9405,
+                    "Exprimés": 357179,
+                    "Voix": {
+                        "Emmanuel MACRON": 201159,
+                        "Marine LE PEN": 156020
+                    }
+                },
+                "18": {
+                    "Inscrits": 224457,
+                    "Abstentions": 60255,
+                    "Votants": 164202,
+                    "Blancs": 12510,
+                    "Nuls": 3793,
+                    "Exprimés": 147899,
+                    "Voix": {
+                        "Emmanuel MACRON": 77739,
+                        "Marine LE PEN": 70160
+                    }
+                },
+                "19": {
+                    "Inscrits": 185031,
+                    "Abstentions": 42851,
+                    "Votants": 142180,
+                    "Blancs": 12700,
+                    "Nuls": 7077,
+                    "Exprimés": 122403,
+                    "Voix": {
+                        "Emmanuel MACRON": 68272,
+                        "Marine LE PEN": 54131
+                    }
+                },
+                "21": {
+                    "Inscrits": 366828,
+                    "Abstentions": 89553,
+                    "Votants": 277275,
+                    "Blancs": 19232,
+                    "Nuls": 5632,
+                    "Exprimés": 252411,
+                    "Voix": {
+                        "Emmanuel MACRON": 144545,
+                        "Marine LE PEN": 107866
+                    }
+                },
+                "22": {
+                    "Inscrits": 471760,
+                    "Abstentions": 100204,
+                    "Votants": 371556,
+                    "Blancs": 26972,
+                    "Nuls": 11174,
+                    "Exprimés": 333410,
+                    "Voix": {
+                        "Emmanuel MACRON": 209721,
+                        "Marine LE PEN": 123689
+                    }
+                },
+                "23": {
+                    "Inscrits": 90958,
+                    "Abstentions": 23479,
+                    "Votants": 67479,
+                    "Blancs": 5915,
+                    "Nuls": 2857,
+                    "Exprimés": 58707,
+                    "Voix": {
+                        "Emmanuel MACRON": 30554,
+                        "Marine LE PEN": 28153
+                    }
+                },
+                "24": {
+                    "Inscrits": 318129,
+                    "Abstentions": 72606,
+                    "Votants": 245523,
+                    "Blancs": 18941,
+                    "Nuls": 10713,
+                    "Exprimés": 215869,
+                    "Voix": {
+                        "Emmanuel MACRON": 111182,
+                        "Marine LE PEN": 104687
+                    }
+                },
+                "25": {
+                    "Inscrits": 368437,
+                    "Abstentions": 95455,
+                    "Votants": 272982,
+                    "Blancs": 18190,
+                    "Nuls": 6527,
+                    "Exprimés": 248265,
+                    "Voix": {
+                        "Emmanuel MACRON": 141917,
+                        "Marine LE PEN": 106348
+                    }
+                },
+                "26": {
+                    "Inscrits": 382280,
+                    "Abstentions": 96584,
+                    "Votants": 285696,
+                    "Blancs": 21116,
+                    "Nuls": 6666,
+                    "Exprimés": 257914,
+                    "Voix": {
+                        "Emmanuel MACRON": 143697,
+                        "Marine LE PEN": 114217
+                    }
+                },
+                "27": {
+                    "Inscrits": 432273,
+                    "Abstentions": 104821,
+                    "Votants": 327452,
+                    "Blancs": 19537,
+                    "Nuls": 6078,
+                    "Exprimés": 301837,
+                    "Voix": {
+                        "Emmanuel MACRON": 146751,
+                        "Marine LE PEN": 155086
+                    }
+                },
+                "28": {
+                    "Inscrits": 304007,
+                    "Abstentions": 79606,
+                    "Votants": 224401,
+                    "Blancs": 13661,
+                    "Nuls": 4811,
+                    "Exprimés": 205929,
+                    "Voix": {
+                        "Emmanuel MACRON": 109744,
+                        "Marine LE PEN": 96185
+                    }
+                },
+                "29": {
+                    "Inscrits": 709818,
+                    "Abstentions": 161974,
+                    "Votants": 547844,
+                    "Blancs": 42852,
+                    "Nuls": 12523,
+                    "Exprimés": 492469,
+                    "Voix": {
+                        "Emmanuel MACRON": 332396,
+                        "Marine LE PEN": 160073
+                    }
+                },
+                "2A": {
+                    "Inscrits": 113904,
+                    "Abstentions": 44739,
+                    "Votants": 69165,
+                    "Blancs": 4154,
+                    "Nuls": 2283,
+                    "Exprimés": 62728,
+                    "Voix": {
+                        "Emmanuel MACRON": 26144,
+                        "Marine LE PEN": 36584
+                    }
+                },
+                "2B": {
+                    "Inscrits": 129096,
+                    "Abstentions": 50359,
+                    "Votants": 78737,
+                    "Blancs": 5380,
+                    "Nuls": 2269,
+                    "Exprimés": 71088,
+                    "Voix": {
+                        "Emmanuel MACRON": 29951,
+                        "Marine LE PEN": 41137
+                    }
+                },
+                "30": {
+                    "Inscrits": 555277,
+                    "Abstentions": 146848,
+                    "Votants": 408429,
+                    "Blancs": 27684,
+                    "Nuls": 9410,
+                    "Exprimés": 371335,
+                    "Voix": {
+                        "Emmanuel MACRON": 177669,
+                        "Marine LE PEN": 193666
+                    }
+                },
+                "31": {
+                    "Inscrits": 930579,
+                    "Abstentions": 223557,
+                    "Votants": 707022,
+                    "Blancs": 51784,
+                    "Nuls": 19366,
+                    "Exprimés": 635872,
+                    "Voix": {
+                        "Emmanuel MACRON": 409622,
+                        "Marine LE PEN": 226250
+                    }
+                },
+                "32": {
+                    "Inscrits": 147268,
+                    "Abstentions": 30993,
+                    "Votants": 116275,
+                    "Blancs": 9512,
+                    "Nuls": 7016,
+                    "Exprimés": 99747,
+                    "Voix": {
+                        "Emmanuel MACRON": 55559,
+                        "Marine LE PEN": 44188
+                    }
+                },
+                "33": {
+                    "Inscrits": 1158551,
+                    "Abstentions": 288844,
+                    "Votants": 869707,
+                    "Blancs": 59890,
+                    "Nuls": 19934,
+                    "Exprimés": 789883,
+                    "Voix": {
+                        "Emmanuel MACRON": 484771,
+                        "Marine LE PEN": 305112
+                    }
+                },
+                "34": {
+                    "Inscrits": 847479,
+                    "Abstentions": 225798,
+                    "Votants": 621681,
+                    "Blancs": 41829,
+                    "Nuls": 14878,
+                    "Exprimés": 564974,
+                    "Voix": {
+                        "Emmanuel MACRON": 297066,
+                        "Marine LE PEN": 267908
+                    }
+                },
+                "35": {
+                    "Inscrits": 771870,
+                    "Abstentions": 169031,
+                    "Votants": 602839,
+                    "Blancs": 39489,
+                    "Nuls": 13090,
+                    "Exprimés": 550260,
+                    "Voix": {
+                        "Emmanuel MACRON": 390330,
+                        "Marine LE PEN": 159930
+                    }
+                },
+                "36": {
+                    "Inscrits": 166057,
+                    "Abstentions": 41208,
+                    "Votants": 124849,
+                    "Blancs": 8768,
+                    "Nuls": 4094,
+                    "Exprimés": 111987,
+                    "Voix": {
+                        "Emmanuel MACRON": 57558,
+                        "Marine LE PEN": 54429
+                    }
+                },
+                "37": {
+                    "Inscrits": 440750,
+                    "Abstentions": 108984,
+                    "Votants": 331766,
+                    "Blancs": 22088,
+                    "Nuls": 9238,
+                    "Exprimés": 300440,
+                    "Voix": {
+                        "Emmanuel MACRON": 188421,
+                        "Marine LE PEN": 112019
+                    }
+                },
+                "38": {
+                    "Inscrits": 885672,
+                    "Abstentions": 229398,
+                    "Votants": 656274,
+                    "Blancs": 43467,
+                    "Nuls": 11627,
+                    "Exprimés": 601180,
+                    "Voix": {
+                        "Emmanuel MACRON": 359596,
+                        "Marine LE PEN": 241584
+                    }
+                },
+                "39": {
+                    "Inscrits": 190644,
+                    "Abstentions": 45869,
+                    "Votants": 144775,
+                    "Blancs": 11194,
+                    "Nuls": 3851,
+                    "Exprimés": 129730,
+                    "Voix": {
+                        "Emmanuel MACRON": 68846,
+                        "Marine LE PEN": 60884
+                    }
+                },
+                "40": {
+                    "Inscrits": 329376,
+                    "Abstentions": 73120,
+                    "Votants": 256256,
+                    "Blancs": 20685,
+                    "Nuls": 8526,
+                    "Exprimés": 227045,
+                    "Voix": {
+                        "Emmanuel MACRON": 128363,
+                        "Marine LE PEN": 98682
+                    }
+                },
+                "41": {
+                    "Inscrits": 244640,
+                    "Abstentions": 58413,
+                    "Votants": 186227,
+                    "Blancs": 11919,
+                    "Nuls": 4514,
+                    "Exprimés": 169794,
+                    "Voix": {
+                        "Emmanuel MACRON": 91360,
+                        "Marine LE PEN": 78434
+                    }
+                },
+                "42": {
+                    "Inscrits": 513962,
+                    "Abstentions": 136870,
+                    "Votants": 377092,
+                    "Blancs": 25417,
+                    "Nuls": 7622,
+                    "Exprimés": 344053,
+                    "Voix": {
+                        "Emmanuel MACRON": 194879,
+                        "Marine LE PEN": 149174
+                    }
+                },
+                "43": {
+                    "Inscrits": 180716,
+                    "Abstentions": 41139,
+                    "Votants": 139577,
+                    "Blancs": 10937,
+                    "Nuls": 4288,
+                    "Exprimés": 124352,
+                    "Voix": {
+                        "Emmanuel MACRON": 62372,
+                        "Marine LE PEN": 61980
+                    }
+                },
+                "44": {
+                    "Inscrits": 1057081,
+                    "Abstentions": 255271,
+                    "Votants": 801810,
+                    "Blancs": 57816,
+                    "Nuls": 16881,
+                    "Exprimés": 727113,
+                    "Voix": {
+                        "Emmanuel MACRON": 505179,
+                        "Marine LE PEN": 221934
+                    }
+                },
+                "45": {
+                    "Inscrits": 457763,
+                    "Abstentions": 115792,
+                    "Votants": 341971,
+                    "Blancs": 20725,
+                    "Nuls": 7033,
+                    "Exprimés": 314213,
+                    "Voix": {
+                        "Emmanuel MACRON": 180882,
+                        "Marine LE PEN": 133331
+                    }
+                },
+                "46": {
+                    "Inscrits": 139238,
+                    "Abstentions": 31406,
+                    "Votants": 107832,
+                    "Blancs": 10040,
+                    "Nuls": 4630,
+                    "Exprimés": 93162,
+                    "Voix": {
+                        "Emmanuel MACRON": 55130,
+                        "Marine LE PEN": 38032
+                    }
+                },
+                "47": {
+                    "Inscrits": 241312,
+                    "Abstentions": 58106,
+                    "Votants": 183206,
+                    "Blancs": 12858,
+                    "Nuls": 6716,
+                    "Exprimés": 163632,
+                    "Voix": {
+                        "Emmanuel MACRON": 81013,
+                        "Marine LE PEN": 82619
+                    }
+                },
+                "48": {
+                    "Inscrits": 59801,
+                    "Abstentions": 13099,
+                    "Votants": 46702,
+                    "Blancs": 4072,
+                    "Nuls": 1916,
+                    "Exprimés": 40714,
+                    "Voix": {
+                        "Emmanuel MACRON": 22067,
+                        "Marine LE PEN": 18647
+                    }
+                },
+                "49": {
+                    "Inscrits": 589468,
+                    "Abstentions": 138502,
+                    "Votants": 450966,
+                    "Blancs": 28550,
+                    "Nuls": 9342,
+                    "Exprimés": 413074,
+                    "Voix": {
+                        "Emmanuel MACRON": 274813,
+                        "Marine LE PEN": 138261
+                    }
+                },
+                "50": {
+                    "Inscrits": 384662,
+                    "Abstentions": 91046,
+                    "Votants": 293616,
+                    "Blancs": 19057,
+                    "Nuls": 6450,
+                    "Exprimés": 268109,
+                    "Voix": {
+                        "Emmanuel MACRON": 159815,
+                        "Marine LE PEN": 108294
+                    }
+                },
+                "51": {
+                    "Inscrits": 380766,
+                    "Abstentions": 99374,
+                    "Votants": 281392,
+                    "Blancs": 14921,
+                    "Nuls": 5400,
+                    "Exprimés": 261071,
+                    "Voix": {
+                        "Emmanuel MACRON": 136025,
+                        "Marine LE PEN": 125046
+                    }
+                },
+                "52": {
+                    "Inscrits": 129397,
+                    "Abstentions": 32607,
+                    "Votants": 96790,
+                    "Blancs": 5509,
+                    "Nuls": 2465,
+                    "Exprimés": 88816,
+                    "Voix": {
+                        "Emmanuel MACRON": 38230,
+                        "Marine LE PEN": 50586
+                    }
+                },
+                "53": {
+                    "Inscrits": 224819,
+                    "Abstentions": 51035,
+                    "Votants": 173784,
+                    "Blancs": 10441,
+                    "Nuls": 4074,
+                    "Exprimés": 159269,
+                    "Voix": {
+                        "Emmanuel MACRON": 102263,
+                        "Marine LE PEN": 57006
+                    }
+                },
+                "54": {
+                    "Inscrits": 492287,
+                    "Abstentions": 133308,
+                    "Votants": 358979,
+                    "Blancs": 22316,
+                    "Nuls": 7249,
+                    "Exprimés": 329414,
+                    "Voix": {
+                        "Emmanuel MACRON": 179237,
+                        "Marine LE PEN": 150177
+                    }
+                },
+                "55": {
+                    "Inscrits": 134802,
+                    "Abstentions": 32475,
+                    "Votants": 102327,
+                    "Blancs": 5618,
+                    "Nuls": 2280,
+                    "Exprimés": 94429,
+                    "Voix": {
+                        "Emmanuel MACRON": 41930,
+                        "Marine LE PEN": 52499
+                    }
+                },
+                "56": {
+                    "Inscrits": 609316,
+                    "Abstentions": 135060,
+                    "Votants": 474256,
+                    "Blancs": 33469,
+                    "Nuls": 11315,
+                    "Exprimés": 429472,
+                    "Voix": {
+                        "Emmanuel MACRON": 269755,
+                        "Marine LE PEN": 159717
+                    }
+                },
+                "57": {
+                    "Inscrits": 746147,
+                    "Abstentions": 212882,
+                    "Votants": 533265,
+                    "Blancs": 30064,
+                    "Nuls": 8652,
+                    "Exprimés": 494549,
+                    "Voix": {
+                        "Emmanuel MACRON": 249556,
+                        "Marine LE PEN": 244993
+                    }
+                },
+                "58": {
+                    "Inscrits": 154239,
+                    "Abstentions": 41089,
+                    "Votants": 113150,
+                    "Blancs": 8140,
+                    "Nuls": 3675,
+                    "Exprimés": 101335,
+                    "Voix": {
+                        "Emmanuel MACRON": 50556,
+                        "Marine LE PEN": 50779
+                    }
+                },
+                "59": {
+                    "Inscrits": 1814746,
+                    "Abstentions": 521129,
+                    "Votants": 1293617,
+                    "Blancs": 67296,
+                    "Nuls": 27134,
+                    "Exprimés": 1199187,
+                    "Voix": {
+                        "Emmanuel MACRON": 633569,
+                        "Marine LE PEN": 565618
+                    }
+                },
+                "60": {
+                    "Inscrits": 564184,
+                    "Abstentions": 145130,
+                    "Votants": 419054,
+                    "Blancs": 23912,
+                    "Nuls": 8485,
+                    "Exprimés": 386657,
+                    "Voix": {
+                        "Emmanuel MACRON": 182791,
+                        "Marine LE PEN": 203866
+                    }
+                },
+                "61": {
+                    "Inscrits": 205553,
+                    "Abstentions": 48758,
+                    "Votants": 156795,
+                    "Blancs": 9537,
+                    "Nuls": 3432,
+                    "Exprimés": 143826,
+                    "Voix": {
+                        "Emmanuel MACRON": 79275,
+                        "Marine LE PEN": 64551
+                    }
+                },
+                "62": {
+                    "Inscrits": 1093839,
+                    "Abstentions": 273743,
+                    "Votants": 820096,
+                    "Blancs": 38116,
+                    "Nuls": 20499,
+                    "Exprimés": 761481,
+                    "Voix": {
+                        "Emmanuel MACRON": 323661,
+                        "Marine LE PEN": 437820
+                    }
+                },
+                "63": {
+                    "Inscrits": 468144,
+                    "Abstentions": 116492,
+                    "Votants": 351652,
+                    "Blancs": 27807,
+                    "Nuls": 10552,
+                    "Exprimés": 313293,
+                    "Voix": {
+                        "Emmanuel MACRON": 188468,
+                        "Marine LE PEN": 124825
+                    }
+                },
+                "64": {
+                    "Inscrits": 519954,
+                    "Abstentions": 124853,
+                    "Votants": 395101,
+                    "Blancs": 34369,
+                    "Nuls": 12271,
+                    "Exprimés": 348461,
+                    "Voix": {
+                        "Emmanuel MACRON": 219719,
+                        "Marine LE PEN": 128742
+                    }
+                },
+                "65": {
+                    "Inscrits": 177443,
+                    "Abstentions": 43422,
+                    "Votants": 134021,
+                    "Blancs": 11892,
+                    "Nuls": 4862,
+                    "Exprimés": 117267,
+                    "Voix": {
+                        "Emmanuel MACRON": 65085,
+                        "Marine LE PEN": 52182
+                    }
+                },
+                "66": {
+                    "Inscrits": 362124,
+                    "Abstentions": 94558,
+                    "Votants": 267566,
+                    "Blancs": 16986,
+                    "Nuls": 8077,
+                    "Exprimés": 242503,
+                    "Voix": {
+                        "Emmanuel MACRON": 105893,
+                        "Marine LE PEN": 136610
+                    }
+                },
+                "67": {
+                    "Inscrits": 778994,
+                    "Abstentions": 197584,
+                    "Votants": 581410,
+                    "Blancs": 29061,
+                    "Nuls": 11021,
+                    "Exprimés": 541328,
+                    "Voix": {
+                        "Emmanuel MACRON": 319370,
+                        "Marine LE PEN": 221958
+                    }
+                },
+                "68": {
+                    "Inscrits": 531918,
+                    "Abstentions": 141261,
+                    "Votants": 390657,
+                    "Blancs": 22170,
+                    "Nuls": 5892,
+                    "Exprimés": 362595,
+                    "Voix": {
+                        "Emmanuel MACRON": 191814,
+                        "Marine LE PEN": 170781
+                    }
+                },
+                "69": {
+                    "Inscrits": 1181791,
+                    "Abstentions": 315207,
+                    "Votants": 866584,
+                    "Blancs": 49484,
+                    "Nuls": 15038,
+                    "Exprimés": 802062,
+                    "Voix": {
+                        "Emmanuel MACRON": 550592,
+                        "Marine LE PEN": 251470
+                    }
+                },
+                "70": {
+                    "Inscrits": 177724,
+                    "Abstentions": 40527,
+                    "Votants": 137197,
+                    "Blancs": 8287,
+                    "Nuls": 5760,
+                    "Exprimés": 123150,
+                    "Voix": {
+                        "Emmanuel MACRON": 53098,
+                        "Marine LE PEN": 70052
+                    }
+                },
+                "71": {
+                    "Inscrits": 402996,
+                    "Abstentions": 102315,
+                    "Votants": 300681,
+                    "Blancs": 21338,
+                    "Nuls": 7493,
+                    "Exprimés": 271850,
+                    "Voix": {
+                        "Emmanuel MACRON": 144990,
+                        "Marine LE PEN": 126860
+                    }
+                },
+                "72": {
+                    "Inscrits": 411271,
+                    "Abstentions": 103599,
+                    "Votants": 307672,
+                    "Blancs": 22334,
+                    "Nuls": 5771,
+                    "Exprimés": 279567,
+                    "Voix": {
+                        "Emmanuel MACRON": 154909,
+                        "Marine LE PEN": 124658
+                    }
+                },
+                "73": {
+                    "Inscrits": 320730,
+                    "Abstentions": 79968,
+                    "Votants": 240762,
+                    "Blancs": 17202,
+                    "Nuls": 5547,
+                    "Exprimés": 218013,
+                    "Voix": {
+                        "Emmanuel MACRON": 125676,
+                        "Marine LE PEN": 92337
+                    }
+                },
+                "74": {
+                    "Inscrits": 565833,
+                    "Abstentions": 147179,
+                    "Votants": 418654,
+                    "Blancs": 26203,
+                    "Nuls": 8655,
+                    "Exprimés": 383796,
+                    "Voix": {
+                        "Emmanuel MACRON": 236764,
+                        "Marine LE PEN": 147032
+                    }
+                },
+                "75": {
+                    "Inscrits": 1368623,
+                    "Abstentions": 354494,
+                    "Votants": 1014129,
+                    "Blancs": 49446,
+                    "Nuls": 15171,
+                    "Exprimés": 949512,
+                    "Voix": {
+                        "Emmanuel MACRON": 808107,
+                        "Marine LE PEN": 141405
+                    }
+                },
+                "76": {
+                    "Inscrits": 879653,
+                    "Abstentions": 222738,
+                    "Votants": 656915,
+                    "Blancs": 44668,
+                    "Nuls": 11402,
+                    "Exprimés": 600845,
+                    "Voix": {
+                        "Emmanuel MACRON": 332146,
+                        "Marine LE PEN": 268699
+                    }
+                },
+                "77": {
+                    "Inscrits": 899809,
+                    "Abstentions": 266519,
+                    "Votants": 633290,
+                    "Blancs": 42755,
+                    "Nuls": 13520,
+                    "Exprimés": 577015,
+                    "Voix": {
+                        "Emmanuel MACRON": 328698,
+                        "Marine LE PEN": 248317
+                    }
+                },
+                "78": {
+                    "Inscrits": 961628,
+                    "Abstentions": 254934,
+                    "Votants": 706694,
+                    "Blancs": 40934,
+                    "Nuls": 11372,
+                    "Exprimés": 654388,
+                    "Voix": {
+                        "Emmanuel MACRON": 464913,
+                        "Marine LE PEN": 189475
+                    }
+                },
+                "79": {
+                    "Inscrits": 273265,
+                    "Abstentions": 64482,
+                    "Votants": 208783,
+                    "Blancs": 13741,
+                    "Nuls": 5437,
+                    "Exprimés": 189605,
+                    "Voix": {
+                        "Emmanuel MACRON": 117804,
+                        "Marine LE PEN": 71801
+                    }
+                },
+                "80": {
+                    "Inscrits": 409946,
+                    "Abstentions": 98487,
+                    "Votants": 311459,
+                    "Blancs": 16982,
+                    "Nuls": 7177,
+                    "Exprimés": 287300,
+                    "Voix": {
+                        "Emmanuel MACRON": 140763,
+                        "Marine LE PEN": 146537
+                    }
+                },
+                "81": {
+                    "Inscrits": 298180,
+                    "Abstentions": 71489,
+                    "Votants": 226691,
+                    "Blancs": 17176,
+                    "Nuls": 8306,
+                    "Exprimés": 201209,
+                    "Voix": {
+                        "Emmanuel MACRON": 106768,
+                        "Marine LE PEN": 94441
+                    }
+                },
+                "82": {
+                    "Inscrits": 188728,
+                    "Abstentions": 43807,
+                    "Votants": 144921,
+                    "Blancs": 10196,
+                    "Nuls": 4452,
+                    "Exprimés": 130273,
+                    "Voix": {
+                        "Emmanuel MACRON": 62503,
+                        "Marine LE PEN": 67770
+                    }
+                },
+                "83": {
+                    "Inscrits": 821141,
+                    "Abstentions": 214221,
+                    "Votants": 606920,
+                    "Blancs": 33343,
+                    "Nuls": 10720,
+                    "Exprimés": 562857,
+                    "Voix": {
+                        "Emmanuel MACRON": 252720,
+                        "Marine LE PEN": 310137
+                    }
+                },
+                "84": {
+                    "Inscrits": 411727,
+                    "Abstentions": 106789,
+                    "Votants": 304938,
+                    "Blancs": 18445,
+                    "Nuls": 6310,
+                    "Exprimés": 280183,
+                    "Voix": {
+                        "Emmanuel MACRON": 134476,
+                        "Marine LE PEN": 145707
+                    }
+                },
+                "85": {
+                    "Inscrits": 551209,
+                    "Abstentions": 120713,
+                    "Votants": 430496,
+                    "Blancs": 25046,
+                    "Nuls": 10184,
+                    "Exprimés": 395266,
+                    "Voix": {
+                        "Emmanuel MACRON": 244494,
+                        "Marine LE PEN": 150772
+                    }
+                },
+                "86": {
+                    "Inscrits": 306076,
+                    "Abstentions": 76152,
+                    "Votants": 229924,
+                    "Blancs": 15629,
+                    "Nuls": 6133,
+                    "Exprimés": 208162,
+                    "Voix": {
+                        "Emmanuel MACRON": 125138,
+                        "Marine LE PEN": 83024
+                    }
+                },
+                "87": {
+                    "Inscrits": 263777,
+                    "Abstentions": 64447,
+                    "Votants": 199330,
+                    "Blancs": 15884,
+                    "Nuls": 8854,
+                    "Exprimés": 174592,
+                    "Voix": {
+                        "Emmanuel MACRON": 103329,
+                        "Marine LE PEN": 71263
+                    }
+                },
+                "88": {
+                    "Inscrits": 277925,
+                    "Abstentions": 67785,
+                    "Votants": 210140,
+                    "Blancs": 12592,
+                    "Nuls": 5153,
+                    "Exprimés": 192395,
+                    "Voix": {
+                        "Emmanuel MACRON": 91542,
+                        "Marine LE PEN": 100853
+                    }
+                },
+                "89": {
+                    "Inscrits": 237966,
+                    "Abstentions": 61722,
+                    "Votants": 176244,
+                    "Blancs": 11274,
+                    "Nuls": 3762,
+                    "Exprimés": 161208,
+                    "Voix": {
+                        "Emmanuel MACRON": 78038,
+                        "Marine LE PEN": 83170
+                    }
+                },
+                "90": {
+                    "Inscrits": 93723,
+                    "Abstentions": 25006,
+                    "Votants": 68717,
+                    "Blancs": 4581,
+                    "Nuls": 1947,
+                    "Exprimés": 62189,
+                    "Voix": {
+                        "Emmanuel MACRON": 31987,
+                        "Marine LE PEN": 30202
+                    }
+                },
+                "91": {
+                    "Inscrits": 799860,
+                    "Abstentions": 234023,
+                    "Votants": 565837,
+                    "Blancs": 37018,
+                    "Nuls": 11342,
+                    "Exprimés": 517477,
+                    "Voix": {
+                        "Emmanuel MACRON": 338569,
+                        "Marine LE PEN": 178908
+                    }
+                },
+                "92": {
+                    "Inscrits": 998191,
+                    "Abstentions": 257547,
+                    "Votants": 740644,
+                    "Blancs": 46366,
+                    "Nuls": 7469,
+                    "Exprimés": 686809,
+                    "Voix": {
+                        "Emmanuel MACRON": 552124,
+                        "Marine LE PEN": 134685
+                    }
+                },
+                "93": {
+                    "Inscrits": 794364,
+                    "Abstentions": 308171,
+                    "Votants": 486193,
+                    "Blancs": 35060,
+                    "Nuls": 8851,
+                    "Exprimés": 442282,
+                    "Voix": {
+                        "Emmanuel MACRON": 326057,
+                        "Marine LE PEN": 116225
+                    }
+                },
+                "94": {
+                    "Inscrits": 796782,
+                    "Abstentions": 245481,
+                    "Votants": 551301,
+                    "Blancs": 36107,
+                    "Nuls": 10117,
+                    "Exprimés": 505077,
+                    "Voix": {
+                        "Emmanuel MACRON": 376204,
+                        "Marine LE PEN": 128873
+                    }
+                },
+                "95": {
+                    "Inscrits": 733876,
+                    "Abstentions": 238978,
+                    "Votants": 494898,
+                    "Blancs": 32485,
+                    "Nuls": 9138,
+                    "Exprimés": 453275,
+                    "Voix": {
+                        "Emmanuel MACRON": 299829,
+                        "Marine LE PEN": 153446
+                    }
+                },
+                "ZA": {
+                    "Inscrits": 315941,
+                    "Abstentions": 166884,
+                    "Votants": 149057,
+                    "Blancs": 8511,
+                    "Nuls": 8211,
+                    "Exprimés": 132335,
+                    "Voix": {
+                        "Emmanuel MACRON": 40229,
+                        "Marine LE PEN": 92106
+                    }
+                },
+                "ZB": {
+                    "Inscrits": 304670,
+                    "Abstentions": 166201,
+                    "Votants": 138469,
+                    "Blancs": 11198,
+                    "Nuls": 7353,
+                    "Exprimés": 119918,
+                    "Voix": {
+                        "Emmanuel MACRON": 46918,
+                        "Marine LE PEN": 73000
+                    }
+                },
+                "ZC": {
+                    "Inscrits": 103058,
+                    "Abstentions": 62970,
+                    "Votants": 40088,
+                    "Blancs": 3049,
+                    "Nuls": 1768,
+                    "Exprimés": 35271,
+                    "Voix": {
+                        "Emmanuel MACRON": 13834,
+                        "Marine LE PEN": 21437
+                    }
+                },
+                "ZD": {
+                    "Inscrits": 676080,
+                    "Abstentions": 274588,
+                    "Votants": 401492,
+                    "Blancs": 20584,
+                    "Nuls": 16644,
+                    "Exprimés": 364264,
+                    "Voix": {
+                        "Emmanuel MACRON": 147297,
+                        "Marine LE PEN": 216967
+                    }
+                },
+                "ZM": {
+                    "Inscrits": 92421,
+                    "Abstentions": 50377,
+                    "Votants": 42044,
+                    "Blancs": 1645,
+                    "Nuls": 1997,
+                    "Exprimés": 38402,
+                    "Voix": {
+                        "Emmanuel MACRON": 15708,
+                        "Marine LE PEN": 22694
+                    }
+                },
+                "ZN": {
+                    "Inscrits": 218713,
+                    "Abstentions": 142591,
+                    "Votants": 76122,
+                    "Blancs": 3030,
+                    "Nuls": 1337,
+                    "Exprimés": 71755,
+                    "Voix": {
+                        "Emmanuel MACRON": 43795,
+                        "Marine LE PEN": 27960
+                    }
+                },
+                "ZP": {
+                    "Inscrits": 205633,
+                    "Abstentions": 118714,
+                    "Votants": 86919,
+                    "Blancs": 2398,
+                    "Nuls": 1718,
+                    "Exprimés": 82803,
+                    "Voix": {
+                        "Emmanuel MACRON": 42890,
+                        "Marine LE PEN": 39913
+                    }
+                },
+                "ZS": {
+                    "Inscrits": 5043,
+                    "Abstentions": 2164,
+                    "Votants": 2879,
+                    "Blancs": 219,
+                    "Nuls": 139,
+                    "Exprimés": 2521,
+                    "Voix": {
+                        "Emmanuel MACRON": 1243,
+                        "Marine LE PEN": 1278
+                    }
+                },
+                "ZW": {
+                    "Inscrits": 9514,
+                    "Abstentions": 3674,
+                    "Votants": 5840,
+                    "Blancs": 100,
+                    "Nuls": 60,
+                    "Exprimés": 5680,
+                    "Voix": {
+                        "Emmanuel MACRON": 3831,
+                        "Marine LE PEN": 1849
+                    }
+                },
+                "ZX": {
+                    "Inscrits": 24435,
+                    "Abstentions": 15107,
+                    "Votants": 9328,
+                    "Blancs": 471,
+                    "Nuls": 220,
+                    "Exprimés": 8637,
+                    "Voix": {
+                        "Emmanuel MACRON": 3850,
+                        "Marine LE PEN": 4787
+                    }
+                },
+                "ZZ": {
+                    "Inscrits": 1427918,
+                    "Abstentions": 876432,
+                    "Votants": 551486,
+                    "Blancs": 15292,
+                    "Nuls": 3490,
+                    "Exprimés": 532704,
+                    "Voix": {
+                        "Emmanuel MACRON": 458874,
+                        "Marine LE PEN": 73830
+                    }
+                }
+            }
+        }
+    ]
+}

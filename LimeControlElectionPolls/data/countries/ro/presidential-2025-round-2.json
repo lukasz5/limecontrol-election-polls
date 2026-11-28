@@ -1,0 +1,101 @@
+{
+    "schema_version": 1,
+    "country_code": "RO",
+    "election_id": "ro-presidential-2025-round-2",
+    "election_name": "Alegeri pentru Președintele României",
+    "date": "2025-05-18",
+    "round": 2,
+    "county_coverage": "sample",
+    "level_labels": {
+        "country": "România",
+        "county": "Județ"
+    },
+    "count_labels": {
+        "registered_permanent": "Alegători înscriși în listele electorale permanente",
+        "voters": "Alegători care s-au prezentat la urne",
+        "valid_votes": "Voturi valabil exprimate",
+        "invalid_votes": "Voturi nule"
+    },
+    "candidates": {
+        "simion": "George-Nicolae Simion",
+        "dan": "Nicușor-Daniel Dan"
+    },
+    "results": [
+        {
+            "area_id": "RO",
+            "area_name": "România",
+            "level": "country",
+            "source": {
+                "authority": "Curtea Constituțională a României",
+                "url": "https://www.ccr.ro/wp-content/uploads/2025/05/Hotarare_43_2025.pdf"
+            },
+            "counts": {
+                "registered_permanent": 17996537,
+                "voters": 11641999,
+                "valid_votes": 11507695,
+                "invalid_votes": 134234
+            },
+            "candidate_votes": {
+                "simion": 5339053,
+                "dan": 6168642
+            }
+        },
+        {
+            "area_id": "RO-HR",
+            "area_name": "Harghita",
+            "level": "county",
+            "source": {
+                "authority": "Biroul Electoral Județean nr. 21 Harghita",
+                "url": "https://hr.prefectura.mai.gov.ro/wp-content/uploads/sites/52/2025/05/PV-centralizator-18-mai-2025-ANO.pdf"
+            },
+            "counts": {
+                "registered_permanent": 263522,
+                "voters": 157691,
+                "valid_votes": 156687,
+                "invalid_votes": 1004
+            },
+            "candidate_votes": {
+                "simion": 14439,
+                "dan": 142248
+            }
+        },
+        {
+            "area_id": "RO-SM",
+            "area_name": "Satu Mare",
+            "level": "county",
+            "source": {
+                "authority": "Biroul Electoral Județean nr. 32 Satu Mare",
+                "url": "https://sm.prefectura.mai.gov.ro/wp-content/uploads/sites/32/2025/05/PV-centralizare-_BEJ-_-anexa-2A.pdf"
+            },
+            "counts": {
+                "registered_permanent": 309998,
+                "voters": 141989,
+                "valid_votes": 140655,
+                "invalid_votes": 1334
+            },
+            "candidate_votes": {
+                "simion": 51327,
+                "dan": 89328
+            }
+        },
+        {
+            "area_id": "RO-TL",
+            "area_name": "Tulcea",
+            "level": "county",
+            "source": {
+                "authority": "Biroul Electoral Județean nr. 38 Tulcea",
+                "url": "https://tl.prefectura.mai.gov.ro/wp-content/uploads/sites/20/2025/05/PV-centralizator-al-rezultatelor-18.05.2025_p2025.pdf"
+            },
+            "counts": {
+                "registered_permanent": 184226,
+                "voters": 97246,
+                "valid_votes": 96112,
+                "invalid_votes": 1134
+            },
+            "candidate_votes": {
+                "simion": 56058,
+                "dan": 40054
+            }
+        }
+    ]
+}

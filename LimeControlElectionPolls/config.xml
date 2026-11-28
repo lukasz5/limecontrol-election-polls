@@ -7,9 +7,9 @@
     <lastUpdate>2026-11-28</lastUpdate>
     <author>LimeControl contributors</author>
     <authorUrl>https://limecontrol.eu/</authorUrl>
-    <version>0.10.0</version>
+    <version>0.11.0</version>
     <license>GPL-2.0-or-later</license>
-    <description>LimeControl Elections. Kampanie z kalendarzem, zadaniami, budżetem, mapami tras, planowaniem dojazdów i obsługą wizyt przez zespół terenowy. Opcjonalne dwie fale sondażu, raport komitetu, archiwum PKW oraz exit poll.</description>
+    <description>LimeControl Elections. Kampanie z wyborem kraju, lokalnego obszaru i archiwum wyników, z kalendarzem, zadaniami, budżetem, mapami tras, planowaniem dojazdów i obsługą wizyt przez zespół terenowy. Opcjonalne dwie fale sondażu, raport komitetu, archiwum PKW oraz exit poll.</description>
   </metadata>
   <compatibility>
     <version>6.17</version>

@@ -1,0 +1,162 @@
+{
+    "schema": 1,
+    "scrutin": "LU-legislatives-2023",
+    "date": "2023-10-08",
+    "institution": "Chambre des députés",
+    "publication": {
+        "titre": "Résultats officiels – Élections législatives 2023",
+        "producteur": "Service information et presse du gouvernement",
+        "url": "https://elections.public.lu/fr/elections-legislatives/2023/resultats-officiels.html",
+        "jeuDeDonnees": "https://data.public.lu/fr/datasets/elections-legislatives-2023-resultats-officiels-parliamentary-elections-2023-official-results/",
+        "licence": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "territoires": {
+        "LU": {
+            "nom": "Luxembourg",
+            "niveau": "pays",
+            "mode": "somme_des_circonscriptions",
+            "decompte": {
+                "bulletinsComptabilises": 250034,
+                "bulletinsBlancs": 7905,
+                "bulletinsNuls": 10786,
+                "bulletinsValables": 231343,
+                "suffragesValables": 3763400
+            },
+            "mandats": 60,
+            "mandatsParListe": {
+                "LSAP": 11,
+                "DP": 14,
+                "déi gréng": 4,
+                "CSV": 21,
+                "déi Lénk": 2,
+                "ADR": 5,
+                "PIRATEN": 3,
+                "FOKUS.": 0,
+                "VOLT": 0,
+                "KPL": 0,
+                "LIBERTÉ – FRÄIHEET!": 0,
+                "déi Konservativ": 0
+            }
+        },
+        "LU:CENTRE": {
+            "nom": "Centre",
+            "niveau": "circonscription",
+            "parent": "LU",
+            "decompte": {
+                "bulletinsComptabilises": 68615,
+                "bulletinsBlancs": 1578,
+                "bulletinsNuls": 2923,
+                "bulletinsValables": 64114,
+                "suffragesValables": 1255820
+            },
+            "mandats": 21,
+            "mandatsParListe": {
+                "LSAP": 3,
+                "DP": 6,
+                "déi gréng": 2,
+                "CSV": 7,
+                "déi Lénk": 1,
+                "ADR": 1,
+                "PIRATEN": 1
+            },
+            "procesVerbal": {
+                "autorite": "Bureau principal de la circonscription électorale Centre",
+                "url": "https://elections.public.lu/content/dam/elections/fr/elections-legislatives/2023/pv-du-recensement-gnral-centre.pdf",
+                "sha256": "fbc7e3e780da0606f16e497734f30ecfa134728604e538980760f62fa03f9066",
+                "pagesPdf": [
+                    2,
+                    16
+                ]
+            }
+        },
+        "LU:EST": {
+            "nom": "Est",
+            "niveau": "circonscription",
+            "parent": "LU",
+            "decompte": {
+                "bulletinsComptabilises": 35609,
+                "bulletinsBlancs": 898,
+                "bulletinsNuls": 1227,
+                "bulletinsValables": 33484,
+                "suffragesValables": 226107
+            },
+            "mandats": 7,
+            "mandatsParListe": {
+                "LSAP": 1,
+                "DP": 2,
+                "CSV": 3,
+                "ADR": 1
+            },
+            "procesVerbal": {
+                "autorite": "Bureau principal de la circonscription électorale Est",
+                "url": "https://elections.public.lu/content/dam/elections/fr/elections-legislatives/2023/pv-du-recensement-gnral-est.pdf",
+                "sha256": "65071ca4ab6805d97e6a90cbee0ae5742fb6135565c2a79351f7105e3cded293",
+                "pagesPdf": [
+                    3,
+                    5
+                ]
+            }
+        },
+        "LU:NORD": {
+            "nom": "Nord",
+            "niveau": "circonscription",
+            "parent": "LU",
+            "decompte": {
+                "bulletinsComptabilises": 47483,
+                "bulletinsBlancs": 1681,
+                "bulletinsNuls": 1889,
+                "bulletinsValables": 43913,
+                "suffragesValables": 377404
+            },
+            "mandats": 9,
+            "mandatsParListe": {
+                "LSAP": 1,
+                "DP": 2,
+                "CSV": 4,
+                "ADR": 1,
+                "PIRATEN": 1
+            },
+            "procesVerbal": {
+                "autorite": "Bureau principal de la circonscription électorale Nord",
+                "url": "https://elections.public.lu/content/dam/elections/fr/elections-legislatives/2023/pv-du-recensement-gnral-nord.pdf",
+                "sha256": "698bc17b4f8d2f1e46027418f00cb97aedee752f094f02245db595c049361422",
+                "pagesPdf": [
+                    2,
+                    7
+                ]
+            }
+        },
+        "LU:SUD": {
+            "nom": "Sud",
+            "niveau": "circonscription",
+            "parent": "LU",
+            "decompte": {
+                "bulletinsComptabilises": 98327,
+                "bulletinsBlancs": 3748,
+                "bulletinsNuls": 4747,
+                "bulletinsValables": 89832,
+                "suffragesValables": 1904069
+            },
+            "mandats": 23,
+            "mandatsParListe": {
+                "LSAP": 6,
+                "DP": 4,
+                "déi gréng": 2,
+                "CSV": 7,
+                "déi Lénk": 1,
+                "ADR": 2,
+                "PIRATEN": 1
+            },
+            "procesVerbal": {
+                "autorite": "Bureau principal de la circonscription électorale Sud",
+                "url": "https://elections.public.lu/content/dam/elections/fr/elections-legislatives/2023/pv-du-recensement-gnral-sud.pdf",
+                "sha256": "dc2a307896cfe664c296669a168c0c44b27c4448aeda6f961667cd4b7e2dd8ee",
+                "pagesPdf": [
+                    2,
+                    7,
+                    8
+                ]
+            }
+        }
+    }
+}

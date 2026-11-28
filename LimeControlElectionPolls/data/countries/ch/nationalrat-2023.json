@@ -1,0 +1,3148 @@
+{
+  "schema": 1,
+  "country": "CH",
+  "election": "Nationalratswahlen",
+  "date": "2023-10-22",
+  "publisher": "Bundesamt für Statistik (BFS)",
+  "sources": {
+    "parties": {
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/28845352/appendix",
+      "sha256": "e50ecd0bd5c2649e909a9ac6ab001ff7215b1d88e5fb7c48b62a56eb488f59e4"
+    },
+    "turnout": {
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/28845368/master",
+      "sha256": "3cc46d46126888c2b5bd3519adec2fb644f46c395c929c4da479c273c6f56ce0"
+    }
+  },
+  "areas": {
+    "CH": {
+      "name": "Schweiz",
+      "level": "country",
+      "parent": null,
+      "turnout": {
+        "wahlberechtigte": 5583221,
+        "eingelegte_wahlzettel": 2604984,
+        "leere_wahlzettel": 9523,
+        "ungueltige_wahlzettel": 40979,
+        "gueltige_wahlzettel": 2554482,
+        "wahlbeteiligung": 46.657368569
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 14.251526922,
+          "mandate": 28,
+          "fiktive_waehlende": 364052.68995
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 18.270386752,
+          "mandate": 41,
+          "fiktive_waehlende": 466713.74091
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 27.930158825,
+          "mandate": 62,
+          "fiktive_waehlende": 713470.87974
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 1.9506246547,
+          "mandate": 2,
+          "fiktive_waehlende": 49828.355691
+        },
+        {
+          "bfs_id": 8,
+          "labels": {
+            "de": "CSP",
+            "fr": "PCS",
+            "it": "PCS"
+          },
+          "parteistaerke": 0.0938529362,
+          "mandate": 0,
+          "fiktive_waehlende": 2397.4563617
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 0.7216711064,
+          "mandate": 0,
+          "fiktive_waehlende": 18434.958511
+        },
+        {
+          "bfs_id": 12,
+          "labels": {
+            "de": "FGA",
+            "fr": "AVF",
+            "it": "AVF"
+          },
+          "parteistaerke": 0.1700123923,
+          "mandate": 0,
+          "fiktive_waehlende": 4342.9359597
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 9.7824734866,
+          "mandate": 23,
+          "fiktive_waehlende": 249891.52437
+        },
+        {
+          "bfs_id": 14,
+          "labels": {
+            "de": "SD",
+            "fr": "DS",
+            "it": "DS"
+          },
+          "parteistaerke": 0.0794668305,
+          "mandate": 0,
+          "fiktive_waehlende": 2029.9658799
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 1.2336279887,
+          "mandate": 2,
+          "fiktive_waehlende": 31512.804919
+        },
+        {
+          "bfs_id": 18,
+          "labels": {
+            "de": "Lega",
+            "fr": "Lega",
+            "it": "Lega"
+          },
+          "parteistaerke": 0.5543141347,
+          "mandate": 1,
+          "fiktive_waehlende": 14159.854794
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 7.553158272,
+          "mandate": 10,
+          "fiktive_waehlende": 192944.06849
+        },
+        {
+          "bfs_id": 33,
+          "labels": {
+            "de": "MCR",
+            "fr": "MCR",
+            "it": "MCR"
+          },
+          "parteistaerke": 0.5096495062,
+          "mandate": 2,
+          "fiktive_waehlende": 13018.904899
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 14.056672297,
+          "mandate": 29,
+          "fiktive_waehlende": 359075.16362
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.8424038965,
+          "mandate": 0,
+          "fiktive_waehlende": 72608.695904
+        }
+      ]
+    },
+    "CH:K:01": {
+      "name": "Zürich",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 967140,
+        "eingelegte_wahlzettel": 454092,
+        "leere_wahlzettel": 188,
+        "ungueltige_wahlzettel": 6672,
+        "gueltige_wahlzettel": 447232,
+        "wahlbeteiligung": 46.952044171
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 12.454150984,
+          "parteistimmen": 1991892,
+          "mandate": 5,
+          "fiktive_waehlende": 55698.948527
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 21.141042154,
+          "parteistimmen": 3381256,
+          "mandate": 8,
+          "fiktive_waehlende": 94549.505645
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 27.354618665,
+          "parteistimmen": 4375043,
+          "mandate": 10,
+          "fiktive_waehlende": 122338.60815
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 2.8392251998,
+          "parteistimmen": 454100,
+          "mandate": 1,
+          "fiktive_waehlende": 12697.923645
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 0.3045617677,
+          "parteistimmen": 48711,
+          "mandate": 0,
+          "fiktive_waehlende": 1362.0976849
+        },
+        {
+          "bfs_id": 12,
+          "labels": {
+            "de": "FGA",
+            "fr": "AVF",
+            "it": "AVF"
+          },
+          "parteistaerke": 0.9710700396,
+          "parteistimmen": 155311,
+          "mandate": 0,
+          "fiktive_waehlende": 4342.9359597
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 9.9319673874,
+          "parteistimmen": 1588499,
+          "mandate": 4,
+          "fiktive_waehlende": 44418.936386
+        },
+        {
+          "bfs_id": 14,
+          "labels": {
+            "de": "SD",
+            "fr": "DS",
+            "it": "DS"
+          },
+          "parteistaerke": 0.0992384549,
+          "parteistimmen": 15872,
+          "mandate": 0,
+          "fiktive_waehlende": 443.82612662
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 1.4880578724,
+          "parteistimmen": 237997,
+          "mandate": 1,
+          "fiktive_waehlende": 6655.070984
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 12.367704986,
+          "parteistimmen": 1978066,
+          "mandate": 4,
+          "fiktive_waehlende": 55312.334362
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 8.1458940339,
+          "parteistimmen": 1302838,
+          "mandate": 3,
+          "fiktive_waehlende": 36431.044806
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.9024684565,
+          "parteistimmen": 464215,
+          "mandate": 0,
+          "fiktive_waehlende": 12980.767727
+        }
+      ]
+    },
+    "CH:K:02": {
+      "name": "Bern / Berne",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 747385,
+        "eingelegte_wahlzettel": 371818,
+        "leere_wahlzettel": 430,
+        "ungueltige_wahlzettel": 4208,
+        "gueltige_wahlzettel": 367180,
+        "wahlbeteiligung": 49.749192183
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 7.4991911215,
+          "parteistimmen": 652917,
+          "mandate": 1,
+          "fiktive_waehlende": 27535.52996
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 20.683503208,
+          "parteistimmen": 1800809,
+          "mandate": 5,
+          "fiktive_waehlende": 75945.68708
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 30.864587477,
+          "parteistimmen": 2687225,
+          "mandate": 8,
+          "fiktive_waehlende": 113328.5923
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 4.2524555507,
+          "parteistimmen": 370240,
+          "mandate": 1,
+          "fiktive_waehlende": 15614.166291
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 10.754047063,
+          "parteistimmen": 936301,
+          "mandate": 3,
+          "fiktive_waehlende": 39486.710006
+        },
+        {
+          "bfs_id": 14,
+          "labels": {
+            "de": "SD",
+            "fr": "DS",
+            "it": "DS"
+          },
+          "parteistaerke": 0.339137465,
+          "parteistimmen": 29527,
+          "mandate": 0,
+          "fiktive_waehlende": 1245.244944
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 3.9299033975,
+          "parteistimmen": 342157,
+          "mandate": 1,
+          "fiktive_waehlende": 14429.819295
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 10.488498305,
+          "parteistimmen": 913181,
+          "mandate": 3,
+          "fiktive_waehlende": 38511.668075
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 8.1374040243,
+          "parteistimmen": 708483,
+          "mandate": 2,
+          "fiktive_waehlende": 29878.920096
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 3.0512723886,
+          "parteistimmen": 265659,
+          "mandate": 0,
+          "fiktive_waehlende": 11203.661956
+        }
+      ]
+    },
+    "CH:K:03": {
+      "name": "Luzern",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 285582,
+        "eingelegte_wahlzettel": 143512,
+        "leere_wahlzettel": 239,
+        "ungueltige_wahlzettel": 3367,
+        "gueltige_wahlzettel": 139906,
+        "wahlbeteiligung": 50.252466892
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 15.423625987,
+          "parteistimmen": 192454,
+          "mandate": 1,
+          "fiktive_waehlende": 21578.578174
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 13.65040668,
+          "parteistimmen": 170328,
+          "mandate": 2,
+          "fiktive_waehlende": 19097.73797
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 25.778117579,
+          "parteistimmen": 321656,
+          "mandate": 2,
+          "fiktive_waehlende": 36065.133181
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.4711541313,
+          "parteistimmen": 5879,
+          "mandate": 0,
+          "fiktive_waehlende": 659.1728989
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 8.1080344642,
+          "parteistimmen": 101171,
+          "mandate": 1,
+          "fiktive_waehlende": 11343.626698
+        },
+        {
+          "bfs_id": 14,
+          "labels": {
+            "de": "SD",
+            "fr": "DS",
+            "it": "DS"
+          },
+          "parteistaerke": 0.080302167,
+          "parteistimmen": 1002,
+          "mandate": 0,
+          "fiktive_waehlende": 112.3475497
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.5393372427,
+          "parteistimmen": 81597,
+          "mandate": 0,
+          "fiktive_waehlende": 9148.9251627
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 27.902278193,
+          "parteistimmen": 348161,
+          "mandate": 3,
+          "fiktive_waehlende": 39036.961329
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.0467435548,
+          "parteistimmen": 25539,
+          "mandate": 0,
+          "fiktive_waehlende": 2863.5170378
+        }
+      ]
+    },
+    "CH:K:04": {
+      "name": "Uri",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 27069,
+        "eingelegte_wahlzettel": 13667,
+        "leere_wahlzettel": 286,
+        "ungueltige_wahlzettel": 99,
+        "gueltige_wahlzettel": 13282,
+        "wahlbeteiligung": 50.489489822
+      },
+      "parties": [
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 35.341063093,
+          "parteistimmen": 4694,
+          "mandate": 0,
+          "fiktive_waehlende": 4694.0
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 62.362595995,
+          "parteistimmen": 8283,
+          "mandate": 1,
+          "fiktive_waehlende": 8283.0
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.2963409125,
+          "parteistimmen": 305,
+          "mandate": 0,
+          "fiktive_waehlende": 305.0
+        }
+      ]
+    },
+    "CH:K:05": {
+      "name": "Schwyz",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 107651,
+        "eingelegte_wahlzettel": 58790,
+        "leere_wahlzettel": 59,
+        "ungueltige_wahlzettel": 506,
+        "gueltige_wahlzettel": 58225,
+        "wahlbeteiligung": 54.611661759
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 19.64331802,
+          "parteistimmen": 45666,
+          "mandate": 1,
+          "fiktive_waehlende": 11437.321917
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 10.914244911,
+          "parteistimmen": 25373,
+          "mandate": 0,
+          "fiktive_waehlende": 6354.8190996
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 35.855314097,
+          "parteistimmen": 83355,
+          "mandate": 2,
+          "fiktive_waehlende": 20876.756633
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.4507992223,
+          "parteistimmen": 1048,
+          "mandate": 0,
+          "fiktive_waehlende": 262.47784718
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 2.7404979439,
+          "parteistimmen": 6371,
+          "mandate": 0,
+          "fiktive_waehlende": 1595.6549278
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 3.308298491,
+          "parteistimmen": 7691,
+          "mandate": 0,
+          "fiktive_waehlende": 1926.2567964
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 17.569125415,
+          "parteistimmen": 40844,
+          "mandate": 1,
+          "fiktive_waehlende": 10229.623273
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 9.5184018996,
+          "parteistimmen": 22128,
+          "mandate": 0,
+          "fiktive_waehlende": 5542.089506
+        }
+      ]
+    },
+    "CH:K:06": {
+      "name": "Obwalden",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 27576,
+        "eingelegte_wahlzettel": 16201,
+        "leere_wahlzettel": 265,
+        "ungueltige_wahlzettel": 225,
+        "gueltige_wahlzettel": 15711,
+        "wahlbeteiligung": 58.750362634
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 47.654509579,
+          "parteistimmen": 7487,
+          "mandate": 0,
+          "fiktive_waehlende": 7487.0
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 52.345490421,
+          "parteistimmen": 8224,
+          "mandate": 1,
+          "fiktive_waehlende": 8224.0
+        }
+      ]
+    },
+    "CH:K:07": {
+      "name": "Nidwalden",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 31942,
+        "eingelegte_wahlzettel": 17953,
+        "leere_wahlzettel": 165,
+        "ungueltige_wahlzettel": 87,
+        "gueltige_wahlzettel": 17701,
+        "wahlbeteiligung": 56.204996556
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 14.790124852,
+          "parteistimmen": 2618,
+          "mandate": 0,
+          "fiktive_waehlende": 2618.0
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 39.867804079,
+          "parteistimmen": 7057,
+          "mandate": 0,
+          "fiktive_waehlende": 7057.0
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 45.342071069,
+          "parteistimmen": 8026,
+          "mandate": 1,
+          "fiktive_waehlende": 8026.0
+        }
+      ]
+    },
+    "CH:K:08": {
+      "name": "Glarus",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 26731,
+        "eingelegte_wahlzettel": 12825,
+        "leere_wahlzettel": 91,
+        "ungueltige_wahlzettel": 84,
+        "gueltige_wahlzettel": 12650,
+        "wahlbeteiligung": 47.978003068
+      },
+      "parties": [
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 23.399209486,
+          "parteistimmen": 2960,
+          "mandate": 0,
+          "fiktive_waehlende": 2960.0
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 42.592885375,
+          "parteistimmen": 5388,
+          "mandate": 1,
+          "fiktive_waehlende": 5388.0
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 31.233201581,
+          "parteistimmen": 3951,
+          "mandate": 0,
+          "fiktive_waehlende": 3951.0
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.7747035573,
+          "parteistimmen": 351,
+          "mandate": 0,
+          "fiktive_waehlende": 351.0
+        }
+      ]
+    },
+    "CH:K:09": {
+      "name": "Zug",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 78624,
+        "eingelegte_wahlzettel": 41753,
+        "leere_wahlzettel": 51,
+        "ungueltige_wahlzettel": 908,
+        "gueltige_wahlzettel": 40794,
+        "wahlbeteiligung": 53.10464998
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 12.962143922,
+          "parteistimmen": 15826,
+          "mandate": 0,
+          "fiktive_waehlende": 5287.7769915
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 5.1550444739,
+          "parteistimmen": 6294,
+          "mandate": 0,
+          "fiktive_waehlende": 2102.9488427
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 30.237358101,
+          "parteistimmen": 36918,
+          "mandate": 1,
+          "fiktive_waehlende": 12335.027864
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.515176831,
+          "parteistimmen": 629,
+          "mandate": 0,
+          "fiktive_waehlende": 210.16123642
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 16.239946271,
+          "parteistimmen": 19828,
+          "mandate": 1,
+          "fiktive_waehlende": 6624.9236818
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.199321834,
+          "parteistimmen": 7569,
+          "mandate": 0,
+          "fiktive_waehlende": 2528.951349
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 24.938162399,
+          "parteistimmen": 30448,
+          "mandate": 1,
+          "fiktive_waehlende": 10173.273969
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 3.7528461677,
+          "parteistimmen": 4582,
+          "mandate": 0,
+          "fiktive_waehlende": 1530.9360657
+        }
+      ]
+    },
+    "CH:K:10": {
+      "name": "Fribourg / Freiburg",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 215165,
+        "eingelegte_wahlzettel": 97692,
+        "leere_wahlzettel": 554,
+        "ungueltige_wahlzettel": 592,
+        "gueltige_wahlzettel": 96546,
+        "wahlbeteiligung": 45.403295146
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 13.295617614,
+          "parteistimmen": 88483,
+          "mandate": 1,
+          "fiktive_waehlende": 12836.386981
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 20.579559883,
+          "parteistimmen": 136958,
+          "mandate": 1,
+          "fiktive_waehlende": 19868.741885
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 25.804013494,
+          "parteistimmen": 171727,
+          "mandate": 2,
+          "fiktive_waehlende": 24912.742867
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.7206557426,
+          "parteistimmen": 4796,
+          "mandate": 0,
+          "fiktive_waehlende": 695.76429328
+        },
+        {
+          "bfs_id": 8,
+          "labels": {
+            "de": "CSP",
+            "fr": "PCS",
+            "it": "PCS"
+          },
+          "parteistaerke": 2.4832270231,
+          "parteistimmen": 16526,
+          "mandate": 0,
+          "fiktive_waehlende": 2397.4563617
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 11.833720258,
+          "parteistimmen": 78754,
+          "mandate": 1,
+          "fiktive_waehlende": 11424.98356
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 1.112087813,
+          "parteistimmen": 7401,
+          "mandate": 0,
+          "fiktive_waehlende": 1073.6763
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 3.7030525691,
+          "parteistimmen": 24644,
+          "mandate": 0,
+          "fiktive_waehlende": 3575.1491334
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 19.889106769,
+          "parteistimmen": 132363,
+          "mandate": 2,
+          "fiktive_waehlende": 19202.137021
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 0.5789588358,
+          "parteistimmen": 3853,
+          "mandate": 0,
+          "fiktive_waehlende": 558.96159758
+        }
+      ]
+    },
+    "CH:K:11": {
+      "name": "Solothurn",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 183265,
+        "eingelegte_wahlzettel": 87712,
+        "leere_wahlzettel": 239,
+        "ungueltige_wahlzettel": 1920,
+        "gueltige_wahlzettel": 85553,
+        "wahlbeteiligung": 47.860748097
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 17.392413509,
+          "parteistimmen": 88630,
+          "mandate": 1,
+          "fiktive_waehlende": 14879.731529
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 17.2383681,
+          "parteistimmen": 87845,
+          "mandate": 1,
+          "fiktive_waehlende": 14747.94106
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 28.722894876,
+          "parteistimmen": 146369,
+          "mandate": 2,
+          "fiktive_waehlende": 24573.298253
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 1.4800133441,
+          "parteistimmen": 7542,
+          "mandate": 0,
+          "fiktive_waehlende": 1266.1958162
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 9.2501815185,
+          "parteistimmen": 47138,
+          "mandate": 1,
+          "fiktive_waehlende": 7913.8077945
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.0277870445,
+          "parteistimmen": 30717,
+          "mandate": 0,
+          "fiktive_waehlende": 5156.9526502
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 17.855530917,
+          "parteistimmen": 90990,
+          "mandate": 1,
+          "fiktive_waehlende": 15275.942365
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.0328106909,
+          "parteistimmen": 10359,
+          "mandate": 0,
+          "fiktive_waehlende": 1739.1305304
+        }
+      ]
+    },
+    "CH:K:12": {
+      "name": "Basel-Stadt",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 114036,
+        "eingelegte_wahlzettel": 56705,
+        "leere_wahlzettel": 96,
+        "ungueltige_wahlzettel": 374,
+        "gueltige_wahlzettel": 56235,
+        "wahlbeteiligung": 49.725525273
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 6.9060060354,
+          "parteistimmen": 15516,
+          "mandate": 0,
+          "fiktive_waehlende": 3883.592494
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 31.802077677,
+          "parteistimmen": 71451,
+          "mandate": 1,
+          "fiktive_waehlende": 17883.898382
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 13.643768304,
+          "parteistimmen": 30654,
+          "mandate": 0,
+          "fiktive_waehlende": 7672.5731059
+        },
+        {
+          "bfs_id": 5,
+          "labels": {
+            "de": "LPS",
+            "fr": "PL",
+            "it": "PLS"
+          },
+          "parteistaerke": 10.334084051,
+          "parteistimmen": 23218,
+          "mandate": 1,
+          "fiktive_waehlende": 5811.3721659
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 2.2014118234,
+          "parteistimmen": 4946,
+          "mandate": 0,
+          "fiktive_waehlende": 1237.9639389
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 17.128372664,
+          "parteistimmen": 38483,
+          "mandate": 1,
+          "fiktive_waehlende": 9632.1403678
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 0.4210545056,
+          "parteistimmen": 946,
+          "mandate": 0,
+          "fiktive_waehlende": 236.78000125
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 9.1434700944,
+          "parteistimmen": 20543,
+          "mandate": 1,
+          "fiktive_waehlende": 5141.8304076
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 5.8444679847,
+          "parteistimmen": 13131,
+          "mandate": 0,
+          "fiktive_waehlende": 3286.6365712
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.5752868601,
+          "parteistimmen": 5786,
+          "mandate": 0,
+          "fiktive_waehlende": 1448.2125658
+        }
+      ]
+    },
+    "CH:K:13": {
+      "name": "Basel-Landschaft",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 191075,
+        "eingelegte_wahlzettel": 86194,
+        "leere_wahlzettel": 176,
+        "ungueltige_wahlzettel": 999,
+        "gueltige_wahlzettel": 85019,
+        "wahlbeteiligung": 45.110035326
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 14.228091025,
+          "parteistimmen": 84163,
+          "mandate": 1,
+          "fiktive_waehlende": 12096.580709
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 24.69320927,
+          "parteistimmen": 146067,
+          "mandate": 2,
+          "fiktive_waehlende": 20993.919589
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 28.898934453,
+          "parteistimmen": 170945,
+          "mandate": 2,
+          "fiktive_waehlende": 24569.585082
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 2.5505175588,
+          "parteistimmen": 15087,
+          "mandate": 0,
+          "fiktive_waehlende": 2168.4245233
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 10.000726932,
+          "parteistimmen": 59157,
+          "mandate": 1,
+          "fiktive_waehlende": 8502.5180305
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 0.5211934536,
+          "parteistimmen": 3083,
+          "mandate": 0,
+          "fiktive_waehlende": 443.11346228
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.9704341476,
+          "parteistimmen": 41232,
+          "mandate": 0,
+          "fiktive_waehlende": 5926.1934079
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 10.590894414,
+          "parteistimmen": 62648,
+          "mandate": 1,
+          "fiktive_waehlende": 9004.2725218
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 1.5459987456,
+          "parteistimmen": 9145,
+          "mandate": 0,
+          "fiktive_waehlende": 1314.3926735
+        }
+      ]
+    },
+    "CH:K:14": {
+      "name": "Schaffhausen",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 53960,
+        "eingelegte_wahlzettel": 33254,
+        "leere_wahlzettel": 502,
+        "ungueltige_wahlzettel": 179,
+        "gueltige_wahlzettel": 32573,
+        "wahlbeteiligung": 61.627131208
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 12.203488909,
+          "parteistimmen": 7933,
+          "mandate": 0,
+          "fiktive_waehlende": 3975.0424422
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 27.415930837,
+          "parteistimmen": 17822,
+          "mandate": 1,
+          "fiktive_waehlende": 8930.1911516
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 39.07177799,
+          "parteistimmen": 25399,
+          "mandate": 1,
+          "fiktive_waehlende": 12726.850245
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 2.4690028613,
+          "parteistimmen": 1605,
+          "mandate": 0,
+          "fiktive_waehlende": 804.228302
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 4.782635449,
+          "parteistimmen": 3109,
+          "mandate": 0,
+          "fiktive_waehlende": 1557.8478448
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 1.7183029259,
+          "parteistimmen": 1117,
+          "mandate": 0,
+          "fiktive_waehlende": 559.70281205
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.7793742116,
+          "parteistimmen": 4407,
+          "mandate": 0,
+          "fiktive_waehlende": 2208.2455619
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 2.5874534658,
+          "parteistimmen": 1682,
+          "mandate": 0,
+          "fiktive_waehlende": 842.81121743
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.9720333508,
+          "parteistimmen": 1932,
+          "mandate": 0,
+          "fiktive_waehlende": 968.08042335
+        }
+      ]
+    },
+    "CH:K:15": {
+      "name": "Appenzell Ausserrhoden",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 39182,
+        "eingelegte_wahlzettel": 18245,
+        "leere_wahlzettel": 286,
+        "ungueltige_wahlzettel": 118,
+        "gueltige_wahlzettel": 17841,
+        "wahlbeteiligung": 46.564749119
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 35.721091867,
+          "parteistimmen": 6373,
+          "mandate": 0,
+          "fiktive_waehlende": 6373.0
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 47.654279469,
+          "parteistimmen": 8502,
+          "mandate": 1,
+          "fiktive_waehlende": 8502.0
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 15.895969957,
+          "parteistimmen": 2836,
+          "mandate": 0,
+          "fiktive_waehlende": 2836.0
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 0.7286587075,
+          "parteistimmen": 130,
+          "mandate": 0,
+          "fiktive_waehlende": 130.0
+        }
+      ]
+    },
+    "CH:K:16": {
+      "name": "Appenzell Innerrhoden",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 12243,
+        "eingelegte_wahlzettel": 3000,
+        "leere_wahlzettel": 142,
+        "ungueltige_wahlzettel": 62,
+        "gueltige_wahlzettel": 2796,
+        "wahlbeteiligung": 24.503798089
+      },
+      "parties": [
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 2.4320457797,
+          "parteistimmen": 68,
+          "mandate": 0,
+          "fiktive_waehlende": 68.0
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 86.659513591,
+          "parteistimmen": 2423,
+          "mandate": 1,
+          "fiktive_waehlende": 2423.0
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 10.908440629,
+          "parteistimmen": 305,
+          "mandate": 0,
+          "fiktive_waehlende": 305.0
+        }
+      ]
+    },
+    "CH:K:17": {
+      "name": "St. Gallen",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 331680,
+        "eingelegte_wahlzettel": 147902,
+        "leere_wahlzettel": 210,
+        "ungueltige_wahlzettel": 2010,
+        "gueltige_wahlzettel": 145682,
+        "wahlbeteiligung": 44.591775205
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 14.449628224,
+          "parteistimmen": 250067,
+          "mandate": 2,
+          "fiktive_waehlende": 21050.507389
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 12.729138594,
+          "parteistimmen": 220292,
+          "mandate": 2,
+          "fiktive_waehlende": 18544.063686
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 34.481732474,
+          "parteistimmen": 596745,
+          "mandate": 5,
+          "fiktive_waehlende": 50233.677503
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 1.4449801573,
+          "parteistimmen": 25007,
+          "mandate": 0,
+          "fiktive_waehlende": 2105.0759928
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 8.6619068861,
+          "parteistimmen": 149904,
+          "mandate": 1,
+          "fiktive_waehlende": 12618.83919
+        },
+        {
+          "bfs_id": 14,
+          "labels": {
+            "de": "SD",
+            "fr": "DS",
+            "it": "DS"
+          },
+          "parteistaerke": 0.1568809184,
+          "parteistimmen": 2715,
+          "mandate": 0,
+          "fiktive_waehlende": 228.54725958
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 1.1488999267,
+          "parteistimmen": 19883,
+          "mandate": 0,
+          "fiktive_waehlende": 1673.7403913
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 5.8453887989,
+          "parteistimmen": 101161,
+          "mandate": 0,
+          "fiktive_waehlende": 8515.67931
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 18.832586391,
+          "parteistimmen": 325919,
+          "mandate": 2,
+          "fiktive_waehlende": 27435.688507
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.2488576296,
+          "parteistimmen": 38919,
+          "mandate": 0,
+          "fiktive_waehlende": 3276.1807719
+        }
+      ]
+    },
+    "CH:K:18": {
+      "name": "Graubünden / Grigioni / Grischun",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 141714,
+        "eingelegte_wahlzettel": 61047,
+        "leere_wahlzettel": 253,
+        "ungueltige_wahlzettel": 1273,
+        "gueltige_wahlzettel": 59521,
+        "wahlbeteiligung": 43.077607011
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 13.743892114,
+          "parteistimmen": 40419,
+          "mandate": 1,
+          "fiktive_waehlende": 8180.5020249
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 17.768891518,
+          "parteistimmen": 52256,
+          "mandate": 1,
+          "fiktive_waehlende": 10576.221921
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 30.588907364,
+          "parteistimmen": 89958,
+          "mandate": 2,
+          "fiktive_waehlende": 18206.823552
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 1.0197662596,
+          "parteistimmen": 2999,
+          "mandate": 0,
+          "fiktive_waehlende": 606.9750754
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 5.2447064984,
+          "parteistimmen": 15424,
+          "mandate": 0,
+          "fiktive_waehlende": 3121.7017549
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 1.1806030188,
+          "parteistimmen": 3472,
+          "mandate": 0,
+          "fiktive_waehlende": 702.70672284
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.2501912699,
+          "parteistimmen": 18381,
+          "mandate": 0,
+          "fiktive_waehlende": 3720.1763458
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 23.864026632,
+          "parteistimmen": 70181,
+          "mandate": 1,
+          "fiktive_waehlende": 14204.107291
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 0.3390153254,
+          "parteistimmen": 997,
+          "mandate": 0,
+          "fiktive_waehlende": 201.78531183
+        }
+      ]
+    },
+    "CH:K:19": {
+      "name": "Aargau",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 442881,
+        "eingelegte_wahlzettel": 206180,
+        "leere_wahlzettel": 221,
+        "ungueltige_wahlzettel": 3013,
+        "gueltige_wahlzettel": 202946,
+        "wahlbeteiligung": 46.55426627
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 13.053887717,
+          "parteistimmen": 416996,
+          "mandate": 2,
+          "fiktive_waehlende": 26492.342966
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 16.422010881,
+          "parteistimmen": 524588,
+          "mandate": 3,
+          "fiktive_waehlende": 33327.814204
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 35.492327246,
+          "parteistimmen": 1133774,
+          "mandate": 7,
+          "fiktive_waehlende": 72030.258452
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 3.461348226,
+          "parteistimmen": 110570,
+          "mandate": 0,
+          "fiktive_waehlende": 7024.6677707
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 0.1102234521,
+          "parteistimmen": 3521,
+          "mandate": 0,
+          "fiktive_waehlende": 223.69408719
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 7.1190388239,
+          "parteistimmen": 227412,
+          "mandate": 1,
+          "fiktive_waehlende": 14447.804532
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 0.9905710583,
+          "parteistimmen": 31643,
+          "mandate": 0,
+          "fiktive_waehlende": 2010.3243399
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 8.493967606,
+          "parteistimmen": 271333,
+          "mandate": 1,
+          "fiktive_waehlende": 17238.167498
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 12.000081392,
+          "parteistimmen": 383333,
+          "mandate": 2,
+          "fiktive_waehlende": 24353.685182
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.8565435979,
+          "parteistimmen": 91250,
+          "mandate": 0,
+          "fiktive_waehlende": 5797.2409702
+        }
+      ]
+    },
+    "CH:K:20": {
+      "name": "Thurgau",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 179191,
+        "eingelegte_wahlzettel": 83575,
+        "leere_wahlzettel": 113,
+        "ungueltige_wahlzettel": 1997,
+        "gueltige_wahlzettel": 81465,
+        "wahlbeteiligung": 46.640177241
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 10.745608184,
+          "parteistimmen": 52354,
+          "mandate": 1,
+          "fiktive_waehlende": 8753.9097068
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 10.247263517,
+          "parteistimmen": 49926,
+          "mandate": 1,
+          "fiktive_waehlende": 8347.9332243
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 40.293670325,
+          "parteistimmen": 196316,
+          "mandate": 3,
+          "fiktive_waehlende": 32825.23853
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 2.4480052872,
+          "parteistimmen": 11927,
+          "mandate": 0,
+          "fiktive_waehlende": 1994.2675072
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 8.5180403643,
+          "parteistimmen": 41501,
+          "mandate": 0,
+          "fiktive_waehlende": 6939.2215828
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 2.8045228678,
+          "parteistimmen": 13664,
+          "mandate": 0,
+          "fiktive_waehlende": 2284.7045543
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.644732386,
+          "parteistimmen": 32374,
+          "mandate": 0,
+          "fiktive_waehlende": 5413.1312383
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 15.340928916,
+          "parteistimmen": 74743,
+          "mandate": 1,
+          "fiktive_waehlende": 12497.487742
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.9572281528,
+          "parteistimmen": 14408,
+          "mandate": 0,
+          "fiktive_waehlende": 2409.1059147
+        }
+      ]
+    },
+    "CH:K:21": {
+      "name": "Ticino",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 225843,
+        "eingelegte_wahlzettel": 108329,
+        "leere_wahlzettel": 1798,
+        "ungueltige_wahlzettel": 1514,
+        "gueltige_wahlzettel": 105017,
+        "wahlbeteiligung": 47.966507707
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 21.149960752,
+          "parteistimmen": 173248,
+          "mandate": 2,
+          "fiktive_waehlende": 22211.054282
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 12.495284695,
+          "parteistimmen": 102354,
+          "mandate": 1,
+          "fiktive_waehlende": 13122.173128
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 15.062730348,
+          "parteistimmen": 123385,
+          "mandate": 2,
+          "fiktive_waehlende": 15818.42753
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 9.0768256015,
+          "parteistimmen": 74352,
+          "mandate": 1,
+          "fiktive_waehlende": 9532.2099419
+        },
+        {
+          "bfs_id": 18,
+          "labels": {
+            "de": "Lega",
+            "fr": "Lega",
+            "it": "Lega"
+          },
+          "parteistaerke": 13.483392969,
+          "parteistimmen": 110448,
+          "mandate": 1,
+          "fiktive_waehlende": 14159.854794
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 1.5123159505,
+          "parteistimmen": 12388,
+          "mandate": 0,
+          "fiktive_waehlende": 1588.1888417
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 17.679740118,
+          "parteistimmen": 144822,
+          "mandate": 1,
+          "fiktive_waehlende": 18566.73268
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 9.5397495669,
+          "parteistimmen": 78144,
+          "mandate": 0,
+          "fiktive_waehlende": 10018.358803
+        }
+      ]
+    },
+    "CH:K:22": {
+      "name": "Vaud",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 474496,
+        "eingelegte_wahlzettel": 190908,
+        "leere_wahlzettel": 1391,
+        "ungueltige_wahlzettel": 2970,
+        "gueltige_wahlzettel": 186547,
+        "wahlbeteiligung": 40.233848125
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 22.365194918,
+          "parteistimmen": 767775,
+          "mandate": 4,
+          "fiktive_waehlende": 41721.600164
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 25.275677918,
+          "parteistimmen": 867689,
+          "mandate": 6,
+          "fiktive_waehlende": 47151.018885
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 19.162917894,
+          "parteistimmen": 657844,
+          "mandate": 4,
+          "fiktive_waehlende": 35747.848443
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.7357916817,
+          "parteistimmen": 25259,
+          "mandate": 0,
+          "fiktive_waehlende": 1372.5973085
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 4.3441975169,
+          "parteistimmen": 149132,
+          "mandate": 0,
+          "fiktive_waehlende": 8103.9701419
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 13.51282778,
+          "parteistimmen": 463882,
+          "mandate": 3,
+          "fiktive_waehlende": 25207.774839
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 0.6144948544,
+          "parteistimmen": 21095,
+          "mandate": 0,
+          "fiktive_waehlende": 1146.3217159
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 7.5366869013,
+          "parteistimmen": 258727,
+          "mandate": 1,
+          "fiktive_waehlende": 14059.463314
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 4.4557358339,
+          "parteistimmen": 152961,
+          "mandate": 1,
+          "fiktive_waehlende": 8312.0415261
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 1.9964747017,
+          "parteistimmen": 68537,
+          "mandate": 0,
+          "fiktive_waehlende": 3724.3636618
+        }
+      ]
+    },
+    "CH:K:23": {
+      "name": "Valais / Wallis",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 233007,
+        "eingelegte_wahlzettel": 113455,
+        "leere_wahlzettel": 885,
+        "ungueltige_wahlzettel": 2885,
+        "gueltige_wahlzettel": 109685,
+        "wahlbeteiligung": 48.691670207
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 14.661696482,
+          "parteistimmen": 126257,
+          "mandate": 1,
+          "fiktive_waehlende": 16081.681786
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 14.303216104,
+          "parteistimmen": 123170,
+          "mandate": 1,
+          "fiktive_waehlende": 15688.482584
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 24.470843712,
+          "parteistimmen": 210727,
+          "mandate": 2,
+          "fiktive_waehlende": 26840.844926
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 0.7376311496,
+          "parteistimmen": 6352,
+          "mandate": 0,
+          "fiktive_waehlende": 809.07072643
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 8.4084377014,
+          "parteistimmen": 72408,
+          "mandate": 1,
+          "fiktive_waehlende": 9222.7948928
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 2.0319694357,
+          "parteistimmen": 17498,
+          "mandate": 0,
+          "fiktive_waehlende": 2228.7656755
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 35.386205415,
+          "parteistimmen": 304723,
+          "mandate": 3,
+          "fiktive_waehlende": 38813.359409
+        }
+      ]
+    },
+    "CH:K:24": {
+      "name": "Neuchâtel",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 114014,
+        "eingelegte_wahlzettel": 45892,
+        "leere_wahlzettel": 217,
+        "ungueltige_wahlzettel": 607,
+        "gueltige_wahlzettel": 45068,
+        "wahlbeteiligung": 40.251197221
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 20.959824058,
+          "parteistimmen": 37359,
+          "mandate": 1,
+          "fiktive_waehlende": 9446.1735067
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 22.506606224,
+          "parteistimmen": 40116,
+          "mandate": 1,
+          "fiktive_waehlende": 10143.277293
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 17.301294315,
+          "parteistimmen": 30838,
+          "mandate": 1,
+          "fiktive_waehlende": 7797.3473219
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 1.056434827,
+          "parteistimmen": 1883,
+          "mandate": 0,
+          "fiktive_waehlende": 476.11404783
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 11.672959645,
+          "parteistimmen": 20806,
+          "mandate": 0,
+          "fiktive_waehlende": 5260.7694526
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 16.493399386,
+          "parteistimmen": 29398,
+          "mandate": 1,
+          "fiktive_waehlende": 7433.2452354
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 0.6586587822,
+          "parteistimmen": 1174,
+          "mandate": 0,
+          "fiktive_waehlende": 296.84433997
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.7638758759,
+          "parteistimmen": 12056,
+          "mandate": 0,
+          "fiktive_waehlende": 3048.3435798
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 2.5869468865,
+          "parteistimmen": 4611,
+          "mandate": 0,
+          "fiktive_waehlende": 1165.8852228
+        }
+      ]
+    },
+    "CH:K:25": {
+      "name": "Genève",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 277228,
+        "eingelegte_wahlzettel": 110478,
+        "leere_wahlzettel": 423,
+        "ungueltige_wahlzettel": 4211,
+        "gueltige_wahlzettel": 105844,
+        "wahlbeteiligung": 39.850953006
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 15.665822039,
+          "parteistimmen": 195801,
+          "mandate": 2,
+          "fiktive_waehlende": 16581.332679
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 18.353720934,
+          "parteistimmen": 229396,
+          "mandate": 3,
+          "fiktive_waehlende": 19426.312385
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 15.264577421,
+          "parteistimmen": 190786,
+          "mandate": 2,
+          "fiktive_waehlende": 16156.639325
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.4002045027,
+          "parteistimmen": 5002,
+          "mandate": 0,
+          "fiktive_waehlende": 423.59245388
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 2.5276410737,
+          "parteistimmen": 31592,
+          "mandate": 0,
+          "fiktive_waehlende": 2675.356418
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 15.367868907,
+          "parteistimmen": 192077,
+          "mandate": 2,
+          "fiktive_waehlende": 16265.967166
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 6.7387493489,
+          "parteistimmen": 84225,
+          "mandate": 0,
+          "fiktive_waehlende": 7132.5618609
+        },
+        {
+          "bfs_id": 33,
+          "labels": {
+            "de": "MCR",
+            "fr": "MCR",
+            "it": "MCR"
+          },
+          "parteistaerke": 12.30008777,
+          "parteistimmen": 153734,
+          "mandate": 2,
+          "fiktive_waehlende": 13018.904899
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 8.161627573,
+          "parteistimmen": 102009,
+          "mandate": 1,
+          "fiktive_waehlende": 8638.5930884
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 5.2197004307,
+          "parteistimmen": 65239,
+          "mandate": 0,
+          "fiktive_waehlende": 5524.7397239
+        }
+      ]
+    },
+    "CH:K:26": {
+      "name": "Jura",
+      "level": "canton",
+      "parent": "CH",
+      "turnout": {
+        "wahlberechtigte": 54541,
+        "eingelegte_wahlzettel": 23805,
+        "leere_wahlzettel": 243,
+        "ungueltige_wahlzettel": 99,
+        "gueltige_wahlzettel": 23463,
+        "wahlbeteiligung": 43.646064429
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 8.6720519725,
+          "parteistimmen": 4058,
+          "mandate": 0,
+          "fiktive_waehlende": 2034.7235543
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 29.625593025,
+          "parteistimmen": 13863,
+          "mandate": 1,
+          "fiktive_waehlende": 6951.0528914
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 19.100739411,
+          "parteistimmen": 8938,
+          "mandate": 1,
+          "fiktive_waehlende": 4481.606488
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 0.8890028636,
+          "parteistimmen": 416,
+          "mandate": 0,
+          "fiktive_waehlende": 208.58674189
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 11.084754456,
+          "parteistimmen": 5187,
+          "mandate": 0,
+          "fiktive_waehlende": 2600.8159379
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 2.3998803265,
+          "parteistimmen": 1123,
+          "mandate": 0,
+          "fiktive_waehlende": 563.08392102
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 26.454246271,
+          "parteistimmen": 12379,
+          "mandate": 0,
+          "fiktive_waehlende": 6206.9598025
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 1.773731675,
+          "parteistimmen": 830,
+          "mandate": 0,
+          "fiktive_waehlende": 416.17066291
+        }
+      ]
+    },
+    "CH:G:0261": {
+      "name": "Zürich",
+      "level": "municipality",
+      "parent": "CH:K:01",
+      "turnout": {
+        "wahlberechtigte": 234981,
+        "eingelegte_wahlzettel": 121291,
+        "leere_wahlzettel": 65,
+        "ungueltige_wahlzettel": 1357,
+        "gueltige_wahlzettel": 119869,
+        "wahlbeteiligung": 51.617364808
+      },
+      "parties": [
+        {
+          "bfs_id": 1,
+          "labels": {
+            "de": "FDP",
+            "fr": "PLR",
+            "it": "PLR"
+          },
+          "parteistaerke": 11.149134981,
+          "parteistimmen": 478558
+        },
+        {
+          "bfs_id": 3,
+          "labels": {
+            "de": "SP",
+            "fr": "PS",
+            "it": "PS"
+          },
+          "parteistaerke": 33.032921723,
+          "parteistimmen": 1417883
+        },
+        {
+          "bfs_id": 4,
+          "labels": {
+            "de": "SVP",
+            "fr": "UDC",
+            "it": "UDC"
+          },
+          "parteistaerke": 14.270910482,
+          "parteistimmen": 612555
+        },
+        {
+          "bfs_id": 7,
+          "labels": {
+            "de": "EVP",
+            "fr": "PEV",
+            "it": "PEV"
+          },
+          "parteistaerke": 1.4972510288,
+          "parteistimmen": 64267
+        },
+        {
+          "bfs_id": 9,
+          "labels": {
+            "de": "PdA/Sol.",
+            "fr": "PST/Sol.",
+            "it": "PdL/Sol."
+          },
+          "parteistaerke": 0.574139984,
+          "parteistimmen": 24644
+        },
+        {
+          "bfs_id": 12,
+          "labels": {
+            "de": "FGA",
+            "fr": "AVF",
+            "it": "AVF"
+          },
+          "parteistaerke": 2.2897105141,
+          "parteistimmen": 98282
+        },
+        {
+          "bfs_id": 13,
+          "labels": {
+            "de": "GRÜNE",
+            "fr": "VERT-E-S",
+            "it": "VERDI"
+          },
+          "parteistaerke": 14.677985142,
+          "parteistimmen": 630028
+        },
+        {
+          "bfs_id": 14,
+          "labels": {
+            "de": "SD",
+            "fr": "DS",
+            "it": "DS"
+          },
+          "parteistaerke": 0.0914188158,
+          "parteistimmen": 3924
+        },
+        {
+          "bfs_id": 16,
+          "labels": {
+            "de": "EDU",
+            "fr": "UDF",
+            "it": "UDF"
+          },
+          "parteistaerke": 0.4205172339,
+          "parteistimmen": 18050
+        },
+        {
+          "bfs_id": 31,
+          "labels": {
+            "de": "GLP",
+            "fr": "PVL",
+            "it": "PVL"
+          },
+          "parteistaerke": 13.582450383,
+          "parteistimmen": 583004
+        },
+        {
+          "bfs_id": 34,
+          "labels": {
+            "de": "Mitte",
+            "fr": "Centre",
+            "it": "Centro"
+          },
+          "parteistaerke": 6.1788076554,
+          "parteistimmen": 265215
+        },
+        {
+          "bfs_id": 35,
+          "labels": {
+            "de": "Übrige",
+            "fr": "Autres",
+            "it": "Altri"
+          },
+          "parteistaerke": 2.2347520567,
+          "parteistimmen": 95923
+        }
+      ]
+    }
+  }
+}

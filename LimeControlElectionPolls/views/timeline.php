@@ -26,7 +26,7 @@ usort($entries, static function ($a, $b) {
             <?php if ($entry['type'] === 'wave'): ?>
                 <p class="ep-muted">Okres prowadzenia wywiadów</p>
             <?php else: ?>
-                <p><span class="ep-status"><?= $item['status'] === 'planned' ? 'Planowane' : 'Odbyło się' ?></span> · <?= $h($item['area']) ?></p>
+                <p><span class="ep-status"><?= $item['status'] === 'planned' ? 'Planowane' : 'Odbyło się' ?></span> · <?= $h(LcepCampaignCountries::label($model['country'] ?? 'PL', $item['area'])) ?></p>
                 <?php if (!empty($item['note'])): ?><p><?= $h($item['note']) ?></p><?php endif; ?>
                 <small>Źródło: <?= $h($item['source']) ?></small>
             <?php endif; ?>

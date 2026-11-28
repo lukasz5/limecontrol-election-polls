@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 $form = !empty($model['projectInput']) ? $model['projectInput'] : ($config ?? []);
 $attaching = $model['tab'] === 'attach';
+$isPolish = ($model['country'] ?? 'PL') === 'PL';
 ?>
 <form method="post" action="<?= $h($model['saveUrl']) ?>" class="ep-section">
     <?= $csrf() ?>
@@ -9,7 +10,7 @@ $attaching = $model['tab'] === 'attach';
     <h2><?= $attaching ? $h($config['title']) : 'Projekt badania' ?></h2>
     <?php if ($attaching): ?>
         <p>Wskaż dwie ankiety, aby dodać okresy wywiadów do kalendarza tej kampanii. Potrzebujesz odczytu odpowiedzi w obu ankietach i prawa edycji treści pierwszej ankiety.</p>
-        <p class="ep-help">Obszar kampanii · <?= $config['area'] === 'PL' ? 'Polska' : $h($config['area']) ?></p>
+        <p class="ep-help">Obszar kampanii · <?= $h($model['scopeLabel'] ?? $config['area']) ?></p>
     <?php endif; ?>
     <div class="ep-grid">
         <?php if (!$attaching): ?>
@@ -17,14 +18,18 @@ $attaching = $model['tab'] === 'attach';
             <input class="input" name="title" required value="<?= $h($form['title'] ?? '') ?>">
         </label>
         <label class="ep-field">Badany obszar
-            <input class="input" name="area" required list="ep-areas" aria-describedby="ep-area-help" value="<?= $h($model['projectInput']['area'] ?? (!empty($model['scope']) ? $model['scope'] : ($form['area'] ?? 'PL'))) ?>">
+            <?php if (!$isPolish): ?>
+            <select class="select" name="area" required><?php foreach ($model['eventAreas'] as $code=>$name): ?>
+                <option value="<?= $h($code) ?>"<?= $code === ($form['area'] ?? '') ? ' selected' : '' ?>><?= $h($name) ?></option>
+            <?php endforeach; ?></select>
+            <?php else: ?><input class="input" name="area" required list="ep-areas" aria-describedby="ep-area-help" value="<?= $h($model['projectInput']['area'] ?? (!empty($model['scope']) ? $model['scope'] : ($form['area'] ?? 'PL'))) ?>"><?php endif; ?>
         </label>
         <?php endif; ?>
         <label class="ep-field">Zleceniodawca
             <input class="input" name="sponsor" required value="<?= $h($form['sponsor'] ?? '') ?>">
         </label>
     </div>
-    <?php if (!$attaching): ?><datalist id="ep-areas"><option value="PL">Polska</option></datalist>
+    <?php if (!$attaching && $isPolish): ?><datalist id="ep-areas"><option value="PL">Polska</option></datalist>
     <p class="ep-help" id="ep-area-help">Wybierz obszar w <a href="<?= $h($url(['tab' => 'history'])) ?>">archiwum PKW</a> albo podaj kod kraju (PL), województwa (np. W:22), powiatu (P:2204), gminy (G:220404) lub dzielnicy Warszawy (B:146502).</p>
     <?php endif; ?>
     <div class="ep-grid ep-form-note">
@@ -55,9 +60,9 @@ $attaching = $model['tab'] === 'attach';
                 <label class="ep-field">Kod pytania z wagą (opcjonalnie)
                     <input class="input" name="<?= $key ?>[weight]" value="<?= $h($wave['weight'] ?? '') ?>" aria-describedby="ep-weight-help">
                 </label>
-                <label class="ep-field">Kod pytania o obszar (opcjonalnie)
+                <?php if ($isPolish): ?><label class="ep-field">Kod pytania o obszar (opcjonalnie)
                     <input class="input" name="<?= $key ?>[geo]" value="<?= $h($wave['geo'] ?? '') ?>" aria-describedby="ep-geo-help">
-                </label>
+                </label><?php endif; ?>
                 <label class="ep-field">Początek wywiadów
                     <input class="input" type="date" required name="<?= $key ?>[start]" value="<?= $h($wave['start'] ?? '') ?>">
                 </label>
@@ -67,7 +72,7 @@ $attaching = $model['tab'] === 'attach';
             </div>
         </fieldset>
     <?php endforeach; ?>
-    <p class="ep-help" id="ep-geo-help">Aby porównać obszary w raporcie dla komitetu, wskaż w obu falach zamknięte pytanie jednokrotnego wyboru o obszar respondenta (typ L lub !). W obu pytaniach użyj tych samych jednostek na jednym poziomie. Dla województw i powiatów możesz podać kod bezpośrednio w kodzie odpowiedzi, np. <code>W22</code> lub <code>P2204</code>. Dla gmin i dzielnic Warszawy nadaj odpowiedzi krótki kod, np. <code>A01</code>, i zacznij jej etykietę od kodu PKW. Przykładowe etykiety to <code>G:220404 · Pruszcz Gdański</code> i <code>B:146502 · Bemowo</code>. Odpowiedź pusta, <code>DK</code> lub <code>REF</code> pozostaje bez przypisania do obszaru. Przy pustych polach raport prezentuje poparcie dla całego projektu.</p>
+    <?php if ($isPolish): ?><p class="ep-help" id="ep-geo-help">Aby porównać obszary w raporcie dla komitetu, wskaż w obu falach zamknięte pytanie jednokrotnego wyboru o obszar respondenta (typ L lub !). W obu pytaniach użyj tych samych jednostek na jednym poziomie. Dla województw i powiatów możesz podać kod bezpośrednio w kodzie odpowiedzi, np. <code>W22</code> lub <code>P2204</code>. Dla gmin i dzielnic Warszawy nadaj odpowiedzi krótki kod, np. <code>A01</code>, i zacznij jej etykietę od kodu PKW. Przykładowe etykiety to <code>G:220404 · Pruszcz Gdański</code> i <code>B:146502 · Bemowo</code>. Odpowiedź pusta, <code>DK</code> lub <code>REF</code> pozostaje bez przypisania do obszaru. Przy pustych polach raport prezentuje poparcie dla całego projektu.</p><?php endif; ?>
     <p class="ep-help" id="ep-weight-help">W obu falach możesz wskazać numeryczne pytanie z dodatnią wagą przygotowaną przez pracownię. Dla ważonych wyników wybierz opis odpowiedzi.</p>
     <p id="ep-question-help" class="ep-help">Użyj dwóch osobnych anonimowych ankiet i pytań listowych jednokrotnego wyboru (typ L lub !), bez otwartej opcji „Inne”. Kody i etykiety odpowiedzi muszą być takie same w obu ankietach. Kody specjalne to <code>DK</code> (niezdecydowanie), <code>REF</code> (odmowa) oraz <code>NOST</code> (zamiar niegłosowania). Pozostałe kody oznaczają wybór listy.</p>
     <p class="ep-help">Podaj faktyczne dni wywiadów. Druga fala musi rozpocząć się po zakończeniu pierwszej. Gdy brak rzeczywistych dat odpowiedzi, do fali zaliczają się wszystkie ukończone odpowiedzi z tej ankiety.</p>

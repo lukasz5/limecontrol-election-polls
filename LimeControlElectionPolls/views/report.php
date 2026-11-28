@@ -9,7 +9,7 @@ if (!$config): ?>
 <?php else:
     $waves = $report['waves'] ?? [];
     $historical = $model['historicalLinks'] ?? [];
-    $areaName = $config['area'] === 'PL' ? 'Polska' : $config['area'];
+    $areaName = $model['scopeLabel'] ?? $config['area'];
     foreach ($historical as $link) {
         if (!empty($link['name'])) {
             $areaName = $link['name'];

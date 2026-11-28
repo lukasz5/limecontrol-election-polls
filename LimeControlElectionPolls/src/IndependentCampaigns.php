@@ -68,10 +68,17 @@ trait LcEpIndependentCampaigns
             throw new CHttpException(403);
         }
         $title = self::text($input, 'title', 180);
-        $area = self::geography($input + ['area'=>'PL']);
+        $country = $input['country'] ?? 'PL';
+        if (!is_string($country) || !isset(LcEpCampaignCountries::names()[$country])) {
+            throw new DomainException('Wybierz kraj z dostępnych modułów wyborczych.');
+        }
+        $defaultArea = $country === 'PL' ? 'PL' : array_key_first(LcEpCampaignCountries::territories($country));
+        $area = self::geography($input + ['area'=>$defaultArea], $country);
         $token = self::plannerId($input['request_id'] ?? null);
-        $settings = json_encode(['title'=>$title, 'area'=>$area, 'wave1'=>null, 'wave2'=>null], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        $digest = hash('sha256', $settings);
+        $project = ['title'=>$title, 'area'=>$area, 'wave1'=>null, 'wave2'=>null];
+        $settings = json_encode($project + ['country'=>$country], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        // A PL form retried after upgrading must match the receipt written by the previous release.
+        $digest = hash('sha256', $country === 'PL' ? json_encode($project, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) : $settings);
         self::installCampaigns();
         self::installPlanner();
         $uid = self::userId();

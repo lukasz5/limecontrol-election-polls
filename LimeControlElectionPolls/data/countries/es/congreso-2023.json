@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "country": {
+    "code": "ES",
+    "name": "España"
+  },
+  "election": {
+    "date": "2023-07-23",
+    "chamber": "Congreso de los Diputados"
+  },
+  "source": {
+    "authority": "Junta Electoral Central",
+    "publisher": "Boletín Oficial del Estado",
+    "document": "BOE-A-2023-18907",
+    "url": "https://www.boe.es/boe/dias/2023/09/01/pdfs/BOE-A-2023-18907.pdf",
+    "sha256": "f2146cfbf00d2b6eb6f8dd0dcdebc1e10298019589b2254e244e0ebc513d2f8a",
+    "table": "Cuadro I. Resumen general",
+    "page": 122202,
+    "territorial_codes": "https://www.ine.es/daco/daco42/codmun/cod_provincia.htm"
+  },
+  "count_labels": {
+    "electores": "Electores",
+    "votantes": "Votantes",
+    "votos_validos": "Votos válidos",
+    "votos_a_candidaturas": "Votos a candidaturas",
+    "votos_en_blanco": "Votos en blanco",
+    "votos_nulos": "Votos nulos"
+  },
+  "national": {
+    "name": "Total estatal",
+    "counts": {
+      "electores": 37469458,
+      "votantes": 24952447,
+      "votos_validos": 24688087,
+      "votos_a_candidaturas": 24487414,
+      "votos_en_blanco": 200673,
+      "votos_nulos": 264360
+    }
+  },
+  "constituencies": {
+    "ES:01": {
+      "name": "Araba/Álava",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 260214,
+        "votantes": 170538,
+        "votos_validos": 169107,
+        "votos_a_candidaturas": 168385,
+        "votos_en_blanco": 722,
+        "votos_nulos": 1431
+      }
+    },
+    "ES:02": {
+      "name": "Albacete",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 307988,
+        "votantes": 223917,
+        "votos_validos": 221191,
+        "votos_a_candidaturas": 219357,
+        "votos_en_blanco": 1834,
+        "votos_nulos": 2726
+      }
+    },
+    "ES:03": {
+      "name": "Alicante/Alacant",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1306311,
+        "votantes": 908842,
+        "votos_validos": 899192,
+        "votos_a_candidaturas": 892617,
+        "votos_en_blanco": 6575,
+        "votos_nulos": 9650
+      }
+    },
+    "ES:04": {
+      "name": "Almería",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 516114,
+        "votantes": 324405,
+        "votos_validos": 321242,
+        "votos_a_candidaturas": 318778,
+        "votos_en_blanco": 2464,
+        "votos_nulos": 3163
+      }
+    },
+    "ES:05": {
+      "name": "Ávila",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 136669,
+        "votantes": 99120,
+        "votos_validos": 97956,
+        "votos_a_candidaturas": 97324,
+        "votos_en_blanco": 632,
+        "votos_nulos": 1164
+      }
+    },
+    "ES:06": {
+      "name": "Badajoz",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 550702,
+        "votantes": 398233,
+        "votos_validos": 391461,
+        "votos_a_candidaturas": 388236,
+        "votos_en_blanco": 3225,
+        "votos_nulos": 6772
+      }
+    },
+    "ES:07": {
+      "name": "Balears (Illes)",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 828755,
+        "votantes": 508233,
+        "votos_validos": 503280,
+        "votos_a_candidaturas": 498576,
+        "votos_en_blanco": 4704,
+        "votos_nulos": 4953
+      }
+    },
+    "ES:08": {
+      "name": "Barcelona",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 4243500,
+        "votantes": 2688720,
+        "votos_validos": 2667478,
+        "votos_a_candidaturas": 2646419,
+        "votos_en_blanco": 21059,
+        "votos_nulos": 21242
+      }
+    },
+    "ES:09": {
+      "name": "Burgos",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 296401,
+        "votantes": 204886,
+        "votos_validos": 202569,
+        "votos_a_candidaturas": 200718,
+        "votos_en_blanco": 1851,
+        "votos_nulos": 2317
+      }
+    },
+    "ES:10": {
+      "name": "Cáceres",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 339491,
+        "votantes": 239747,
+        "votos_validos": 235851,
+        "votos_a_candidaturas": 234130,
+        "votos_en_blanco": 1721,
+        "votos_nulos": 3896
+      }
+    },
+    "ES:11": {
+      "name": "Cádiz",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1017958,
+        "votantes": 644801,
+        "votos_validos": 637098,
+        "votos_a_candidaturas": 629995,
+        "votos_en_blanco": 7103,
+        "votos_nulos": 7703
+      }
+    },
+    "ES:12": {
+      "name": "Castellón/Castelló",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 430830,
+        "votantes": 311581,
+        "votos_validos": 307930,
+        "votos_a_candidaturas": 305275,
+        "votos_en_blanco": 2655,
+        "votos_nulos": 3651
+      }
+    },
+    "ES:13": {
+      "name": "Ciudad Real",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 391495,
+        "votantes": 286895,
+        "votos_validos": 282979,
+        "votos_a_candidaturas": 280626,
+        "votos_en_blanco": 2353,
+        "votos_nulos": 3916
+      }
+    },
+    "ES:14": {
+      "name": "Córdoba",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 645288,
+        "votantes": 455564,
+        "votos_validos": 448602,
+        "votos_a_candidaturas": 444254,
+        "votos_en_blanco": 4348,
+        "votos_nulos": 6962
+      }
+    },
+    "ES:15": {
+      "name": "Coruña (A)",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1085673,
+        "votantes": 683187,
+        "votos_validos": 677702,
+        "votos_a_candidaturas": 672505,
+        "votos_en_blanco": 5197,
+        "votos_nulos": 5485
+      }
+    },
+    "ES:16": {
+      "name": "Cuenca",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 152694,
+        "votantes": 115280,
+        "votos_validos": 113808,
+        "votos_a_candidaturas": 112839,
+        "votos_en_blanco": 969,
+        "votos_nulos": 1472
+      }
+    },
+    "ES:17": {
+      "name": "Girona",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 546370,
+        "votantes": 327159,
+        "votos_validos": 322988,
+        "votos_a_candidaturas": 320007,
+        "votos_en_blanco": 2981,
+        "votos_nulos": 4171
+      }
+    },
+    "ES:18": {
+      "name": "Granada",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 765478,
+        "votantes": 509486,
+        "votos_validos": 502845,
+        "votos_a_candidaturas": 498788,
+        "votos_en_blanco": 4057,
+        "votos_nulos": 6641
+      }
+    },
+    "ES:19": {
+      "name": "Guadalajara",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 196983,
+        "votantes": 142744,
+        "votos_validos": 140913,
+        "votos_a_candidaturas": 139770,
+        "votos_en_blanco": 1143,
+        "votos_nulos": 1831
+      }
+    },
+    "ES:20": {
+      "name": "Gipuzkoa",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 585873,
+        "votantes": 378965,
+        "votos_validos": 376621,
+        "votos_a_candidaturas": 374616,
+        "votos_en_blanco": 2005,
+        "votos_nulos": 2344
+      }
+    },
+    "ES:21": {
+      "name": "Huelva",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 402504,
+        "votantes": 260861,
+        "votos_validos": 256804,
+        "votos_a_candidaturas": 254394,
+        "votos_en_blanco": 2410,
+        "votos_nulos": 4057
+      }
+    },
+    "ES:22": {
+      "name": "Huesca",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 173391,
+        "votantes": 121148,
+        "votos_validos": 119895,
+        "votos_a_candidaturas": 118678,
+        "votos_en_blanco": 1217,
+        "votos_nulos": 1253
+      }
+    },
+    "ES:23": {
+      "name": "Jaén",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 518371,
+        "votantes": 373657,
+        "votos_validos": 368731,
+        "votos_a_candidaturas": 366234,
+        "votos_en_blanco": 2497,
+        "votos_nulos": 4926
+      }
+    },
+    "ES:24": {
+      "name": "León",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 422917,
+        "votantes": 277726,
+        "votos_validos": 275240,
+        "votos_a_candidaturas": 273663,
+        "votos_en_blanco": 1577,
+        "votos_nulos": 2486
+      }
+    },
+    "ES:25": {
+      "name": "Lleida",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 317225,
+        "votantes": 186929,
+        "votos_validos": 184539,
+        "votos_a_candidaturas": 182480,
+        "votos_en_blanco": 2059,
+        "votos_nulos": 2390
+      }
+    },
+    "ES:26": {
+      "name": "Rioja (La)",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 252091,
+        "votantes": 176945,
+        "votos_validos": 174663,
+        "votos_a_candidaturas": 173055,
+        "votos_en_blanco": 1608,
+        "votos_nulos": 2282
+      }
+    },
+    "ES:27": {
+      "name": "Lugo",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 337755,
+        "votantes": 200709,
+        "votos_validos": 198566,
+        "votos_a_candidaturas": 197315,
+        "votos_en_blanco": 1251,
+        "votos_nulos": 2143
+      }
+    },
+    "ES:28": {
+      "name": "Madrid",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 5224561,
+        "votantes": 3639500,
+        "votos_validos": 3608673,
+        "votos_a_candidaturas": 3579713,
+        "votos_en_blanco": 28960,
+        "votos_nulos": 30827
+      }
+    },
+    "ES:29": {
+      "name": "Málaga",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1239846,
+        "votantes": 798557,
+        "votos_validos": 788338,
+        "votos_a_candidaturas": 780829,
+        "votos_en_blanco": 7509,
+        "votos_nulos": 10219
+      }
+    },
+    "ES:30": {
+      "name": "Murcia",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1099703,
+        "votantes": 755255,
+        "votos_validos": 747797,
+        "votos_a_candidaturas": 742763,
+        "votos_en_blanco": 5034,
+        "votos_nulos": 7458
+      }
+    },
+    "ES:31": {
+      "name": "Navarra",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 519918,
+        "votantes": 345095,
+        "votos_validos": 341844,
+        "votos_a_candidaturas": 338954,
+        "votos_en_blanco": 2890,
+        "votos_nulos": 3251
+      }
+    },
+    "ES:32": {
+      "name": "Ourense",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 355765,
+        "votantes": 188065,
+        "votos_validos": 186271,
+        "votos_a_candidaturas": 185162,
+        "votos_en_blanco": 1109,
+        "votos_nulos": 1794
+      }
+    },
+    "ES:33": {
+      "name": "Asturias",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 959023,
+        "votantes": 603183,
+        "votos_validos": 597032,
+        "votos_a_candidaturas": 590953,
+        "votos_en_blanco": 6079,
+        "votos_nulos": 6151
+      }
+    },
+    "ES:34": {
+      "name": "Palencia",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 137642,
+        "votantes": 98079,
+        "votos_validos": 96962,
+        "votos_a_candidaturas": 96129,
+        "votos_en_blanco": 833,
+        "votos_nulos": 1117
+      }
+    },
+    "ES:35": {
+      "name": "Palmas (Las)",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 898882,
+        "votantes": 534912,
+        "votos_validos": 529337,
+        "votos_a_candidaturas": 526275,
+        "votos_en_blanco": 3062,
+        "votos_nulos": 5575
+      }
+    },
+    "ES:36": {
+      "name": "Pontevedra",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 909434,
+        "votantes": 579125,
+        "votos_validos": 573124,
+        "votos_a_candidaturas": 569259,
+        "votos_en_blanco": 3865,
+        "votos_nulos": 6001
+      }
+    },
+    "ES:37": {
+      "name": "Salamanca",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 300506,
+        "votantes": 201419,
+        "votos_validos": 199110,
+        "votos_a_candidaturas": 197461,
+        "votos_en_blanco": 1649,
+        "votos_nulos": 2309
+      }
+    },
+    "ES:38": {
+      "name": "Santa Cruz de Tenerife",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 881217,
+        "votantes": 500777,
+        "votos_validos": 494373,
+        "votos_a_candidaturas": 489285,
+        "votos_en_blanco": 5088,
+        "votos_nulos": 6404
+      }
+    },
+    "ES:39": {
+      "name": "Cantabria",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 507818,
+        "votantes": 355145,
+        "votos_validos": 350150,
+        "votos_a_candidaturas": 346888,
+        "votos_en_blanco": 3262,
+        "votos_nulos": 4995
+      }
+    },
+    "ES:40": {
+      "name": "Segovia",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 119454,
+        "votantes": 89945,
+        "votos_validos": 88613,
+        "votos_a_candidaturas": 87738,
+        "votos_en_blanco": 875,
+        "votos_nulos": 1332
+      }
+    },
+    "ES:41": {
+      "name": "Sevilla",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1564082,
+        "votantes": 1075133,
+        "votos_validos": 1059358,
+        "votos_a_candidaturas": 1048407,
+        "votos_en_blanco": 10951,
+        "votos_nulos": 15775
+      }
+    },
+    "ES:42": {
+      "name": "Soria",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 75768,
+        "votantes": 51157,
+        "votos_validos": 50769,
+        "votos_a_candidaturas": 50484,
+        "votos_en_blanco": 285,
+        "votos_nulos": 388
+      }
+    },
+    "ES:43": {
+      "name": "Tarragona",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 596689,
+        "votantes": 372426,
+        "votos_validos": 368024,
+        "votos_a_candidaturas": 364856,
+        "votos_en_blanco": 3168,
+        "votos_nulos": 4402
+      }
+    },
+    "ES:44": {
+      "name": "Teruel",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 106352,
+        "votantes": 76561,
+        "votos_validos": 75913,
+        "votos_a_candidaturas": 75503,
+        "votos_en_blanco": 410,
+        "votos_nulos": 648
+      }
+    },
+    "ES:45": {
+      "name": "Toledo",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 542567,
+        "votantes": 392988,
+        "votos_validos": 387200,
+        "votos_a_candidaturas": 384589,
+        "votos_en_blanco": 2611,
+        "votos_nulos": 5788
+      }
+    },
+    "ES:46": {
+      "name": "Valencia/València",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 1999340,
+        "votantes": 1451187,
+        "votos_validos": 1437161,
+        "votos_a_candidaturas": 1426351,
+        "votos_en_blanco": 10810,
+        "votos_nulos": 14026
+      }
+    },
+    "ES:47": {
+      "name": "Valladolid",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 431381,
+        "votantes": 319312,
+        "votos_validos": 316309,
+        "votos_a_candidaturas": 313890,
+        "votos_en_blanco": 2419,
+        "votos_nulos": 3003
+      }
+    },
+    "ES:48": {
+      "name": "Bizkaia",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 942983,
+        "votantes": 614944,
+        "votos_validos": 609693,
+        "votos_a_candidaturas": 606302,
+        "votos_en_blanco": 3391,
+        "votos_nulos": 5251
+      }
+    },
+    "ES:49": {
+      "name": "Zamora",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 162998,
+        "votantes": 104671,
+        "votos_validos": 103410,
+        "votos_a_candidaturas": 102488,
+        "votos_en_blanco": 922,
+        "votos_nulos": 1261
+      }
+    },
+    "ES:50": {
+      "name": "Zaragoza",
+      "territory_type": "provincia",
+      "parent": "ES",
+      "counts": {
+        "electores": 740060,
+        "votantes": 523410,
+        "votos_validos": 518705,
+        "votos_a_candidaturas": 514012,
+        "votos_en_blanco": 4693,
+        "votos_nulos": 4705
+      }
+    },
+    "ES:51": {
+      "name": "Ceuta",
+      "territory_type": "ciudad_autonoma",
+      "parent": "ES",
+      "counts": {
+        "electores": 63310,
+        "votantes": 33674,
+        "votos_validos": 33321,
+        "votos_a_candidaturas": 32993,
+        "votos_en_blanco": 328,
+        "votos_nulos": 353
+      }
+    },
+    "ES:52": {
+      "name": "Melilla",
+      "territory_type": "ciudad_autonoma",
+      "parent": "ES",
+      "counts": {
+        "electores": 61118,
+        "votantes": 27649,
+        "votos_validos": 27349,
+        "votos_a_candidaturas": 27096,
+        "votos_en_blanco": 253,
+        "votos_nulos": 300
+      }
+    }
+  }
+}

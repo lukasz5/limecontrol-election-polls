@@ -8,7 +8,7 @@ require_once __DIR__ . '/src/ExitAdmin.php';
 class LimeControlElectionPolls extends PluginBase
 {
     protected static $name = 'LimeControlElectionPolls';
-    protected static $description = 'Sondaże samorządowe, planer kampanii, archiwum PKW i exit poll';
+    protected static $description = 'Planer kampanii z wyborem kraju i archiwami wyników, sondaże i polski moduł exit poll';
 
     public function init()
     {

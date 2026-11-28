@@ -3,6 +3,7 @@
 require_once __DIR__ . '/MayorCatalog.php';
 require_once __DIR__ . '/CouncilCatalog.php';
 require_once __DIR__ . '/CampaignPlanner.php';
+require_once __DIR__ . '/CampaignCountries.php';
 
 /** Territorial dictionary and spending for a comparison of disjoint areas. */
 final class LcEpCommitteeAreas
@@ -32,6 +33,22 @@ final class LcEpCommitteeAreas
             self::$indexes[$year] = ['names' => $names, 'parents' => $parents];
         }
         return self::$indexes[$year];
+    }
+
+    private static function projectIndex(string $scope, string $country): array
+    {
+        if ($country === 'PL') {
+            return self::index(self::year($scope));
+        }
+        if (!isset(self::$indexes[$country])) {
+            self::$indexes[$country] = ['names'=>LcEpCampaignCountries::territories($country),
+                'parents'=>LcEpCampaignCountries::parents($country)];
+        }
+        $index = self::$indexes[$country];
+        if (!isset($index['names'][$scope])) {
+            throw new DomainException('Obszar kampanii jest niedostępny w module tego kraju.');
+        }
+        return $index;
     }
 
     private static function knownYear(string $code): ?int
@@ -76,16 +93,19 @@ final class LcEpCommitteeAreas
         return false;
     }
 
-    public static function contains(string $parent, string $child): bool
+    public static function contains(string $parent, string $child, string $country = 'PL'): bool
     {
+        if ($country !== 'PL') {
+            return self::inArea($parent, $child, self::projectIndex($parent, $country));
+        }
         $year = self::knownYear($child);
         return $year !== null && self::inArea($parent, $child, self::index($year));
     }
 
     /** Names and codes only, including the project itself. No ballot or respondent data. */
-    public static function catalog(string $scope): array
+    public static function catalog(string $scope, string $country = 'PL'): array
     {
-        $index = self::index(self::year($scope));
+        $index = self::projectIndex($scope, $country);
         $names = [];
         foreach ($index['names'] as $code => $name) {
             if (self::inArea($scope, $code, $index)) {
@@ -96,9 +116,9 @@ final class LcEpCommitteeAreas
         return [$scope => $index['names'][$scope]] + $names;
     }
 
-    public static function selection(string $scope, $requested): array
+    public static function selection(string $scope, $requested, string $country = 'PL'): array
     {
-        $index = self::index(self::year($scope));
+        $index = self::projectIndex($scope, $country);
         if ($requested === null) {
             return [$scope];
         }
@@ -112,6 +132,10 @@ final class LcEpCommitteeAreas
             }
             if (!is_string($code) || !self::inArea($scope, $code, $index)) {
                 throw new DomainException('Wybierz jednostkę z obszaru tego projektu.');
+            }
+            // Electoral and administrative boundaries may overlap without forming one tree.
+            if ($country !== 'PL' && $selected) {
+                throw new DomainException('W tym kraju wybierz jeden obszar raportu.');
             }
             foreach ($selected as $other) {
                 if (self::inArea($other, $code, $index) || self::inArea($code, $other, $index)) {
@@ -146,9 +170,9 @@ final class LcEpCommitteeAreas
      */
     public static function activity(array $planner, array $selected): array
     {
-        $selected = self::selection($planner['area'], $selected);
-        $vintage = self::year($planner['area']);
-        $index = self::index($vintage);
+        $country = $planner['country'] ?? 'PL';
+        $selected = self::selection($planner['area'], $selected, $country);
+        $index = self::projectIndex($planner['area'], $country);
         $groups = array_fill_keys($selected, []);
         $groups['shared'] = [];
         $outside = 0;
@@ -161,7 +185,7 @@ final class LcEpCommitteeAreas
                     $event = $events[substr($link, 6)] ?? null;
                 }
                 $area = $event['area'] ?? null;
-                $historical = $area !== null && !isset($index['names'][$area]);
+                $historical = $country === 'PL' && $area !== null && !isset($index['names'][$area]);
                 $areaIndex = $historical ? self::index(self::year($area)) : $index;
                 $group = self::spendingGroup($area, $selected, $areaIndex, $historical);
                 if ($group === null) {

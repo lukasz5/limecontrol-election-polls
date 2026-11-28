@@ -26,7 +26,7 @@ $linkForArea = static function ($code) use ($localUrl) {
     </nav><?php endif; ?>
     <h2><?= $h($page['name']) ?></h2>
     <p><?= $h(LcepLocalArchive::ORGANS[$organ]) ?> · <?= $year ?><?php if ($page['area'] !== 'PL'): ?> · <?= $h($page['area']) ?><?php endif; ?></p>
-    <?php if ($canEdit): ?><p><a href="<?= $h($url(['tab' => 'setup', 'scope' => $page['area']])) ?>">Użyj tego obszaru w ustawieniach fal</a></p><?php endif; ?>
+    <?php if ($canEdit && empty($model['isCampaign'])): ?><p><a href="<?= $h($url(['tab' => 'setup', 'scope' => $page['area']])) ?>">Użyj tego obszaru w ustawieniach fal</a></p><?php endif; ?>
     <?php if (!$race && $organ !== 'mayor'):
         $totals = LcepCouncilCatalog::totals($year, $organ, $page['area']);
         if ($totals): ?>

@@ -1,0 +1,906 @@
+{
+  "schema": 1,
+  "country": "HR",
+  "election": "presidential-2024-2025",
+  "name": "Izbori za predsjednika Republike Hrvatske 2024./2025.",
+  "authority": "Državno izborno povjerenstvo Republike Hrvatske",
+  "source": {
+    "url": "https://www.izbori.hr/site/UserDocsImages/2024/Izbori_za_predsjednika_Republike_Hrvatske/Rezultati/Otvoreni%20podaci/Rezultati.zip",
+    "sha256": "66994d9490630d9356ac653f7a8e706e69b054cb47a0c531f4d2f80c49b60539"
+  },
+  "labels": {
+    "polling_places": "Broj biračkih mjesta",
+    "registered_voters": "Ukupno birača",
+    "voters": "Glasovalo birača",
+    "ballots_cast": "Glasovalo birača (po listićima)",
+    "valid_ballots": "Važeći listići",
+    "invalid_ballots": "Nevažeći listići",
+    "votes": "Broj glasova"
+  },
+  "rounds": {
+    "1": {
+      "date": "2024-12-29",
+      "territories": {
+        "HR": {
+          "name": "Republika Hrvatska",
+          "level": "country",
+          "counts": {
+            "polling_places": 6755,
+            "registered_voters": 3531622,
+            "voters": 1625458,
+            "ballots_cast": 1624999,
+            "valid_ballots": 1606213,
+            "invalid_ballots": 18786
+          },
+          "votes": {
+            "MIRO BULJ": 62127,
+            "TOMISLAV JONJIĆ": 82787,
+            "IVANA KEKIN": 144533,
+            "BRANKA LOZO": 39321,
+            "ZORAN MILANOVIĆ": 797938,
+            "DRAGAN PRIMORAC": 314663,
+            "MARIJA SELAK RASPUDIĆ": 150435,
+            "NIKO TOKIĆ KARTELO": 14409
+          }
+        },
+        "HR:01": {
+          "name": "ZAGREBAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 634,
+            "registered_voters": 271201,
+            "voters": 131380,
+            "ballots_cast": 131346,
+            "valid_ballots": 129922,
+            "invalid_ballots": 1424
+          },
+          "votes": {
+            "MIRO BULJ": 4220,
+            "TOMISLAV JONJIĆ": 5418,
+            "IVANA KEKIN": 11372,
+            "BRANKA LOZO": 3706,
+            "ZORAN MILANOVIĆ": 68159,
+            "DRAGAN PRIMORAC": 22374,
+            "MARIJA SELAK RASPUDIĆ": 13338,
+            "NIKO TOKIĆ KARTELO": 1335
+          }
+        },
+        "HR:02": {
+          "name": "KRAPINSKO-ZAGORSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 287,
+            "registered_voters": 104269,
+            "voters": 49820,
+            "ballots_cast": 49816,
+            "valid_ballots": 49292,
+            "invalid_ballots": 524
+          },
+          "votes": {
+            "MIRO BULJ": 944,
+            "TOMISLAV JONJIĆ": 906,
+            "IVANA KEKIN": 3786,
+            "BRANKA LOZO": 1013,
+            "ZORAN MILANOVIĆ": 30379,
+            "DRAGAN PRIMORAC": 8008,
+            "MARIJA SELAK RASPUDIĆ": 3820,
+            "NIKO TOKIĆ KARTELO": 436
+          }
+        },
+        "HR:03": {
+          "name": "SISAČKO-MOSLAVAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 335,
+            "registered_voters": 130997,
+            "voters": 54894,
+            "ballots_cast": 54879,
+            "valid_ballots": 54149,
+            "invalid_ballots": 730
+          },
+          "votes": {
+            "MIRO BULJ": 2004,
+            "TOMISLAV JONJIĆ": 1829,
+            "IVANA KEKIN": 3761,
+            "BRANKA LOZO": 1263,
+            "ZORAN MILANOVIĆ": 26002,
+            "DRAGAN PRIMORAC": 14260,
+            "MARIJA SELAK RASPUDIĆ": 4490,
+            "NIKO TOKIĆ KARTELO": 540
+          }
+        },
+        "HR:04": {
+          "name": "KARLOVAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 291,
+            "registered_voters": 99792,
+            "voters": 48123,
+            "ballots_cast": 48115,
+            "valid_ballots": 47564,
+            "invalid_ballots": 551
+          },
+          "votes": {
+            "MIRO BULJ": 1694,
+            "TOMISLAV JONJIĆ": 1568,
+            "IVANA KEKIN": 3360,
+            "BRANKA LOZO": 1395,
+            "ZORAN MILANOVIĆ": 22721,
+            "DRAGAN PRIMORAC": 12211,
+            "MARIJA SELAK RASPUDIĆ": 4195,
+            "NIKO TOKIĆ KARTELO": 420
+          }
+        },
+        "HR:05": {
+          "name": "VARAŽDINSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 340,
+            "registered_voters": 140168,
+            "voters": 73071,
+            "ballots_cast": 73069,
+            "valid_ballots": 72375,
+            "invalid_ballots": 694
+          },
+          "votes": {
+            "MIRO BULJ": 1209,
+            "TOMISLAV JONJIĆ": 1081,
+            "IVANA KEKIN": 6578,
+            "BRANKA LOZO": 807,
+            "ZORAN MILANOVIĆ": 45598,
+            "DRAGAN PRIMORAC": 11190,
+            "MARIJA SELAK RASPUDIĆ": 5394,
+            "NIKO TOKIĆ KARTELO": 518
+          }
+        },
+        "HR:06": {
+          "name": "KOPRIVNIČKO-KRIŽEVAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 255,
+            "registered_voters": 88207,
+            "voters": 41073,
+            "ballots_cast": 41072,
+            "valid_ballots": 40603,
+            "invalid_ballots": 469
+          },
+          "votes": {
+            "MIRO BULJ": 965,
+            "TOMISLAV JONJIĆ": 779,
+            "IVANA KEKIN": 3537,
+            "BRANKA LOZO": 830,
+            "ZORAN MILANOVIĆ": 22873,
+            "DRAGAN PRIMORAC": 7522,
+            "MARIJA SELAK RASPUDIĆ": 3799,
+            "NIKO TOKIĆ KARTELO": 298
+          }
+        },
+        "HR:07": {
+          "name": "BJELOVARSKO-BILOGORSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 334,
+            "registered_voters": 90206,
+            "voters": 40789,
+            "ballots_cast": 40785,
+            "valid_ballots": 40358,
+            "invalid_ballots": 427
+          },
+          "votes": {
+            "MIRO BULJ": 1408,
+            "TOMISLAV JONJIĆ": 1162,
+            "IVANA KEKIN": 2678,
+            "BRANKA LOZO": 966,
+            "ZORAN MILANOVIĆ": 21215,
+            "DRAGAN PRIMORAC": 8964,
+            "MARIJA SELAK RASPUDIĆ": 3602,
+            "NIKO TOKIĆ KARTELO": 363
+          }
+        },
+        "HR:08": {
+          "name": "PRIMORSKO-GORANSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 308,
+            "registered_voters": 247184,
+            "voters": 107793,
+            "ballots_cast": 107758,
+            "valid_ballots": 106660,
+            "invalid_ballots": 1098
+          },
+          "votes": {
+            "MIRO BULJ": 3538,
+            "TOMISLAV JONJIĆ": 3034,
+            "IVANA KEKIN": 12826,
+            "BRANKA LOZO": 1678,
+            "ZORAN MILANOVIĆ": 59327,
+            "DRAGAN PRIMORAC": 15368,
+            "MARIJA SELAK RASPUDIĆ": 9832,
+            "NIKO TOKIĆ KARTELO": 1057
+          }
+        },
+        "HR:09": {
+          "name": "LIČKO-SENJSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 117,
+            "registered_voters": 39743,
+            "voters": 16742,
+            "ballots_cast": 16741,
+            "valid_ballots": 16522,
+            "invalid_ballots": 219
+          },
+          "votes": {
+            "MIRO BULJ": 879,
+            "TOMISLAV JONJIĆ": 915,
+            "IVANA KEKIN": 713,
+            "BRANKA LOZO": 309,
+            "ZORAN MILANOVIĆ": 6691,
+            "DRAGAN PRIMORAC": 5831,
+            "MARIJA SELAK RASPUDIĆ": 1052,
+            "NIKO TOKIĆ KARTELO": 132
+          }
+        },
+        "HR:10": {
+          "name": "VIROVITIČKO-PODRAVSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 187,
+            "registered_voters": 65052,
+            "voters": 30096,
+            "ballots_cast": 30094,
+            "valid_ballots": 29718,
+            "invalid_ballots": 376
+          },
+          "votes": {
+            "MIRO BULJ": 914,
+            "TOMISLAV JONJIĆ": 720,
+            "IVANA KEKIN": 1798,
+            "BRANKA LOZO": 533,
+            "ZORAN MILANOVIĆ": 14595,
+            "DRAGAN PRIMORAC": 8695,
+            "MARIJA SELAK RASPUDIĆ": 2218,
+            "NIKO TOKIĆ KARTELO": 245
+          }
+        },
+        "HR:11": {
+          "name": "POŽEŠKO-SLAVONSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 229,
+            "registered_voters": 60490,
+            "voters": 28124,
+            "ballots_cast": 28123,
+            "valid_ballots": 27752,
+            "invalid_ballots": 371
+          },
+          "votes": {
+            "MIRO BULJ": 1117,
+            "TOMISLAV JONJIĆ": 1062,
+            "IVANA KEKIN": 1695,
+            "BRANKA LOZO": 588,
+            "ZORAN MILANOVIĆ": 12521,
+            "DRAGAN PRIMORAC": 7971,
+            "MARIJA SELAK RASPUDIĆ": 2535,
+            "NIKO TOKIĆ KARTELO": 263
+          }
+        },
+        "HR:12": {
+          "name": "BRODSKO-POSAVSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 278,
+            "registered_voters": 125744,
+            "voters": 51661,
+            "ballots_cast": 51650,
+            "valid_ballots": 50897,
+            "invalid_ballots": 753
+          },
+          "votes": {
+            "MIRO BULJ": 2038,
+            "TOMISLAV JONJIĆ": 2044,
+            "IVANA KEKIN": 3021,
+            "BRANKA LOZO": 1225,
+            "ZORAN MILANOVIĆ": 22723,
+            "DRAGAN PRIMORAC": 14653,
+            "MARIJA SELAK RASPUDIĆ": 4732,
+            "NIKO TOKIĆ KARTELO": 461
+          }
+        },
+        "HR:13": {
+          "name": "ZADARSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 261,
+            "registered_voters": 153845,
+            "voters": 61755,
+            "ballots_cast": 61740,
+            "valid_ballots": 60940,
+            "invalid_ballots": 800
+          },
+          "votes": {
+            "MIRO BULJ": 3866,
+            "TOMISLAV JONJIĆ": 3852,
+            "IVANA KEKIN": 4168,
+            "BRANKA LOZO": 1675,
+            "ZORAN MILANOVIĆ": 26081,
+            "DRAGAN PRIMORAC": 15425,
+            "MARIJA SELAK RASPUDIĆ": 5329,
+            "NIKO TOKIĆ KARTELO": 544
+          }
+        },
+        "HR:14": {
+          "name": "OSJEČKO-BARANJSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 444,
+            "registered_voters": 233713,
+            "voters": 99650,
+            "ballots_cast": 99622,
+            "valid_ballots": 98342,
+            "invalid_ballots": 1280
+          },
+          "votes": {
+            "MIRO BULJ": 3094,
+            "TOMISLAV JONJIĆ": 3881,
+            "IVANA KEKIN": 7508,
+            "BRANKA LOZO": 3365,
+            "ZORAN MILANOVIĆ": 46522,
+            "DRAGAN PRIMORAC": 23805,
+            "MARIJA SELAK RASPUDIĆ": 9242,
+            "NIKO TOKIĆ KARTELO": 925
+          }
+        },
+        "HR:15": {
+          "name": "ŠIBENSKO-KNINSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 217,
+            "registered_voters": 91800,
+            "voters": 38476,
+            "ballots_cast": 38462,
+            "valid_ballots": 38003,
+            "invalid_ballots": 459
+          },
+          "votes": {
+            "MIRO BULJ": 2657,
+            "TOMISLAV JONJIĆ": 2450,
+            "IVANA KEKIN": 2418,
+            "BRANKA LOZO": 1175,
+            "ZORAN MILANOVIĆ": 16286,
+            "DRAGAN PRIMORAC": 9424,
+            "MARIJA SELAK RASPUDIĆ": 3183,
+            "NIKO TOKIĆ KARTELO": 410
+          }
+        },
+        "HR:16": {
+          "name": "VUKOVARSKO-SRIJEMSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 206,
+            "registered_voters": 136333,
+            "voters": 51577,
+            "ballots_cast": 51570,
+            "valid_ballots": 50741,
+            "invalid_ballots": 829
+          },
+          "votes": {
+            "MIRO BULJ": 2239,
+            "TOMISLAV JONJIĆ": 2711,
+            "IVANA KEKIN": 2665,
+            "BRANKA LOZO": 2196,
+            "ZORAN MILANOVIĆ": 22069,
+            "DRAGAN PRIMORAC": 13830,
+            "MARIJA SELAK RASPUDIĆ": 4506,
+            "NIKO TOKIĆ KARTELO": 525
+          }
+        },
+        "HR:17": {
+          "name": "SPLITSKO-DALMATINSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 616,
+            "registered_voters": 390187,
+            "voters": 173582,
+            "ballots_cast": 173503,
+            "valid_ballots": 171319,
+            "invalid_ballots": 2184
+          },
+          "votes": {
+            "MIRO BULJ": 14073,
+            "TOMISLAV JONJIĆ": 21606,
+            "IVANA KEKIN": 10992,
+            "BRANKA LOZO": 4517,
+            "ZORAN MILANOVIĆ": 67610,
+            "DRAGAN PRIMORAC": 35513,
+            "MARIJA SELAK RASPUDIĆ": 15894,
+            "NIKO TOKIĆ KARTELO": 1114
+          }
+        },
+        "HR:18": {
+          "name": "ISTARSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 303,
+            "registered_voters": 178840,
+            "voters": 80650,
+            "ballots_cast": 80640,
+            "valid_ballots": 79872,
+            "invalid_ballots": 768
+          },
+          "votes": {
+            "MIRO BULJ": 1651,
+            "TOMISLAV JONJIĆ": 1356,
+            "IVANA KEKIN": 9942,
+            "BRANKA LOZO": 620,
+            "ZORAN MILANOVIĆ": 54092,
+            "DRAGAN PRIMORAC": 6599,
+            "MARIJA SELAK RASPUDIĆ": 4976,
+            "NIKO TOKIĆ KARTELO": 636
+          }
+        },
+        "HR:19": {
+          "name": "DUBROVAČKO-NERETVANSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 220,
+            "registered_voters": 102761,
+            "voters": 47166,
+            "ballots_cast": 47164,
+            "valid_ballots": 46412,
+            "invalid_ballots": 752
+          },
+          "votes": {
+            "MIRO BULJ": 2846,
+            "TOMISLAV JONJIĆ": 2943,
+            "IVANA KEKIN": 3035,
+            "BRANKA LOZO": 972,
+            "ZORAN MILANOVIĆ": 19635,
+            "DRAGAN PRIMORAC": 12575,
+            "MARIJA SELAK RASPUDIĆ": 4040,
+            "NIKO TOKIĆ KARTELO": 366
+          }
+        },
+        "HR:20": {
+          "name": "MEĐIMURSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 161,
+            "registered_voters": 91929,
+            "voters": 45466,
+            "ballots_cast": 45463,
+            "valid_ballots": 45198,
+            "invalid_ballots": 265
+          },
+          "votes": {
+            "MIRO BULJ": 702,
+            "TOMISLAV JONJIĆ": 487,
+            "IVANA KEKIN": 4339,
+            "BRANKA LOZO": 545,
+            "ZORAN MILANOVIĆ": 30453,
+            "DRAGAN PRIMORAC": 5239,
+            "MARIJA SELAK RASPUDIĆ": 3092,
+            "NIKO TOKIĆ KARTELO": 341
+          }
+        },
+        "HR:21": {
+          "name": "GRAD ZAGREB",
+          "level": "grad_zagreb",
+          "counts": {
+            "polling_places": 627,
+            "registered_voters": 664909,
+            "voters": 329318,
+            "ballots_cast": 329136,
+            "valid_ballots": 325400,
+            "invalid_ballots": 3736
+          },
+          "votes": {
+            "MIRO BULJ": 9328,
+            "TOMISLAV JONJIĆ": 19928,
+            "IVANA KEKIN": 42904,
+            "BRANKA LOZO": 8743,
+            "ZORAN MILANOVIĆ": 158249,
+            "DRAGAN PRIMORAC": 43525,
+            "MARIJA SELAK RASPUDIĆ": 39333,
+            "NIKO TOKIĆ KARTELO": 3390
+          }
+        },
+        "HR:inozemstvo": {
+          "name": "inozemstvo",
+          "level": "inozemstvo",
+          "counts": {
+            "polling_places": 105,
+            "registered_voters": 24252,
+            "voters": 24252,
+            "ballots_cast": 24251,
+            "valid_ballots": 24174,
+            "invalid_ballots": 77
+          },
+          "votes": {
+            "MIRO BULJ": 741,
+            "TOMISLAV JONJIĆ": 3055,
+            "IVANA KEKIN": 1437,
+            "BRANKA LOZO": 1200,
+            "ZORAN MILANOVIĆ": 4137,
+            "DRAGAN PRIMORAC": 11681,
+            "MARIJA SELAK RASPUDIĆ": 1833,
+            "NIKO TOKIĆ KARTELO": 90
+          }
+        }
+      }
+    },
+    "2": {
+      "date": "2025-01-12",
+      "territories": {
+        "HR": {
+          "name": "Republika Hrvatska",
+          "level": "country",
+          "counts": {
+            "polling_places": 6755,
+            "registered_voters": 3533441,
+            "voters": 1561223,
+            "ballots_cast": 1560820,
+            "valid_ballots": 1503611,
+            "invalid_ballots": 57209
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 1122859,
+            "DRAGAN PRIMORAC": 380752
+          }
+        },
+        "HR:01": {
+          "name": "ZAGREBAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 634,
+            "registered_voters": 271910,
+            "voters": 124876,
+            "ballots_cast": 124858,
+            "valid_ballots": 120331,
+            "invalid_ballots": 4527
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 94076,
+            "DRAGAN PRIMORAC": 26255
+          }
+        },
+        "HR:02": {
+          "name": "KRAPINSKO-ZAGORSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 287,
+            "registered_voters": 104291,
+            "voters": 50153,
+            "ballots_cast": 50152,
+            "valid_ballots": 48969,
+            "invalid_ballots": 1183
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 40047,
+            "DRAGAN PRIMORAC": 8922
+          }
+        },
+        "HR:03": {
+          "name": "SISAČKO-MOSLAVAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 335,
+            "registered_voters": 130929,
+            "voters": 52701,
+            "ballots_cast": 52684,
+            "valid_ballots": 50934,
+            "invalid_ballots": 1750
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 35488,
+            "DRAGAN PRIMORAC": 15446
+          }
+        },
+        "HR:04": {
+          "name": "KARLOVAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 291,
+            "registered_voters": 99721,
+            "voters": 46711,
+            "ballots_cast": 46705,
+            "valid_ballots": 45212,
+            "invalid_ballots": 1493
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 31457,
+            "DRAGAN PRIMORAC": 13755
+          }
+        },
+        "HR:05": {
+          "name": "VARAŽDINSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 340,
+            "registered_voters": 140223,
+            "voters": 72159,
+            "ballots_cast": 72157,
+            "valid_ballots": 70760,
+            "invalid_ballots": 1397
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 59100,
+            "DRAGAN PRIMORAC": 11660
+          }
+        },
+        "HR:06": {
+          "name": "KOPRIVNIČKO-KRIŽEVAČKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 255,
+            "registered_voters": 88193,
+            "voters": 39805,
+            "ballots_cast": 39805,
+            "valid_ballots": 38804,
+            "invalid_ballots": 1001
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 30757,
+            "DRAGAN PRIMORAC": 8047
+          }
+        },
+        "HR:07": {
+          "name": "BJELOVARSKO-BILOGORSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 334,
+            "registered_voters": 90154,
+            "voters": 39350,
+            "ballots_cast": 39348,
+            "valid_ballots": 38257,
+            "invalid_ballots": 1091
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 28454,
+            "DRAGAN PRIMORAC": 9803
+          }
+        },
+        "HR:08": {
+          "name": "PRIMORSKO-GORANSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 308,
+            "registered_voters": 247507,
+            "voters": 107288,
+            "ballots_cast": 107263,
+            "valid_ballots": 103990,
+            "invalid_ballots": 3273
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 85542,
+            "DRAGAN PRIMORAC": 18448
+          }
+        },
+        "HR:09": {
+          "name": "LIČKO-SENJSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 117,
+            "registered_voters": 39599,
+            "voters": 17240,
+            "ballots_cast": 17238,
+            "valid_ballots": 16687,
+            "invalid_ballots": 551
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 9693,
+            "DRAGAN PRIMORAC": 6994
+          }
+        },
+        "HR:10": {
+          "name": "VIROVITIČKO-PODRAVSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 187,
+            "registered_voters": 64899,
+            "voters": 30163,
+            "ballots_cast": 30160,
+            "valid_ballots": 29366,
+            "invalid_ballots": 794
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 19673,
+            "DRAGAN PRIMORAC": 9693
+          }
+        },
+        "HR:11": {
+          "name": "POŽEŠKO-SLAVONSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 229,
+            "registered_voters": 60268,
+            "voters": 26516,
+            "ballots_cast": 26516,
+            "valid_ballots": 25546,
+            "invalid_ballots": 970
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 16771,
+            "DRAGAN PRIMORAC": 8775
+          }
+        },
+        "HR:12": {
+          "name": "BRODSKO-POSAVSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 278,
+            "registered_voters": 125352,
+            "voters": 48416,
+            "ballots_cast": 48406,
+            "valid_ballots": 46630,
+            "invalid_ballots": 1776
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 30272,
+            "DRAGAN PRIMORAC": 16358
+          }
+        },
+        "HR:13": {
+          "name": "ZADARSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 261,
+            "registered_voters": 153504,
+            "voters": 57847,
+            "ballots_cast": 57838,
+            "valid_ballots": 55471,
+            "invalid_ballots": 2367
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 37037,
+            "DRAGAN PRIMORAC": 18434
+          }
+        },
+        "HR:14": {
+          "name": "OSJEČKO-BARANJSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 444,
+            "registered_voters": 233492,
+            "voters": 96140,
+            "ballots_cast": 96113,
+            "valid_ballots": 93045,
+            "invalid_ballots": 3068
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 65234,
+            "DRAGAN PRIMORAC": 27811
+          }
+        },
+        "HR:15": {
+          "name": "ŠIBENSKO-KNINSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 217,
+            "registered_voters": 91344,
+            "voters": 35032,
+            "ballots_cast": 35026,
+            "valid_ballots": 33602,
+            "invalid_ballots": 1424
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 22351,
+            "DRAGAN PRIMORAC": 11251
+          }
+        },
+        "HR:16": {
+          "name": "VUKOVARSKO-SRIJEMSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 206,
+            "registered_voters": 135947,
+            "voters": 49448,
+            "ballots_cast": 49443,
+            "valid_ballots": 47427,
+            "invalid_ballots": 2016
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 30932,
+            "DRAGAN PRIMORAC": 16495
+          }
+        },
+        "HR:17": {
+          "name": "SPLITSKO-DALMATINSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 616,
+            "registered_voters": 389448,
+            "voters": 153140,
+            "ballots_cast": 153082,
+            "valid_ballots": 144776,
+            "invalid_ballots": 8306
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 97040,
+            "DRAGAN PRIMORAC": 47736
+          }
+        },
+        "HR:18": {
+          "name": "ISTARSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 303,
+            "registered_voters": 178709,
+            "voters": 84331,
+            "ballots_cast": 84313,
+            "valid_ballots": 82745,
+            "invalid_ballots": 1568
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 74663,
+            "DRAGAN PRIMORAC": 8082
+          }
+        },
+        "HR:19": {
+          "name": "DUBROVAČKO-NERETVANSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 220,
+            "registered_voters": 102020,
+            "voters": 44356,
+            "ballots_cast": 44351,
+            "valid_ballots": 42221,
+            "invalid_ballots": 2130
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 27487,
+            "DRAGAN PRIMORAC": 14734
+          }
+        },
+        "HR:20": {
+          "name": "MEĐIMURSKA ŽUPANIJA",
+          "level": "zupanija",
+          "counts": {
+            "polling_places": 161,
+            "registered_voters": 91928,
+            "voters": 45834,
+            "ballots_cast": 45831,
+            "valid_ballots": 45073,
+            "invalid_ballots": 758
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 39292,
+            "DRAGAN PRIMORAC": 5781
+          }
+        },
+        "HR:21": {
+          "name": "GRAD ZAGREB",
+          "level": "grad_zagreb",
+          "counts": {
+            "polling_places": 627,
+            "registered_voters": 672650,
+            "voters": 318364,
+            "ballots_cast": 318178,
+            "valid_ballots": 302888,
+            "invalid_ballots": 15290
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 240508,
+            "DRAGAN PRIMORAC": 62380
+          }
+        },
+        "HR:inozemstvo": {
+          "name": "inozemstvo",
+          "level": "inozemstvo",
+          "counts": {
+            "polling_places": 105,
+            "registered_voters": 21353,
+            "voters": 21353,
+            "ballots_cast": 21353,
+            "valid_ballots": 20877,
+            "invalid_ballots": 476
+          },
+          "votes": {
+            "ZORAN MILANOVIĆ": 6985,
+            "DRAGAN PRIMORAC": 13892
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "country_code": "IE",
+  "election_id": "ie-presidential-2025",
+  "name": "An Toghchán Uachtaráin 2025",
+  "poll_date": "2025-10-24",
+  "authority": "Presidential Returning Officer",
+  "sources": {
+    "national_summary": "https://www.presidentialelection.ie/2025-presidential-election/index.html",
+    "constituency_results": "https://www.presidentialelection.ie/wp-content/uploads/2026/01/Presidential-Elections-1938-2025.pdf",
+    "constituency_results_pdf_page": 53,
+    "pdf_sha256": "54b8b8ebef95c1dfa7c777e09d77dc2bbb335ad5ede17541af9ffd5f7c93eba0"
+  },
+  "labels": {
+    "electorate": "Electorate",
+    "total_poll": "Total Poll",
+    "percentage_poll": "Percentage poll",
+    "total_valid_poll": "Total Valid Poll",
+    "invalid_votes": "Invalid Votes",
+    "first_count": "First Count",
+    "quota": "Quota"
+  },
+  "candidates": {
+    "connolly": "Catherine Martina Ann Connolly",
+    "gavin": "Jim Gavin",
+    "humphreys": "Heather Humphreys"
+  },
+  "national": {
+    "name": "Ireland",
+    "electorate": 3614450,
+    "total_poll": 1656436,
+    "percentage_poll": "45.83",
+    "total_valid_poll": 1442698,
+    "invalid_votes": 213738,
+    "first_count": {
+      "connolly": 914143,
+      "gavin": 103568,
+      "humphreys": 424987
+    },
+    "quota": 721350,
+    "elected": "connolly"
+  },
+  "constituencies": {
+    "IE:carlow-kilkenny": {
+      "parent": "IE",
+      "name": "Carlow-Kilkenny",
+      "electorate": 116732,
+      "total_poll": 51909,
+      "percentage_poll": "44.47",
+      "total_valid_poll": 45416,
+      "invalid_votes": 6493,
+      "first_count": {
+        "connolly": 27697,
+        "gavin": 3362,
+        "humphreys": 14357
+      }
+    },
+    "IE:cavan-monaghan": {
+      "parent": "IE",
+      "name": "Cavan-Monaghan",
+      "electorate": 107048,
+      "total_poll": 59317,
+      "percentage_poll": "55.41",
+      "total_valid_poll": 52894,
+      "invalid_votes": 6423,
+      "first_count": {
+        "connolly": 20273,
+        "gavin": 1546,
+        "humphreys": 31075
+      }
+    },
+    "IE:clare": {
+      "parent": "IE",
+      "name": "Clare",
+      "electorate": 94054,
+      "total_poll": 44911,
+      "percentage_poll": "47.75",
+      "total_valid_poll": 40145,
+      "invalid_votes": 4766,
+      "first_count": {
+        "connolly": 24372,
+        "gavin": 5047,
+        "humphreys": 10726
+      }
+    },
+    "IE:cork-east": {
+      "parent": "IE",
+      "name": "Cork East",
+      "electorate": 82499,
+      "total_poll": 35543,
+      "percentage_poll": "43.08",
+      "total_valid_poll": 30871,
+      "invalid_votes": 4672,
+      "first_count": {
+        "connolly": 20123,
+        "gavin": 2031,
+        "humphreys": 8717
+      }
+    },
+    "IE:cork-north-central": {
+      "parent": "IE",
+      "name": "Cork North-Central",
+      "electorate": 102072,
+      "total_poll": 43686,
+      "percentage_poll": "42.80",
+      "total_valid_poll": 37471,
+      "invalid_votes": 6215,
+      "first_count": {
+        "connolly": 25402,
+        "gavin": 2391,
+        "humphreys": 9678
+      }
+    },
+    "IE:cork-north-west": {
+      "parent": "IE",
+      "name": "Cork North-West",
+      "electorate": 66805,
+      "total_poll": 31597,
+      "percentage_poll": "47.30",
+      "total_valid_poll": 27620,
+      "invalid_votes": 3977,
+      "first_count": {
+        "connolly": 15610,
+        "gavin": 2445,
+        "humphreys": 9565
+      }
+    },
+    "IE:cork-south-central": {
+      "parent": "IE",
+      "name": "Cork South-Central",
+      "electorate": 103337,
+      "total_poll": 47840,
+      "percentage_poll": "46.30",
+      "total_valid_poll": 42905,
+      "invalid_votes": 4935,
+      "first_count": {
+        "connolly": 27750,
+        "gavin": 3044,
+        "humphreys": 12111
+      }
+    },
+    "IE:cork-south-west": {
+      "parent": "IE",
+      "name": "Cork South-West",
+      "electorate": 71354,
+      "total_poll": 34328,
+      "percentage_poll": "48.11",
+      "total_valid_poll": 30766,
+      "invalid_votes": 3562,
+      "first_count": {
+        "connolly": 18350,
+        "gavin": 2296,
+        "humphreys": 10120
+      }
+    },
+    "IE:donegal": {
+      "parent": "IE",
+      "name": "Donegal",
+      "electorate": 127789,
+      "total_poll": 50810,
+      "percentage_poll": "39.76",
+      "total_valid_poll": 44376,
+      "invalid_votes": 6434,
+      "first_count": {
+        "connolly": 33286,
+        "gavin": 1774,
+        "humphreys": 9316
+      }
+    },
+    "IE:dublin-bay-north": {
+      "parent": "IE",
+      "name": "Dublin Bay North",
+      "electorate": 105627,
+      "total_poll": 51231,
+      "percentage_poll": "48.50",
+      "total_valid_poll": 44131,
+      "invalid_votes": 7100,
+      "first_count": {
+        "connolly": 28501,
+        "gavin": 3815,
+        "humphreys": 11815
+      }
+    },
+    "IE:dublin-bay-south": {
+      "parent": "IE",
+      "name": "Dublin Bay South",
+      "electorate": 75857,
+      "total_poll": 31757,
+      "percentage_poll": "41.86",
+      "total_valid_poll": 29167,
+      "invalid_votes": 2590,
+      "first_count": {
+        "connolly": 15810,
+        "gavin": 2098,
+        "humphreys": 11259
+      }
+    },
+    "IE:dublin-central": {
+      "parent": "IE",
+      "name": "Dublin Central",
+      "electorate": 59051,
+      "total_poll": 25062,
+      "percentage_poll": "42.44",
+      "total_valid_poll": 21308,
+      "invalid_votes": 3754,
+      "first_count": {
+        "connolly": 15848,
+        "gavin": 1284,
+        "humphreys": 4176
+      }
+    },
+    "IE:dublin-fingal-east": {
+      "parent": "IE",
+      "name": "Dublin Fingal East",
+      "electorate": 61216,
+      "total_poll": 28979,
+      "percentage_poll": "47.34",
+      "total_valid_poll": 25881,
+      "invalid_votes": 3098,
+      "first_count": {
+        "connolly": 15851,
+        "gavin": 2606,
+        "humphreys": 7424
+      }
+    },
+    "IE:dublin-fingal-west": {
+      "parent": "IE",
+      "name": "Dublin Fingal West",
+      "electorate": 50512,
+      "total_poll": 23504,
+      "percentage_poll": "46.53",
+      "total_valid_poll": 20385,
+      "invalid_votes": 3119,
+      "first_count": {
+        "connolly": 13853,
+        "gavin": 1873,
+        "humphreys": 4659
+      }
+    },
+    "IE:dublin-mid-west": {
+      "parent": "IE",
+      "name": "Dublin Mid-West",
+      "electorate": 85112,
+      "total_poll": 36106,
+      "percentage_poll": "42.42",
+      "total_valid_poll": 28819,
+      "invalid_votes": 7287,
+      "first_count": {
+        "connolly": 20412,
+        "gavin": 2683,
+        "humphreys": 5724
+      }
+    },
+    "IE:dublin-north-west": {
+      "parent": "IE",
+      "name": "Dublin North-West",
+      "electorate": 55840,
+      "total_poll": 24609,
+      "percentage_poll": "44.07",
+      "total_valid_poll": 19576,
+      "invalid_votes": 5033,
+      "first_count": {
+        "connolly": 14351,
+        "gavin": 1530,
+        "humphreys": 3695
+      }
+    },
+    "IE:dublin-rathdown": {
+      "parent": "IE",
+      "name": "Dublin Rathdown",
+      "electorate": 79835,
+      "total_poll": 39152,
+      "percentage_poll": "49.04",
+      "total_valid_poll": 36501,
+      "invalid_votes": 2651,
+      "first_count": {
+        "connolly": 18523,
+        "gavin": 3359,
+        "humphreys": 14619
+      }
+    },
+    "IE:dublin-south-central": {
+      "parent": "IE",
+      "name": "Dublin South-Central",
+      "electorate": 71384,
+      "total_poll": 29324,
+      "percentage_poll": "41.08",
+      "total_valid_poll": 23739,
+      "invalid_votes": 5585,
+      "first_count": {
+        "connolly": 18750,
+        "gavin": 1266,
+        "humphreys": 3723
+      }
+    },
+    "IE:dublin-south-west": {
+      "parent": "IE",
+      "name": "Dublin South-West",
+      "electorate": 113193,
+      "total_poll": 52075,
+      "percentage_poll": "46.01",
+      "total_valid_poll": 44538,
+      "invalid_votes": 7537,
+      "first_count": {
+        "connolly": 28079,
+        "gavin": 4084,
+        "humphreys": 12375
+      }
+    },
+    "IE:dublin-west": {
+      "parent": "IE",
+      "name": "Dublin West",
+      "electorate": 77068,
+      "total_poll": 33398,
+      "percentage_poll": "43.34",
+      "total_valid_poll": 28960,
+      "invalid_votes": 4438,
+      "first_count": {
+        "connolly": 18528,
+        "gavin": 2676,
+        "humphreys": 7756
+      }
+    },
+    "IE:dun-laoghaire": {
+      "parent": "IE",
+      "name": "Dún Laoghaire",
+      "electorate": 93083,
+      "total_poll": 44289,
+      "percentage_poll": "47.58",
+      "total_valid_poll": 40821,
+      "invalid_votes": 3468,
+      "first_count": {
+        "connolly": 21138,
+        "gavin": 3325,
+        "humphreys": 16358
+      }
+    },
+    "IE:galway-east": {
+      "parent": "IE",
+      "name": "Galway East",
+      "electorate": 86497,
+      "total_poll": 41855,
+      "percentage_poll": "48.39",
+      "total_valid_poll": 36605,
+      "invalid_votes": 5250,
+      "first_count": {
+        "connolly": 26631,
+        "gavin": 2116,
+        "humphreys": 7858
+      }
+    },
+    "IE:galway-west": {
+      "parent": "IE",
+      "name": "Galway West",
+      "electorate": 103170,
+      "total_poll": 50544,
+      "percentage_poll": "48.99",
+      "total_valid_poll": 46124,
+      "invalid_votes": 4420,
+      "first_count": {
+        "connolly": 35441,
+        "gavin": 2208,
+        "humphreys": 8475
+      }
+    },
+    "IE:kerry": {
+      "parent": "IE",
+      "name": "Kerry",
+      "electorate": 117875,
+      "total_poll": 52840,
+      "percentage_poll": "44.83",
+      "total_valid_poll": 45739,
+      "invalid_votes": 7101,
+      "first_count": {
+        "connolly": 28807,
+        "gavin": 3364,
+        "humphreys": 13568
+      }
+    },
+    "IE:kildare-north": {
+      "parent": "IE",
+      "name": "Kildare North",
+      "electorate": 94741,
+      "total_poll": 46012,
+      "percentage_poll": "48.57",
+      "total_valid_poll": 41104,
+      "invalid_votes": 4908,
+      "first_count": {
+        "connolly": 25748,
+        "gavin": 3516,
+        "humphreys": 11840
+      }
+    },
+    "IE:kildare-south": {
+      "parent": "IE",
+      "name": "Kildare South",
+      "electorate": 73868,
+      "total_poll": 32359,
+      "percentage_poll": "43.81",
+      "total_valid_poll": 27455,
+      "invalid_votes": 4904,
+      "first_count": {
+        "connolly": 18048,
+        "gavin": 2141,
+        "humphreys": 7266
+      }
+    },
+    "IE:laois": {
+      "parent": "IE",
+      "name": "Laois",
+      "electorate": 64816,
+      "total_poll": 28439,
+      "percentage_poll": "43.88",
+      "total_valid_poll": 24283,
+      "invalid_votes": 4156,
+      "first_count": {
+        "connolly": 15814,
+        "gavin": 1694,
+        "humphreys": 6775
+      }
+    },
+    "IE:limerick-city": {
+      "parent": "IE",
+      "name": "Limerick City",
+      "electorate": 75889,
+      "total_poll": 31038,
+      "percentage_poll": "40.90",
+      "total_valid_poll": 26989,
+      "invalid_votes": 4049,
+      "first_count": {
+        "connolly": 17659,
+        "gavin": 1533,
+        "humphreys": 7797
+      }
+    },
+    "IE:limerick-county": {
+      "parent": "IE",
+      "name": "Limerick County",
+      "electorate": 73273,
+      "total_poll": 32812,
+      "percentage_poll": "44.78",
+      "total_valid_poll": 28529,
+      "invalid_votes": 4283,
+      "first_count": {
+        "connolly": 16520,
+        "gavin": 2022,
+        "humphreys": 9987
+      }
+    },
+    "IE:longford-westmeath": {
+      "parent": "IE",
+      "name": "Longford-Westmeath",
+      "electorate": 103609,
+      "total_poll": 45394,
+      "percentage_poll": "43.81",
+      "total_valid_poll": 38584,
+      "invalid_votes": 6810,
+      "first_count": {
+        "connolly": 22656,
+        "gavin": 2766,
+        "humphreys": 13162
+      }
+    },
+    "IE:louth": {
+      "parent": "IE",
+      "name": "Louth",
+      "electorate": 103143,
+      "total_poll": 48577,
+      "percentage_poll": "47.10",
+      "total_valid_poll": 40795,
+      "invalid_votes": 7782,
+      "first_count": {
+        "connolly": 28006,
+        "gavin": 2078,
+        "humphreys": 10711
+      }
+    },
+    "IE:mayo": {
+      "parent": "IE",
+      "name": "Mayo",
+      "electorate": 107496,
+      "total_poll": 48903,
+      "percentage_poll": "45.49",
+      "total_valid_poll": 42592,
+      "invalid_votes": 6311,
+      "first_count": {
+        "connolly": 28039,
+        "gavin": 2596,
+        "humphreys": 11957
+      }
+    },
+    "IE:meath-east": {
+      "parent": "IE",
+      "name": "Meath East",
+      "electorate": 83326,
+      "total_poll": 38678,
+      "percentage_poll": "46.42",
+      "total_valid_poll": 33166,
+      "invalid_votes": 5512,
+      "first_count": {
+        "connolly": 20772,
+        "gavin": 2498,
+        "humphreys": 9896
+      }
+    },
+    "IE:meath-west": {
+      "parent": "IE",
+      "name": "Meath West",
+      "electorate": 64923,
+      "total_poll": 28736,
+      "percentage_poll": "44.26",
+      "total_valid_poll": 24176,
+      "invalid_votes": 4560,
+      "first_count": {
+        "connolly": 15477,
+        "gavin": 1684,
+        "humphreys": 7015
+      }
+    },
+    "IE:offaly": {
+      "parent": "IE",
+      "name": "Offaly",
+      "electorate": 61882,
+      "total_poll": 27632,
+      "percentage_poll": "44.65",
+      "total_valid_poll": 22762,
+      "invalid_votes": 4870,
+      "first_count": {
+        "connolly": 14240,
+        "gavin": 1929,
+        "humphreys": 6593
+      }
+    },
+    "IE:roscommon-galway": {
+      "parent": "IE",
+      "name": "Roscommon-Galway",
+      "electorate": 60278,
+      "total_poll": 30892,
+      "percentage_poll": "51.25",
+      "total_valid_poll": 27147,
+      "invalid_votes": 3745,
+      "first_count": {
+        "connolly": 17258,
+        "gavin": 1760,
+        "humphreys": 8129
+      }
+    },
+    "IE:sligo-leitrim": {
+      "parent": "IE",
+      "name": "Sligo-Leitrim",
+      "electorate": 87743,
+      "total_poll": 43168,
+      "percentage_poll": "49.20",
+      "total_valid_poll": 38340,
+      "invalid_votes": 4828,
+      "first_count": {
+        "connolly": 24331,
+        "gavin": 1985,
+        "humphreys": 12024
+      }
+    },
+    "IE:tipperary-north": {
+      "parent": "IE",
+      "name": "Tipperary North",
+      "electorate": 68163,
+      "total_poll": 32026,
+      "percentage_poll": "46.98",
+      "total_valid_poll": 28027,
+      "invalid_votes": 3999,
+      "first_count": {
+        "connolly": 16259,
+        "gavin": 2551,
+        "humphreys": 9217
+      }
+    },
+    "IE:tipperary-south": {
+      "parent": "IE",
+      "name": "Tipperary South",
+      "electorate": 65957,
+      "total_poll": 29128,
+      "percentage_poll": "44.16",
+      "total_valid_poll": 25239,
+      "invalid_votes": 3889,
+      "first_count": {
+        "connolly": 15563,
+        "gavin": 1883,
+        "humphreys": 7793
+      }
+    },
+    "IE:waterford": {
+      "parent": "IE",
+      "name": "Waterford",
+      "electorate": 90411,
+      "total_poll": 39486,
+      "percentage_poll": "43.67",
+      "total_valid_poll": 34658,
+      "invalid_votes": 4828,
+      "first_count": {
+        "connolly": 23191,
+        "gavin": 2109,
+        "humphreys": 9358
+      }
+    },
+    "IE:wexford": {
+      "parent": "IE",
+      "name": "Wexford",
+      "electorate": 84392,
+      "total_poll": 37052,
+      "percentage_poll": "43.90",
+      "total_valid_poll": 32481,
+      "invalid_votes": 4571,
+      "first_count": {
+        "connolly": 21667,
+        "gavin": 2081,
+        "humphreys": 8733
+      }
+    },
+    "IE:wicklow": {
+      "parent": "IE",
+      "name": "Wicklow",
+      "electorate": 82799,
+      "total_poll": 42767,
+      "percentage_poll": "51.65",
+      "total_valid_poll": 37086,
+      "invalid_votes": 5681,
+      "first_count": {
+        "connolly": 23701,
+        "gavin": 2727,
+        "humphreys": 10658
+      }
+    },
+    "IE:wicklow-wexford": {
+      "parent": "IE",
+      "name": "Wicklow-Wexford",
+      "electorate": 60731,
+      "total_poll": 28671,
+      "percentage_poll": "47.21",
+      "total_valid_poll": 24527,
+      "invalid_votes": 4144,
+      "first_count": {
+        "connolly": 15808,
+        "gavin": 1792,
+        "humphreys": 6927
+      }
+    }
+  }
+}

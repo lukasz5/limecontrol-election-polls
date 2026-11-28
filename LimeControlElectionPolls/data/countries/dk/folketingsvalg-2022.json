@@ -1,0 +1,471 @@
+{
+    "schema": 1,
+    "country": "DK",
+    "election": "Folketingsvalg",
+    "date": "2022-11-01",
+    "publisher": "Danmarks Statistik",
+    "status": "Fintællingsresultat",
+    "index": "https://www.dst.dk/valg/Valg1968094/xml/fintal.xml",
+    "official_summary": "https://www.dst.dk/valg/Valg1968094/valgopg/valgopgHL.htm",
+    "total_labels": {
+        "Stemmeberettigede": "Stemmeberettigede",
+        "IAltGyldigeStemmer": "I alt gyldige stemmer",
+        "BlankeStemmer": "Blanke stemmer",
+        "AndreUgyldigeStemmer": "Andre ugyldige stemmer",
+        "IAltUgyldigeStemmer": "I alt ugyldige stemmer",
+        "IAltAfgivneStemmer": "I alt afgivne stemmer"
+    },
+    "choices": {
+        "A": "A. Socialdemokratiet",
+        "B": "B. Radikale Venstre",
+        "C": "C. Det Konservative Folkeparti",
+        "D": "D. Nye Borgerlige",
+        "F": "F. SF - Socialistisk Folkeparti",
+        "I": "I. Liberal Alliance",
+        "K": "K. KD - Kristendemokraterne",
+        "M": "M. Moderaterne",
+        "O": "O. Dansk Folkeparti",
+        "Q": "Q. Frie Grønne, Danmarks Nye Venstrefløjsparti",
+        "V": "V. Venstre, Danmarks Liberale Parti",
+        "independent": "Uden for partierne",
+        "Å": "Å. Alternativet",
+        "Æ": "Æ. Danmarksdemokraterne - Inger Støjberg",
+        "Ø": "Ø. Enhedslisten - De Rød-Grønne"
+    },
+    "areas_by_dst_id": {
+        "0": {
+            "name": "Hele landet",
+            "level": "country",
+            "parent_dst_id": null,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_0.xml",
+            "totals": {
+                "Stemmeberettigede": 4269048,
+                "IAltGyldigeStemmer": 3533951,
+                "BlankeStemmer": 46272,
+                "AndreUgyldigeStemmer": 12599,
+                "IAltUgyldigeStemmer": 58871,
+                "IAltAfgivneStemmer": 3592822
+            },
+            "votes": {
+                "A": 971995,
+                "B": 133931,
+                "C": 194820,
+                "D": 129524,
+                "F": 293186,
+                "I": 278656,
+                "K": 18276,
+                "M": 327699,
+                "O": 93428,
+                "Q": 31787,
+                "V": 470546,
+                "independent": 4288,
+                "Å": 117567,
+                "Æ": 286796,
+                "Ø": 181452
+            }
+        },
+        "7": {
+            "name": "Hovedstaden",
+            "level": "landsdel",
+            "parent_dst_id": 0,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_7.xml",
+            "totals": {
+                "Stemmeberettigede": 1293202,
+                "IAltGyldigeStemmer": 1072239,
+                "BlankeStemmer": 13159,
+                "AndreUgyldigeStemmer": 3746,
+                "IAltUgyldigeStemmer": 16905,
+                "IAltAfgivneStemmer": 1089144
+            },
+            "votes": {
+                "A": 247864,
+                "B": 63937,
+                "C": 68022,
+                "D": 28149,
+                "F": 104993,
+                "I": 90765,
+                "K": 3481,
+                "M": 111226,
+                "O": 27373,
+                "Q": 18676,
+                "V": 116618,
+                "independent": 1492,
+                "Å": 62083,
+                "Æ": 35140,
+                "Ø": 92420
+            }
+        },
+        "8": {
+            "name": "Sjælland-Syddanmark",
+            "level": "landsdel",
+            "parent_dst_id": 0,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_8.xml",
+            "totals": {
+                "Stemmeberettigede": 1539892,
+                "IAltGyldigeStemmer": 1260905,
+                "BlankeStemmer": 18127,
+                "AndreUgyldigeStemmer": 4904,
+                "IAltUgyldigeStemmer": 23031,
+                "IAltAfgivneStemmer": 1283936
+            },
+            "votes": {
+                "A": 380645,
+                "B": 31536,
+                "C": 60476,
+                "D": 60642,
+                "F": 101173,
+                "I": 87007,
+                "K": 5434,
+                "M": 127216,
+                "O": 42516,
+                "Q": 7306,
+                "V": 172915,
+                "independent": 1589,
+                "Å": 24735,
+                "Æ": 115805,
+                "Ø": 41910
+            }
+        },
+        "9": {
+            "name": "Midtjylland-Nordjylland",
+            "level": "landsdel",
+            "parent_dst_id": 0,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_9.xml",
+            "totals": {
+                "Stemmeberettigede": 1435954,
+                "IAltGyldigeStemmer": 1200807,
+                "BlankeStemmer": 14986,
+                "AndreUgyldigeStemmer": 3949,
+                "IAltUgyldigeStemmer": 18935,
+                "IAltAfgivneStemmer": 1219742
+            },
+            "votes": {
+                "A": 343486,
+                "B": 38458,
+                "C": 66322,
+                "D": 40733,
+                "F": 87020,
+                "I": 100884,
+                "K": 9361,
+                "M": 89257,
+                "O": 23539,
+                "Q": 5805,
+                "V": 181013,
+                "independent": 1207,
+                "Å": 30749,
+                "Æ": 135851,
+                "Ø": 47122
+            }
+        },
+        "10": {
+            "name": "Københavns Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 7,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_10.xml",
+            "totals": {
+                "Stemmeberettigede": 549748,
+                "IAltGyldigeStemmer": 454670,
+                "BlankeStemmer": 5653,
+                "AndreUgyldigeStemmer": 1530,
+                "IAltUgyldigeStemmer": 7183,
+                "IAltAfgivneStemmer": 461853
+            },
+            "votes": {
+                "A": 86226,
+                "B": 34031,
+                "C": 22797,
+                "D": 7512,
+                "F": 52080,
+                "I": 38204,
+                "K": 971,
+                "M": 42908,
+                "O": 7072,
+                "Q": 10054,
+                "V": 38319,
+                "independent": 782,
+                "Å": 42769,
+                "Æ": 8334,
+                "Ø": 62611
+            }
+        },
+        "11": {
+            "name": "Københavns Omegns Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 7,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_11.xml",
+            "totals": {
+                "Stemmeberettigede": 371085,
+                "IAltGyldigeStemmer": 301205,
+                "BlankeStemmer": 3896,
+                "AndreUgyldigeStemmer": 1168,
+                "IAltUgyldigeStemmer": 5064,
+                "IAltAfgivneStemmer": 306269
+            },
+            "votes": {
+                "A": 83264,
+                "B": 15266,
+                "C": 21778,
+                "D": 8818,
+                "F": 28681,
+                "I": 24172,
+                "K": 1129,
+                "M": 32402,
+                "O": 11026,
+                "Q": 6949,
+                "V": 30791,
+                "independent": 392,
+                "Å": 8992,
+                "Æ": 11357,
+                "Ø": 16188
+            }
+        },
+        "12": {
+            "name": "Nordsjællands Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 7,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_12.xml",
+            "totals": {
+                "Stemmeberettigede": 341544,
+                "IAltGyldigeStemmer": 291643,
+                "BlankeStemmer": 3266,
+                "AndreUgyldigeStemmer": 942,
+                "IAltUgyldigeStemmer": 4208,
+                "IAltAfgivneStemmer": 295851
+            },
+            "votes": {
+                "A": 69653,
+                "B": 14389,
+                "C": 22521,
+                "D": 11290,
+                "F": 22642,
+                "I": 27497,
+                "K": 878,
+                "M": 34417,
+                "O": 7725,
+                "Q": 1625,
+                "V": 42873,
+                "independent": 273,
+                "Å": 9659,
+                "Æ": 13859,
+                "Ø": 12342
+            }
+        },
+        "13": {
+            "name": "Bornholms Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 7,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_13.xml",
+            "totals": {
+                "Stemmeberettigede": 30825,
+                "IAltGyldigeStemmer": 24721,
+                "BlankeStemmer": 344,
+                "AndreUgyldigeStemmer": 106,
+                "IAltUgyldigeStemmer": 450,
+                "IAltAfgivneStemmer": 25171
+            },
+            "votes": {
+                "A": 8721,
+                "B": 251,
+                "C": 926,
+                "D": 529,
+                "F": 1590,
+                "I": 892,
+                "K": 503,
+                "M": 1499,
+                "O": 1550,
+                "Q": 48,
+                "V": 4635,
+                "independent": 45,
+                "Å": 663,
+                "Æ": 1590,
+                "Ø": 1279
+            }
+        },
+        "14": {
+            "name": "Sjællands Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 8,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_14.xml",
+            "totals": {
+                "Stemmeberettigede": 634513,
+                "IAltGyldigeStemmer": 519568,
+                "BlankeStemmer": 6689,
+                "AndreUgyldigeStemmer": 1908,
+                "IAltUgyldigeStemmer": 8597,
+                "IAltAfgivneStemmer": 528165
+            },
+            "votes": {
+                "A": 157580,
+                "B": 12259,
+                "C": 23560,
+                "D": 22990,
+                "F": 50778,
+                "I": 34435,
+                "K": 1260,
+                "M": 56326,
+                "O": 22384,
+                "Q": 2564,
+                "V": 65433,
+                "independent": 906,
+                "Å": 10121,
+                "Æ": 41865,
+                "Ø": 17107
+            }
+        },
+        "15": {
+            "name": "Fyns Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 8,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_15.xml",
+            "totals": {
+                "Stemmeberettigede": 378832,
+                "IAltGyldigeStemmer": 311415,
+                "BlankeStemmer": 5068,
+                "AndreUgyldigeStemmer": 1222,
+                "IAltUgyldigeStemmer": 6290,
+                "IAltAfgivneStemmer": 317705
+            },
+            "votes": {
+                "A": 101064,
+                "B": 9305,
+                "C": 16190,
+                "D": 10873,
+                "F": 25525,
+                "I": 19992,
+                "K": 1135,
+                "M": 30825,
+                "O": 8023,
+                "Q": 2958,
+                "V": 36742,
+                "independent": 334,
+                "Å": 8476,
+                "Æ": 25486,
+                "Ø": 14487
+            }
+        },
+        "16": {
+            "name": "Sydjyllands Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 8,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_16.xml",
+            "totals": {
+                "Stemmeberettigede": 526547,
+                "IAltGyldigeStemmer": 429922,
+                "BlankeStemmer": 6370,
+                "AndreUgyldigeStemmer": 1774,
+                "IAltUgyldigeStemmer": 8144,
+                "IAltAfgivneStemmer": 438066
+            },
+            "votes": {
+                "A": 122001,
+                "B": 9972,
+                "C": 20726,
+                "D": 26779,
+                "F": 24870,
+                "I": 32580,
+                "K": 3039,
+                "M": 40065,
+                "O": 12109,
+                "Q": 1784,
+                "V": 70740,
+                "independent": 349,
+                "Å": 6138,
+                "Æ": 48454,
+                "Ø": 10316
+            }
+        },
+        "17": {
+            "name": "Østjyllands Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 9,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_17.xml",
+            "totals": {
+                "Stemmeberettigede": 602870,
+                "IAltGyldigeStemmer": 506365,
+                "BlankeStemmer": 6632,
+                "AndreUgyldigeStemmer": 1723,
+                "IAltUgyldigeStemmer": 8355,
+                "IAltAfgivneStemmer": 514720
+            },
+            "votes": {
+                "A": 135497,
+                "B": 23453,
+                "C": 23637,
+                "D": 17885,
+                "F": 45361,
+                "I": 49476,
+                "K": 2723,
+                "M": 43954,
+                "O": 9908,
+                "Q": 4057,
+                "V": 66351,
+                "independent": 482,
+                "Å": 19174,
+                "Æ": 35609,
+                "Ø": 28798
+            }
+        },
+        "18": {
+            "name": "Vestjyllands Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 9,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_18.xml",
+            "totals": {
+                "Stemmeberettigede": 385528,
+                "IAltGyldigeStemmer": 324498,
+                "BlankeStemmer": 4051,
+                "AndreUgyldigeStemmer": 1012,
+                "IAltUgyldigeStemmer": 5063,
+                "IAltAfgivneStemmer": 329561
+            },
+            "votes": {
+                "A": 82187,
+                "B": 6100,
+                "C": 26395,
+                "D": 10047,
+                "F": 20715,
+                "I": 25235,
+                "K": 4995,
+                "M": 22008,
+                "O": 6514,
+                "Q": 767,
+                "V": 62981,
+                "independent": 371,
+                "Å": 4731,
+                "Æ": 44086,
+                "Ø": 7366
+            }
+        },
+        "19": {
+            "name": "Nordjyllands Storkreds",
+            "level": "storkreds",
+            "parent_dst_id": 9,
+            "source": "https://www.dst.dk/valg/Valg1968094/xml/fintal_19.xml",
+            "totals": {
+                "Stemmeberettigede": 447556,
+                "IAltGyldigeStemmer": 369944,
+                "BlankeStemmer": 4303,
+                "AndreUgyldigeStemmer": 1214,
+                "IAltUgyldigeStemmer": 5517,
+                "IAltAfgivneStemmer": 375461
+            },
+            "votes": {
+                "A": 125802,
+                "B": 8905,
+                "C": 16290,
+                "D": 12801,
+                "F": 20944,
+                "I": 26173,
+                "K": 1643,
+                "M": 23295,
+                "O": 7117,
+                "Q": 981,
+                "V": 51681,
+                "independent": 354,
+                "Å": 6844,
+                "Æ": 56156,
+                "Ø": 10958
+            }
+        }
+    }
+}

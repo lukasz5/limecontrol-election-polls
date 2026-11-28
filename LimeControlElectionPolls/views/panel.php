@@ -31,6 +31,9 @@ if (!empty($model['plannerOnly'])) {
     $tabs['setup'] = 'Ustawienia fal';
 }
 if (!empty($model['canReadPlanner']) && $config) {
+    if (!empty($model['isCampaign']) || ($model['country'] ?? 'PL') !== 'PL') {
+        $tabs['history'] = ($model['country'] ?? 'PL') === 'PL' ? 'Archiwum PKW' : 'Wyniki wyborów';
+    }
     $tabs['routes'] = 'Trasy kampanii';
 }
 if (!empty($model['manageCampaign'])) {
@@ -69,7 +72,7 @@ if (!isset($tabs[$tab])) {
     <?php if (!empty($model['error'])): ?><p class="alert alert-error ep-notice" role="alert"><?= $h($model['error']) ?></p><?php endif; ?>
     <?php if (!empty($model['notice'])): ?><p class="alert alert-success ep-notice" role="status"><?= $h($model['notice']) ?></p><?php endif; ?>
     <h1><?= $h($tabs[$tab]) ?></h1>
-    <?php require __DIR__ . '/' . (['routes'=>'plannerRoute','attach'=>'setup'][$tab] ?? $tab) . '.php'; ?>
+    <?php require __DIR__ . '/' . (!empty($model['countryArchive']) ? 'countryHistory' : (['routes'=>'plannerRoute','attach'=>'setup'][$tab] ?? $tab)) . '.php'; ?>
 </main>
 </body>
 </html>

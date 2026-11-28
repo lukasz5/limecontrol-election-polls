@@ -1,6 +1,6 @@
-# Budowa i sprawdzenie wydania 0.10.0
+# Budowa i sprawdzenie wydania 0.11.0
 
-Polecenia uruchamiaj z katalogu głównego rozpakowanych źródeł lub klonu. Użytkownik LimeSurvey może pobrać gotowy plik `LimeControlElectionPolls-0.10.0.zip` z wydania i wgrać go w menedżerze wtyczek. [Instrukcja instalacji i pracy z przykładem](README.md)
+Polecenia uruchamiaj z katalogu głównego rozpakowanych źródeł lub klonu. Użytkownik LimeSurvey może pobrać gotowy plik `LimeControlElectionPolls-0.11.0.zip` z wydania i wgrać go w menedżerze wtyczek. [Instrukcja instalacji i pracy z przykładem](README.md)
 
 ## Odtworzenie archiwum
 
@@ -44,7 +44,7 @@ yii="/pełna/ścieżka/do/limesurvey/vendor/yiisoft/yii/framework/yii.php"
 )
 ```
 
-Polecenie uruchamia testy PHP, w tym zapisy kampanii i tras z użyciem Yii oraz tymczasowej bazy SQLite. Skrypt Pythona sprawdza zapisane porównania planów exit poll za lata 2018 i 2024. Instrukcje odtworzenia samych symulacji znajdują się w [opisie kroku zależnego od wielkości obwodu](docs/adaptive-step.md).
+Dodatkowo uruchom testy źródeł poleceniem <code>find tests/countries -name '*.php' -exec php {} \;</code>. Polecenie powyżej uruchamia testy PHP, w tym zapisy kampanii i tras z użyciem Yii oraz tymczasowej bazy SQLite. Skrypt Pythona sprawdza zapisane porównania planów exit poll za lata 2018 i 2024. Instrukcje odtworzenia samych symulacji znajdują się w [opisie kroku zależnego od wielkości obwodu](docs/adaptive-step.md).
 
 ## Test w przeglądarce na osobnej instalacji
 
@@ -58,7 +58,7 @@ LCEP_TEST_GEO_LEVEL=gmina python3 tests/integration/run.py /pełna/ścieżka/do/
 
 Skrypt sam rozpakowuje LimeSurvey w katalogu tymczasowym, zakłada osobną bazę, tworzy syntetycznych użytkowników i odpowiedzi oraz uruchamia serwer na pętli zwrotnej. Można wskazać istniejącą instalację modułu Playwright zmienną `PLAYWRIGHT` i program Chromium zmienną `CHROMIUM`.
 
-Do **testu aktualizacji z 0.9.0** pobierz instalator poprzedniego wydania do `dist/LimeControlElectionPolls-0.9.0.zip`. Jego SHA-256 to `9b2463b13223bc07a2c9fd59b36c6be77da92e842447c9f1ec2397c3d441a7fc`. Uruchom `LCEP_TEST_UPGRADE_FROM=0.9.0 python3 tests/integration/run.py /pełna/ścieżka/do/archiwum-CE --php /pełna/ścieżka/do/php`. Scenariusz czystej instalacji rozpoczyna się bez ankiet. Komitet tworzy kampanię, zadania, budżet i trasę, a po udostępnieniu planera następuje import i podłączenie dwóch przykładowych ankiet. [Wydanie 0.9.0](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.9.0) · [Kwalifikacja poprzedniej paczki](tests/qualification-0.9.0.json)
+Do **testu aktualizacji z 0.10.0** pobierz instalator poprzedniego wydania do `dist/LimeControlElectionPolls-0.10.0.zip`. Jego SHA-256 to `c87ae0f3cc9720476cbb8b32906dc6d05d1e05cdfa67253982be57dda72ca67c`. Uruchom `LCEP_TEST_UPGRADE_FROM=0.10.0 python3 tests/integration/run.py /pełna/ścieżka/do/archiwum-CE --php /pełna/ścieżka/do/php`. Scenariusz czystej instalacji rozpoczyna się bez ankiet. Komitet tworzy kampanię, zadania, budżet i trasę, a po udostępnieniu planera następuje import i podłączenie dwóch przykładowych ankiet. [Wydanie 0.10.0](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.10.0) · [Kwalifikacja poprzedniej paczki](tests/qualification-0.10.0.json)
 
 ## Pochodzenie zależności
 
