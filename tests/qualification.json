@@ -1,10 +1,11 @@
 {
-  "package": "LimeControlElectionPolls-0.12.0.zip",
-  "sha256": "35fd0998e5d08209b28691702b10d6907b0c1ad7258f0939117d987c7e6e9388",
+  "package": "LimeControlElectionPolls-0.13.0.zip",
+  "sha256": "0549ec33c6b064143c6e3b29abbe2c28a75e83e27968fc9793aa89565e5d7604",
+  "bytes": 21934236,
   "date": "2026-11-28",
-  "previous_qualification": "qualification-0.11.0.json",
-  "tested_source_commit": "7fa1c4aa053a21a3cf7fe6e5144a1534e8411b3a",
-  "environment": "Local macOS arm64, disposable MariaDB databases, native ZIP installation through the LimeSurvey plugin manager, synthetic users only.",
+  "previous_qualification": "qualification-0.12.0.json",
+  "tested_source_commit": "475f12f234bddc56a2b915692a2b5a1c64bdbc40",
+  "environment": "Local macOS arm64, disposable MariaDB, synthetic campaign teams and survey users, actual plugin ZIP installer and Chrome.",
   "php": "8.3.28",
   "mariadb": "12.2.2",
   "browser": "Google Chrome 158.0.8127.89",
@@ -12,30 +13,129 @@
   "limesurvey": {
     "6.17.19": {
       "native_clean_install": "passed",
-      "native_upgrade_from_0_11_0": "passed"
+      "native_upgrade_from_0_12_0": "passed"
     },
     "7.11.0": {
       "native_clean_install": "passed",
-      "native_upgrade_from_0_11_0": "passed"
+      "native_upgrade_from_0_12_0": "passed"
     }
   },
-  "campaign_scenarios": [
-    "Linked a local team to a separate headquarters coordinator. Checked acceptance, budget allocation and local display, versioned brief acknowledgment and publication and withdrawal of a local summary.",
-    "Verified that a headquarters coordinator cannot enter the linked local planner or its materials. A local reader opened a shared document, could not add a resource, and a non-member could not use the same material URL.",
-    "Created campaigns for all 29 countries and checked their selected geography, historical results and official sources. The native French and German campaign forms suggested EUR.",
-    "Verified all 29 offline outlines and geographic wrapping in PHP. In the native browser checked Poland, Malta and the USA. Picked an Alaskan point with mouse and keyboard, saved it, checked navigation coordinates and opened the day from the whole-campaign map without external map requests.",
-    "Verified both optional survey waves, campaign permissions, routing, field-team operations and retention of historic results and reports during upgrades."
-  ],
-  "external_services": {
-    "canva": "OAuth with PKCE, scoped credentials, three design formats, permission errors, personal open URLs and duplicate writes exercised with simulated provider responses. No vendor account authorization or live design creation.",
-    "nextcloud": "Client used verified HTTPS with real PHP cURL and a local Apache WebDAV server for authenticated Depth 0/1, UTF-8 paths and failure handling. oc:fileid and its corresponding open URL were emulated. Service-specific ACLs on a live Nextcloud deployment were not qualified.",
-    "google_drive": "Native test checked the authorized redirect to a user-supplied document URL without following it or contacting an account."
-  },
   "checks": {
-    "php_suites": 27,
+    "php_suites": 32,
     "country_php_suites": 26,
     "country_python_tests": 7,
-    "archive_files": 445,
+    "adaptive_evidence_verified": true,
+    "archive_files": 495,
     "reproducible_from_git_tree": true
-  }
+  },
+  "map_coverage": {
+    "countries": 29,
+    "contests_including_separate_rounds": 35,
+    "geometry_files": 30,
+    "units_over_geometry_files": 1164,
+    "units_over_all_contests_including_reused_round_geometries": 1369,
+    "unit_counts": {
+      "AT": {
+        "nationalrat-2024": 9
+      },
+      "BE": {
+        "chamber-2024": 11
+      },
+      "BG": {
+        "2024-10-27": 26
+      },
+      "CH": {
+        "nationalrat-2023": 26
+      },
+      "CY": {
+        "presidential-2023-r1": 5,
+        "presidential-2023-r2": 5
+      },
+      "CZ": {
+        "president-2023-r1": 14,
+        "president-2023-r2": 14
+      },
+      "DE": {
+        "bundestag-2025": 299
+      },
+      "DK": {
+        "folketingsvalg-2022": 10
+      },
+      "EE": {
+        "riigikogu-2023": 12
+      },
+      "ES": {
+        "congreso-2023": 52
+      },
+      "FI": {
+        "eduskuntavaalit-2023": 13
+      },
+      "FR": {
+        "president-2022-1": 106,
+        "president-2022-2": 106
+      },
+      "GR": {
+        "2023-06-25-areios-pagos": 1
+      },
+      "HR": {
+        "presidential-2024-2025-r1": 21,
+        "presidential-2024-2025-r2": 21
+      },
+      "HU": {
+        "ep2024": 20
+      },
+      "IE": {
+        "presidential-2025": 43
+      },
+      "IT": {
+        "camera-2022": 27
+      },
+      "LT": {
+        "presidential-2024-r1": 59,
+        "presidential-2024-r2": 59
+      },
+      "LU": {
+        "legislatives-2023": 4
+      },
+      "LV": {
+        "saeima-2022": 5
+      },
+      "MT": {
+        "general-election-2022": 13
+      },
+      "NL": {
+        "tk2023": 19
+      },
+      "PL": {
+        "sejmik-2018": 85,
+        "sejmik-2024": 85
+      },
+      "PT": {
+        "ar-2025": 20
+      },
+      "RO": {
+        "presidential-2025-round-2": 3
+      },
+      "SE": {
+        "riksdag-2022": 29
+      },
+      "SI": {
+        "dz-2022": 88
+      },
+      "SK": {
+        "nrsr-2023": 8
+      },
+      "US": {
+        "president-2024": 51
+      }
+    }
+  },
+  "map_scenarios": [
+    "Opened a subnational result and SVG electoral boundary from a campaign in every country on native clean installations.",
+    "Selected Polish, German and US units from native SVG links by keyboard. Exercised choropleth, filter and zoom. Matched PKW list vote counts for Warsaw and Bundestag valid second votes for Flensburg. Opened both Polish electoral years.",
+    "A headquarters coordinator viewed two explicitly released field route days and a selected event, filtered by team, and lost access to the activities after withdrawal. Confirmed local reader and HQ boundaries.",
+    "A pre-existing survey-based planner displayed original events and preserved the original route after upgrading from the packaged 0.12.0.",
+    "Validated serialized polygons in all 30 layers with GEOS. Per-country PHP checks cover archived results, round-specific denominators, counts, geographic anchors, dateline wrapping and holes."
+  ],
+  "interpretation": "Legal electoral districts, reporting units and reference geometry are identified per contest in the map. Dataset notes record partial geographic coverage, unlocated overseas votes and generalized boundaries."
 }
