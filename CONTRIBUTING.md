@@ -1,6 +1,6 @@
-# Budowa i sprawdzenie wydania 0.11.0
+# Budowa i sprawdzenie wersji 0.12.0
 
-Polecenia uruchamiaj z katalogu głównego rozpakowanych źródeł lub klonu. Użytkownik LimeSurvey może pobrać gotowy plik `LimeControlElectionPolls-0.11.0.zip` z wydania i wgrać go w menedżerze wtyczek. [Instrukcja instalacji i pracy z przykładem](README.md)
+Polecenia uruchamiaj z katalogu głównego rozpakowanych źródeł lub klonu. Po zbudowaniu paczki wgraj `dist/LimeControlElectionPolls-0.12.0.zip` w menedżerze wtyczek. [Instrukcja instalacji i pracy z przykładem](README.md)
 
 ## Odtworzenie archiwum
 
@@ -58,7 +58,7 @@ LCEP_TEST_GEO_LEVEL=gmina python3 tests/integration/run.py /pełna/ścieżka/do/
 
 Skrypt sam rozpakowuje LimeSurvey w katalogu tymczasowym, zakłada osobną bazę, tworzy syntetycznych użytkowników i odpowiedzi oraz uruchamia serwer na pętli zwrotnej. Można wskazać istniejącą instalację modułu Playwright zmienną `PLAYWRIGHT` i program Chromium zmienną `CHROMIUM`.
 
-Do **testu aktualizacji z 0.10.0** pobierz instalator poprzedniego wydania do `dist/LimeControlElectionPolls-0.10.0.zip`. Jego SHA-256 to `c87ae0f3cc9720476cbb8b32906dc6d05d1e05cdfa67253982be57dda72ca67c`. Uruchom `LCEP_TEST_UPGRADE_FROM=0.10.0 python3 tests/integration/run.py /pełna/ścieżka/do/archiwum-CE --php /pełna/ścieżka/do/php`. Scenariusz czystej instalacji rozpoczyna się bez ankiet. Komitet tworzy kampanię, zadania, budżet i trasę, a po udostępnieniu planera następuje import i podłączenie dwóch przykładowych ankiet. [Wydanie 0.10.0](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.10.0) · [Kwalifikacja poprzedniej paczki](tests/qualification-0.10.0.json)
+Do **testu aktualizacji z 0.11.0** pobierz instalator poprzedniego wydania do `dist/LimeControlElectionPolls-0.11.0.zip`. Jego SHA-256 to `a959488a254ac8dcb9a5f2e52c312033ab4ac0de14ac87126e178a85f66656fc`. Uruchom `LCEP_TEST_UPGRADE_FROM=0.11.0 python3 tests/integration/run.py /pełna/ścieżka/do/archiwum-CE --php /pełna/ścieżka/do/php`. Scenariusz czystej instalacji rozpoczyna się bez ankiet. Komitet tworzy kampanię, zadania, budżet i trasę, a po udostępnieniu planera następuje import i podłączenie dwóch przykładowych ankiet. [Wydanie 0.11.0](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.11.0) · [Kwalifikacja poprzedniej paczki](tests/qualification-0.11.0.json)
 
 ## Pochodzenie zależności
 

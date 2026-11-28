@@ -4,11 +4,13 @@ require_once __DIR__ . '/src/PkwCatalog.php';
 require_once __DIR__ . '/src/PollStore.php';
 require_once __DIR__ . '/src/Admin.php';
 require_once __DIR__ . '/src/ExitAdmin.php';
+require_once __DIR__ . '/src/Coordination.php';
+require_once __DIR__ . '/src/MaterialsAdmin.php';
 
 class LimeControlElectionPolls extends PluginBase
 {
     protected static $name = 'LimeControlElectionPolls';
-    protected static $description = 'Planer kampanii z wyborem kraju i archiwami wyników, sondaże i polski moduł exit poll';
+    protected static $description = 'Planer kampanii, centrala i zespoły, mapy, materiały, sondaże i polski moduł exit poll';
 
     public function init()
     {
@@ -24,6 +26,8 @@ class LimeControlElectionPolls extends PluginBase
     {
         LcEpPollStore::install();
         LcepExitStore::install();
+        LcepCoordination::install();
+        LcepCampaignMaterials::install();
     }
 
     public function getGlobalBasePermissions()
@@ -91,6 +95,14 @@ class LimeControlElectionPolls extends PluginBase
             $action = (string) $event->get('function');
             if (in_array($action, ['exitPoll', 'exitCreate', 'exitBatch', 'exitFreeze', 'exitProtocol'], true)) {
                 (new LcepExitAdmin())->dispatch($action);
+                return;
+            }
+            if (in_array($action, ['coordination','coordinationSave'], true)) {
+                (new LcepCoordinationAdmin())->dispatch($action);
+                return;
+            }
+            if (LcepMaterialsAdmin::handles($action)) {
+                (new LcepMaterialsAdmin())->dispatch($action);
                 return;
             }
             (new LcepAdmin())->dispatch($action);

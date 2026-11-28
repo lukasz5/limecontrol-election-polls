@@ -66,6 +66,8 @@ if (!isset($tabs[$tab])) {
     <?php foreach ($tabs as $key => $label): ?>
         <a href="<?= $h($url(['tab' => $key])) ?>"<?= $key === $tab ? ' aria-current="page"' : '' ?>><?= $h($label) ?></a>
     <?php endforeach; ?>
+    <?php if (!empty($model['materialsUrl'])): ?><a href="<?= $h($model['materialsUrl']) ?>">Materiały kampanii</a><?php endif; ?>
+    <?php if (!empty($model['coordinationUrl'])): ?><a href="<?= $h($model['coordinationUrl']) ?>">Współpraca z centralą</a><?php endif; ?>
     <?php if (empty($model['plannerOnly']) && !empty($model['exitUrl'])): ?><a href="<?= $h($model['exitUrl']) ?>">Exit poll</a><?php endif; ?>
 </nav></div>
 <main id="ep-main" class="ep-shell" tabindex="-1">

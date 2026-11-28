@@ -20,6 +20,27 @@ final class LcepCampaignCountries
         return ['PL' => 'Polska'] + $names;
     }
 
+    private const NON_EURO_CURRENCIES = ['CH'=>'CHF', 'CZ'=>'CZK', 'DK'=>'DKK', 'HU'=>'HUF', 'PL'=>'PLN', 'RO'=>'RON', 'SE'=>'SEK', 'US'=>'USD'];
+
+    public static function defaultCurrency(string $country): string
+    {
+        if (!isset(self::names()[$country])) throw new DomainException('Wybierz kraj dostępny w planerze.');
+        return self::NON_EURO_CURRENCIES[$country] ?? 'EUR';
+    }
+
+    public static function currencies(): array
+    {
+        $codes = array_values(self::NON_EURO_CURRENCIES);
+        $codes[] = 'EUR';
+        sort($codes, SORT_STRING);
+        return $codes;
+    }
+
+    public static function currencyLabel(string $currency): string
+    {
+        return $currency === 'PLN' ? 'zł' : $currency;
+    }
+
     private static function provider(string $country): string
     {
         foreach (self::PROVIDERS as $provider) {

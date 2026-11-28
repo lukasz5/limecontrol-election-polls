@@ -290,12 +290,15 @@ function rejectsCampaignArea(callable $write)
     throw new RuntimeException('Expected a rejected country or territory.');
 }
 
-$deForm = ['title'=>'Schleswig-Holstein', 'country'=>'DE', 'area'=>'DE:Land:01', 'request_id'=>str_repeat('3',32)];
+$deForm = ['title'=>'Schleswig-Holstein', 'country'=>'DE', 'area'=>'DE:Land:01', 'currency'=>'EUR', 'request_id'=>str_repeat('3',32)];
 $de = LcEpPollStore::createCampaign($deForm);
 checkStore(LcEpPollStore::createCampaign($deForm) === $de, 'Foreign campaign receipt survives a retry');
 $us = LcEpPollStore::createCampaign(['title'=>'Kampania ogólnokrajowa','country'=>'US','request_id'=>str_repeat('4',32)]);
 checkStore(LcEpPollStore::planner(-$us)['area'] === 'US', 'Omitted scope uses selected country');
-foreach ([['country'=>'XX'], ['country'=>[]], ['area'=>'PL'], ['area'=>'W:22'], ['area'=>'DE:Wahlkreis:9999']] as $invalid) {
+checkStore(LcEpPollStore::planner(-$us)['currency'] === 'PLN', 'Replay of a pre-currency US form retains PLN');
+checkStore(LcEpCampaignCountries::defaultCurrency('US') === 'USD' && LcEpCampaignCountries::defaultCurrency('BG') === 'EUR', 'Suggested currencies for new campaigns');
+httpError(409, fn()=>LcEpPollStore::createCampaign(array_replace($deForm,['currency'=>'CHF'])));
+foreach ([['currency'=>'INVALID'], ['currency'=>[]], ['country'=>'XX'], ['country'=>[]], ['area'=>'PL'], ['area'=>'W:22'], ['area'=>'DE:Wahlkreis:9999']] as $invalid) {
     rejectsCampaignArea(fn()=>LcEpPollStore::createCampaign(array_replace($deForm,$invalid)));
 }
 httpError(409, fn()=>LcEpPollStore::createCampaign(array_replace($deForm,['country'=>'FR', 'area'=>'FR'])));
@@ -310,7 +313,7 @@ LcEpPollStore::saveTask(-$de,['request_id'=>str_repeat('c',32),'revision'=>2,'ti
     'due'=>'2024-03-09','status'=>'todo','link'=>'event:'.$deEvent['request_id'],'planned_cost'=>'5,00']);
 LcEpPollStore::saveEvent(-$de,array_replace($deEvent, ['revision'=>3,'request_id'=>str_repeat('d',32),'area'=>'DE']));
 $dePlan = LcEpPollStore::planner(-$de);
-checkStore($dePlan['country'] === 'DE' && $dePlan['area'] === 'DE:Land:01' && $dePlan['budget']['planned_cost'] === 9000,
+checkStore($dePlan['country'] === 'DE' && $dePlan['currency'] === 'EUR' && $dePlan['area'] === 'DE:Land:01' && $dePlan['budget']['planned_cost'] === 9000,
     'Foreign campaign, regional event, national event, linked task and budget');
 $deWaves = $config;
 $deWaves['revision'] = $dePlan['revision'];
@@ -326,10 +329,10 @@ checkStore($linked['country'] === 'DE' && $linked['area'] === 'DE:Land:01' && Lc
 $deWaves['revision'] = $linked['revision'];
 rejectsCampaignArea(fn()=>LcEpPollStore::save(101,array_replace($deWaves,['area'=>'PL'])));
 $updated = LcEpPollStore::save(101,array_replace($deWaves,['area'=>'DE:Land:01']));
-checkStore($updated['country'] === 'DE', 'Study editor cannot replace the country using a survey alias');
+checkStore($updated['country'] === 'DE' && $updated['currency'] === 'EUR', 'Study editor cannot replace the country using a survey alias');
 $report = LcEpPollStore::committeeReport(101, ['DE:Wahlkreis:001']);
 $code = 'DE:Wahlkreis:001';
-checkStore($report['country'] === 'DE' && isset($report['catalog'][$code]) && !isset($report['catalog']['DE:Land:02'])
+checkStore($report['country'] === 'DE' && $report['currency'] === 'EUR' && isset($report['catalog'][$code]) && !isset($report['catalog']['DE:Land:02'])
     && $report['activity']['areas'][$code]['budget']['planned_cost'] === 4750
     && $report['activity']['shared']['budget']['planned_cost'] === 4250
     && $report['support'][$code]['waves'][0]['status'] === 'unavailable', 'Historical territorial codes scope actual activity without inventing a local poll estimate');
@@ -339,6 +342,6 @@ checkStore($whole['support']['DE:Land:01']['waves'][0]['status'] === 'ready'
 $overlap = LcEpPollStore::committeeReport(-$de, [$code,'DE:Land:01']);
 checkStore(isset($overlap['selection_error']) && !$overlap['selected'], 'Overlapping areas cannot be compared as independent domains');
 LcEpPollStore::onSurveyDeleted(202);
-checkStore(LcEpPollStore::planner(-$de)['country'] === 'DE' && LcEpPollStore::planner(-$de)['area'] === 'DE:Land:01',
+checkStore(LcEpPollStore::planner(-$de)['currency'] === 'EUR' && LcEpPollStore::planner(-$de)['country'] === 'DE' && LcEpPollStore::planner(-$de)['area'] === 'DE:Land:01',
     'Detaching deleted surveys preserves the foreign geography');
 echo "OK — legacy PL replay, official territories, campaign isolation, foreign budgets, study attachment and scoped reports\n";

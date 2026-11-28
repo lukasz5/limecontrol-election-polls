@@ -6,7 +6,7 @@ Przykładowo, wybierz Niemcy i land Schleswig-Holstein, a po utworzeniu kampanii
 
 Zakres wyniku zależy od publikacji. Szwajcaria ma wszystkie kantony i przykładową gminę Zürich. W Grecji krajowy bilans i mandaty uzupełniają głosy na listy w Atenach A. Rumunia ma wynik krajowy drugiej tury i trzy jednostki județ. Hiszpania udostępnia zbiorcze statystyki głosowania. W USA głosy powszechne i elektorskie mają odrębne kolumny.
 
-W Polsce wybierz **Archiwum PKW**. Poza sejmikami znajdziesz rady oraz wybory wójtów, burmistrzów i prezydentów miast. Polski moduł obejmuje także rekonstrukcje kart i operaty exit poll. Po podłączeniu dwóch fal zagraniczna kampania może zestawić poparcie dla całej kampanii z wydarzeniami i kosztami. Dla węższego obszaru raport pokazuje działania i koszty. Budżety prowadzone są w PLN.
+W Polsce wybierz **Archiwum PKW**. Poza sejmikami znajdziesz rady oraz wybory wójtów, burmistrzów i prezydentów miast. Polski moduł obejmuje także rekonstrukcje kart i operaty exit poll. Po podłączeniu dwóch fal zagraniczna kampania może zestawić poparcie dla całej kampanii z wydarzeniami i kosztami. Dla węższego obszaru raport pokazuje działania i koszty. Nowe kampanie mają walutę wybraną podczas tworzenia. Wcześniejsze budżety zachowują PLN.
 
 | Kraj i dokumentacja źródła | Wybory w archiwum |
 | --- | --- |

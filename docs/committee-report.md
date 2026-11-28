@@ -31,7 +31,7 @@ Wynik fali dla jednostki wymaga co najmniej 30 ukończonych wywiadów oraz co na
 ## Koszty i okres porównania
 
 - Okres zaczyna się pierwszego dnia fali 1 i kończy ostatniego dnia fali 2. Obejmuje również przerwę między falami. Liczy się czas trwania wydarzenia lub termin zadania. Kwoty opisują działania przypadające w tym okresie. Planer przechowuje również pozycje spoza niego.
-- Przy wydarzeniu uwzględniany jest jego koszt bezpośredni. Zadanie powiązane z wydarzeniem dziedziczy jego obszar i ma własny termin oraz osobną kwotę. Dla wydarzenia na granicy okresu raport zachowuje pełną wpisaną kwotę. Plan i wykonanie są podane w złotych, puste pole wskazuje kwotę jeszcze nieznaną, a zero oznacza potwierdzony brak kosztu.
+- Przy wydarzeniu uwzględniany jest jego koszt bezpośredni. Zadanie powiązane z wydarzeniem dziedziczy jego obszar i ma własny termin oraz osobną kwotę. Dla wydarzenia na granicy okresu raport zachowuje pełną wpisaną kwotę. Plan i wykonanie są podane w walucie kampanii, puste pole wskazuje kwotę jeszcze nieznaną, a zero oznacza potwierdzony brak kosztu.
 - Przy porównaniu dwóch powiatów wydarzenie wojewódzkie trafia raz do **Działań wspólnych**. Tak samo rozliczane są zadania dotyczące całego projektu lub fali. Zmiana wyboru obszarów nie dzieli faktury na części. Status przy wpisie pozwala odróżnić działania planowane od zrealizowanych.
 
 ## Dostęp

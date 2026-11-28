@@ -39,12 +39,13 @@ foreach ($savedStops as $index=>$stop) {
 }
 $sourceRoad = $analysis['source'] === 'road';
 $showTiles = !empty($analysis['tiles']);
-$showMap = !empty($analysis['map']) && count($missing) < count($savedStops);
+$showMap = !empty($analysis['map']);
 ?>
 <figure id="ep-route-map" class="ep-route-map">
-    <figcaption><h3>Mapa trasy</h3></figcaption>
+    <figcaption><h3>Mapa trasy · <?= $h(LcepCampaignCountries::names()[$country] ?? $country) ?></h3></figcaption>
     <?php if ($showMap): ?>
         <?= LcEpRouteMap::svg($analysis['map']) ?>
+        <p class="ep-help">Zarys kartograficzny · <a href="https://www.naturalearthdata.com/about/terms-of-use/" rel="noreferrer noopener" target="_blank">Natural Earth</a>. Numery wskazują kolejność przystanków.</p>
         <?php if (empty($analysis['map']['road']) && !empty($analysis['map']['paths'])): ?><p class="ep-help">Linia przerywana łączy punkty w kolejności wizyt.</p><?php endif; ?>
         <?php if ($hasLocality): ?><p class="ep-help">Dla rozpoznanej nazwy miejscowości mapa pokazuje punkt z rejestru <a href="https://www.geonames.org/" target="_blank" rel="noreferrer noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">CC BY 4.0</a>). Wpisz współrzędne, aby wskazać dokładne miejsce spotkania.</p><?php endif; ?>
         <?php foreach ($analysis['map']['markers'] as $marker): if (count($marker['numbers']) > 1): ?>
@@ -81,6 +82,7 @@ $showMap = !empty($analysis['map']) && count($missing) < count($savedStops);
         </p>
     <?php endif; ?>
 </figure>
+<?php if (!$savedStops) return; ?>
 <section class="ep-route-results" id="ep-saved-schedule" aria-labelledby="ep-saved-heading">
     <h3 id="ep-saved-heading">Przejazd według zapisanej kolejności</h3>
     <p class="ep-help"><?php if ($sourceRoad): ?>Szacunek według sieci drogowej z serwera OSRM, bez bieżącego ruchu.

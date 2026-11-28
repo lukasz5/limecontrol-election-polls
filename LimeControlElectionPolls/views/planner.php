@@ -10,14 +10,15 @@ if (!$config || !$planner): ?>
     </section>
 <?php return; endif;
 
-// Keep exact grosze through presentation, including negative differences and decimals in edit forms.
-$amount = static function (int $cents, bool $display = true): string {
+$currency = $planner['currency'] ?? 'PLN';
+$unit = LcepCampaignCountries::currencyLabel($currency);
+$amount = static function (int $cents, bool $display = true) use ($unit): string {
     $whole = (string) intdiv(abs($cents), 100);
     $fraction = str_pad((string) (abs($cents) % 100), 2, '0', STR_PAD_LEFT);
     if ($display) {
         $whole = preg_replace('/\B(?=(\d{3})+(?!\d))/', "\u{00a0}", $whole);
     }
-    return ($cents < 0 ? '−' : '') . $whole . ',' . $fraction . ($display ? ' zł' : '');
+    return ($cents < 0 ? '−' : '') . $whole . ',' . $fraction . ($display ? ' ' . $unit : '');
 };
 $budget = $planner['budget'];
 $incomplete = $budget['planned_missing'] || $budget['actual_missing'];
@@ -73,7 +74,7 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
             <dd class="ep-total"><?= $incomplete ? 'Brak pełnych danych' : ($delta > 0 ? '+' : '') . $h($amount($delta)) ?></dd>
         </div>
     </dl>
-    <p class="ep-help">Budżet sumuje wpisane kwoty ze wszystkich wydarzeń i zadań. Jeśli wydatek rozliczasz w zadaniu, pomiń go w kosztach wydarzenia. Kwota 0 zł oznacza brak kosztu.</p>
+    <p class="ep-help">Budżet sumuje wpisane kwoty ze wszystkich wydarzeń i zadań. Jeśli wydatek rozliczasz w zadaniu, pomiń go w kosztach wydarzenia. Kwota 0 <?= $h($unit) ?> oznacza brak kosztu.</p>
 </section>
 <?php require __DIR__ . '/plannerCalendar.php'; ?>
 <section class="ep-section" aria-labelledby="ep-calendar">

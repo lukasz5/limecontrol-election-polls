@@ -12,33 +12,84 @@ final class LcEpRouteMap
         return [($lon + 180) / 360, (1 - asinh(tan($lat)) / M_PI) / 2];
     }
 
-    public static function build(array $points, array $order, bool $tiles, array $road = [], string $country = 'PL'): array
+    /** Fit the shortest longitude arc so routes crossing 180° stay together. */
+    private static function viewport(array $points): array
     {
+        $x = array_column($points, 0);
+        sort($x, SORT_NUMERIC);
+        $right = end($x);
+        $left = $x[0];
+        $largestGap = $left + 1 - $right;
+        for ($i = 1; $i < count($x); $i++) {
+            $gap = $x[$i] - $x[$i - 1];
+            if ($gap > $largestGap) {
+                $largestGap = $gap;
+                $left = $x[$i];
+                $right = $x[$i - 1] + 1;
+            }
+        }
+        $y = array_column($points, 1);
+        $height = max($y) - min($y);
+        $zoom = 16;
+        while ($zoom > 0 && (($right - $left) * 256 * (2 ** $zoom) > self::WIDTH - 78
+            || $height * 256 * (2 ** $zoom) > self::HEIGHT - 72)) --$zoom;
+        return ['x'=>fmod(($left + $right) / 2, 1), 'y'=>(max($y) + min($y)) / 2, 'z'=>$zoom];
+    }
+
+    /** Display geometry only. Never used for choosing a stop or assigning an electoral area. */
+    public static function country(string $code): array
+    {
+        static $catalog = null, $cache = [];
+        if (isset($cache[$code])) return $cache[$code];
+        if ($catalog === null) {
+            $catalog = json_decode(file_get_contents(__DIR__ . '/../data/routes/country-outlines.json'), true, 32, JSON_THROW_ON_ERROR);
+        }
+        $groups = $catalog[$code]['groups'] ?? [];
+        $default = $catalog[$code]['main'] ?? '';
+        $polygons = $all = $regions = [];
+        foreach ($groups as $group) {
+            $groupPoints = [];
+            foreach ($group['polygons'] as $polygon) {
+                $rings = [];
+                foreach ($polygon as $index=>$ring) {
+                    $points = [];
+                    $previous = isset($rings[0]) ? $rings[0][0][0] : null;
+                    foreach ($ring as [$lon, $lat]) {
+                        $p = self::project($lon, $lat);
+                        if ($index === 0) $groupPoints[] = $p;
+                        if ($previous !== null) $p[0] += round($previous - $p[0]);
+                        $points[] = [round($p[0], 7), round($p[1], 7)];
+                        $previous = $p[0];
+                    }
+                    $rings[] = $points;
+                }
+                $polygons[] = $rings;
+            }
+            $regions[$group['key']] = ['name'=>$group['name'], 'view'=>self::viewport($groupPoints)];
+            $all = array_merge($all, $groupPoints);
+        }
+        $view = $regions[$default]['view'] ?? ($all ? self::viewport($all) : ['x'=>0.5,'y'=>0.5,'z'=>1]);
+        return $cache[$code] = ['regions'=>$regions, 'polygons'=>$polygons, 'view'=>$view, 'main'=>$default];
+    }
+
+    public static function build(array $points, array $order, bool $tiles, array $road = [], string $country = 'PL', bool $connect = true): array
+    {
+        $shape = self::country($country);
         $stops = [];
         foreach ($order as $index) {
             $point = $points[$index];
             $stops[] = $point === null ? null : self::project($point['lon'], $point['lat']);
         }
-        $bounds = array_values(array_filter($stops, 'is_array'));
-        if (!$bounds) return [];
         $road = array_map(static function ($p) { return self::project($p[0], $p[1]); }, $road);
-        $bounds = array_merge($bounds, $road);
-        $x = array_column($bounds, 0);
-        $y = array_column($bounds, 1);
-        $cx = (max($x) + min($x)) / 2;
-        $cy = (max($y) + min($y)) / 2;
-        $zoom = 16;
-        while ($zoom > 0) {
-            $world = 256 * (2 ** $zoom);
-            if ((max($x) - min($x)) * $world <= self::WIDTH - 78
-                && (max($y) - min($y)) * $world <= self::HEIGHT - 72) break;
-            --$zoom;
-        }
+        $bounds = array_merge(array_values(array_filter($stops, 'is_array')), $road);
+        $view = $bounds ? self::viewport($bounds) : $shape['view'];
+        ['x'=>$cx, 'y'=>$cy, 'z'=>$zoom] = $view;
         $world = 256 * (2 ** $zoom);
         $left = $cx * $world - self::WIDTH / 2;
         $top = $cy * $world - self::HEIGHT / 2;
-        $at = static function ($p) use ($world, $left, $top) {
-            return [round($p[0] * $world - $left, 1), round($p[1] * $world - $top, 1)];
+        $at = static function ($p) use ($world, $left, $top, $cx) {
+            $x = $p[0] + round($cx - $p[0]);
+            return [round($x * $world - $left, 1), round($p[1] * $world - $top, 1)];
         };
         $markers = [];
         $paths = [];
@@ -57,22 +108,31 @@ final class LcEpRouteMap
         }
         if (count($segment) > 1) $paths[] = $segment;
         if ($road) $paths = [array_map($at, $road)];
+        if (!$connect) $paths = [];
         $tileList = [];
         if ($tiles) {
             $end = (2 ** $zoom) - 1;
             for ($ty=max(0, (int)floor($top / 256)); $ty<=min($end, ceil(($top+self::HEIGHT)/256)-1); ++$ty) {
-                for ($tx=max(0, (int)floor($left / 256)); $tx<=min($end, ceil(($left+self::WIDTH)/256)-1); ++$tx) {
-                    $tileList[] = ['x'=>round($tx*256-$left,1), 'y'=>round($ty*256-$top,1), 'tile'=>"$zoom/$tx/$ty"];
+                for ($tx=(int)floor($left / 256); $tx<=ceil(($left+self::WIDTH)/256)-1; ++$tx) {
+                    $tileX = (($tx % ($end+1)) + $end+1) % ($end+1);
+                    $tileList[] = ['x'=>round($tx*256-$left,1), 'y'=>round($ty*256-$top,1), 'tile'=>"$zoom/$tileX/$ty"];
                 }
             }
         }
-        static $outline;
-        if ($country === 'PL' && $outline === null) {
-            $outline = json_decode(file_get_contents(dirname(__DIR__) . '/data/routes/poland-outline.json'), true, 8, JSON_THROW_ON_ERROR);
-        }
         $borders = [];
-        foreach (($country === 'PL' ? $outline : []) as $ring) {
-            $borders[] = array_map(static function ($p) use ($at) { return $at(self::project($p[0],$p[1])); }, $ring);
+        foreach ($shape['polygons'] as $polygon) {
+            $xs = array_column($polygon[0], 0);
+            $ys = array_column($polygon[0], 1);
+            $shift = round($cx - (min($xs) + max($xs)) / 2);
+            if ((max($xs) + $shift) * $world < $left || (min($xs) + $shift) * $world > $left + self::WIDTH
+                || max($ys) * $world < $top || min($ys) * $world > $top + self::HEIGHT) continue;
+            $rings = [];
+            foreach ($polygon as $ring) {
+                $rings[] = array_map(static function ($p) use ($world, $left, $top, $shift) {
+                    return [round(($p[0]+$shift)*$world-$left, 1), round($p[1]*$world-$top, 1)];
+                }, $ring);
+            }
+            $borders[] = $rings;
         }
         $latitude = atan(sinh(M_PI * (1 - 2*$cy)));
         $metersPerPixel = 40075016.69 * cos($latitude) / $world;
@@ -81,7 +141,7 @@ final class LcEpRouteMap
         foreach ([2,5,10] as $factor) {
             if ($factor*$magnitude <= $metersPerPixel*105) $scale = $factor*$magnitude;
         }
-        return ['markers'=>array_values($markers), 'paths'=>$paths, 'borders'=>$borders, 'tiles'=>$tileList,
+        return ['view'=>$view, 'markers'=>array_values($markers), 'paths'=>$paths, 'borders'=>$borders, 'tiles'=>$tileList,
             'scaleMeters'=>$scale,'scalePixels'=>round($scale/$metersPerPixel,1), 'road'=>(bool)$road];
     }
 
@@ -90,13 +150,15 @@ final class LcEpRouteMap
         return implode(' ', array_map(static function ($p) { return implode(',', $p); }, $points));
     }
 
-    public static function svg(array $map): string
+    public static function svg(array $map, array $links = [], string $description = 'Mapa kolejnych przystanków trasy'): string
     {
         if (!$map) return '';
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="100%" role="img" aria-label="Mapa kolejnych przystanków trasy">';
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="100%" role="img" aria-label="'.htmlspecialchars($description, ENT_QUOTES, 'UTF-8').'">';
         $svg .= '<rect width="720" height="400" fill="#edf2f5"/>';
-        foreach ($map['borders'] as $ring) {
-            $svg .= '<polygon points="' . self::pairs($ring) . '" fill="#f6f5e9" stroke="#88998e" stroke-width="1.5"/>';
+        foreach ($map['borders'] as $polygon) {
+            $path = '';
+            foreach ($polygon as $ring) $path .= 'M'.self::pairs($ring).'Z';
+            $svg .= '<path d="'.$path.'" fill-rule="evenodd" fill="#f6f5e9" stroke="#88998e" stroke-width="1.5"/>';
         }
         if (!$map['tiles']) {
             for ($x=60; $x<720; $x+=120) $svg .= '<path d="M'.$x.' 0v400" stroke="#899694" opacity=".15"/>';
@@ -115,8 +177,12 @@ final class LcEpRouteMap
             [$x, $y] = $marker['xy'];
             $numbers = $marker['numbers'];
             $label = count($numbers) === 1 ? $numbers[0] : $numbers[0].'+';
+            $linked = isset($links[$numbers[0]]);
+            if ($linked) $svg .= '<a href="'.htmlspecialchars($links[$numbers[0]]['url'], ENT_QUOTES, 'UTF-8').'" aria-label="'
+                .htmlspecialchars($links[$numbers[0]]['name'], ENT_QUOTES, 'UTF-8').'">';
             $svg .= '<g transform="translate('.$x.' '.$y.')"><title>Przystanki: '.implode(', ', $numbers).'</title>'
                 . '<circle r="13" stroke="white" stroke-width="2" fill="#134e4a"/><text text-anchor="middle" y="4.5" font-size="13" fill="#fff">'.$label.'</text></g>';
+            if ($linked) $svg .= '</a>';
         }
         $scaleLabel = $map['scaleMeters'] >= 1000 ? ($map['scaleMeters']/1000).' km' : $map['scaleMeters'].' m';
         $end = 15+$map['scalePixels'];

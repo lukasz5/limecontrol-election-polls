@@ -4,7 +4,7 @@ if (!is_file($argv[1] ?? '')) {
     fwrite(STDERR, "Podaj ścieżkę do yii.php.\n"); exit(2);
 }
 require $argv[1];
-require __DIR__ . '/../LimeControlElectionPolls/src/CampaignRoute.php';
+require __DIR__ . '/../LimeControlElectionPolls/src/RoutePlanning.php';
 
 function App() { return $GLOBALS['routeApp']; }
 class Permission
@@ -124,4 +124,15 @@ routeReject(fn()=>LcEpCampaignRoute::applyOrder($key,$day,[1,2,0],$revision($key
 routeReject(fn()=>LcEpCampaignRoute::applyOrder($key,$day,[0,1,2],$rev,routeToken(72)),409);
 routeCheck($revision($key) === $rev+1,'invalid or stale proposal rolls back');
 
+$secondDay = '2026-05-14';
+$legacyList = [['location'=>'Gdynia'], ['location'=>'Nieustalony adres wydarzenia']];
+$db->createCommand()->insert(LcEpCampaignRoute::TABLE,
+    ['sid'=>$key, 'route_day'=>$secondDay, 'payload'=>json_encode($legacyList)]);
+$db->createCommand()->insert(LcEpCampaignRoute::TABLE,
+    ['sid'=>$other, 'route_day'=>'2026-05-16', 'payload'=>json_encode([['location'=>'Gdynia']])]);
+$campaignMap = LcEpRoutePlanning::campaignMap(LcEpCampaignRoute::planner($key,$day));
+routeCheck(array_column($campaignMap['days'],'day') === [$day,$secondDay], 'Overview contains only this campaign’s days');
+routeCheck($campaignMap['days'][1] === ['day'=>$secondDay, 'first'=>4, 'last'=>4, 'total'=>2],
+    'Legacy and current itineraries, missing coordinates and map numbering across days');
+routeCheck(!$campaignMap['map']['paths'] && !$campaignMap['map']['tiles'], 'Campaign overview stays local and keeps days independent');
 echo "OK — itinerary scope, authorization, dates, event links, ordering, deletion, retries and concurrency\n";

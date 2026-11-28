@@ -84,7 +84,7 @@ final class LcEpPollStore
                         continue;
                     }
                     $settings = ['title'=>$settings['title'], 'area'=>$settings['area'], 'wave1'=>null, 'wave2'=>null,
-                        'country'=>$settings['country']];
+                        'country'=>$settings['country'], 'currency'=>$settings['currency']];
                     $db->createCommand()->update(self::PROJECT, ['revision'=>(int)$row['revision']+1, 'wave2_sid'=>0,
                         'settings'=>json_encode($settings, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)], 'sid=:s', [':s'=>$projectKey]);
                     // Tasks survive loss of the wave they referenced. Do not silently associate them with a future survey.
@@ -302,7 +302,7 @@ final class LcEpPollStore
     private static function settings($row)
     {
         $data = json_decode($row['settings'], true, 64, JSON_THROW_ON_ERROR);
-        $data += ['country'=>'PL'];
+        $data += ['country'=>'PL', 'currency'=>'PLN'];
         $data['revision'] = (int)$row['revision'];
         return $data;
     }
@@ -501,7 +501,7 @@ final class LcEpPollStore
         $settings = self::settings($row);
         $input['title'] = $settings['title'];
         $input['area'] = $settings['area'];
-        $config = self::validatedSettings($first, $input, $settings['country']);
+        $config = self::validatedSettings($first, $input, $settings['country']) + ['currency'=>$settings['currency']];
         $db = App()->db;
         $tx = $db->beginTransaction();
         try {
@@ -560,7 +560,7 @@ final class LcEpPollStore
             $project = self::settings($old);
             $first = (int)$project['wave1']['sid'];
         }
-        $config = self::validatedSettings($first, $input, $project['country'] ?? 'PL');
+        $config = self::validatedSettings($first, $input, $project['country'] ?? 'PL') + ['currency'=>$project['currency'] ?? 'PLN'];
         self::installCampaigns();
         $db = App()->db;
         $tx = $db->beginTransaction();
@@ -783,7 +783,7 @@ final class LcEpPollStore
         $project = self::settings($row);
         $sid = (int)$row['sid'];
         $data = ['storage_key'=>$sid, 'campaign_id'=>$sid < 0 ? -$sid : null, 'wave1_sid'=>$project['wave1']['sid'] ?? null,
-            'sid'=>$sid, 'revision'=>$project['revision'], 'title'=>$project['title'], 'area'=>$project['area'], 'country'=>$project['country']];
+            'sid'=>$sid, 'revision'=>$project['revision'], 'title'=>$project['title'], 'area'=>$project['area'], 'country'=>$project['country'], 'currency'=>$project['currency']];
         foreach (['wave1','wave2'] as $wave) {
             $data[$wave] = empty($project[$wave]) ? null : array_intersect_key($project[$wave], ['start'=>true, 'end'=>true]);
         }
@@ -831,7 +831,7 @@ final class LcEpPollStore
         require_once __DIR__ . '/CommitteeAreas.php';
         require_once __DIR__ . '/CommitteeSupport.php';
         $project = self::settings($row);
-        $report = ['title'=>$project['title'], 'area'=>$project['area'], 'country'=>$project['country'], 'design'=>$project['design'],
+        $report = ['title'=>$project['title'], 'area'=>$project['area'], 'country'=>$project['country'], 'currency'=>$project['currency'], 'design'=>$project['design'],
             'mapped'=>!empty($project['geo_signature']), 'weighted'=>($project['wave1']['weight'] ?? '') !== '',
             'catalog'=>LcEpCommitteeAreas::catalog($project['area'], $project['country']), 'selected'=>[], 'support'=>[], 'activity'=>null];
         foreach (['wave1','wave2'] as $wave) {

@@ -21,6 +21,7 @@ $h = static function ($value) {
 </div></header>
 <main class="ep-shell" id="ep-main" tabindex="-1">
     <h1>Planery kampanii</h1>
+    <a class="btn" href="<?= $h($model['coordinationUrl']) ?>">Centrale i zespoły</a>
     <?php if ($model['error'] !== ''): ?><p class="alert alert-error" role="alert"><?= $h($model['error']) ?></p><?php endif; ?>
     <?php if ($model['canCreate']): ?>
     <form method="post" action="<?= $h($model['createUrl']) ?>" class="ep-section" id="ep-create-campaign" aria-labelledby="ep-create-heading">
@@ -39,6 +40,14 @@ $h = static function ($value) {
             <button type="submit" name="intent" value="choose_country" class="btn" formnovalidate>Wczytaj obszary kraju</button>
         </div>
         <div class="ep-grid">
+            <label class="ep-field">Waluta budżetu
+                <select class="select" name="currency">
+                    <?php foreach (LcepCampaignCountries::currencies() as $iso): ?>
+                        <option<?= ($model['input']['currency'] ?? LcepCampaignCountries::defaultCurrency($model['country'])) === $iso ? ' selected' : '' ?>><?= $h($iso) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <small>W tej walucie zespół będzie wpisywać wszystkie koszty.</small>
+            </label>
             <label class="ep-field">Nazwa kampanii<input class="input" name="title" required maxlength="180" value="<?= $h($model['input']['title'] ?? '') ?>"></label>
             <label class="ep-field">Obszar kampanii · <?= $h($model['countries'][$model['country']]) ?>
                 <select class="select" name="area" required>

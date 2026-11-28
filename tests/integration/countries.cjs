@@ -10,6 +10,7 @@ async function campaign(page, directory, country, area, title) {
   await form.locator('button[name=intent][value=choose_country]').click();
   assert.equal(await form.locator('[name=title]').inputValue(), title, 'Switching country preserves the campaign name');
   assert.equal(await form.locator('select[name=country]').inputValue(), country);
+  assert.equal(await form.locator('select[name=currency]').inputValue(), 'EUR');
   const territory = form.locator('select[name=area]');
   await territory.selectOption(area);
   assert.equal(await territory.locator('option[value="W:22"]').count(), 0);
@@ -21,6 +22,7 @@ async function campaign(page, directory, country, area, title) {
   }
   await form.getByRole('button', {name: 'Utwórz kampanię', exact: true}).click();
   await page.getByRole('form', {name: 'Dodaj wydarzenie', exact: true}).waitFor();
+  assert.match(await page.locator('#ep-budget + dl').innerText(), /EUR/);
   const created = new URL(page.url()).searchParams.get('campaign');
   assert.ok(Number(created) > 0);
 
@@ -112,6 +114,7 @@ async function remainingCountries(page, directory) {
     history.searchParams.set('tab', 'history');
     assert.equal((await page.goto(history.href)).status(), 200, country + ' historical results');
     await checkArchive(page, country, fields.area);
+    if (['PL','MT','US'].includes(country)) await require('./world-map.cjs')(page, history, country);
   }
   console.log('PASS first subnational area, result rows and source for all 29 country choices, including native PKW');
 }

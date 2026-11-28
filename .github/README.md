@@ -2,6 +2,8 @@
 
 LimeControl Elections pomaga komitetowi prowadzić kampanię. Koordynator planuje wydarzenia, wyznacza osoby odpowiedzialne i terminy zadań. Po wydarzeniu wpisuje rzeczywiste koszty i sprawdza, o ile różnią się od planu. Wszystko odbywa się we własnej instalacji LimeSurvey. [Strona produktu](https://limecontrol.eu/sondaze-wyborcze/)
 
+Prace nad 0.12.0 obejmują centralę z osobnymi budżetami zespołów, mapy we wszystkich modułach krajowych oraz integracje materiałów. [Instrukcja centrali](../docs/coordination.md) · [Materiały i ustawienia usług](../docs/materials.md)
+
 ## Moduł Polska
 
 Komitet może założyć kampanię i od razu planować zadania, budżet oraz trasę dnia. Na mapie sprawdzi dojazdy i czas postoju przed umówionym spotkaniem, a następnie może zatwierdzić proponowaną kolejność. Po zatwierdzeniu planu ekipa może otworzyć trasę na telefonie i oznaczać odwiedzone przystanki. Dwie fale sondażu można podłączyć później do tej samej kampanii. W przykładzie debaty wynajem sali i przygotowanie materiałów kosztowały razem o 199,80 zł więcej, niż zaplanowano. [Zobacz przykład planera i budżetu](https://limecontrol.eu/sondaze-wyborcze/polska/#planner)

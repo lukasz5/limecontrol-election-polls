@@ -5,6 +5,7 @@ if (!$planner): ?>
     <p>Wybierz kampanię, aby otworzyć jej trasy.</p>
 <?php return; endif;
 $day = $planner['route_day'];
+$country = $planner['country'] ?? 'PL';
 $savedStops = $planner['route_stops'];
 $draft = $model['routeInput'] ?? [];
 $analysis = $model['routeAnalysis'] ?? null;
@@ -45,18 +46,40 @@ $available = array_filter($events, static function ($event) use ($day) {
     <?php endforeach; ?>
 </nav>
 <?php endif; ?>
+<?php if (!empty($model['campaignMap'])):
+    $overview = $model['campaignMap'];
+    $dayLinks = [];
+    foreach ($overview['days'] as $item) {
+        $link = ['url'=>$url(['tab'=>'routes','route_date'=>$item['day']]).'#ep-route', 'name'=>$date($item['day'])];
+        for ($i=$item['first']; $i<=$item['last']; ++$i) $dayLinks[$i] = $link;
+    } ?>
+<section class="ep-section" id="ep-campaign-map" aria-labelledby="ep-campaign-map-title">
+    <h2 id="ep-campaign-map-title">Mapa wszystkich dni kampanii</h2>
+    <figure class="ep-route-map">
+        <?= LcEpRouteMap::svg($overview['map'], $dayLinks, 'Mapa przystanków ze wszystkich zapisanych dni') ?>
+        <figcaption>Numery odpowiadają przystankom ze znanym położeniem. Znak + oznacza wspólną lokalizację.</figcaption>
+    </figure>
+    <ul><?php foreach ($overview['days'] as $item): ?>
+        <li><a href="<?= $h($url(['tab'=>'routes','route_date'=>$item['day']])) ?>#ep-route"><?= $h($date($item['day'])) ?></a>
+            <?php $mapped = $item['last'] - $item['first'] + 1; ?>
+            · <?= $mapped ?> z <?= $item['total'] ?> na mapie<?php if ($mapped): ?> (<?= $item['first'] ?><?= $mapped > 1 ? '–'.$item['last'] : '' ?>)<?php endif; ?></li>
+    <?php endforeach; ?></ul>
+</section>
+<?php elseif ($planner['route_days']): ?>
+    <p><a class="btn" href="<?= $h($url(['tab'=>'routes','route_date'=>$day,'campaign_map'=>'1'])) ?>#ep-campaign-map">Pokaż mapę wszystkich dni kampanii</a></p>
+<?php endif; ?>
 <section class="ep-section" id="ep-route" aria-labelledby="ep-route-title">
     <h2 id="ep-route-title">Trasa na <?= $h($date($day)) ?></h2>
+    <?php if ($analysis) { require __DIR__ . '/routeAnalysis.php'; } ?>
     <?php if ($savedStops): ?>
-        <?php if ($analysis) { require __DIR__ . '/routeAnalysis.php'; } ?>
         <h3>Adresy i wydarzenia</h3>
         <ol class="ep-events" id="ep-route-stops">
         <?php foreach ($savedStops as $index=>$stop):
             $event = $available[$stop['event_id']] ?? null;
             $mapUrl = $index === 0
-                ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($stop['location'])
+                ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($stop['point'] ?? $stop['location'])
                 : 'https://www.google.com/maps/dir/?' . http_build_query([
-                    'api'=>1, 'origin'=>$savedStops[$index-1]['location'], 'destination'=>$stop['location'],
+                    'api'=>1, 'origin'=>$savedStops[$index-1]['point'] ?? $savedStops[$index-1]['location'], 'destination'=>$stop['point'] ?? $stop['location'],
                 ], '', '&', PHP_QUERY_RFC3986);
             ?>
             <li>
@@ -102,6 +125,7 @@ if (!$rows) {
         <input class="input" type="time" name="departure" value="<?= $h($departure) ?>" required>
     </label>
     <p class="ep-help" id="ep-address-lookup-help">Wpisane współrzędne wyznaczają pozycję na mapie. Przy zmianie miejsca zaktualizuj także współrzędne.<?php if ($geocodeAvailable): ?> Wyszukanie w GUGiK wysyła adres wybranego przystanku do Geoportalu.<?php endif; ?></p>
+    <?php if (!empty($model['fieldScriptNonce'])) { require __DIR__ . '/routePointPicker.php'; } ?>
     <?php foreach ($rows as $index=>$row):
         $field = 'stops[' . $index . ']'; ?>
         <fieldset class="ep-section" id="ep-route-row-<?= $index + 1 ?>">
@@ -111,7 +135,7 @@ if (!$rows) {
                     <input class="input" name="<?= $field ?>[location]" maxlength="300" value="<?= $h($row['location'] ?? '') ?>">
                 </label>
                 <label class="ep-field">Współrzędne na mapie
-                    <input class="input" name="<?= $field ?>[point]" maxlength="64" placeholder="np. 52.2297, 21.0122"
+                    <input class="input" name="<?= $field ?>[point]" maxlength="64" placeholder="szerokość, długość"
                         value="<?= $h($row['point'] ?? '') ?>">
                 </label>
                 <label class="ep-field">Kolejność

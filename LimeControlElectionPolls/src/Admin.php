@@ -166,7 +166,7 @@ class LcepAdmin
         $error = '';
         if ($create) {
             if (!$canCreate) throw new CHttpException(403);
-            foreach (['title','area','request_id','country'] as $field) {
+            foreach (['title','area','request_id','country','currency'] as $field) {
                 $value = $request->getPost($field);
                 if ($value !== null) $input[$field] = $value;
             }
@@ -176,7 +176,10 @@ class LcepAdmin
                 $country = $selection;
                 $previous = $request->getPost('area_country', $country);
                 if ($request->getPost('intent') === 'choose_country' || $previous !== $country) {
-                    if ($previous !== $country) $input['area'] = $country;
+                    if ($previous !== $country) {
+                        $input['area'] = $country;
+                        unset($input['currency']);
+                    }
                 } else {
                     $id = LcEpPollStore::createCampaign($input);
                     App()->user->setState('lcep-notice-' . (-$id), 'Utworzono kampanię.');
@@ -198,7 +201,7 @@ class LcepAdmin
         $model = ['projects'=>$projects, 'canCreate'=>$canCreate, 'input'=>$input, 'error'=>$error,
             'countries'=>$countries, 'country'=>$country, 'territories'=>$canCreate ? LcepCampaignCountries::territories($country) : [],
             'csrfName'=>$request->csrfTokenName, 'csrfToken'=>$request->csrfToken,
-            'createUrl'=>self::projectsUrl('createCampaign'), 'assets'=>App()->assetManager->publish(dirname(__DIR__) . '/assets'),
+            'coordinationUrl'=>LcepCoordinationAdmin::url(), 'createUrl'=>self::projectsUrl('createCampaign'), 'assets'=>App()->assetManager->publish(dirname(__DIR__) . '/assets'),
             'backUrl'=>App()->createUrl('dashboard/view')];
         $this->htmlHeaders();
         require dirname(__DIR__) . '/views/plannerProjects.php';
@@ -549,6 +552,8 @@ class LcepAdmin
         $canConfigure = $researchSid && LcEpPollStore::canEdit($researchSid);
         $canManageExit = !$isCampaign && LcepExitAdmin::canManage($sid);
         $campaignId = $planner['campaign_id'] ?? null;
+        $canReadPlanner = LcEpPollStore::canReadPlanner($sid);
+        $ownPlanner = $campaignId && $canReadPlanner && LcEpPollStore::canReadPlanner(-$campaignId);
         $manageCampaign = $campaignId && LcEpPollStore::canManageCampaign($campaignId);
         $panelUrl = static function (array $params) use ($sid, $researchSid, $campaignId) {
             $targetTab = $params['tab'] ?? null;
@@ -570,7 +575,9 @@ class LcepAdmin
             'projectsUrl'=>self::projectsUrl(), 'surveyReportUrl'=>$canResearch && !empty($config['wave1']) ? self::url($researchSid, 'panel', ['tab'=>'report']) : '',
             'planner' => $planner, 'editEvent' => $editEvent, 'editTask' => $editTask,
             'committee' => $committee, 'canReadCommittee' => $researchSid && LcEpPollStore::canReadCommittee($researchSid),
-            'canReadPlanner' => LcEpPollStore::canReadPlanner($sid),
+            'canReadPlanner' => $canReadPlanner,
+            'coordinationUrl' => $ownPlanner ? LcepCoordinationAdmin::url(['campaign'=>$campaignId]) : '',
+            'materialsUrl' => $ownPlanner ? self::url(-$campaignId, 'campaignMaterials') : '',
             'plannerOnly' => !$canResearch,
             'canConfigure' => $canConfigure,
             'calendarMonth' => $month,
@@ -619,6 +626,9 @@ class LcepAdmin
                 throw new CHttpException(409, 'Trasa uległa zmianie. Wczytaj jej aktualną wersję.');
             }
             $model['routeAnalysis'] = LcEpRoutePlanning::overview($planner, $routeMode, $tiles);
+            if ($request->getQuery('campaign_map') === '1') {
+                $model['campaignMap'] = LcEpRoutePlanning::campaignMap($planner);
+            }
             $model['routeCandidates'] = $candidates;
             if ($canEdit) {
                 $share = LcEpFieldRoutes::manage($sid, $planner['route_day'], $planner);
@@ -630,7 +640,7 @@ class LcepAdmin
                     $share['url'] = $share['active'] ? self::fieldUrl($share['share_id'], 'fieldRoute', true) : null;
                 }
                 $model['fieldShare'] = $share;
-                if (!empty($share['active'])) $model['fieldScriptNonce'] = base64_encode(random_bytes(18));
+                $model['fieldScriptNonce'] = base64_encode(random_bytes(18));
                 $model['fieldManageUrl'] = self::url($sid, 'fieldManage');
                 $model['fieldAttempt'] = $action === 'fieldManage' ? ($input['field_action'] ?? null) : null;
                 $model['fieldRecipientsInput'] = ($action === 'fieldManage' && is_string($input['recipients'] ?? null)) ? $input['recipients'] : null;

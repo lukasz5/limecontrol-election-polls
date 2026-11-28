@@ -76,9 +76,16 @@ trait LcEpIndependentCampaigns
         $area = self::geography($input + ['area'=>$defaultArea], $country);
         $token = self::plannerId($input['request_id'] ?? null);
         $project = ['title'=>$title, 'area'=>$area, 'wave1'=>null, 'wave2'=>null];
-        $settings = json_encode($project + ['country'=>$country], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        // A PL form retried after upgrading must match the receipt written by the previous release.
-        $digest = hash('sha256', $country === 'PL' ? json_encode($project, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) : $settings);
+        // Forms from earlier releases carried amounts in PLN, including foreign campaigns.
+        $currency = $input['currency'] ?? 'PLN';
+        if (!in_array($currency, LcEpCampaignCountries::currencies(), true)) {
+            throw new DomainException('Wybierz obsługiwaną walutę budżetu.');
+        }
+        $settings = json_encode($project + ['country'=>$country, 'currency'=>$currency], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $receipt = $project;
+        if ($country !== 'PL') $receipt['country'] = $country;
+        if ($currency !== 'PLN') $receipt['currency'] = $currency;
+        $digest = hash('sha256', json_encode($receipt, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         self::installCampaigns();
         self::installPlanner();
         $uid = self::userId();

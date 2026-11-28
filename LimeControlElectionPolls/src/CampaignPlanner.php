@@ -11,7 +11,7 @@ final class LcEpCampaignPlanner
         }
         if ((!is_string($value) && !is_int($value))
             || !preg_match('/^([0-9]{1,9})(?:[,.]([0-9]{1,2}))?$/D', trim((string)$value), $matches)) {
-            throw new DomainException('Koszt podaj w PLN od 0 do 999999999,99, z najwyżej dwiema cyframi po przecinku.');
+            throw new DomainException('Koszt podaj w walucie kampanii od 0 do 999999999,99, z najwyżej dwiema cyframi po przecinku.');
         }
         return (int)$matches[1] * 100 + (int)str_pad($matches[2] ?? '', 2, '0');
     }

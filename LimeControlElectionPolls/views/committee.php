@@ -50,8 +50,9 @@ $areaName = static function ($code) use ($catalog) { return $catalog[$code] ?? $
 if (!$selected || !isset($committee['activity'])) { return; }
 $activity = $committee['activity'];
 $support = $committee['support'];
-$formatMoney = static function (int $cents) use ($number): string {
-    return $number(intdiv($cents, 100)) . ',' . str_pad((string) ($cents % 100), 2, '0', STR_PAD_LEFT) . ' zł';
+$unit = LcepCampaignCountries::currencyLabel($committee['currency'] ?? 'PLN');
+$formatMoney = static function (int $cents) use ($number, $unit): string {
+    return $number(intdiv($cents, 100)) . ',' . str_pad((string) ($cents % 100), 2, '0', STR_PAD_LEFT) . ' ' . $unit;
 };
 $formatBudget = static function (array $budget, string $type) use ($formatMoney): string {
     if (!$budget['items']) {

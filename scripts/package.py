@@ -14,6 +14,8 @@ required = [
     "views/countryHistory.php", "src/UsArchive.php", "data/us/president-2024.json",
     "LimeControlElectionPolls.php", "src/PkwCatalog.php", "src/PollStore.php", "src/Admin.php", "src/Ballot.php",
     "src/CampaignPlanner.php", "views/planner.php", "views/plannerCalendar.php", "views/plannerForm.php", "views/plannerProjects.php",
+    "src/Coordination.php", "src/CoordinationAdmin.php", "src/MaterialProviders.php", "src/CampaignMaterials.php", "src/MaterialsAdmin.php", "views/materials.php", "views/coordination.php",
+    "data/routes/country-outlines.json", "assets/route-map-picker.js", "views/routePointPicker.php",
     "assets/field-share.js", "src/FieldRoutes.php", "src/FieldNavigation.php", "views/fieldRoute.php", "views/fieldShare.php",
     "src/RouteMap.php", "src/RoutePlanning.php", "src/RouteGeography.php", "src/RouteSchedule.php",
     "data/routes/poland-outline.json", "data/route-localities-pl.json", "views/routeAnalysis.php", "views/routeSchedule.php",
@@ -42,7 +44,7 @@ with TemporaryDirectory(dir=dist) as temp:
     files[Path("README.md")] = root / "README.md"
     for doc in ["README.md", "councils.md", "mayors.md", "usa.md"]:
         files[Path("data") / doc] = root / "data" / doc
-    for doc in ["plan.md", "planner.md", "countries.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
+    for doc in ["plan.md", "planner.md", "coordination.md", "campaign-organisation.md", "materials.md", "countries.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
         files[Path("docs") / doc] = root / "docs" / doc
     for doc in (root / "docs/countries").glob("*/*.md"):
         files[doc.relative_to(root)] = doc

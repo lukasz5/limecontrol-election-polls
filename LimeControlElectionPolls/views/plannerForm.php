@@ -66,8 +66,8 @@ $formId = 'ep-planner-' . $kind;
                 </select>
             </label>
         <?php endif; ?>
-        <?php foreach (['planned_cost' => 'Koszt planowany (zł)', 'actual_cost' => 'Koszt rzeczywisty (zł)'] as $key => $label): ?>
-            <label class="ep-field"><?= $label ?>
+        <?php foreach (['planned_cost' => 'Koszt planowany', 'actual_cost' => 'Koszt rzeczywisty'] as $key => $label): ?>
+            <label class="ep-field"><?= $h($label) ?> (<?= $h($unit) ?>)
                 <input class="input" type="text" name="<?= $key ?>" inputmode="decimal" placeholder="0,00" aria-describedby="<?= $formId ?>-cost" value="<?= $h($values[$key]) ?>">
             </label>
         <?php endforeach; ?>
@@ -78,7 +78,7 @@ $formId = 'ep-planner-' . $kind;
         </datalist>
         <p class="ep-help" id="ep-area-format">Użyj kodu PKW obszaru objętego wydarzeniem, np. W:22, P:2204 lub G:220404.</p>
     <?php endif; ?>
-    <p class="ep-help" id="<?= $formId ?>-cost">Podaj koszty w złotych, z dokładnością do grosza. Pozostaw pole puste, jeśli kwota jest jeszcze nieznana.</p>
+    <p class="ep-help" id="<?= $formId ?>-cost">Waluta kosztów to <?= $h($currency) ?>. Możesz podać do dwóch miejsc po przecinku. Pozostaw pole puste, jeśli kwota jest jeszcze nieznana.</p>
     <div class="ep-actions">
         <button class="btn btn-primary" type="submit"><?= $isEventForm ? 'Zapisz wydarzenie' : 'Zapisz zadanie' ?></button>
         <?php if ($editing || $draft): ?><a href="<?= $h($url(['tab' => 'planner', 'month' => $monthKey])) ?>#ep-planner-month"><?= $draft ? 'Wczytaj aktualny planer' : 'Anuluj edycję' ?></a><?php endif; ?>

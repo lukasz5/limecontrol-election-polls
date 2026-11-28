@@ -50,6 +50,26 @@ final class LcEpRoutePlanning
         return $result;
     }
 
+    /** Called on explicit request, after the caller authorizes this planner. */
+    public static function campaignMap(array $planner): array
+    {
+        $country = $planner['country'] ?? 'PL';
+        $routes = App()->db->createCommand()->select('route_day,payload')->from(LcEpCampaignRoute::TABLE)
+            ->where('sid = :sid', [':sid'=>$planner['storage_key']])->order('route_day')->query();
+        $days = $points = [];
+        foreach ($routes as $row) {
+            $route = json_decode($row['payload'], true, 8, JSON_THROW_ON_ERROR);
+            $stops = $route['stops'] ?? $route;
+            $first = count($points) + 1;
+            foreach ($stops as $stop) {
+                $point = LcEpRouteGeography::point($stop, $country);
+                if ($point !== null) $points[] = $point;
+            }
+            $days[] = ['day'=>$row['route_day'], 'first'=>$first, 'last'=>count($points), 'total'=>count($stops)];
+        }
+        return ['days'=>$days, 'map'=>LcEpRouteMap::build($points, array_keys($points), false, [], $country, false)];
+    }
+
     private static function remember(array $planner, array $order): string
     {
         $user = App()->user;
