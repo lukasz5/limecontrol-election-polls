@@ -17,7 +17,7 @@ final class LcepElectionMapCanvas
             }
         }
         $this->view = $points ? LcEpRouteMap::viewport($points) : $country['view'];
-        $this->world = 256 * (2 ** $this->view['z']);
+        $this->world = $this->view['vectorScale'] ?? 256 * (2 ** $this->view['z']);
     }
 
     private function xy(float $x, float $y): string

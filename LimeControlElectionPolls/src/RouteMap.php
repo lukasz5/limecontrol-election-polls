@@ -30,10 +30,12 @@ final class LcEpRouteMap
         }
         $y = array_column($points, 1);
         $height = max($y) - min($y);
+        // Vector overlays can use the entire frame; street tiles require integer zoom levels.
+        $vectorScale = min((self::WIDTH-78)/max($right-$left,1e-12), (self::HEIGHT-72)/max($height,1e-12), 256*(2**16));
         $zoom = 16;
         while ($zoom > 0 && (($right - $left) * 256 * (2 ** $zoom) > self::WIDTH - 78
             || $height * 256 * (2 ** $zoom) > self::HEIGHT - 72)) --$zoom;
-        return ['x'=>fmod(($left + $right) / 2, 1), 'y'=>(max($y) + min($y)) / 2, 'z'=>$zoom];
+        return ['x'=>fmod(($left + $right) / 2, 1), 'y'=>(max($y) + min($y)) / 2, 'z'=>$zoom, 'vectorScale'=>$vectorScale];
     }
 
     /** Display geometry only. Never used for choosing a stop or assigning an electoral area. */
