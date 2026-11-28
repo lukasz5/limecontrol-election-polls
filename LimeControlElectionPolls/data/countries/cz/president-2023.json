@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "country_code": "CZ",
+  "election": "Volba prezidenta republiky",
+  "year": 2023,
+  "source": {
+    "publisher": "Český statistický úřad",
+    "revision": "Usnesení Nejvyššího správního soudu Vol 100/2023 - 74 ze dne 21. února 2023",
+    "open_data": "https://volby.gov.cz/opendata/prez2023nss/prez2023nss_opendata.htm",
+    "summary": "https://volby.gov.cz/pls/prez2023nss/pe2?xjazyk=CZ",
+    "xml": {
+      "national": "https://volby.gov.cz/pls/prez2023nss/vysledky",
+      "regions": "https://volby.gov.cz/pls/prez2023nss/vysledky_krajmesta?kolo={round}",
+      "abroad": "https://volby.gov.cz/pls/prez2023nss/vysledky_zahranici?kolo={round}"
+    }
+  },
+  "labels": {
+    "precincts": "Okrsky – počet",
+    "precincts_counted": "Okrsky – zpracováno",
+    "registered_voters": "Voliči v seznamu",
+    "issued_envelopes": "Vydané obálky",
+    "returned_envelopes": "Odevzdané obálky",
+    "valid_votes": "Platné hlasy"
+  },
+  "candidates": {
+    "1": "Pavel Fischer",
+    "2": "Jaroslav Bašta",
+    "4": "Petr Pavel",
+    "5": "Tomáš Zima",
+    "6": "Danuše Nerudová",
+    "7": "Andrej Babiš",
+    "8": "Karel Diviš",
+    "9": "Marek Hilšer"
+  },
+  "elected_candidate": 4,
+  "rounds": {
+    "1": {
+      "dates": [
+        "2023-01-13",
+        "2023-01-14"
+      ],
+      "areas": {
+        "CZ": {
+          "name": "Česká republika",
+          "level": "stát",
+          "totals": {
+            "precincts": 14857,
+            "precincts_counted": 14857,
+            "registered_voters": 8245962,
+            "issued_envelopes": 5626824,
+            "returned_envelopes": 5622815,
+            "valid_votes": 5578689
+          },
+          "candidate_votes": {
+            "1": 376707,
+            "2": 248375,
+            "4": 1975156,
+            "5": 30769,
+            "6": 777080,
+            "7": 1952214,
+            "8": 75476,
+            "9": 142912
+          }
+        },
+        "CZ010": {
+          "name": "Hlavní město Praha",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1124,
+            "precincts_counted": 1124,
+            "registered_voters": 906852,
+            "issued_envelopes": 643396,
+            "returned_envelopes": 642799,
+            "valid_votes": 636788
+          },
+          "candidate_votes": {
+            "1": 48833,
+            "2": 17627,
+            "4": 324945,
+            "5": 3390,
+            "6": 92660,
+            "7": 127912,
+            "8": 6941,
+            "9": 14480
+          }
+        },
+        "CZ020": {
+          "name": "Středočeský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 2068,
+            "precincts_counted": 2068,
+            "registered_voters": 1050489,
+            "issued_envelopes": 750061,
+            "returned_envelopes": 749521,
+            "valid_votes": 742895
+          },
+          "candidate_votes": {
+            "1": 45661,
+            "2": 26759,
+            "4": 301558,
+            "5": 4494,
+            "6": 102753,
+            "7": 232222,
+            "8": 10277,
+            "9": 19171
+          }
+        },
+        "CZ031": {
+          "name": "Jihočeský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1258,
+            "precincts_counted": 1258,
+            "registered_voters": 506030,
+            "issued_envelopes": 351341,
+            "returned_envelopes": 351173,
+            "valid_votes": 348715
+          },
+          "candidate_votes": {
+            "1": 25852,
+            "2": 15155,
+            "4": 116874,
+            "5": 2202,
+            "6": 52431,
+            "7": 121618,
+            "8": 4763,
+            "9": 9820
+          }
+        },
+        "CZ032": {
+          "name": "Plzeňský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1088,
+            "precincts_counted": 1088,
+            "registered_voters": 449325,
+            "issued_envelopes": 306773,
+            "returned_envelopes": 306607,
+            "valid_votes": 304324
+          },
+          "candidate_votes": {
+            "1": 17618,
+            "2": 14638,
+            "4": 104888,
+            "5": 1761,
+            "6": 39496,
+            "7": 113739,
+            "8": 4217,
+            "9": 7967
+          }
+        },
+        "CZ041": {
+          "name": "Karlovarský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 345,
+            "precincts_counted": 345,
+            "registered_voters": 227663,
+            "issued_envelopes": 136298,
+            "returned_envelopes": 136162,
+            "valid_votes": 135016
+          },
+          "candidate_votes": {
+            "1": 6207,
+            "2": 7665,
+            "4": 42395,
+            "5": 750,
+            "6": 15275,
+            "7": 57850,
+            "8": 1904,
+            "9": 2970
+          }
+        },
+        "CZ042": {
+          "name": "Ústecký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1046,
+            "precincts_counted": 1046,
+            "registered_voters": 636376,
+            "issued_envelopes": 391344,
+            "returned_envelopes": 391107,
+            "valid_votes": 388042
+          },
+          "candidate_votes": {
+            "1": 15223,
+            "2": 17017,
+            "4": 113648,
+            "5": 1966,
+            "6": 42783,
+            "7": 183464,
+            "8": 5207,
+            "9": 8734
+          }
+        },
+        "CZ051": {
+          "name": "Liberecký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 582,
+            "precincts_counted": 582,
+            "registered_voters": 345653,
+            "issued_envelopes": 232533,
+            "returned_envelopes": 232370,
+            "valid_votes": 230406
+          },
+          "candidate_votes": {
+            "1": 14203,
+            "2": 11482,
+            "4": 82026,
+            "5": 1276,
+            "6": 31974,
+            "7": 79229,
+            "8": 4028,
+            "9": 6188
+          }
+        },
+        "CZ052": {
+          "name": "Královéhradecký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 920,
+            "precincts_counted": 920,
+            "registered_voters": 435549,
+            "issued_envelopes": 308829,
+            "returned_envelopes": 308698,
+            "valid_votes": 306375
+          },
+          "candidate_votes": {
+            "1": 19789,
+            "2": 13919,
+            "4": 111177,
+            "5": 1736,
+            "6": 44579,
+            "7": 102027,
+            "8": 4501,
+            "9": 8647
+          }
+        },
+        "CZ053": {
+          "name": "Pardubický kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 877,
+            "precincts_counted": 877,
+            "registered_voters": 403973,
+            "issued_envelopes": 288703,
+            "returned_envelopes": 288586,
+            "valid_votes": 286506
+          },
+          "candidate_votes": {
+            "1": 19305,
+            "2": 13496,
+            "4": 96233,
+            "5": 1692,
+            "6": 44397,
+            "7": 99131,
+            "8": 3995,
+            "9": 8257
+          }
+        },
+        "CZ063": {
+          "name": "Kraj Vysočina",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1138,
+            "precincts_counted": 1138,
+            "registered_voters": 401931,
+            "issued_envelopes": 291552,
+            "returned_envelopes": 291367,
+            "valid_votes": 289372
+          },
+          "candidate_votes": {
+            "1": 24931,
+            "2": 12360,
+            "4": 91056,
+            "5": 1813,
+            "6": 43677,
+            "7": 102737,
+            "8": 4017,
+            "9": 8781
+          }
+        },
+        "CZ064": {
+          "name": "Jihomoravský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1408,
+            "precincts_counted": 1408,
+            "registered_voters": 940373,
+            "issued_envelopes": 643933,
+            "returned_envelopes": 643405,
+            "valid_votes": 638825
+          },
+          "candidate_votes": {
+            "1": 49655,
+            "2": 30782,
+            "4": 217446,
+            "5": 2969,
+            "6": 98193,
+            "7": 216535,
+            "8": 7916,
+            "9": 15329
+          }
+        },
+        "CZ071": {
+          "name": "Olomoucký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 934,
+            "precincts_counted": 934,
+            "registered_voters": 502360,
+            "issued_envelopes": 337795,
+            "returned_envelopes": 337520,
+            "valid_votes": 334906
+          },
+          "candidate_votes": {
+            "1": 22595,
+            "2": 18821,
+            "4": 99395,
+            "5": 1814,
+            "6": 46126,
+            "7": 132538,
+            "8": 4918,
+            "9": 8699
+          }
+        },
+        "CZ072": {
+          "name": "Zlínský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 685,
+            "precincts_counted": 685,
+            "registered_voters": 462250,
+            "issued_envelopes": 320548,
+            "returned_envelopes": 320377,
+            "valid_votes": 317993
+          },
+          "candidate_votes": {
+            "1": 29862,
+            "2": 17626,
+            "4": 97087,
+            "5": 1794,
+            "6": 45551,
+            "7": 112193,
+            "8": 4567,
+            "9": 9313
+          }
+        },
+        "CZ080": {
+          "name": "Moravskoslezský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1274,
+            "precincts_counted": 1274,
+            "registered_voters": 954949,
+            "issued_envelopes": 607805,
+            "returned_envelopes": 607218,
+            "valid_votes": 602645
+          },
+          "candidate_votes": {
+            "1": 35857,
+            "2": 30826,
+            "4": 167544,
+            "5": 3084,
+            "6": 72662,
+            "7": 270373,
+            "8": 8155,
+            "9": 14144
+          }
+        },
+        "ZAHRANICI": {
+          "name": "Zahraničí",
+          "level": "zahraničí",
+          "totals": {
+            "precincts": 110,
+            "precincts_counted": 110,
+            "registered_voters": 22189,
+            "issued_envelopes": 15913,
+            "returned_envelopes": 15905,
+            "valid_votes": 15881
+          },
+          "candidate_votes": {
+            "1": 1116,
+            "2": 202,
+            "4": 8884,
+            "5": 28,
+            "6": 4523,
+            "7": 646,
+            "8": 70,
+            "9": 412
+          }
+        }
+      }
+    },
+    "2": {
+      "dates": [
+        "2023-01-27",
+        "2023-01-28"
+      ],
+      "areas": {
+        "CZ": {
+          "name": "Česká republika",
+          "level": "stát",
+          "totals": {
+            "precincts": 14857,
+            "precincts_counted": 14857,
+            "registered_voters": 8242566,
+            "issued_envelopes": 5790001,
+            "returned_envelopes": 5787540,
+            "valid_votes": 5759199
+          },
+          "candidate_votes": {
+            "4": 3359301,
+            "7": 2399898
+          }
+        },
+        "CZ010": {
+          "name": "Hlavní město Praha",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1124,
+            "precincts_counted": 1124,
+            "registered_voters": 904378,
+            "issued_envelopes": 661713,
+            "returned_envelopes": 661311,
+            "valid_votes": 657941
+          },
+          "candidate_votes": {
+            "4": 502588,
+            "7": 155353
+          }
+        },
+        "CZ020": {
+          "name": "Středočeský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 2068,
+            "precincts_counted": 2068,
+            "registered_voters": 1047322,
+            "issued_envelopes": 762278,
+            "returned_envelopes": 761978,
+            "valid_votes": 758243
+          },
+          "candidate_votes": {
+            "4": 480264,
+            "7": 277979
+          }
+        },
+        "CZ031": {
+          "name": "Jihočeský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1258,
+            "precincts_counted": 1258,
+            "registered_voters": 507224,
+            "issued_envelopes": 358888,
+            "returned_envelopes": 358763,
+            "valid_votes": 356996
+          },
+          "candidate_votes": {
+            "4": 209114,
+            "7": 147882
+          }
+        },
+        "CZ032": {
+          "name": "Plzeňský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1088,
+            "precincts_counted": 1088,
+            "registered_voters": 449263,
+            "issued_envelopes": 314661,
+            "returned_envelopes": 314545,
+            "valid_votes": 313126
+          },
+          "candidate_votes": {
+            "4": 174447,
+            "7": 138679
+          }
+        },
+        "CZ041": {
+          "name": "Karlovarský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 345,
+            "precincts_counted": 345,
+            "registered_voters": 228371,
+            "issued_envelopes": 143320,
+            "returned_envelopes": 143239,
+            "valid_votes": 142590
+          },
+          "candidate_votes": {
+            "4": 69882,
+            "7": 72708
+          }
+        },
+        "CZ042": {
+          "name": "Ústecký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1046,
+            "precincts_counted": 1046,
+            "registered_voters": 634647,
+            "issued_envelopes": 409743,
+            "returned_envelopes": 409556,
+            "valid_votes": 407960
+          },
+          "candidate_votes": {
+            "4": 185743,
+            "7": 222217
+          }
+        },
+        "CZ051": {
+          "name": "Liberecký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 582,
+            "precincts_counted": 582,
+            "registered_voters": 348421,
+            "issued_envelopes": 241571,
+            "returned_envelopes": 241467,
+            "valid_votes": 240055
+          },
+          "candidate_votes": {
+            "4": 141170,
+            "7": 98885
+          }
+        },
+        "CZ052": {
+          "name": "Královéhradecký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 920,
+            "precincts_counted": 920,
+            "registered_voters": 437952,
+            "issued_envelopes": 317565,
+            "returned_envelopes": 317470,
+            "valid_votes": 315638
+          },
+          "candidate_votes": {
+            "4": 190050,
+            "7": 125588
+          }
+        },
+        "CZ053": {
+          "name": "Pardubický kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 877,
+            "precincts_counted": 877,
+            "registered_voters": 402829,
+            "issued_envelopes": 292749,
+            "returned_envelopes": 292671,
+            "valid_votes": 291029
+          },
+          "candidate_votes": {
+            "4": 169051,
+            "7": 121978
+          }
+        },
+        "CZ063": {
+          "name": "Kraj Vysočina",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1138,
+            "precincts_counted": 1138,
+            "registered_voters": 400332,
+            "issued_envelopes": 294749,
+            "returned_envelopes": 294669,
+            "valid_votes": 293246
+          },
+          "candidate_votes": {
+            "4": 168295,
+            "7": 124951
+          }
+        },
+        "CZ064": {
+          "name": "Jihomoravský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1408,
+            "precincts_counted": 1408,
+            "registered_voters": 937786,
+            "issued_envelopes": 659858,
+            "returned_envelopes": 659513,
+            "valid_votes": 656455
+          },
+          "candidate_votes": {
+            "4": 387267,
+            "7": 269188
+          }
+        },
+        "CZ071": {
+          "name": "Olomoucký kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 934,
+            "precincts_counted": 934,
+            "registered_voters": 502441,
+            "issued_envelopes": 349230,
+            "returned_envelopes": 349100,
+            "valid_votes": 347328
+          },
+          "candidate_votes": {
+            "4": 179888,
+            "7": 167440
+          }
+        },
+        "CZ072": {
+          "name": "Zlínský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 685,
+            "precincts_counted": 685,
+            "registered_voters": 460633,
+            "issued_envelopes": 326689,
+            "returned_envelopes": 326586,
+            "valid_votes": 324839
+          },
+          "candidate_votes": {
+            "4": 183676,
+            "7": 141163
+          }
+        },
+        "CZ080": {
+          "name": "Moravskoslezský kraj",
+          "level": "kraj",
+          "totals": {
+            "precincts": 1274,
+            "precincts_counted": 1274,
+            "registered_voters": 952310,
+            "issued_envelopes": 633984,
+            "returned_envelopes": 633676,
+            "valid_votes": 630821
+          },
+          "candidate_votes": {
+            "4": 296031,
+            "7": 334790
+          }
+        },
+        "ZAHRANICI": {
+          "name": "Zahraničí",
+          "level": "zahraničí",
+          "totals": {
+            "precincts": 110,
+            "precincts_counted": 110,
+            "registered_voters": 28657,
+            "issued_envelopes": 23003,
+            "returned_envelopes": 22996,
+            "valid_votes": 22932
+          },
+          "candidate_votes": {
+            "4": 21835,
+            "7": 1097
+          }
+        }
+      }
+    }
+  }
+}

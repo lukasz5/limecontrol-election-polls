@@ -1,0 +1,2885 @@
+{
+  "schema_version": 1,
+  "country_code": "FI",
+  "election_id": "EKV-2023",
+  "election_name_fi": "Eduskuntavaalit 2023",
+  "election_name_sv": "Riksdagsvalet 2023",
+  "election_date": "2023-04-02",
+  "confirmed_on": "2023-04-05",
+  "authority": "Oikeusministeriö",
+  "summary_url": "https://tulospalvelu.vaalit.fi/EKV-2023/fi/tulos_kokomaa.html",
+  "sources": {
+    "area_results": {
+      "archive_url": "https://tulospalvelu.vaalit.fi/EKV-2023/ekv-2023_alu_maa.xml.zip",
+      "xml_sha256": "5bae8adbfc758882a39e365bd900bbcecd55819562db4cd0ea1f43b9cfef26c3"
+    },
+    "nominator_results": {
+      "archive_url": "https://tulospalvelu.vaalit.fi/EKV-2023/ekv-2023_puo_maa.xml.zip",
+      "xml_sha256": "5f60ea094a0ba49c8793ec487adc2607af716fe113b505313d3b042fbc77647a"
+    }
+  },
+  "labels_fi": {
+    "constituency": "Vaalipiiri",
+    "nominators": "Ehdokasasettajat",
+    "valid_votes": "Hyväksytyt äänet",
+    "invalid_votes": "Mitättömät äänet",
+    "advance": "Ennakkoäänet",
+    "election_day": "Vaalipäivän äänet"
+  },
+  "areas": [
+    {
+      "code": "FI",
+      "parent": null,
+      "name_fi": "Koko maa",
+      "name_sv": "Hela landet",
+      "valid_votes": {
+        "advance": 1750546,
+        "election_day": 1345058,
+        "total": 3095604
+      },
+      "invalid_votes": {
+        "advance": 8439,
+        "election_day": 5995,
+        "total": 14434
+      },
+      "total_ballots": 3110038,
+      "seats": 200,
+      "nominators": [
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 365598,
+            "election_day": 251954,
+            "total": 617552
+          },
+          "seats": 43
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 329795,
+            "election_day": 291186,
+            "total": 620981
+          },
+          "seats": 46
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 361330,
+            "election_day": 283225,
+            "total": 644555
+          },
+          "seats": 48
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 218700,
+            "election_day": 130940,
+            "total": 349640
+          },
+          "seats": 23
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 123868,
+            "election_day": 93927,
+            "total": 217795
+          },
+          "seats": 13
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 135557,
+            "election_day": 82873,
+            "total": 218430
+          },
+          "seats": 11
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 70160,
+            "election_day": 63358,
+            "total": 133518
+          },
+          "seats": 9
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 76406,
+            "election_day": 54288,
+            "total": 130694
+          },
+          "seats": 5
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 34939,
+            "election_day": 40056,
+            "total": 74995
+          },
+          "seats": 1
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 7748,
+            "election_day": 7234,
+            "total": 14982
+          },
+          "seats": 0
+        },
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 1505,
+            "election_day": 1553,
+            "total": 3058
+          },
+          "seats": 0
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 1596,
+            "election_day": 1511,
+            "total": 3107
+          },
+          "seats": 0
+        },
+        {
+          "id": "36",
+          "name_fi": "Feministinen puolue",
+          "name_sv": "Feministiska partiet",
+          "votes": {
+            "advance": 636,
+            "election_day": 478,
+            "total": 1114
+          },
+          "seats": 0
+        },
+        {
+          "id": "20",
+          "name_fi": "Kansalaisliitto",
+          "name_sv": "Medborgarförbundet",
+          "votes": {
+            "advance": 77,
+            "election_day": 92,
+            "total": 169
+          },
+          "seats": 0
+        },
+        {
+          "id": "37",
+          "name_fi": "Korjausliike",
+          "name_sv": "Korjausliike",
+          "votes": {
+            "advance": 677,
+            "election_day": 685,
+            "total": 1362
+          },
+          "seats": 0
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 508,
+            "election_day": 717,
+            "total": 1225
+          },
+          "seats": 0
+        },
+        {
+          "id": "41",
+          "name_fi": "Avoin Puolue",
+          "name_sv": "Öppna Partiet",
+          "votes": {
+            "advance": 485,
+            "election_day": 500,
+            "total": 985
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 1841,
+            "election_day": 1203,
+            "total": 3044
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 1835,
+            "election_day": 3059,
+            "total": 4894
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 2650,
+            "election_day": 5819,
+            "total": 8469
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 7823,
+            "election_day": 19735,
+            "total": 27558
+          },
+          "seats": 0
+        },
+        {
+          "id": "45",
+          "name_fi": "Sinimusta Liike",
+          "name_sv": "Sinimusta Liike",
+          "votes": {
+            "advance": 1157,
+            "election_day": 1150,
+            "total": 2307
+          },
+          "seats": 0
+        },
+        {
+          "id": "99",
+          "name_fi": "Muut ryhmät",
+          "name_sv": "Övriga grupper",
+          "votes": {
+            "advance": 5655,
+            "election_day": 9515,
+            "total": 15170
+          },
+          "seats": 1
+        }
+      ]
+    },
+    {
+      "code": "V:01",
+      "parent": "FI",
+      "name_fi": "Helsingin vaalipiiri",
+      "name_sv": "Helsingfors valkrets",
+      "valid_votes": {
+        "advance": 212278,
+        "election_day": 176223,
+        "total": 388501
+      },
+      "invalid_votes": {
+        "advance": 1744,
+        "election_day": 1235,
+        "total": 2979
+      },
+      "total_ballots": 391480,
+      "seats": 23,
+      "nominators": [
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 622,
+            "election_day": 652,
+            "total": 1274
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 1801,
+            "election_day": 1738,
+            "total": 3539
+          },
+          "seats": 0
+        },
+        {
+          "id": "41",
+          "name_fi": "Avoin Puolue",
+          "name_sv": "Öppna Partiet",
+          "votes": {
+            "advance": 462,
+            "election_day": 487,
+            "total": 949
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 323,
+            "election_day": 662,
+            "total": 985
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 27758,
+            "election_day": 18104,
+            "total": 45862
+          },
+          "seats": 3
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 11531,
+            "election_day": 8148,
+            "total": 19679
+          },
+          "seats": 1
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 3971,
+            "election_day": 4973,
+            "total": 8944
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 56261,
+            "election_day": 46331,
+            "total": 102592
+          },
+          "seats": 7
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 424,
+            "election_day": 286,
+            "total": 710
+          },
+          "seats": 0
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 43412,
+            "election_day": 37902,
+            "total": 81314
+          },
+          "seats": 5
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 23220,
+            "election_day": 20652,
+            "total": 43872
+          },
+          "seats": 3
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 32501,
+            "election_day": 26978,
+            "total": 59479
+          },
+          "seats": 4
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 86,
+            "election_day": 138,
+            "total": 224
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 1005,
+            "election_day": 1965,
+            "total": 2970
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 234,
+            "election_day": 371,
+            "total": 605
+          },
+          "seats": 0
+        },
+        {
+          "id": "36",
+          "name_fi": "Feministinen puolue",
+          "name_sv": "Feministiska partiet",
+          "votes": {
+            "advance": 318,
+            "election_day": 240,
+            "total": 558
+          },
+          "seats": 0
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 335,
+            "election_day": 362,
+            "total": 697
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 3494,
+            "election_day": 2612,
+            "total": 6106
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 4156,
+            "election_day": 3216,
+            "total": 7372
+          },
+          "seats": 0
+        },
+        {
+          "id": "37",
+          "name_fi": "Korjausliike",
+          "name_sv": "Korjausliike",
+          "votes": {
+            "advance": 353,
+            "election_day": 394,
+            "total": 747
+          },
+          "seats": 0
+        },
+        {
+          "id": "0121",
+          "name_fi": "Jyrki Helminen",
+          "name_sv": "Jyrki Helminen",
+          "votes": {
+            "advance": 11,
+            "election_day": 12,
+            "total": 23
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:02",
+      "parent": "FI",
+      "name_fi": "Uudenmaan vaalipiiri",
+      "name_sv": "Nylands valkrets",
+      "valid_votes": {
+        "advance": 291346,
+        "election_day": 273960,
+        "total": 565306
+      },
+      "invalid_votes": {
+        "advance": 963,
+        "election_day": 971,
+        "total": 1934
+      },
+      "total_ballots": 567240,
+      "seats": 37,
+      "nominators": [
+        {
+          "id": "36",
+          "name_fi": "Feministinen puolue",
+          "name_sv": "Feministiska partiet",
+          "votes": {
+            "advance": 220,
+            "election_day": 185,
+            "total": 405
+          },
+          "seats": 0
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 385,
+            "election_day": 388,
+            "total": 773
+          },
+          "seats": 0
+        },
+        {
+          "id": "45",
+          "name_fi": "Sinimusta Liike",
+          "name_sv": "Sinimusta Liike",
+          "votes": {
+            "advance": 691,
+            "election_day": 672,
+            "total": 1363
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 74879,
+            "election_day": 73266,
+            "total": 148145
+          },
+          "seats": 11
+        },
+        {
+          "id": "20",
+          "name_fi": "Kansalaisliitto",
+          "name_sv": "Medborgarförbundet",
+          "votes": {
+            "advance": 32,
+            "election_day": 26,
+            "total": 58
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 14546,
+            "election_day": 11208,
+            "total": 25754
+          },
+          "seats": 1
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 8911,
+            "election_day": 12200,
+            "total": 21111
+          },
+          "seats": 1
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 10855,
+            "election_day": 8862,
+            "total": 19717
+          },
+          "seats": 1
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 21946,
+            "election_day": 21268,
+            "total": 43214
+          },
+          "seats": 3
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 61125,
+            "election_day": 51236,
+            "total": 112361
+          },
+          "seats": 8
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 533,
+            "election_day": 1213,
+            "total": 1746
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 2147,
+            "election_day": 2281,
+            "total": 4428
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 51022,
+            "election_day": 51667,
+            "total": 102689
+          },
+          "seats": 7
+        },
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 282,
+            "election_day": 377,
+            "total": 659
+          },
+          "seats": 0
+        },
+        {
+          "id": "37",
+          "name_fi": "Korjausliike",
+          "name_sv": "Korjausliike",
+          "votes": {
+            "advance": 106,
+            "election_day": 141,
+            "total": 247
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 14547,
+            "election_day": 12402,
+            "total": 26949
+          },
+          "seats": 2
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 27183,
+            "election_day": 21776,
+            "total": 48959
+          },
+          "seats": 3
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 58,
+            "election_day": 123,
+            "total": 181
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 313,
+            "election_day": 610,
+            "total": 923
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 1190,
+            "election_day": 3658,
+            "total": 4848
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 232,
+            "election_day": 202,
+            "total": 434
+          },
+          "seats": 0
+        },
+        {
+          "id": "0222",
+          "name_fi": "Birgitta Johansson",
+          "name_sv": "Birgitta Johansson",
+          "votes": {
+            "advance": 110,
+            "election_day": 157,
+            "total": 267
+          },
+          "seats": 0
+        },
+        {
+          "id": "0223",
+          "name_fi": "Tomi Mäkinen",
+          "name_sv": "Tomi Mäkinen",
+          "votes": {
+            "advance": 33,
+            "election_day": 42,
+            "total": 75
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:03",
+      "parent": "FI",
+      "name_fi": "Varsinais-Suomen vaalipiiri",
+      "name_sv": "Egentliga Finlands valkrets",
+      "valid_votes": {
+        "advance": 157969,
+        "election_day": 120803,
+        "total": 278772
+      },
+      "invalid_votes": {
+        "advance": 645,
+        "election_day": 417,
+        "total": 1062
+      },
+      "total_ballots": 279834,
+      "seats": 17,
+      "nominators": [
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 636,
+            "election_day": 1540,
+            "total": 2176
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 133,
+            "election_day": 236,
+            "total": 369
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 4423,
+            "election_day": 3438,
+            "total": 7861
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 63,
+            "election_day": 46,
+            "total": 109
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 179,
+            "election_day": 387,
+            "total": 566
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 13482,
+            "election_day": 9944,
+            "total": 23426
+          },
+          "seats": 1
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 19808,
+            "election_day": 12400,
+            "total": 32208
+          },
+          "seats": 2
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 28719,
+            "election_day": 26986,
+            "total": 55705
+          },
+          "seats": 4
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 2946,
+            "election_day": 3592,
+            "total": 6538
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 629,
+            "election_day": 586,
+            "total": 1215
+          },
+          "seats": 0
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 142,
+            "election_day": 166,
+            "total": 308
+          },
+          "seats": 0
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 8599,
+            "election_day": 5186,
+            "total": 13785
+          },
+          "seats": 1
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 11341,
+            "election_day": 8070,
+            "total": 19411
+          },
+          "seats": 1
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 29949,
+            "election_day": 20594,
+            "total": 50543
+          },
+          "seats": 3
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 36729,
+            "election_day": 27450,
+            "total": 64179
+          },
+          "seats": 5
+        },
+        {
+          "id": "45",
+          "name_fi": "Sinimusta Liike",
+          "name_sv": "Sinimusta Liike",
+          "votes": {
+            "advance": 157,
+            "election_day": 169,
+            "total": 326
+          },
+          "seats": 0
+        },
+        {
+          "id": "0317",
+          "name_fi": "Voitto Suominen",
+          "name_sv": "Voitto Suominen",
+          "votes": {
+            "advance": 34,
+            "election_day": 13,
+            "total": 47
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:04",
+      "parent": "FI",
+      "name_fi": "Satakunnan vaalipiiri",
+      "name_sv": "Satakunta valkrets",
+      "valid_votes": {
+        "advance": 74340,
+        "election_day": 45271,
+        "total": 119611
+      },
+      "invalid_votes": {
+        "advance": 340,
+        "election_day": 183,
+        "total": 523
+      },
+      "total_ballots": 120134,
+      "seats": 8,
+      "nominators": [
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 34,
+            "election_day": 28,
+            "total": 62
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 438,
+            "election_day": 1014,
+            "total": 1452
+          },
+          "seats": 0
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 27,
+            "election_day": 13,
+            "total": 40
+          },
+          "seats": 0
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 1078,
+            "election_day": 1020,
+            "total": 2098
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 2400,
+            "election_day": 1438,
+            "total": 3838
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 6400,
+            "election_day": 3503,
+            "total": 9903
+          },
+          "seats": 0
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 292,
+            "election_day": 125,
+            "total": 417
+          },
+          "seats": 0
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 19546,
+            "election_day": 9881,
+            "total": 29427
+          },
+          "seats": 2
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 2031,
+            "election_day": 1204,
+            "total": 3235
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 12744,
+            "election_day": 7637,
+            "total": 20381
+          },
+          "seats": 2
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 79,
+            "election_day": 167,
+            "total": 246
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 10997,
+            "election_day": 5640,
+            "total": 16637
+          },
+          "seats": 1
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 18274,
+            "election_day": 13601,
+            "total": 31875
+          },
+          "seats": 3
+        }
+      ]
+    },
+    {
+      "code": "V:05",
+      "parent": "FI",
+      "name_fi": "Ahvenanmaan maakunnan vaalipiiri",
+      "name_sv": "Landskapet Ålands valkrets",
+      "valid_votes": {
+        "advance": 4631,
+        "election_day": 8752,
+        "total": 13383
+      },
+      "invalid_votes": {
+        "advance": 40,
+        "election_day": 87,
+        "total": 127
+      },
+      "total_ballots": 13510,
+      "seats": 1,
+      "nominators": [
+        {
+          "id": "051",
+          "name_fi": "Hållbart Initiativ, gemensam lista",
+          "name_sv": "Hållbart Initiativ, gemensam lista",
+          "votes": {
+            "advance": 202,
+            "election_day": 292,
+            "total": 494
+          },
+          "seats": 0
+        },
+        {
+          "id": "052",
+          "name_fi": "För Åland, gemensam lista",
+          "name_sv": "För Åland, gemensam lista",
+          "votes": {
+            "advance": 3928,
+            "election_day": 7524,
+            "total": 11452
+          },
+          "seats": 1
+        },
+        {
+          "id": "053",
+          "name_fi": "Obunden Samling, gemensam lista",
+          "name_sv": "Obunden Samling, gemensam lista",
+          "votes": {
+            "advance": 154,
+            "election_day": 360,
+            "total": 514
+          },
+          "seats": 0
+        },
+        {
+          "id": "054",
+          "name_fi": "Välfärd och jämlikhet, gemensam lista",
+          "name_sv": "Välfärd och jämlikhet, gemensam lista",
+          "votes": {
+            "advance": 347,
+            "election_day": 576,
+            "total": 923
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:06",
+      "parent": "FI",
+      "name_fi": "Hämeen vaalipiiri",
+      "name_sv": "Tavastlands valkrets",
+      "valid_votes": {
+        "advance": 116891,
+        "election_day": 90375,
+        "total": 207266
+      },
+      "invalid_votes": {
+        "advance": 865,
+        "election_day": 516,
+        "total": 1381
+      },
+      "total_ballots": 208647,
+      "seats": 14,
+      "nominators": [
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 29199,
+            "election_day": 19938,
+            "total": 49137
+          },
+          "seats": 4
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 345,
+            "election_day": 214,
+            "total": 559
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 10664,
+            "election_day": 7238,
+            "total": 17902
+          },
+          "seats": 1
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 5523,
+            "election_day": 4295,
+            "total": 9818
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 26560,
+            "election_day": 24051,
+            "total": 50611
+          },
+          "seats": 4
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 2891,
+            "election_day": 3609,
+            "total": 6500
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 25564,
+            "election_day": 18991,
+            "total": 44555
+          },
+          "seats": 3
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 7146,
+            "election_day": 4298,
+            "total": 11444
+          },
+          "seats": 1
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 7296,
+            "election_day": 4875,
+            "total": 12171
+          },
+          "seats": 1
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 238,
+            "election_day": 194,
+            "total": 432
+          },
+          "seats": 0
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 258,
+            "election_day": 354,
+            "total": 612
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 393,
+            "election_day": 1051,
+            "total": 1444
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 146,
+            "election_day": 342,
+            "total": 488
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 150,
+            "election_day": 429,
+            "total": 579
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 64,
+            "election_day": 53,
+            "total": 117
+          },
+          "seats": 0
+        },
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 50,
+            "election_day": 49,
+            "total": 99
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 404,
+            "election_day": 394,
+            "total": 798
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:07",
+      "parent": "FI",
+      "name_fi": "Pirkanmaan vaalipiiri",
+      "name_sv": "Birkalands valkrets",
+      "valid_votes": {
+        "advance": 189460,
+        "election_day": 120481,
+        "total": 309941
+      },
+      "invalid_votes": {
+        "advance": 689,
+        "election_day": 468,
+        "total": 1157
+      },
+      "total_ballots": 311098,
+      "seats": 20,
+      "nominators": [
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 51706,
+            "election_day": 28425,
+            "total": 80131
+          },
+          "seats": 6
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 161,
+            "election_day": 346,
+            "total": 507
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 13508,
+            "election_day": 8502,
+            "total": 22010
+          },
+          "seats": 1
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 1222,
+            "election_day": 858,
+            "total": 2080
+          },
+          "seats": 0
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 15070,
+            "election_day": 8171,
+            "total": 23241
+          },
+          "seats": 1
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 582,
+            "election_day": 355,
+            "total": 937
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 40605,
+            "election_day": 25940,
+            "total": 66545
+          },
+          "seats": 5
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 258,
+            "election_day": 396,
+            "total": 654
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 795,
+            "election_day": 2131,
+            "total": 2926
+          },
+          "seats": 0
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 38,
+            "election_day": 45,
+            "total": 83
+          },
+          "seats": 0
+        },
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 255,
+            "election_day": 195,
+            "total": 450
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 297,
+            "election_day": 176,
+            "total": 473
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 14392,
+            "election_day": 6915,
+            "total": 21307
+          },
+          "seats": 1
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 35040,
+            "election_day": 27456,
+            "total": 62496
+          },
+          "seats": 5
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 3952,
+            "election_day": 3947,
+            "total": 7899
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 10885,
+            "election_day": 6027,
+            "total": 16912
+          },
+          "seats": 1
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 330,
+            "election_day": 271,
+            "total": 601
+          },
+          "seats": 0
+        },
+        {
+          "id": "36",
+          "name_fi": "Feministinen puolue",
+          "name_sv": "Feministiska partiet",
+          "votes": {
+            "advance": 98,
+            "election_day": 53,
+            "total": 151
+          },
+          "seats": 0
+        },
+        {
+          "id": "20",
+          "name_fi": "Kansalaisliitto",
+          "name_sv": "Medborgarförbundet",
+          "votes": {
+            "advance": 32,
+            "election_day": 43,
+            "total": 75
+          },
+          "seats": 0
+        },
+        {
+          "id": "45",
+          "name_fi": "Sinimusta Liike",
+          "name_sv": "Sinimusta Liike",
+          "votes": {
+            "advance": 180,
+            "election_day": 189,
+            "total": 369
+          },
+          "seats": 0
+        },
+        {
+          "id": "0721",
+          "name_fi": "Petter Enkvist",
+          "name_sv": "Petter Enkvist",
+          "votes": {
+            "advance": 17,
+            "election_day": 9,
+            "total": 26
+          },
+          "seats": 0
+        },
+        {
+          "id": "0722",
+          "name_fi": "Pekka Heiskanen",
+          "name_sv": "Pekka Heiskanen",
+          "votes": {
+            "advance": 12,
+            "election_day": 12,
+            "total": 24
+          },
+          "seats": 0
+        },
+        {
+          "id": "0723",
+          "name_fi": "Timo Virtanen",
+          "name_sv": "Timo Virtanen",
+          "votes": {
+            "advance": 25,
+            "election_day": 19,
+            "total": 44
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:08",
+      "parent": "FI",
+      "name_fi": "Kaakkois-Suomen vaalipiiri",
+      "name_sv": "Sydöstra Finlands valkrets",
+      "valid_votes": {
+        "advance": 135492,
+        "election_day": 93136,
+        "total": 228628
+      },
+      "invalid_votes": {
+        "advance": 613,
+        "election_day": 385,
+        "total": 998
+      },
+      "total_ballots": 229626,
+      "seats": 15,
+      "nominators": [
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 5060,
+            "election_day": 2963,
+            "total": 8023
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 308,
+            "election_day": 209,
+            "total": 517
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 144,
+            "election_day": 114,
+            "total": 258
+          },
+          "seats": 0
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 7021,
+            "election_day": 4700,
+            "total": 11721
+          },
+          "seats": 1
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 4537,
+            "election_day": 3489,
+            "total": 8026
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 27400,
+            "election_day": 24626,
+            "total": 52026
+          },
+          "seats": 4
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 314,
+            "election_day": 163,
+            "total": 477
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 30318,
+            "election_day": 19900,
+            "total": 50218
+          },
+          "seats": 4
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 20385,
+            "election_day": 10678,
+            "total": 31063
+          },
+          "seats": 2
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 33906,
+            "election_day": 20209,
+            "total": 54115
+          },
+          "seats": 4
+        },
+        {
+          "id": "37",
+          "name_fi": "Korjausliike",
+          "name_sv": "Korjausliike",
+          "votes": {
+            "advance": 152,
+            "election_day": 103,
+            "total": 255
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 4893,
+            "election_day": 3677,
+            "total": 8570
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 195,
+            "election_day": 243,
+            "total": 438
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 470,
+            "election_day": 1258,
+            "total": 1728
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 389,
+            "election_day": 804,
+            "total": 1193
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:09",
+      "parent": "FI",
+      "name_fi": "Savo-Karjalan vaalipiiri",
+      "name_sv": "Savolax-Karelens valkrets",
+      "valid_votes": {
+        "advance": 134946,
+        "election_day": 89411,
+        "total": 224357
+      },
+      "invalid_votes": {
+        "advance": 568,
+        "election_day": 319,
+        "total": 887
+      },
+      "total_ballots": 225244,
+      "seats": 15,
+      "nominators": [
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 20516,
+            "election_day": 16176,
+            "total": 36692
+          },
+          "seats": 3
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 26578,
+            "election_day": 16325,
+            "total": 42903
+          },
+          "seats": 3
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 24534,
+            "election_day": 20427,
+            "total": 44961
+          },
+          "seats": 3
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 163,
+            "election_day": 184,
+            "total": 347
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 539,
+            "election_day": 1106,
+            "total": 1645
+          },
+          "seats": 0
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 2290,
+            "election_day": 2397,
+            "total": 4687
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 14066,
+            "election_day": 7957,
+            "total": 22023
+          },
+          "seats": 1
+        },
+        {
+          "id": "34",
+          "name_fi": "Eläinoikeuspuolue",
+          "name_sv": "Djurrättspartiet",
+          "votes": {
+            "advance": 166,
+            "election_day": 130,
+            "total": 296
+          },
+          "seats": 0
+        },
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 168,
+            "election_day": 157,
+            "total": 325
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 7985,
+            "election_day": 4281,
+            "total": 12266
+          },
+          "seats": 1
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 29556,
+            "election_day": 14648,
+            "total": 44204
+          },
+          "seats": 3
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 129,
+            "election_day": 61,
+            "total": 190
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 259,
+            "election_day": 225,
+            "total": 484
+          },
+          "seats": 0
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 70,
+            "election_day": 64,
+            "total": 134
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 142,
+            "election_day": 307,
+            "total": 449
+          },
+          "seats": 0
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 7754,
+            "election_day": 4947,
+            "total": 12701
+          },
+          "seats": 1
+        },
+        {
+          "id": "0917",
+          "name_fi": "Arto Lukkarinen",
+          "name_sv": "Arto Lukkarinen",
+          "votes": {
+            "advance": 31,
+            "election_day": 19,
+            "total": 50
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:10",
+      "parent": "FI",
+      "name_fi": "Vaasan vaalipiiri",
+      "name_sv": "Vasa valkrets",
+      "valid_votes": {
+        "advance": 131247,
+        "election_day": 115719,
+        "total": 246966
+      },
+      "invalid_votes": {
+        "advance": 633,
+        "election_day": 515,
+        "total": 1148
+      },
+      "total_ballots": 248114,
+      "seats": 16,
+      "nominators": [
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 237,
+            "election_day": 234,
+            "total": 471
+          },
+          "seats": 0
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 3879,
+            "election_day": 2873,
+            "total": 6752
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 79,
+            "election_day": 135,
+            "total": 214
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 1059,
+            "election_day": 2493,
+            "total": 3552
+          },
+          "seats": 0
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 1725,
+            "election_day": 1990,
+            "total": 3715
+          },
+          "seats": 0
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 20637,
+            "election_day": 26959,
+            "total": 47596
+          },
+          "seats": 4
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 28122,
+            "election_day": 16148,
+            "total": 44270
+          },
+          "seats": 3
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 20875,
+            "election_day": 14241,
+            "total": 35116
+          },
+          "seats": 2
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 63,
+            "election_day": 54,
+            "total": 117
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 7956,
+            "election_day": 9164,
+            "total": 17120
+          },
+          "seats": 1
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 16084,
+            "election_day": 12899,
+            "total": 28983
+          },
+          "seats": 2
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 132,
+            "election_day": 395,
+            "total": 527
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 26854,
+            "election_day": 25678,
+            "total": 52532
+          },
+          "seats": 4
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 3532,
+            "election_day": 2433,
+            "total": 5965
+          },
+          "seats": 0
+        },
+        {
+          "id": "20",
+          "name_fi": "Kansalaisliitto",
+          "name_sv": "Medborgarförbundet",
+          "votes": {
+            "advance": 13,
+            "election_day": 23,
+            "total": 36
+          },
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "code": "V:11",
+      "parent": "FI",
+      "name_fi": "Keski-Suomen vaalipiiri",
+      "name_sv": "Mellersta Finlands valkrets",
+      "valid_votes": {
+        "advance": 90034,
+        "election_day": 63220,
+        "total": 153254
+      },
+      "invalid_votes": {
+        "advance": 432,
+        "election_day": 301,
+        "total": 733
+      },
+      "total_ballots": 153987,
+      "seats": 10,
+      "nominators": [
+        {
+          "id": "30",
+          "name_fi": "Piraattipuolue",
+          "name_sv": "Piratpartiet",
+          "votes": {
+            "advance": 94,
+            "election_day": 95,
+            "total": 189
+          },
+          "seats": 0
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 14430,
+            "election_day": 10496,
+            "total": 24926
+          },
+          "seats": 2
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 21460,
+            "election_day": 13496,
+            "total": 34956
+          },
+          "seats": 3
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 1002,
+            "election_day": 1042,
+            "total": 2044
+          },
+          "seats": 0
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 135,
+            "election_day": 47,
+            "total": 182
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 4693,
+            "election_day": 3410,
+            "total": 8103
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 159,
+            "election_day": 81,
+            "total": 240
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 16781,
+            "election_day": 14579,
+            "total": 31360
+          },
+          "seats": 2
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 7346,
+            "election_day": 4335,
+            "total": 11681
+          },
+          "seats": 1
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 206,
+            "election_day": 388,
+            "total": 594
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 6587,
+            "election_day": 3404,
+            "total": 9991
+          },
+          "seats": 0
+        },
+        {
+          "id": "45",
+          "name_fi": "Sinimusta Liike",
+          "name_sv": "Sinimusta Liike",
+          "votes": {
+            "advance": 129,
+            "election_day": 120,
+            "total": 249
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 111,
+            "election_day": 108,
+            "total": 219
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 378,
+            "election_day": 948,
+            "total": 1326
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 16523,
+            "election_day": 10671,
+            "total": 27194
+          },
+          "seats": 2
+        }
+      ]
+    },
+    {
+      "code": "V:12",
+      "parent": "FI",
+      "name_fi": "Oulun vaalipiiri",
+      "name_sv": "Uleåborgs valkrets",
+      "valid_votes": {
+        "advance": 147027,
+        "election_day": 114688,
+        "total": 261715
+      },
+      "invalid_votes": {
+        "advance": 560,
+        "election_day": 434,
+        "total": 994
+      },
+      "total_ballots": 262709,
+      "seats": 18,
+      "nominators": [
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 40431,
+            "election_day": 25127,
+            "total": 65558
+          },
+          "seats": 5
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 20436,
+            "election_day": 15561,
+            "total": 35997
+          },
+          "seats": 2
+        },
+        {
+          "id": "38",
+          "name_fi": "Suomen Kansa Ensin",
+          "name_sv": "Finska Folket Först",
+          "votes": {
+            "advance": 41,
+            "election_day": 44,
+            "total": 85
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 717,
+            "election_day": 2081,
+            "total": 2798
+          },
+          "seats": 0
+        },
+        {
+          "id": "42",
+          "name_fi": "Kristallipuolue",
+          "name_sv": "Kristall Parti",
+          "votes": {
+            "advance": 203,
+            "election_day": 434,
+            "total": 637
+          },
+          "seats": 0
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 1283,
+            "election_day": 1510,
+            "total": 2793
+          },
+          "seats": 0
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 7232,
+            "election_day": 5924,
+            "total": 13156
+          },
+          "seats": 1
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 248,
+            "election_day": 530,
+            "total": 778
+          },
+          "seats": 0
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 4107,
+            "election_day": 3099,
+            "total": 7206
+          },
+          "seats": 0
+        },
+        {
+          "id": "37",
+          "name_fi": "Korjausliike",
+          "name_sv": "Korjausliike",
+          "votes": {
+            "advance": 66,
+            "election_day": 47,
+            "total": 113
+          },
+          "seats": 0
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 141,
+            "election_day": 83,
+            "total": 224
+          },
+          "seats": 0
+        },
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 15569,
+            "election_day": 9133,
+            "total": 24702
+          },
+          "seats": 2
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 291,
+            "election_day": 205,
+            "total": 496
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 634,
+            "election_day": 655,
+            "total": 1289
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 34986,
+            "election_day": 31669,
+            "total": 66655
+          },
+          "seats": 5
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 20642,
+            "election_day": 18586,
+            "total": 39228
+          },
+          "seats": 3
+        }
+      ]
+    },
+    {
+      "code": "V:13",
+      "parent": "FI",
+      "name_fi": "Lapin vaalipiiri",
+      "name_sv": "Lapplands valkrets",
+      "valid_votes": {
+        "advance": 64885,
+        "election_day": 33019,
+        "total": 97904
+      },
+      "invalid_votes": {
+        "advance": 347,
+        "election_day": 164,
+        "total": 511
+      },
+      "total_ballots": 98415,
+      "seats": 6,
+      "nominators": [
+        {
+          "id": "15",
+          "name_fi": "Vasemmistoliitto",
+          "name_sv": "Vänsterförbundet",
+          "votes": {
+            "advance": 6791,
+            "election_day": 2940,
+            "total": 9731
+          },
+          "seats": 0
+        },
+        {
+          "id": "1",
+          "name_fi": "Suomen Sosialidemokraattinen Puolue",
+          "name_sv": "Finlands Socialdemokratiska Parti",
+          "votes": {
+            "advance": 12197,
+            "election_day": 5488,
+            "total": 17685
+          },
+          "seats": 1
+        },
+        {
+          "id": "13",
+          "name_fi": "Vihreä liitto",
+          "name_sv": "Gröna förbundet",
+          "votes": {
+            "advance": 2224,
+            "election_day": 1162,
+            "total": 3386
+          },
+          "seats": 0
+        },
+        {
+          "id": "43",
+          "name_fi": "Valta kuuluu kansalle",
+          "name_sv": "Valta kuuluu kansalle",
+          "votes": {
+            "advance": 108,
+            "election_day": 191,
+            "total": 299
+          },
+          "seats": 0
+        },
+        {
+          "id": "33",
+          "name_fi": "Liberaalipuolue - Vapaus valita",
+          "name_sv": "Liberalpartiet - Frihet att välja",
+          "votes": {
+            "advance": 107,
+            "election_day": 54,
+            "total": 161
+          },
+          "seats": 0
+        },
+        {
+          "id": "5",
+          "name_fi": "Suomen ruotsalainen kansanpuolue",
+          "name_sv": "Svenska folkpartiet i Finland",
+          "votes": {
+            "advance": 181,
+            "election_day": 116,
+            "total": 297
+          },
+          "seats": 0
+        },
+        {
+          "id": "23",
+          "name_fi": "Perussuomalaiset",
+          "name_sv": "Sannfinländarna",
+          "votes": {
+            "advance": 16405,
+            "election_day": 9794,
+            "total": 26199
+          },
+          "seats": 2
+        },
+        {
+          "id": "8",
+          "name_fi": "Suomen Kommunistinen Puolue",
+          "name_sv": "Finlands Kommunistiska Parti",
+          "votes": {
+            "advance": 125,
+            "election_day": 47,
+            "total": 172
+          },
+          "seats": 0
+        },
+        {
+          "id": "41",
+          "name_fi": "Avoin Puolue",
+          "name_sv": "Öppna Partiet",
+          "votes": {
+            "advance": 23,
+            "election_day": 13,
+            "total": 36
+          },
+          "seats": 0
+        },
+        {
+          "id": "40",
+          "name_fi": "Liike Nyt",
+          "name_sv": "Rörelse.nu",
+          "votes": {
+            "advance": 353,
+            "election_day": 287,
+            "total": 640
+          },
+          "seats": 0
+        },
+        {
+          "id": "2",
+          "name_fi": "Suomen Keskusta",
+          "name_sv": "Centern i Finland",
+          "votes": {
+            "advance": 16991,
+            "election_day": 7330,
+            "total": 24321
+          },
+          "seats": 2
+        },
+        {
+          "id": "4",
+          "name_fi": "Kansallinen Kokoomus",
+          "name_sv": "Samlingspartiet",
+          "votes": {
+            "advance": 7767,
+            "election_day": 4211,
+            "total": 11978
+          },
+          "seats": 1
+        },
+        {
+          "id": "9",
+          "name_fi": "Suomen Kristillisdemokraatit (KD)",
+          "name_sv": "Kristdemokraterna i Finland (KD)",
+          "votes": {
+            "advance": 659,
+            "election_day": 416,
+            "total": 1075
+          },
+          "seats": 0
+        },
+        {
+          "id": "44",
+          "name_fi": "Vapauden liitto",
+          "name_sv": "Frihetsalliansen",
+          "votes": {
+            "advance": 203,
+            "election_day": 490,
+            "total": 693
+          },
+          "seats": 0
+        },
+        {
+          "id": "1315",
+          "name_fi": "Lapin sitoutumattomat -yhteislista",
+          "name_sv": "Lapin sitoutumattomat -yhteislista",
+          "votes": {
+            "advance": 751,
+            "election_day": 480,
+            "total": 1231
+          },
+          "seats": 0
+        }
+      ]
+    }
+  ]
+}

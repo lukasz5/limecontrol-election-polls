@@ -39,7 +39,11 @@ $formId = 'ep-planner-' . $kind;
                 <input class="input" type="date" name="end" required value="<?= $h($values['end'] ?? '') ?>">
             </label>
             <label class="ep-field">Obszar wydarzenia
-                <input class="input" name="area" maxlength="8" list="ep-planner-areas" required aria-describedby="ep-area-format" value="<?= $h($values['area'] ?? $config['area']) ?>">
+                <?php if (($model['country'] ?? 'PL') !== 'PL'): ?>
+                <select class="select" name="area" required><?php foreach ($model['eventAreas'] as $code=>$name): ?>
+                    <option value="<?= $h($code) ?>"<?= $code === ($values['area'] ?? $config['area']) ? ' selected' : '' ?>><?= $h($name) ?></option>
+                <?php endforeach; ?></select>
+                <?php else: ?><input class="input" name="area" maxlength="8" list="ep-planner-areas" required aria-describedby="ep-area-format" value="<?= $h($values['area'] ?? $config['area']) ?>"><?php endif; ?>
             </label>
             <label class="ep-field">Źródło informacji
                 <input class="input" name="source" maxlength="500" required value="<?= $h($values['source'] ?? '') ?>">
@@ -68,7 +72,7 @@ $formId = 'ep-planner-' . $kind;
             </label>
         <?php endforeach; ?>
     </div>
-    <?php if ($isEventForm): ?>
+    <?php if ($isEventForm && ($model['country'] ?? 'PL') === 'PL'): ?>
         <datalist id="ep-planner-areas"><option value="PL">Polska</option>
             <?php if ($config['area'] !== 'PL'): ?><option value="<?= $h($config['area']) ?>">Obszar projektu</option><?php endif; ?>
         </datalist>

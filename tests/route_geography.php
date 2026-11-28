@@ -23,6 +23,11 @@ geographyCheck(LcEpRouteGeography::point($gdansk) === ['lat'=>54.35227,'lon'=>18
 geographyCheck(LcEpRouteGeography::point(['location'=>'Warszawa'])['lat'] === 52.22977, 'Polish locality name');
 geographyCheck(LcEpRouteGeography::point(['location'=>'Marki']) === null, 'Ambiguous town name');
 geographyCheck(LcEpRouteGeography::point($unmapped) === null, 'Unmapped location');
+geographyCheck(LcEpRouteGeography::point($gdansk, 'US') === null, 'A foreign campaign never substitutes a Polish place');
+geographyCheck(LcEpRouteGeography::matrix([$gdansk,$sopot], false, 'DE')['matrix'][0][1] === null,
+    'The distance matrix uses the campaign country');
+geographyCheck(LcEpRouteGeography::point(['location'=>'Berlin','point'=>'52.52,13.405'], 'DE') === ['lat'=>52.52,'lon'=>13.405],
+    'Explicit points work worldwide');
 geographyCheck(LcEpRouteGeography::point(['location'=>'Gdańsk, ulica testowa 25']) === null, 'No city fallback for addresses');
 geographyCheck(LcEpRouteGeography::coordinates('') === null, 'Blank legacy point');
 geographyCheck(LcEpRouteGeography::coordinates('52,5; 21,01') === ['lat'=>52.5,'lon'=>21.01], 'Polish decimal notation');

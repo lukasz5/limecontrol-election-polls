@@ -257,6 +257,8 @@ async function qualify(browser) {
   const member = await session(browser,'campaignmember');
   const outsider = await session(browser,'campaignoutsider');
   const project = await createCampaign(owner);
+  await require('./countries.cjs')({owner, outsider, directory, fresh: process.argv[3] === 'fresh',
+    ownerSession: () => session(browser, 'campaignowner')});
   await share(owner, member, outsider, project);
   await require('./field.cjs')({browser,owner,reader:member,outsider,project,openRoute:route,eventTitle});
   const rpcContext = await browser.newContext();

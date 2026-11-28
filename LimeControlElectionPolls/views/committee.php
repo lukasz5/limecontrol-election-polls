@@ -12,6 +12,7 @@ if (!$committee): ?>
 
 $catalog = $committee['catalog'];
 $selected = $committee['selected'];
+$isPolish = ($committee['country'] ?? 'PL') === 'PL';
 $selectionUrl = $url(['tab' => 'committee']);
 // GET forms replace the action's query, which may also contain Yii's route.
 parse_str((string) parse_url($selectionUrl, PHP_URL_QUERY), $routingParams);
@@ -29,9 +30,9 @@ $areaName = static function ($code) use ($catalog) { return $catalog[$code] ?? $
         <input type="hidden" name="<?= $h($key) ?>" value="<?= $h($value) ?>">
     <?php endforeach; ?>
     <h2 id="ep-compare-filter">Wybór obszarów</h2>
-    <p class="ep-help" id="ep-compare-help">Wyszukaj po nazwie lub kodzie i wybierz podpowiedź. Możesz zestawić maksymalnie cztery rozłączne obszary. Pozostaw wszystkie pola puste, aby zobaczyć cały projekt.</p>
+    <p class="ep-help" id="ep-compare-help"><?= $isPolish ? 'Wyszukaj po nazwie lub kodzie i wybierz podpowiedź. Możesz zestawić maksymalnie cztery rozłączne obszary. Pozostaw wszystkie pola puste, aby zobaczyć cały projekt.' : 'Wybierz jeden obszar, aby sprawdzić wydarzenia i koszty. Poparcie z fal sondażu jest dostępne dla całej kampanii.' ?></p>
     <div class="ep-grid ep-form-note ep-area-inputs">
-        <?php for ($i = 0; $i < 4; $i++): ?>
+        <?php for ($i = 0; $i < ($isPolish ? 4 : 1); $i++): ?>
             <label class="ep-field">Obszar <?= $i + 1 ?>
                 <input class="input" type="text" name="areas[]" list="ep-committee-areas" autocomplete="off" aria-describedby="ep-compare-help" value="<?= $h($inputAreas[$i] ?? '') ?>">
             </label>

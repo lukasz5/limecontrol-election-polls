@@ -10,9 +10,9 @@ Po obu falach komitet może zestawić swój kalendarz i wydatki ze zmianą dekla
 
 ## Pobranie i instalacja
 
-1. Pobierz [ZIP wtyczki 0.10.0](https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.10.0/LimeControlElectionPolls-0.10.0.zip). W LimeSurvey wybierz **Konfiguracja → Wtyczki → Wgraj i zainstaluj**, a następnie aktywuj wtyczkę.
-2. Otwórz **Planery kampanii** w menu administracyjnym i utwórz kampanię. Dodaj wydarzenie i trasę dnia. [Instrukcja planera](../docs/planner.md)
-3. Aby przećwiczyć sondaż, zaimportuj dwie ankiety ćwiczeniowe dostępne w [plikach wydania](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.10.0). Każdą falę zaimportuj jako osobną ankietę.
+1. Pobierz [ZIP wtyczki 0.11.0](https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.11.0/LimeControlElectionPolls-0.11.0.zip). W LimeSurvey wybierz **Konfiguracja → Wtyczki → Wgraj i zainstaluj**, a następnie aktywuj wtyczkę.
+2. Otwórz **Planery kampanii** w menu administracyjnym i wybierz kraj oraz lokalny obszar kampanii. Oficjalne wyniki znajdziesz w planerze od razu po utworzeniu kampanii. [Kraje i zakres danych](../docs/countries.md) Dodaj wydarzenie i trasę dnia. [Instrukcja planera](../docs/planner.md)
+3. Aby przećwiczyć sondaż, zaimportuj dwie ankiety ćwiczeniowe dostępne w [plikach wydania](https://github.com/lukasz5/limecontrol-election-polls/releases/tag/v0.11.0). Każdą falę zaimportuj jako osobną ankietę.
 4. Otwórz tę samą kampanię i wybierz **Podłącz fale sondażu**. Sposób przypisania pytań i odczytu wyników znajdziesz w [instrukcji wtyczki](https://github.com/lukasz5/limecontrol-election-polls/blob/main/README.md).
 
-Instalację i aktualizację do 0.10.0 sprawdzono lokalnie na LimeSurvey CE 6.17.19 i 7.11.0. Kod jest udostępniony na licencji GPL-2.0-or-later. Informacje o odtworzeniu ZIP, pochodzeniu danych i testach są w [instrukcji dla deweloperów](https://github.com/lukasz5/limecontrol-election-polls/blob/main/CONTRIBUTING.md).
+Instalację i aktualizację do 0.11.0 sprawdzono lokalnie na LimeSurvey CE 6.17.19 i 7.11.0. Kod jest udostępniony na licencji GPL-2.0-or-later. Informacje o odtworzeniu ZIP, pochodzeniu danych i testach są w [instrukcji dla deweloperów](https://github.com/lukasz5/limecontrol-election-polls/blob/main/CONTRIBUTING.md).

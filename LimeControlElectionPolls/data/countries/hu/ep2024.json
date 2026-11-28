@@ -1,0 +1,548 @@
+{
+    "schema": 1,
+    "country": "HU",
+    "election": "hu-ep-2024-06-09",
+    "election_label": "Európai parlamenti képviselők választása",
+    "election_date": "2024-06-09",
+    "publisher": "Nemzeti Választási Iroda",
+    "certifying_authority": "Nemzeti Választási Bizottság",
+    "results_published_at": "2024-06-20T11:24:19+02:00",
+    "sources": {
+        "ListasJkv.json": {
+            "url": "https://vtr.valasztas.hu/ep2024/data/06201531/szavossz/ListasJkv.json",
+            "sha256": "dfefed87875f3b46b8f62788ce1c61b250b78cfa85fab7342148cb3aae5a6030"
+        },
+        "KuviJkv.json": {
+            "url": "https://vtr.valasztas.hu/ep2024/data/06201531/szavossz/KuviJkv.json",
+            "sha256": "2747d1a0097c26a3c9bf741b9e09341441c354e3f22fdc69639db315a8294c3e"
+        },
+        "LevelJkv.json": {
+            "url": "https://vtr.valasztas.hu/ep2024/data/06201531/szavossz/LevelJkv.json",
+            "sha256": "e8a1199e4a00d03c5e480cec4b601e20f77244313e0fec8f7f6fbf537236988d"
+        },
+        "Megyek.json": {
+            "url": "https://vtr.valasztas.hu/ep2024/data/06091753/ver/Megyek.json",
+            "sha256": "50622551d57d4cdb4415bba7f3e7d7df7a5fed8658954341b7f1fd504067f984"
+        },
+        "euListakEsJeloltek.json": {
+            "url": "https://vtr.valasztas.hu/ep2024/data/06091753/ver/euListakEsJeloltek.json",
+            "sha256": "450a9d1b1f7e444d86cd4f4dd233eb776991a6e6a2b8b5ecb3bcb83d705a5c74"
+        }
+    },
+    "lists": {
+        "1": "MEMO",
+        "2": "LMP – Zöldek",
+        "3": "DK-MSZP-Párbeszéd- ZÖLDEK",
+        "4": "2RK Párt",
+        "5": "MMN",
+        "6": "Momentum",
+        "7": "FIDESZ-KDNP",
+        "8": "Jobbik",
+        "9": "TISZA",
+        "10": "MKKP",
+        "11": "Mi Hazánk"
+    },
+    "labels": {
+        "valid_ballots": "Érvényes szavazólapok",
+        "invalid_ballots": "Érvénytelen szavazólapok",
+        "votes_by_list": "Listára leadott érvényes szavazatok",
+        "mandates_by_list": "Megszerzett mandátumok"
+    },
+    "national": {
+        "id": "HU",
+        "ballots": 4635569,
+        "valid_ballots": 4569620,
+        "invalid_ballots": 65949,
+        "votes_by_list": {
+            "1": 16806,
+            "2": 39646,
+            "3": 367162,
+            "4": 30961,
+            "5": 29285,
+            "6": 169082,
+            "7": 2048211,
+            "8": 45404,
+            "9": 1352699,
+            "10": 163960,
+            "11": 306404
+        },
+        "name": "Magyarország",
+        "mandates_by_list": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 11,
+            "8": 0,
+            "9": 7,
+            "10": 0,
+            "11": 1
+        }
+    },
+    "territorial": [
+        {
+            "id": "HU-NVI-01",
+            "ballots": 808879,
+            "valid_ballots": 799809,
+            "invalid_ballots": 9070,
+            "votes_by_list": {
+                "1": 2535,
+                "2": 11089,
+                "3": 98348,
+                "4": 7266,
+                "5": 3992,
+                "6": 63081,
+                "7": 264877,
+                "8": 3183,
+                "9": 262393,
+                "10": 47370,
+                "11": 35675
+            },
+            "name": "BUDAPEST főváros",
+            "level": "főváros"
+        },
+        {
+            "id": "HU-NVI-02",
+            "ballots": 172381,
+            "valid_ballots": 169112,
+            "invalid_ballots": 3269,
+            "votes_by_list": {
+                "1": 753,
+                "2": 1931,
+                "3": 15883,
+                "4": 1076,
+                "5": 989,
+                "6": 5069,
+                "7": 78791,
+                "8": 1966,
+                "9": 45894,
+                "10": 6082,
+                "11": 10678
+            },
+            "name": "BARANYA vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-03",
+            "ballots": 221633,
+            "valid_ballots": 218461,
+            "invalid_ballots": 3172,
+            "votes_by_list": {
+                "1": 875,
+                "2": 1315,
+                "3": 13654,
+                "4": 1210,
+                "5": 1174,
+                "6": 4982,
+                "7": 105648,
+                "8": 1854,
+                "9": 62480,
+                "10": 6359,
+                "11": 18910
+            },
+            "name": "BÁCS-KISKUN vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-04",
+            "ballots": 150625,
+            "valid_ballots": 148301,
+            "invalid_ballots": 2324,
+            "votes_by_list": {
+                "1": 602,
+                "2": 940,
+                "3": 10723,
+                "4": 956,
+                "5": 1221,
+                "6": 3439,
+                "7": 67580,
+                "8": 1867,
+                "9": 44221,
+                "10": 3896,
+                "11": 12856
+            },
+            "name": "BÉKÉS vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-05",
+            "ballots": 290057,
+            "valid_ballots": 284623,
+            "invalid_ballots": 5434,
+            "votes_by_list": {
+                "1": 1299,
+                "2": 1811,
+                "3": 22678,
+                "4": 1487,
+                "5": 1564,
+                "6": 6075,
+                "7": 138805,
+                "8": 5047,
+                "9": 77708,
+                "10": 6614,
+                "11": 21535
+            },
+            "name": "BORSOD-ABAÚJ-ZEMPLÉN vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-06",
+            "ballots": 186565,
+            "valid_ballots": 184352,
+            "invalid_ballots": 2213,
+            "votes_by_list": {
+                "1": 613,
+                "2": 1147,
+                "3": 14451,
+                "4": 1097,
+                "5": 6939,
+                "6": 6649,
+                "7": 70635,
+                "8": 1234,
+                "9": 58450,
+                "10": 7421,
+                "11": 15716
+            },
+            "name": "CSONGRÁD-CSANÁD vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-07",
+            "ballots": 198097,
+            "valid_ballots": 195494,
+            "invalid_ballots": 2603,
+            "votes_by_list": {
+                "1": 849,
+                "2": 1367,
+                "3": 13967,
+                "4": 1335,
+                "5": 1021,
+                "6": 5870,
+                "7": 89690,
+                "8": 2304,
+                "9": 57096,
+                "10": 7487,
+                "11": 14508
+            },
+            "name": "FEJÉR vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-08",
+            "ballots": 224743,
+            "valid_ballots": 221671,
+            "invalid_ballots": 3072,
+            "votes_by_list": {
+                "1": 817,
+                "2": 1986,
+                "3": 13229,
+                "4": 1343,
+                "5": 969,
+                "6": 5887,
+                "7": 106441,
+                "8": 1913,
+                "9": 67710,
+                "10": 6800,
+                "11": 14576
+            },
+            "name": "GYŐR-MOSON-SOPRON vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-09",
+            "ballots": 229277,
+            "valid_ballots": 225960,
+            "invalid_ballots": 3317,
+            "votes_by_list": {
+                "1": 647,
+                "2": 1382,
+                "3": 13308,
+                "4": 1341,
+                "5": 1013,
+                "6": 6635,
+                "7": 108754,
+                "8": 1880,
+                "9": 68422,
+                "10": 5731,
+                "11": 16847
+            },
+            "name": "HAJDÚ-BIHAR vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-10",
+            "ballots": 139152,
+            "valid_ballots": 136969,
+            "invalid_ballots": 2183,
+            "votes_by_list": {
+                "1": 435,
+                "2": 681,
+                "3": 10155,
+                "4": 1545,
+                "5": 619,
+                "6": 3462,
+                "7": 64555,
+                "8": 2799,
+                "9": 39361,
+                "10": 3310,
+                "11": 10047
+            },
+            "name": "HEVES vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-11",
+            "ballots": 159550,
+            "valid_ballots": 156513,
+            "invalid_ballots": 3037,
+            "votes_by_list": {
+                "1": 443,
+                "2": 1809,
+                "3": 11288,
+                "4": 910,
+                "5": 778,
+                "6": 3029,
+                "7": 73809,
+                "8": 3671,
+                "9": 46470,
+                "10": 3496,
+                "11": 10810
+            },
+            "name": "JÁSZ-NAGYKUN-SZOLNOK vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-12",
+            "ballots": 134373,
+            "valid_ballots": 132680,
+            "invalid_ballots": 1693,
+            "votes_by_list": {
+                "1": 587,
+                "2": 1104,
+                "3": 11657,
+                "4": 1032,
+                "5": 641,
+                "6": 3727,
+                "7": 56592,
+                "8": 1231,
+                "9": 42118,
+                "10": 4596,
+                "11": 9395
+            },
+            "name": "KOMÁROM-ESZTERGOM vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-13",
+            "ballots": 89406,
+            "valid_ballots": 87774,
+            "invalid_ballots": 1632,
+            "votes_by_list": {
+                "1": 305,
+                "2": 657,
+                "3": 7056,
+                "4": 426,
+                "5": 416,
+                "6": 1458,
+                "7": 45294,
+                "8": 936,
+                "9": 21441,
+                "10": 2018,
+                "11": 7767
+            },
+            "name": "NÓGRÁD vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-14",
+            "ballots": 616575,
+            "valid_ballots": 609574,
+            "invalid_ballots": 7001,
+            "votes_by_list": {
+                "1": 2541,
+                "2": 5376,
+                "3": 43308,
+                "4": 4880,
+                "5": 3331,
+                "6": 26966,
+                "7": 252237,
+                "8": 3880,
+                "9": 195591,
+                "10": 27439,
+                "11": 44025
+            },
+            "name": "PEST vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-15",
+            "ballots": 146120,
+            "valid_ballots": 143731,
+            "invalid_ballots": 2389,
+            "votes_by_list": {
+                "1": 588,
+                "2": 945,
+                "3": 11286,
+                "4": 780,
+                "5": 705,
+                "6": 2679,
+                "7": 72120,
+                "8": 2330,
+                "9": 39076,
+                "10": 3448,
+                "11": 9774
+            },
+            "name": "SOMOGY vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-16",
+            "ballots": 256399,
+            "valid_ballots": 251535,
+            "invalid_ballots": 4864,
+            "votes_by_list": {
+                "1": 971,
+                "2": 1317,
+                "3": 15924,
+                "4": 1038,
+                "5": 1105,
+                "6": 3270,
+                "7": 137018,
+                "8": 3448,
+                "9": 67400,
+                "10": 4055,
+                "11": 15989
+            },
+            "name": "SZABOLCS-SZATMÁR-BEREG vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-17",
+            "ballots": 101392,
+            "valid_ballots": 99366,
+            "invalid_ballots": 2026,
+            "votes_by_list": {
+                "1": 380,
+                "2": 865,
+                "3": 6976,
+                "4": 516,
+                "5": 502,
+                "6": 2285,
+                "7": 51612,
+                "8": 1199,
+                "9": 24781,
+                "10": 2549,
+                "11": 7701
+            },
+            "name": "TOLNA vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-18",
+            "ballots": 129314,
+            "valid_ballots": 127271,
+            "invalid_ballots": 2043,
+            "votes_by_list": {
+                "1": 469,
+                "2": 1160,
+                "3": 9104,
+                "4": 697,
+                "5": 749,
+                "6": 3442,
+                "7": 65284,
+                "8": 1035,
+                "9": 34018,
+                "10": 3787,
+                "11": 7526
+            },
+            "name": "VAS vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-19",
+            "ballots": 169020,
+            "valid_ballots": 166458,
+            "invalid_ballots": 2562,
+            "votes_by_list": {
+                "1": 560,
+                "2": 1778,
+                "3": 13523,
+                "4": 1153,
+                "5": 758,
+                "6": 4564,
+                "7": 75830,
+                "8": 2191,
+                "9": 48733,
+                "10": 5817,
+                "11": 11551
+            },
+            "name": "VESZPRÉM vármegye",
+            "level": "vármegye"
+        },
+        {
+            "id": "HU-NVI-20",
+            "ballots": 134460,
+            "valid_ballots": 132536,
+            "invalid_ballots": 1924,
+            "votes_by_list": {
+                "1": 424,
+                "2": 709,
+                "3": 9461,
+                "4": 612,
+                "5": 576,
+                "6": 3755,
+                "7": 66039,
+                "8": 1312,
+                "9": 37364,
+                "10": 3346,
+                "11": 8938
+            },
+            "name": "ZALA vármegye",
+            "level": "vármegye"
+        }
+    ],
+    "other_voting_channels": [
+        {
+            "id": "HU-CONSULAR",
+            "ballots": 18486,
+            "valid_ballots": 18422,
+            "invalid_ballots": 64,
+            "votes_by_list": {
+                "1": 29,
+                "2": 107,
+                "3": 695,
+                "4": 197,
+                "5": 99,
+                "6": 2226,
+                "7": 3475,
+                "8": 37,
+                "9": 9362,
+                "10": 1778,
+                "11": 417
+            },
+            "name": "Külképviseleti szavazás"
+        },
+        {
+            "id": "HU-POSTAL",
+            "ballots": 59065,
+            "valid_ballots": 59008,
+            "invalid_ballots": 57,
+            "votes_by_list": {
+                "1": 84,
+                "2": 170,
+                "3": 488,
+                "4": 64,
+                "5": 124,
+                "6": 532,
+                "7": 53125,
+                "8": 87,
+                "9": 2610,
+                "10": 561,
+                "11": 1163
+            },
+            "name": "Levélben szavazás"
+        }
+    ]
+}

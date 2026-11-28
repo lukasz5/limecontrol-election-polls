@@ -1,0 +1,5 @@
+area_id,area_name,level,authority,source_url,registered_permanent,voters,valid_votes,invalid_votes,simion,dan
+RO,România,country,Curtea Constituțională a României,https://www.ccr.ro/wp-content/uploads/2025/05/Hotarare_43_2025.pdf,17996537,11641999,11507695,134234,5339053,6168642
+RO-HR,Harghita,county,Biroul Electoral Județean nr. 21 Harghita,https://hr.prefectura.mai.gov.ro/wp-content/uploads/sites/52/2025/05/PV-centralizator-18-mai-2025-ANO.pdf,263522,157691,156687,1004,14439,142248
+RO-SM,Satu Mare,county,Biroul Electoral Județean nr. 32 Satu Mare,https://sm.prefectura.mai.gov.ro/wp-content/uploads/sites/32/2025/05/PV-centralizare-_BEJ-_-anexa-2A.pdf,309998,141989,140655,1334,51327,89328
+RO-TL,Tulcea,county,Biroul Electoral Județean nr. 38 Tulcea,https://tl.prefectura.mai.gov.ro/wp-content/uploads/sites/20/2025/05/PV-centralizator-al-rezultatelor-18.05.2025_p2025.pdf,184226,97246,96112,1134,56058,40054

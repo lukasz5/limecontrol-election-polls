@@ -1,0 +1,789 @@
+{
+    "schema": 1,
+    "country_code": "LV",
+    "election": {
+        "id": "lv-saeima-2022",
+        "name": "14. Saeimas vēlēšanas",
+        "date": "2022-10-01"
+    },
+    "source": {
+        "authority": "Centrālā vēlēšanu komisija",
+        "url": "https://data.gov.lv/dati/dataset/b89db791-7f89-4969-87ac-0700b2f541a0/resource/76858736-6f50-4fdb-a495-d93b5c11dac9/download/departmentresults.json",
+        "sha256": "43ea7028ab823458878e22d060f5bb63b77b5c61067527a58fbaf139c330bbf5",
+        "license": "CC0-1.0"
+    },
+    "labels_lv": {
+        "constituency": "Vēlēšanu apgabals",
+        "eligible_voters": "Balsstiesīgie",
+        "voters": "Nobalsojuši",
+        "valid_envelopes": "Derīgās aploksnes",
+        "valid_ballots": "Derīgās zīmes",
+        "seats": "Ievēlētie deputāti",
+        "list": "Saraksts"
+    },
+    "lists": [
+        {
+            "number": 1,
+            "id": "jauna-vienotiba",
+            "name": "Jaunā VIENOTĪBA"
+        },
+        {
+            "number": 2,
+            "id": "latvijas-krievu-savieniba",
+            "name": "\"Latvijas Krievu savienība\""
+        },
+        {
+            "number": 3,
+            "id": "zalo-un-zemnieku-savieniba",
+            "name": "Zaļo un Zemnieku savienība"
+        },
+        {
+            "number": 4,
+            "id": "tautas-kalpi-latvijai",
+            "name": "TAUTAS KALPI LATVIJAI"
+        },
+        {
+            "number": 5,
+            "id": "suverena-vara",
+            "name": "\"SUVERĒNĀ VARA\""
+        },
+        {
+            "number": 6,
+            "id": "kristigi-progresiva-partija",
+            "name": "\"Kristīgi Progresīvā Partija\""
+        },
+        {
+            "number": 7,
+            "id": "saskana-socialdemokratiska-partija",
+            "name": "\"Saskaņa\" sociāldemokrātiskā partija"
+        },
+        {
+            "number": 8,
+            "id": "politiska-partija-stabilitatei",
+            "name": "Politiskā partija \"Stabilitātei!\""
+        },
+        {
+            "number": 9,
+            "id": "politiska-partija-tautas-varas-speks",
+            "name": "Politiskā partija \"Tautas varas spēks\""
+        },
+        {
+            "number": 10,
+            "id": "partija-vienoti-latvijai",
+            "name": "Partija \"Vienoti Latvijai\""
+        },
+        {
+            "number": 11,
+            "id": "nacionala-apvieniba-visu-latvijai-tevzemei-un-brivibai-lnnk",
+            "name": "Nacionālā apvienība \"Visu Latvijai!\"-\"Tēvzemei un Brīvībai/LNNK\""
+        },
+        {
+            "number": 12,
+            "id": "latvija-pirmaja-vieta",
+            "name": "LATVIJA PIRMAJĀ VIETĀ"
+        },
+        {
+            "number": 13,
+            "id": "konservativie",
+            "name": "Konservatīvie"
+        },
+        {
+            "number": 14,
+            "id": "politiska-partija-katram-un-katrai",
+            "name": "Politiskā partija \"KATRAM UN KATRAI\""
+        },
+        {
+            "number": 15,
+            "id": "progresivie",
+            "name": "\"PROGRESĪVIE\""
+        },
+        {
+            "number": 16,
+            "id": "attistibai-par",
+            "name": "Attīstībai/Par!"
+        },
+        {
+            "number": 17,
+            "id": "apvieniba-latvijai",
+            "name": "\"Apvienība Latvijai\""
+        },
+        {
+            "number": 18,
+            "id": "apvienotais-saraksts-latvijas-zala-partija-latvijas-regionu-apvieniba-liepajas-partija",
+            "name": "\"APVIENOTAIS SARAKSTS - Latvijas Zaļā partija, Latvijas Reģionu Apvienība, Liepājas partija\""
+        },
+        {
+            "number": 19,
+            "id": "politiska-partija-republika",
+            "name": "Politiskā partija \"Republika\""
+        }
+    ],
+    "areas": [
+        {
+            "code": "LV",
+            "name": "Latvija",
+            "source_id": "root",
+            "level": "country",
+            "parent_code": null,
+            "counts": {
+                "eligible_voters": 1542407,
+                "voters": 916368,
+                "valid_envelopes": 914022,
+                "valid_ballots": 903639,
+                "seats": 100
+            },
+            "list_results": [
+                {
+                    "list_number": 1,
+                    "valid_ballots": 173425,
+                    "seats": 26
+                },
+                {
+                    "list_number": 2,
+                    "valid_ballots": 33203,
+                    "seats": 0
+                },
+                {
+                    "list_number": 3,
+                    "valid_ballots": 113676,
+                    "seats": 16
+                },
+                {
+                    "list_number": 4,
+                    "valid_ballots": 9176,
+                    "seats": 0
+                },
+                {
+                    "list_number": 5,
+                    "valid_ballots": 29603,
+                    "seats": 0
+                },
+                {
+                    "list_number": 6,
+                    "valid_ballots": 1379,
+                    "seats": 0
+                },
+                {
+                    "list_number": 7,
+                    "valid_ballots": 43943,
+                    "seats": 0
+                },
+                {
+                    "list_number": 8,
+                    "valid_ballots": 62168,
+                    "seats": 11
+                },
+                {
+                    "list_number": 9,
+                    "valid_ballots": 10350,
+                    "seats": 0
+                },
+                {
+                    "list_number": 10,
+                    "valid_ballots": 1413,
+                    "seats": 0
+                },
+                {
+                    "list_number": 11,
+                    "valid_ballots": 84939,
+                    "seats": 13
+                },
+                {
+                    "list_number": 12,
+                    "valid_ballots": 57033,
+                    "seats": 9
+                },
+                {
+                    "list_number": 13,
+                    "valid_ballots": 28270,
+                    "seats": 0
+                },
+                {
+                    "list_number": 14,
+                    "valid_ballots": 33578,
+                    "seats": 0
+                },
+                {
+                    "list_number": 15,
+                    "valid_ballots": 56327,
+                    "seats": 10
+                },
+                {
+                    "list_number": 16,
+                    "valid_ballots": 45452,
+                    "seats": 0
+                },
+                {
+                    "list_number": 17,
+                    "valid_ballots": 2985,
+                    "seats": 0
+                },
+                {
+                    "list_number": 18,
+                    "valid_ballots": 100631,
+                    "seats": 15
+                },
+                {
+                    "list_number": 19,
+                    "valid_ballots": 16088,
+                    "seats": 0
+                }
+            ]
+        },
+        {
+            "code": "LV:1",
+            "name": "Rīga",
+            "source_id": "riga",
+            "level": "constituency",
+            "parent_code": "LV",
+            "counts": {
+                "eligible_voters": 565297,
+                "voters": 298339,
+                "valid_envelopes": 296928,
+                "valid_ballots": 294095,
+                "seats": 36
+            },
+            "list_results": [
+                {
+                    "list_number": 1,
+                    "valid_ballots": 61137,
+                    "seats": 11
+                },
+                {
+                    "list_number": 2,
+                    "valid_ballots": 14106,
+                    "seats": 0
+                },
+                {
+                    "list_number": 3,
+                    "valid_ballots": 16371,
+                    "seats": 3
+                },
+                {
+                    "list_number": 4,
+                    "valid_ballots": 2572,
+                    "seats": 0
+                },
+                {
+                    "list_number": 5,
+                    "valid_ballots": 14918,
+                    "seats": 0
+                },
+                {
+                    "list_number": 6,
+                    "valid_ballots": 462,
+                    "seats": 0
+                },
+                {
+                    "list_number": 7,
+                    "valid_ballots": 19713,
+                    "seats": 0
+                },
+                {
+                    "list_number": 8,
+                    "valid_ballots": 27172,
+                    "seats": 5
+                },
+                {
+                    "list_number": 9,
+                    "valid_ballots": 4412,
+                    "seats": 0
+                },
+                {
+                    "list_number": 10,
+                    "valid_ballots": 399,
+                    "seats": 0
+                },
+                {
+                    "list_number": 11,
+                    "valid_ballots": 21200,
+                    "seats": 4
+                },
+                {
+                    "list_number": 12,
+                    "valid_ballots": 25518,
+                    "seats": 4
+                },
+                {
+                    "list_number": 13,
+                    "valid_ballots": 8067,
+                    "seats": 0
+                },
+                {
+                    "list_number": 14,
+                    "valid_ballots": 13737,
+                    "seats": 0
+                },
+                {
+                    "list_number": 15,
+                    "valid_ballots": 26881,
+                    "seats": 5
+                },
+                {
+                    "list_number": 16,
+                    "valid_ballots": 11564,
+                    "seats": 0
+                },
+                {
+                    "list_number": 17,
+                    "valid_ballots": 906,
+                    "seats": 0
+                },
+                {
+                    "list_number": 18,
+                    "valid_ballots": 20513,
+                    "seats": 4
+                },
+                {
+                    "list_number": 19,
+                    "valid_ballots": 4447,
+                    "seats": 0
+                }
+            ]
+        },
+        {
+            "code": "LV:2",
+            "name": "Vidzeme",
+            "source_id": "vidzeme",
+            "level": "constituency",
+            "parent_code": "LV",
+            "counts": {
+                "eligible_voters": 396278,
+                "voters": 262572,
+                "valid_envelopes": 262137,
+                "valid_ballots": 258710,
+                "seats": 26
+            },
+            "list_results": [
+                {
+                    "list_number": 1,
+                    "valid_ballots": 61485,
+                    "seats": 8
+                },
+                {
+                    "list_number": 2,
+                    "valid_ballots": 5173,
+                    "seats": 0
+                },
+                {
+                    "list_number": 3,
+                    "valid_ballots": 31711,
+                    "seats": 4
+                },
+                {
+                    "list_number": 4,
+                    "valid_ballots": 2758,
+                    "seats": 0
+                },
+                {
+                    "list_number": 5,
+                    "valid_ballots": 5528,
+                    "seats": 0
+                },
+                {
+                    "list_number": 6,
+                    "valid_ballots": 393,
+                    "seats": 0
+                },
+                {
+                    "list_number": 7,
+                    "valid_ballots": 6237,
+                    "seats": 0
+                },
+                {
+                    "list_number": 8,
+                    "valid_ballots": 7978,
+                    "seats": 1
+                },
+                {
+                    "list_number": 9,
+                    "valid_ballots": 2009,
+                    "seats": 0
+                },
+                {
+                    "list_number": 10,
+                    "valid_ballots": 513,
+                    "seats": 0
+                },
+                {
+                    "list_number": 11,
+                    "valid_ballots": 29861,
+                    "seats": 4
+                },
+                {
+                    "list_number": 12,
+                    "valid_ballots": 13473,
+                    "seats": 2
+                },
+                {
+                    "list_number": 13,
+                    "valid_ballots": 9229,
+                    "seats": 0
+                },
+                {
+                    "list_number": 14,
+                    "valid_ballots": 8190,
+                    "seats": 0
+                },
+                {
+                    "list_number": 15,
+                    "valid_ballots": 15591,
+                    "seats": 2
+                },
+                {
+                    "list_number": 16,
+                    "valid_ballots": 19432,
+                    "seats": 0
+                },
+                {
+                    "list_number": 17,
+                    "valid_ballots": 1205,
+                    "seats": 0
+                },
+                {
+                    "list_number": 18,
+                    "valid_ballots": 33078,
+                    "seats": 5
+                },
+                {
+                    "list_number": 19,
+                    "valid_ballots": 4866,
+                    "seats": 0
+                }
+            ]
+        },
+        {
+            "code": "LV:3",
+            "name": "Latgale",
+            "source_id": "latgale",
+            "level": "constituency",
+            "parent_code": "LV",
+            "counts": {
+                "eligible_voters": 194825,
+                "voters": 111319,
+                "valid_envelopes": 111159,
+                "valid_ballots": 109994,
+                "seats": 13
+            },
+            "list_results": [
+                {
+                    "list_number": 1,
+                    "valid_ballots": 7747,
+                    "seats": 2
+                },
+                {
+                    "list_number": 2,
+                    "valid_ballots": 8022,
+                    "seats": 0
+                },
+                {
+                    "list_number": 3,
+                    "valid_ballots": 16157,
+                    "seats": 3
+                },
+                {
+                    "list_number": 4,
+                    "valid_ballots": 1079,
+                    "seats": 0
+                },
+                {
+                    "list_number": 5,
+                    "valid_ballots": 5526,
+                    "seats": 0
+                },
+                {
+                    "list_number": 6,
+                    "valid_ballots": 156,
+                    "seats": 0
+                },
+                {
+                    "list_number": 7,
+                    "valid_ballots": 12749,
+                    "seats": 0
+                },
+                {
+                    "list_number": 8,
+                    "valid_ballots": 20634,
+                    "seats": 4
+                },
+                {
+                    "list_number": 9,
+                    "valid_ballots": 2146,
+                    "seats": 0
+                },
+                {
+                    "list_number": 10,
+                    "valid_ballots": 154,
+                    "seats": 0
+                },
+                {
+                    "list_number": 11,
+                    "valid_ballots": 6428,
+                    "seats": 1
+                },
+                {
+                    "list_number": 12,
+                    "valid_ballots": 7259,
+                    "seats": 1
+                },
+                {
+                    "list_number": 13,
+                    "valid_ballots": 2809,
+                    "seats": 0
+                },
+                {
+                    "list_number": 14,
+                    "valid_ballots": 4132,
+                    "seats": 0
+                },
+                {
+                    "list_number": 15,
+                    "valid_ballots": 2735,
+                    "seats": 1
+                },
+                {
+                    "list_number": 16,
+                    "valid_ballots": 4420,
+                    "seats": 0
+                },
+                {
+                    "list_number": 17,
+                    "valid_ballots": 175,
+                    "seats": 0
+                },
+                {
+                    "list_number": 18,
+                    "valid_ballots": 5693,
+                    "seats": 1
+                },
+                {
+                    "list_number": 19,
+                    "valid_ballots": 1973,
+                    "seats": 0
+                }
+            ]
+        },
+        {
+            "code": "LV:4",
+            "name": "Kurzeme",
+            "source_id": "kurzeme",
+            "level": "constituency",
+            "parent_code": "LV",
+            "counts": {
+                "eligible_voters": 180070,
+                "voters": 114977,
+                "valid_envelopes": 114855,
+                "valid_ballots": 113437,
+                "seats": 12
+            },
+            "list_results": [
+                {
+                    "list_number": 1,
+                    "valid_ballots": 18879,
+                    "seats": 2
+                },
+                {
+                    "list_number": 2,
+                    "valid_ballots": 1706,
+                    "seats": 0
+                },
+                {
+                    "list_number": 3,
+                    "valid_ballots": 24230,
+                    "seats": 3
+                },
+                {
+                    "list_number": 4,
+                    "valid_ballots": 1188,
+                    "seats": 0
+                },
+                {
+                    "list_number": 5,
+                    "valid_ballots": 1773,
+                    "seats": 0
+                },
+                {
+                    "list_number": 6,
+                    "valid_ballots": 142,
+                    "seats": 0
+                },
+                {
+                    "list_number": 7,
+                    "valid_ballots": 2328,
+                    "seats": 0
+                },
+                {
+                    "list_number": 8,
+                    "valid_ballots": 2487,
+                    "seats": 0
+                },
+                {
+                    "list_number": 9,
+                    "valid_ballots": 576,
+                    "seats": 0
+                },
+                {
+                    "list_number": 10,
+                    "valid_ballots": 145,
+                    "seats": 0
+                },
+                {
+                    "list_number": 11,
+                    "valid_ballots": 11768,
+                    "seats": 2
+                },
+                {
+                    "list_number": 12,
+                    "valid_ballots": 4907,
+                    "seats": 1
+                },
+                {
+                    "list_number": 13,
+                    "valid_ballots": 3316,
+                    "seats": 0
+                },
+                {
+                    "list_number": 14,
+                    "valid_ballots": 3515,
+                    "seats": 0
+                },
+                {
+                    "list_number": 15,
+                    "valid_ballots": 5512,
+                    "seats": 1
+                },
+                {
+                    "list_number": 16,
+                    "valid_ballots": 3510,
+                    "seats": 0
+                },
+                {
+                    "list_number": 17,
+                    "valid_ballots": 284,
+                    "seats": 0
+                },
+                {
+                    "list_number": 18,
+                    "valid_ballots": 25329,
+                    "seats": 3
+                },
+                {
+                    "list_number": 19,
+                    "valid_ballots": 1842,
+                    "seats": 0
+                }
+            ]
+        },
+        {
+            "code": "LV:5",
+            "name": "Zemgale",
+            "source_id": "zemgale",
+            "level": "constituency",
+            "parent_code": "LV",
+            "counts": {
+                "eligible_voters": 205937,
+                "voters": 129161,
+                "valid_envelopes": 128943,
+                "valid_ballots": 127403,
+                "seats": 13
+            },
+            "list_results": [
+                {
+                    "list_number": 1,
+                    "valid_ballots": 24177,
+                    "seats": 3
+                },
+                {
+                    "list_number": 2,
+                    "valid_ballots": 4196,
+                    "seats": 0
+                },
+                {
+                    "list_number": 3,
+                    "valid_ballots": 25207,
+                    "seats": 3
+                },
+                {
+                    "list_number": 4,
+                    "valid_ballots": 1579,
+                    "seats": 0
+                },
+                {
+                    "list_number": 5,
+                    "valid_ballots": 1858,
+                    "seats": 0
+                },
+                {
+                    "list_number": 6,
+                    "valid_ballots": 226,
+                    "seats": 0
+                },
+                {
+                    "list_number": 7,
+                    "valid_ballots": 2916,
+                    "seats": 0
+                },
+                {
+                    "list_number": 8,
+                    "valid_ballots": 3897,
+                    "seats": 1
+                },
+                {
+                    "list_number": 9,
+                    "valid_ballots": 1207,
+                    "seats": 0
+                },
+                {
+                    "list_number": 10,
+                    "valid_ballots": 202,
+                    "seats": 0
+                },
+                {
+                    "list_number": 11,
+                    "valid_ballots": 15682,
+                    "seats": 2
+                },
+                {
+                    "list_number": 12,
+                    "valid_ballots": 5876,
+                    "seats": 1
+                },
+                {
+                    "list_number": 13,
+                    "valid_ballots": 4849,
+                    "seats": 0
+                },
+                {
+                    "list_number": 14,
+                    "valid_ballots": 4004,
+                    "seats": 0
+                },
+                {
+                    "list_number": 15,
+                    "valid_ballots": 5608,
+                    "seats": 1
+                },
+                {
+                    "list_number": 16,
+                    "valid_ballots": 6526,
+                    "seats": 0
+                },
+                {
+                    "list_number": 17,
+                    "valid_ballots": 415,
+                    "seats": 0
+                },
+                {
+                    "list_number": 18,
+                    "valid_ballots": 16018,
+                    "seats": 2
+                },
+                {
+                    "list_number": 19,
+                    "valid_ballots": 2960,
+                    "seats": 0
+                }
+            ]
+        }
+    ]
+}

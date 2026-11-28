@@ -27,11 +27,27 @@ $h = static function ($value) {
         <h2 id="ep-create-heading">Nowa kampania</h2>
         <input type="hidden" name="<?= $h($model['csrfName']) ?>" value="<?= $h($model['csrfToken']) ?>">
         <input type="hidden" name="request_id" value="<?= $h($model['input']['request_id'] ?? bin2hex(random_bytes(16))) ?>">
+        <input type="hidden" name="area_country" value="<?= $h($model['country']) ?>">
+        <div class="ep-actions">
+            <label class="ep-field">Kraj kampanii
+                <select class="select" name="country">
+                    <?php foreach ($model['countries'] as $iso => $name): ?>
+                        <option value="<?= $h($iso) ?>"<?= $iso === $model['country'] ? ' selected' : '' ?>><?= $h($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <button type="submit" name="intent" value="choose_country" class="btn" formnovalidate>Wczytaj obszary kraju</button>
+        </div>
         <div class="ep-grid">
             <label class="ep-field">Nazwa kampanii<input class="input" name="title" required maxlength="180" value="<?= $h($model['input']['title'] ?? '') ?>"></label>
-            <label class="ep-field">Obszar kampanii<input class="input" name="area" maxlength="8" required aria-describedby="ep-create-area" value="<?= $h($model['input']['area'] ?? 'PL') ?>"></label>
+            <label class="ep-field">Obszar kampanii · <?= $h($model['countries'][$model['country']]) ?>
+                <select class="select" name="area" required>
+                    <?php foreach ($model['territories'] as $code => $name): ?>
+                        <option value="<?= $h($code) ?>"<?= $code === ($model['input']['area'] ?? $model['country']) ? ' selected' : '' ?>><?= $h($name . ($code === $model['country'] ? '' : ' · ' . $code)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
         </div>
-        <p id="ep-create-area" class="ep-help">Pozostaw PL dla kraju lub wpisz kod PKW, np. W:22, P:2204 albo G:220404. Ankiety możesz podłączyć później.</p>
         <button type="submit" class="btn btn-primary">Utwórz kampanię</button>
     </form>
     <?php endif; ?>
@@ -40,7 +56,7 @@ $h = static function ($value) {
         <ul class="ep-events">
         <?php foreach ($model['projects'] as $project): ?>
             <li><a href="<?= $h($project['url']) ?>"><?= $h($project['title']) ?></a>
-                <div><small><?= $project['area'] === 'PL' ? 'Polska' : $h($project['area']) ?> · <?php if (empty($project['campaign_id'])): ?>Ankieta <?= (int)$project['sid'] ?><?php else: ?><?= empty($project['wave1_sid']) ? 'Bez podłączonych fal' : 'Połączone dwie fale' ?><?php endif; ?></small></div>
+                <div><small><?= $h($project['areaLabel']) ?> · <?php if (empty($project['campaign_id'])): ?>Ankieta <?= (int)$project['sid'] ?><?php else: ?><?= empty($project['wave1_sid']) ? 'Bez podłączonych fal' : 'Połączone dwie fale' ?><?php endif; ?></small></div>
             </li>
         <?php endforeach; ?>
         </ul>

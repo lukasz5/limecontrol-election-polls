@@ -1,0 +1,2312 @@
+{
+    "schema": 1,
+    "country_code": "BE",
+    "election_date": "2024-06-09",
+    "election_type": "Chamber",
+    "institution": {
+        "fr": "Chambre des représentants",
+        "nl": "Kamer van Volksvertegenwoordigers"
+    },
+    "source": {
+        "authority": {
+            "fr": "Service public fédéral Intérieur",
+            "nl": "Federale Overheidsdienst Binnenlandse Zaken"
+        },
+        "url": "https://resultatselection.belgium.be/xml/2024_Chamber.xml",
+        "sha256": "e82ba07108cce16abe0cfb1420087900ba12ab43f4be5bc64e5b1dc554ff3d0c"
+    },
+    "country": {
+        "code": "BE",
+        "level": "country",
+        "parent": null,
+        "labels": {
+            "de": "Königreich",
+            "en": "Kingdom",
+            "fr": "Royaume",
+            "nl": "Koninkrijk"
+        },
+        "totals": {
+            "registered_voters": 8368029,
+            "cast_ballots": 7401483,
+            "blank_or_invalid_ballots": 416577,
+            "valid_ballots": 6984906,
+            "seats": 150
+        },
+        "breakdown": {
+            "registered_voters": {
+                "BB": 8114951,
+                "E1/E2": 40212,
+                "E3/E4": 36691,
+                "E5": 176175
+            },
+            "cast_ballots": {
+                "BB/E1/E2": 7293700,
+                "E3/E4": 21750,
+                "E5": 86033
+            },
+            "blank_or_invalid_ballots": {
+                "BB/E1/E2/E5": 415356,
+                "E3/E4": 1221
+            }
+        },
+        "lists": [
+            {
+                "number": 10,
+                "name": "N-VA",
+                "votes": 1167061,
+                "seats": 24,
+                "ballot_categories": {
+                    "B": 559293,
+                    "C": 531583,
+                    "D": 63572,
+                    "E": 12613
+                }
+            },
+            {
+                "number": 13,
+                "name": "DéFI",
+                "votes": 84024,
+                "seats": 1,
+                "ballot_categories": {
+                    "B": 47704,
+                    "C": 26523,
+                    "D": 6468,
+                    "E": 3329
+                }
+            },
+            {
+                "number": 14,
+                "name": "ECOLO",
+                "votes": 204438,
+                "seats": 3,
+                "ballot_categories": {
+                    "B": 113638,
+                    "C": 61887,
+                    "D": 22986,
+                    "E": 5927
+                }
+            },
+            {
+                "number": 15,
+                "name": "GROEN",
+                "votes": 324608,
+                "seats": 6,
+                "ballot_categories": {
+                    "B": 159566,
+                    "C": 132846,
+                    "D": 26561,
+                    "E": 5635
+                }
+            },
+            {
+                "number": 16,
+                "name": "CD&V",
+                "votes": 557392,
+                "seats": 11,
+                "ballot_categories": {
+                    "B": 217957,
+                    "C": 263207,
+                    "D": 58902,
+                    "E": 17326
+                }
+            },
+            {
+                "number": 17,
+                "name": "Voor U",
+                "votes": 43346,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 22745,
+                    "C": 15375,
+                    "D": 2868,
+                    "E": 2358
+                }
+            },
+            {
+                "number": 19,
+                "name": "DierAnimal",
+                "votes": 10341,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 5028,
+                    "C": 3866,
+                    "D": 820,
+                    "E": 627
+                }
+            },
+            {
+                "number": 19,
+                "name": "Team Fouad Ahidar",
+                "votes": 24826,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 14001,
+                    "C": 7605,
+                    "D": 2447,
+                    "E": 773
+                }
+            },
+            {
+                "number": 1,
+                "name": "VLAAMS BELANG",
+                "votes": 961601,
+                "seats": 20,
+                "ballot_categories": {
+                    "B": 613186,
+                    "C": 274320,
+                    "D": 57050,
+                    "E": 17045
+                }
+            },
+            {
+                "number": 20,
+                "name": "COLLECTIF CITOYEN",
+                "votes": 35706,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 21346,
+                    "C": 9256,
+                    "D": 2966,
+                    "E": 2138
+                }
+            },
+            {
+                "number": 20,
+                "name": "GV-GEZOND VERSTAND",
+                "votes": 2352,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 1151,
+                    "C": 785,
+                    "D": 177,
+                    "E": 239
+                }
+            },
+            {
+                "number": 20,
+                "name": "Partij BLANCO",
+                "votes": 75683,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 56002,
+                    "C": 11188,
+                    "D": 3384,
+                    "E": 5109
+                }
+            },
+            {
+                "number": 21,
+                "name": "BELG.UNIE-BUB",
+                "votes": 15780,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 8827,
+                    "C": 2740,
+                    "D": 994,
+                    "E": 3219
+                }
+            },
+            {
+                "number": 21,
+                "name": "CHEZ NOUS",
+                "votes": 64058,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 45509,
+                    "C": 10582,
+                    "D": 5251,
+                    "E": 2716
+                }
+            },
+            {
+                "number": 22,
+                "name": "RMC",
+                "votes": 4025,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 2141,
+                    "C": 1033,
+                    "D": 403,
+                    "E": 448
+                }
+            },
+            {
+                "number": 23,
+                "name": "l'Unie",
+                "votes": 5640,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 3007,
+                    "C": 1837,
+                    "D": 409,
+                    "E": 387
+                }
+            },
+            {
+                "number": 24,
+                "name": "LUTTE OUVRIERE",
+                "votes": 6552,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 3550,
+                    "C": 1658,
+                    "D": 584,
+                    "E": 760
+                }
+            },
+            {
+                "number": 2,
+                "name": "MR",
+                "votes": 716934,
+                "seats": 20,
+                "ballot_categories": {
+                    "B": 312289,
+                    "C": 298159,
+                    "D": 81409,
+                    "E": 25077
+                }
+            },
+            {
+                "number": 3,
+                "name": "open vld",
+                "votes": 380659,
+                "seats": 7,
+                "ballot_categories": {
+                    "B": 171329,
+                    "C": 168494,
+                    "D": 29374,
+                    "E": 11462
+                }
+            },
+            {
+                "number": 4,
+                "name": "PS",
+                "votes": 561602,
+                "seats": 16,
+                "ballot_categories": {
+                    "B": 216474,
+                    "C": 250202,
+                    "D": 70176,
+                    "E": 24750
+                }
+            },
+            {
+                "number": 5,
+                "name": "Volt Europa",
+                "votes": 7245,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 3667,
+                    "C": 2598,
+                    "D": 553,
+                    "E": 427
+                }
+            },
+            {
+                "number": 6,
+                "name": "LES ENGAGÉS",
+                "votes": 472755,
+                "seats": 14,
+                "ballot_categories": {
+                    "B": 231717,
+                    "C": 168227,
+                    "D": 54119,
+                    "E": 18692
+                }
+            },
+            {
+                "number": 7,
+                "name": "Agora",
+                "votes": 3473,
+                "seats": 0,
+                "ballot_categories": {
+                    "B": 2045,
+                    "C": 712,
+                    "D": 293,
+                    "E": 423
+                }
+            },
+            {
+                "number": 8,
+                "name": "PVDA",
+                "votes": 688369,
+                "seats": 15,
+                "ballot_categories": {
+                    "B": 348284,
+                    "C": 253402,
+                    "D": 69947,
+                    "E": 16736
+                }
+            },
+            {
+                "number": 9,
+                "name": "Vooruit",
+                "votes": 566436,
+                "seats": 13,
+                "ballot_categories": {
+                    "B": 297544,
+                    "C": 213287,
+                    "D": 41824,
+                    "E": 13781
+                }
+            }
+        ]
+    },
+    "constituencies": {
+        "BE:antwerpen": {
+            "code": "BE:antwerpen",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Antwerpen",
+                "en": "Constituency of Antwerp",
+                "fr": "Circonscription d'Anvers",
+                "nl": "Kieskring Antwerpen"
+            },
+            "totals": {
+                "registered_voters": 1373924,
+                "cast_ballots": 1235587,
+                "blank_or_invalid_ballots": 44400,
+                "valid_ballots": 1191187,
+                "seats": 24
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 1334823,
+                    "E1/E2": 6301,
+                    "E3/E4": 5929,
+                    "E5": 26871
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 1220461,
+                    "E3/E4": 3482,
+                    "E5": 11644
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 44254,
+                    "E3/E4": 146
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 368877,
+                    "seats": 8,
+                    "ballot_categories": {
+                        "B": 90423,
+                        "C": 258562,
+                        "D": 17641,
+                        "E": 2251
+                    }
+                },
+                {
+                    "number": 15,
+                    "name": "GROEN",
+                    "votes": 90370,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 45851,
+                        "C": 34652,
+                        "D": 8205,
+                        "E": 1662
+                    }
+                },
+                {
+                    "number": 16,
+                    "name": "CD&V",
+                    "votes": 125894,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 40479,
+                        "C": 69984,
+                        "D": 12718,
+                        "E": 2713
+                    }
+                },
+                {
+                    "number": 17,
+                    "name": "Voor U",
+                    "votes": 8639,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4521,
+                        "C": 3243,
+                        "D": 542,
+                        "E": 333
+                    }
+                },
+                {
+                    "number": 19,
+                    "name": "DierAnimal",
+                    "votes": 10341,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 5028,
+                        "C": 3866,
+                        "D": 820,
+                        "E": 627
+                    }
+                },
+                {
+                    "number": 1,
+                    "name": "VLAAMS BELANG",
+                    "votes": 249826,
+                    "seats": 5,
+                    "ballot_categories": {
+                        "B": 132540,
+                        "C": 92280,
+                        "D": 16788,
+                        "E": 8218
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "Partij BLANCO",
+                    "votes": 7221,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4333,
+                        "C": 2160,
+                        "D": 293,
+                        "E": 435
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 1686,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 782,
+                        "C": 295,
+                        "D": 80,
+                        "E": 529
+                    }
+                },
+                {
+                    "number": 3,
+                    "name": "open vld",
+                    "votes": 70890,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 30857,
+                        "C": 33752,
+                        "D": 4678,
+                        "E": 1603
+                    }
+                },
+                {
+                    "number": 5,
+                    "name": "Volt Europa",
+                    "votes": 4213,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2071,
+                        "C": 1502,
+                        "D": 333,
+                        "E": 307
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PVDA",
+                    "votes": 125257,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 40115,
+                        "C": 70816,
+                        "D": 11599,
+                        "E": 2727
+                    }
+                },
+                {
+                    "number": 9,
+                    "name": "Vooruit",
+                    "votes": 127973,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 69212,
+                        "C": 46665,
+                        "D": 8128,
+                        "E": 3968
+                    }
+                }
+            ]
+        },
+        "BE:brussel-hoofdstad": {
+            "code": "BE:brussel-hoofdstad",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Brüssel-Hauptstadt",
+                "en": "Constituency of Brussels-Capital",
+                "fr": "Circonscription de Bruxelles-Capitale",
+                "nl": "Kieskring Brussel-Hoofdstad"
+            },
+            "totals": {
+                "registered_voters": 647386,
+                "cast_ballots": 550514,
+                "blank_or_invalid_ballots": 31588,
+                "valid_ballots": 518926,
+                "seats": 16
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 597149,
+                    "E1/E2": 3079,
+                    "E3/E4": 11414,
+                    "E5": 35744
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 527227,
+                    "E3/E4": 6837,
+                    "E5": 16450
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 31115,
+                    "E3/E4": 473
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 14472,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 9271,
+                        "C": 3980,
+                        "D": 965,
+                        "E": 256
+                    }
+                },
+                {
+                    "number": 13,
+                    "name": "DéFI",
+                    "votes": 34143,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 12474,
+                        "C": 16682,
+                        "D": 3321,
+                        "E": 1666
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "ECOLO",
+                    "votes": 58645,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 27662,
+                        "C": 23718,
+                        "D": 6235,
+                        "E": 1030
+                    }
+                },
+                {
+                    "number": 17,
+                    "name": "Voor U / Pour Vous",
+                    "votes": 1534,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 618,
+                        "C": 624,
+                        "D": 162,
+                        "E": 130
+                    }
+                },
+                {
+                    "number": 19,
+                    "name": "Team Fouad Ahidar",
+                    "votes": 24826,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 14001,
+                        "C": 7605,
+                        "D": 2447,
+                        "E": 773
+                    }
+                },
+                {
+                    "number": 1,
+                    "name": "VLAAMS BELANG",
+                    "votes": 12754,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 6754,
+                        "C": 4653,
+                        "D": 988,
+                        "E": 359
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "COLLECTIF CITOYEN",
+                    "votes": 6579,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2331,
+                        "C": 3321,
+                        "D": 647,
+                        "E": 280
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "Parti.j BLANCO",
+                    "votes": 3287,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2145,
+                        "C": 773,
+                        "D": 200,
+                        "E": 169
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 1604,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 787,
+                        "C": 418,
+                        "D": 156,
+                        "E": 243
+                    }
+                },
+                {
+                    "number": 23,
+                    "name": "l'Unie",
+                    "votes": 1467,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 630,
+                        "C": 621,
+                        "D": 109,
+                        "E": 107
+                    }
+                },
+                {
+                    "number": 24,
+                    "name": "LUTTE OUVRIERE",
+                    "votes": 1872,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 692,
+                        "C": 745,
+                        "D": 208,
+                        "E": 227
+                    }
+                },
+                {
+                    "number": 2,
+                    "name": "MR",
+                    "votes": 120155,
+                    "seats": 4,
+                    "ballot_categories": {
+                        "B": 51945,
+                        "C": 55491,
+                        "D": 10502,
+                        "E": 2217
+                    }
+                },
+                {
+                    "number": 4,
+                    "name": "PS",
+                    "votes": 96516,
+                    "seats": 4,
+                    "ballot_categories": {
+                        "B": 30477,
+                        "C": 51595,
+                        "D": 10915,
+                        "E": 3529
+                    }
+                },
+                {
+                    "number": 5,
+                    "name": "Volt Europa",
+                    "votes": 3032,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 1596,
+                        "C": 1096,
+                        "D": 220,
+                        "E": 120
+                    }
+                },
+                {
+                    "number": 6,
+                    "name": "LES ENGAGÉS",
+                    "votes": 49425,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 24125,
+                        "C": 19250,
+                        "D": 4778,
+                        "E": 1272
+                    }
+                },
+                {
+                    "number": 7,
+                    "name": "Agora",
+                    "votes": 1688,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 1003,
+                        "C": 379,
+                        "D": 144,
+                        "E": 162
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PTB-PVDA",
+                    "votes": 86927,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 38019,
+                        "C": 34069,
+                        "D": 11694,
+                        "E": 3145
+                    }
+                }
+            ]
+        },
+        "BE:henegouwen": {
+            "code": "BE:henegouwen",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Hennegau",
+                "en": "Constituency of Hainaut",
+                "fr": "Circonscription de Hainaut",
+                "nl": "Kieskring Henegouwen"
+            },
+            "totals": {
+                "registered_voters": 963104,
+                "cast_ballots": 819569,
+                "blank_or_invalid_ballots": 79718,
+                "valid_ballots": 739851,
+                "seats": 17
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 935521,
+                    "E1/E2": 5894,
+                    "E3/E4": 2545,
+                    "E5": 19144
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 808064,
+                    "E3/E4": 1405,
+                    "E5": 10100
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 79634,
+                    "E3/E4": 84
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 14184,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 10801,
+                        "C": 2571,
+                        "D": 648,
+                        "E": 164
+                    }
+                },
+                {
+                    "number": 13,
+                    "name": "DéFI",
+                    "votes": 15189,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 11274,
+                        "C": 2752,
+                        "D": 717,
+                        "E": 446
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "ECOLO",
+                    "votes": 36750,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 22979,
+                        "C": 9364,
+                        "D": 3336,
+                        "E": 1071
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "BLANCO",
+                    "votes": 13224,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 10495,
+                        "C": 1136,
+                        "D": 506,
+                        "E": 1087
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "COLLECTIF CITOYEN",
+                    "votes": 7201,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4904,
+                        "C": 1496,
+                        "D": 438,
+                        "E": 363
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 2426,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 1530,
+                        "C": 313,
+                        "D": 133,
+                        "E": 450
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "CHEZ NOUS",
+                    "votes": 22039,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 16290,
+                        "C": 3390,
+                        "D": 1536,
+                        "E": 823
+                    }
+                },
+                {
+                    "number": 24,
+                    "name": "LUTTE OUVRIERE",
+                    "votes": 4680,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2858,
+                        "C": 913,
+                        "D": 376,
+                        "E": 533
+                    }
+                },
+                {
+                    "number": 2,
+                    "name": "MR",
+                    "votes": 192759,
+                    "seats": 5,
+                    "ballot_categories": {
+                        "B": 78112,
+                        "C": 95369,
+                        "D": 16188,
+                        "E": 3090
+                    }
+                },
+                {
+                    "number": 4,
+                    "name": "PS",
+                    "votes": 213501,
+                    "seats": 6,
+                    "ballot_categories": {
+                        "B": 75933,
+                        "C": 104809,
+                        "D": 25011,
+                        "E": 7748
+                    }
+                },
+                {
+                    "number": 6,
+                    "name": "LES ENGAGÉS",
+                    "votes": 114559,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 61486,
+                        "C": 38436,
+                        "D": 10102,
+                        "E": 4535
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PTB",
+                    "votes": 103339,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 72093,
+                        "C": 21454,
+                        "D": 8287,
+                        "E": 1505
+                    }
+                }
+            ]
+        },
+        "BE:limburg": {
+            "code": "BE:limburg",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Limburg",
+                "en": "Constituency of Limburg",
+                "fr": "Circonscription de Limbourg",
+                "nl": "Kieskring Limburg"
+            },
+            "totals": {
+                "registered_voters": 659619,
+                "cast_ballots": 606094,
+                "blank_or_invalid_ballots": 29320,
+                "valid_ballots": 576774,
+                "seats": 12
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 647996,
+                    "E1/E2": 2892,
+                    "E3/E4": 1212,
+                    "E5": 7519
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 601385,
+                    "E3/E4": 721,
+                    "E5": 3988
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 29283,
+                    "E3/E4": 37
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 136606,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 75584,
+                        "C": 45851,
+                        "D": 12022,
+                        "E": 3149
+                    }
+                },
+                {
+                    "number": 15,
+                    "name": "GROEN",
+                    "votes": 27619,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 16135,
+                        "C": 7830,
+                        "D": 2941,
+                        "E": 713
+                    }
+                },
+                {
+                    "number": 16,
+                    "name": "CD&V",
+                    "votes": 90715,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 34931,
+                        "C": 40547,
+                        "D": 11297,
+                        "E": 3940
+                    }
+                },
+                {
+                    "number": 17,
+                    "name": "Voor U",
+                    "votes": 5505,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2770,
+                        "C": 1539,
+                        "D": 550,
+                        "E": 646
+                    }
+                },
+                {
+                    "number": 1,
+                    "name": "VLAAMS BELANG",
+                    "votes": 141988,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 89206,
+                        "C": 38874,
+                        "D": 11559,
+                        "E": 2349
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "Partij BLANCO",
+                    "votes": 4660,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2880,
+                        "C": 1203,
+                        "D": 242,
+                        "E": 335
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 1202,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 555,
+                        "C": 161,
+                        "D": 62,
+                        "E": 424
+                    }
+                },
+                {
+                    "number": 3,
+                    "name": "open vld",
+                    "votes": 40985,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 18112,
+                        "C": 16062,
+                        "D": 4915,
+                        "E": 1896
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PVDA",
+                    "votes": 52303,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 22491,
+                        "C": 19773,
+                        "D": 8155,
+                        "E": 1884
+                    }
+                },
+                {
+                    "number": 9,
+                    "name": "Vooruit",
+                    "votes": 75191,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 37289,
+                        "C": 27381,
+                        "D": 8121,
+                        "E": 2400
+                    }
+                }
+            ]
+        },
+        "BE:luik": {
+            "code": "BE:luik",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Lüttich",
+                "en": "Constituency of Liège",
+                "fr": "Circonscription de Liège",
+                "nl": "Kieskring Luik"
+            },
+            "totals": {
+                "registered_voters": 810049,
+                "cast_ballots": 685695,
+                "blank_or_invalid_ballots": 53780,
+                "valid_ballots": 631915,
+                "seats": 14
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 785967,
+                    "E1/E2": 3481,
+                    "E3/E4": 2966,
+                    "E5": 17635
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 675156,
+                    "E3/E4": 1685,
+                    "E5": 8854
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 53679,
+                    "E3/E4": 101
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 10840,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 7568,
+                        "C": 2404,
+                        "D": 707,
+                        "E": 161
+                    }
+                },
+                {
+                    "number": 13,
+                    "name": "DéFI",
+                    "votes": 13816,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 9467,
+                        "C": 3002,
+                        "D": 924,
+                        "E": 423
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "ECOLO",
+                    "votes": 49936,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 26528,
+                        "C": 15966,
+                        "D": 5794,
+                        "E": 1648
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "BLANCO",
+                    "votes": 10656,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 8358,
+                        "C": 1017,
+                        "D": 493,
+                        "E": 788
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "COLLECTIF CITOYEN",
+                    "votes": 8289,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4576,
+                        "C": 2715,
+                        "D": 628,
+                        "E": 370
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 1502,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 879,
+                        "C": 184,
+                        "D": 83,
+                        "E": 356
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "CHEZ NOUS",
+                    "votes": 21877,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 14474,
+                        "C": 4601,
+                        "D": 2026,
+                        "E": 776
+                    }
+                },
+                {
+                    "number": 22,
+                    "name": "RMC",
+                    "votes": 3361,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 1772,
+                        "C": 900,
+                        "D": 349,
+                        "E": 340
+                    }
+                },
+                {
+                    "number": 2,
+                    "name": "MR",
+                    "votes": 179296,
+                    "seats": 5,
+                    "ballot_categories": {
+                        "B": 77545,
+                        "C": 73211,
+                        "D": 22462,
+                        "E": 6078
+                    }
+                },
+                {
+                    "number": 4,
+                    "name": "PS",
+                    "votes": 137443,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 52348,
+                        "C": 60655,
+                        "D": 17941,
+                        "E": 6499
+                    }
+                },
+                {
+                    "number": 6,
+                    "name": "LES ENGAGÉS",
+                    "votes": 103711,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 60849,
+                        "C": 29257,
+                        "D": 10239,
+                        "E": 3366
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PTB",
+                    "votes": 91188,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 38377,
+                        "C": 41180,
+                        "D": 10511,
+                        "E": 1120
+                    }
+                }
+            ]
+        },
+        "BE:luxemburg": {
+            "code": "BE:luxemburg",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Luxemburg",
+                "en": "Constituency of Luxembourg",
+                "fr": "Circonscription de Luxembourg",
+                "nl": "Kieskring Luxemburg"
+            },
+            "totals": {
+                "registered_voters": 220550,
+                "cast_ballots": 193691,
+                "blank_or_invalid_ballots": 18282,
+                "valid_ballots": 175409,
+                "seats": 4
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 209094,
+                    "E1/E2": 2713,
+                    "E3/E4": 971,
+                    "E5": 7772
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 188388,
+                    "E3/E4": 589,
+                    "E5": 4714
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 18236,
+                    "E3/E4": 46
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 4413,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 3281,
+                        "C": 742,
+                        "D": 328,
+                        "E": 62
+                    }
+                },
+                {
+                    "number": 13,
+                    "name": "DéFI",
+                    "votes": 3975,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2893,
+                        "C": 526,
+                        "D": 360,
+                        "E": 196
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "ECOLO",
+                    "votes": 13506,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 8636,
+                        "C": 2322,
+                        "D": 1850,
+                        "E": 698
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "BLANCO",
+                    "votes": 3354,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2601,
+                        "C": 289,
+                        "D": 264,
+                        "E": 200
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "COLLECTIF CITOYEN",
+                    "votes": 4300,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2918,
+                        "C": 534,
+                        "D": 475,
+                        "E": 373
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "CHEZ NOUS",
+                    "votes": 5888,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4118,
+                        "C": 656,
+                        "D": 556,
+                        "E": 558
+                    }
+                },
+                {
+                    "number": 2,
+                    "name": "MR",
+                    "votes": 54196,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 23736,
+                        "C": 15838,
+                        "D": 10409,
+                        "E": 4213
+                    }
+                },
+                {
+                    "number": 4,
+                    "name": "PS",
+                    "votes": 29488,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 13264,
+                        "C": 8655,
+                        "D": 5489,
+                        "E": 2080
+                    }
+                },
+                {
+                    "number": 6,
+                    "name": "LES ENGAGÉS",
+                    "votes": 56289,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 20945,
+                        "C": 18347,
+                        "D": 12065,
+                        "E": 4932
+                    }
+                }
+            ]
+        },
+        "BE:namen": {
+            "code": "BE:namen",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Namur",
+                "en": "Constituency of Namur",
+                "fr": "Circonscription de Namur",
+                "nl": "Kieskring Namen"
+            },
+            "totals": {
+                "registered_voters": 390007,
+                "cast_ballots": 338346,
+                "blank_or_invalid_ballots": 26171,
+                "valid_ballots": 312175,
+                "seats": 7
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 379121,
+                    "E1/E2": 2014,
+                    "E3/E4": 1245,
+                    "E5": 7627
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 333707,
+                    "E3/E4": 713,
+                    "E5": 3926
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 26144,
+                    "E3/E4": 27
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 5526,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4099,
+                        "C": 1056,
+                        "D": 306,
+                        "E": 65
+                    }
+                },
+                {
+                    "number": 13,
+                    "name": "DéFI",
+                    "votes": 8151,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 5252,
+                        "C": 2011,
+                        "D": 570,
+                        "E": 318
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "ECOLO",
+                    "votes": 22014,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 12712,
+                        "C": 5273,
+                        "D": 3285,
+                        "E": 744
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "BLANCO",
+                    "votes": 5357,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4338,
+                        "C": 455,
+                        "D": 260,
+                        "E": 304
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "COLLECTIF CITOYEN",
+                    "votes": 4556,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 3214,
+                        "C": 434,
+                        "D": 373,
+                        "E": 535
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 881,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 589,
+                        "C": 103,
+                        "D": 55,
+                        "E": 134
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "CHEZ NOUS",
+                    "votes": 9595,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 7052,
+                        "C": 1267,
+                        "D": 819,
+                        "E": 457
+                    }
+                },
+                {
+                    "number": 2,
+                    "name": "MR",
+                    "votes": 80042,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 36461,
+                        "C": 26984,
+                        "D": 12801,
+                        "E": 3796
+                    }
+                },
+                {
+                    "number": 4,
+                    "name": "PS",
+                    "votes": 52913,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 25824,
+                        "C": 17042,
+                        "D": 7173,
+                        "E": 2874
+                    }
+                },
+                {
+                    "number": 6,
+                    "name": "LES ENGAGÉS",
+                    "votes": 90694,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 33140,
+                        "C": 43086,
+                        "D": 11580,
+                        "E": 2888
+                    }
+                },
+                {
+                    "number": 7,
+                    "name": "Agora",
+                    "votes": 983,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 590,
+                        "C": 187,
+                        "D": 95,
+                        "E": 111
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PTB",
+                    "votes": 31463,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 23107,
+                        "C": 5087,
+                        "D": 2780,
+                        "E": 489
+                    }
+                }
+            ]
+        },
+        "BE:oost-vlaanderen": {
+            "code": "BE:oost-vlaanderen",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Ostflandern",
+                "en": "Constituency of East-Flanders",
+                "fr": "Circonscription de Flandre orientale",
+                "nl": "Kieskring Oost-Vlaanderen"
+            },
+            "totals": {
+                "registered_voters": 1182578,
+                "cast_ballots": 1083369,
+                "blank_or_invalid_ballots": 44712,
+                "valid_ballots": 1038657,
+                "seats": 20
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 1158957,
+                    "E1/E2": 4910,
+                    "E3/E4": 2848,
+                    "E5": 15863
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 1073277,
+                    "E3/E4": 1835,
+                    "E5": 8257
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 44629,
+                    "E3/E4": 83
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 231470,
+                    "seats": 5,
+                    "ballot_categories": {
+                        "B": 162594,
+                        "C": 57855,
+                        "D": 8903,
+                        "E": 2118
+                    }
+                },
+                {
+                    "number": 15,
+                    "name": "GROEN",
+                    "votes": 103722,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 33354,
+                        "C": 62798,
+                        "D": 6683,
+                        "E": 887
+                    }
+                },
+                {
+                    "number": 16,
+                    "name": "CD&V",
+                    "votes": 125871,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 50843,
+                        "C": 58570,
+                        "D": 12627,
+                        "E": 3831
+                    }
+                },
+                {
+                    "number": 17,
+                    "name": "Voor U",
+                    "votes": 8007,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 5076,
+                        "C": 2263,
+                        "D": 356,
+                        "E": 312
+                    }
+                },
+                {
+                    "number": 1,
+                    "name": "VLAAMS BELANG",
+                    "votes": 234888,
+                    "seats": 5,
+                    "ballot_categories": {
+                        "B": 154152,
+                        "C": 67393,
+                        "D": 11111,
+                        "E": 2232
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "GV-GEZOND VERSTAND",
+                    "votes": 2352,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 1151,
+                        "C": 785,
+                        "D": 177,
+                        "E": 239
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "Partij BLANCO",
+                    "votes": 8057,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 6157,
+                        "C": 1137,
+                        "D": 298,
+                        "E": 465
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 1390,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 749,
+                        "C": 199,
+                        "D": 54,
+                        "E": 388
+                    }
+                },
+                {
+                    "number": 3,
+                    "name": "open vld",
+                    "votes": 119200,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 42268,
+                        "C": 67498,
+                        "D": 7293,
+                        "E": 2141
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PVDA",
+                    "votes": 75942,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 43884,
+                        "C": 24028,
+                        "D": 6117,
+                        "E": 1913
+                    }
+                },
+                {
+                    "number": 9,
+                    "name": "Vooruit",
+                    "votes": 127758,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 83247,
+                        "C": 34278,
+                        "D": 7158,
+                        "E": 3075
+                    }
+                }
+            ]
+        },
+        "BE:vlaams-brabant": {
+            "code": "BE:vlaams-brabant",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Flämisch-Brabant",
+                "en": "Constituency of Flemish Brabant",
+                "fr": "Circonscription du Brabant flamand",
+                "nl": "Kieskring Vlaams-Brabant"
+            },
+            "totals": {
+                "registered_voters": 858644,
+                "cast_ballots": 751697,
+                "blank_or_invalid_ballots": 35012,
+                "valid_ballots": 716685,
+                "seats": 15
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 837461,
+                    "E1/E2": 3155,
+                    "E3/E4": 3298,
+                    "E5": 14730
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 743429,
+                    "E3/E4": 1914,
+                    "E5": 6354
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 34910,
+                    "E3/E4": 102
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 182883,
+                    "seats": 4,
+                    "ballot_categories": {
+                        "B": 82596,
+                        "C": 86612,
+                        "D": 11533,
+                        "E": 2142
+                    }
+                },
+                {
+                    "number": 15,
+                    "name": "GROEN",
+                    "votes": 57395,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 34552,
+                        "C": 16351,
+                        "D": 4971,
+                        "E": 1521
+                    }
+                },
+                {
+                    "number": 16,
+                    "name": "CD&V",
+                    "votes": 93465,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 33714,
+                        "C": 46991,
+                        "D": 9544,
+                        "E": 3216
+                    }
+                },
+                {
+                    "number": 17,
+                    "name": "Voor U",
+                    "votes": 9961,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4247,
+                        "C": 4511,
+                        "D": 625,
+                        "E": 578
+                    }
+                },
+                {
+                    "number": 1,
+                    "name": "VLAAMS BELANG",
+                    "votes": 119345,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 80176,
+                        "C": 30823,
+                        "D": 6680,
+                        "E": 1666
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "Partij BLANCO",
+                    "votes": 6859,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4547,
+                        "C": 1513,
+                        "D": 320,
+                        "E": 479
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 4086,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 2283,
+                        "C": 923,
+                        "D": 327,
+                        "E": 553
+                    }
+                },
+                {
+                    "number": 23,
+                    "name": "l'Unie",
+                    "votes": 3255,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 1729,
+                        "C": 1034,
+                        "D": 245,
+                        "E": 247
+                    }
+                },
+                {
+                    "number": 3,
+                    "name": "open vld",
+                    "votes": 83744,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 48067,
+                        "C": 27243,
+                        "D": 5820,
+                        "E": 2614
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PVDA",
+                    "votes": 57600,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 28492,
+                        "C": 22071,
+                        "D": 5389,
+                        "E": 1648
+                    }
+                },
+                {
+                    "number": 9,
+                    "name": "Vooruit",
+                    "votes": 98092,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 45550,
+                        "C": 42275,
+                        "D": 7995,
+                        "E": 2272
+                    }
+                }
+            ]
+        },
+        "BE:waals-brabant": {
+            "code": "BE:waals-brabant",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Wallonisch-Brabant",
+                "en": "Constituency of Walloon Brabant",
+                "fr": "Circonscription du Brabant wallon",
+                "nl": "Kieskring Waals-Brabant"
+            },
+            "totals": {
+                "registered_voters": 309169,
+                "cast_ballots": 270051,
+                "blank_or_invalid_ballots": 13779,
+                "valid_ballots": 256272,
+                "seats": 5
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 294381,
+                    "E1/E2": 2094,
+                    "E3/E4": 2065,
+                    "E5": 10629
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 263759,
+                    "E3/E4": 1190,
+                    "E5": 5102
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 13717,
+                    "E3/E4": 62
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 5753,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4182,
+                        "C": 1213,
+                        "D": 279,
+                        "E": 79
+                    }
+                },
+                {
+                    "number": 13,
+                    "name": "DéFI",
+                    "votes": 8750,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 6344,
+                        "C": 1550,
+                        "D": 576,
+                        "E": 280
+                    }
+                },
+                {
+                    "number": 14,
+                    "name": "ECOLO",
+                    "votes": 23587,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 15121,
+                        "C": 5244,
+                        "D": 2486,
+                        "E": 736
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "BLANCO",
+                    "votes": 4830,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 4043,
+                        "C": 375,
+                        "D": 193,
+                        "E": 219
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "COLLECTIF CITOYEN",
+                    "votes": 4781,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 3403,
+                        "C": 756,
+                        "D": 405,
+                        "E": 217
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "BELG.UNIE-BUB",
+                    "votes": 1003,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 673,
+                        "C": 144,
+                        "D": 44,
+                        "E": 142
+                    }
+                },
+                {
+                    "number": 21,
+                    "name": "CHEZ NOUS",
+                    "votes": 4659,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 3575,
+                        "C": 668,
+                        "D": 314,
+                        "E": 102
+                    }
+                },
+                {
+                    "number": 22,
+                    "name": "RMC",
+                    "votes": 664,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 369,
+                        "C": 133,
+                        "D": 54,
+                        "E": 108
+                    }
+                },
+                {
+                    "number": 23,
+                    "name": "l'Unie",
+                    "votes": 918,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 648,
+                        "C": 182,
+                        "D": 55,
+                        "E": 33
+                    }
+                },
+                {
+                    "number": 2,
+                    "name": "MR",
+                    "votes": 90486,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 44490,
+                        "C": 31266,
+                        "D": 9047,
+                        "E": 5683
+                    }
+                },
+                {
+                    "number": 4,
+                    "name": "PS",
+                    "votes": 31741,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 18628,
+                        "C": 7446,
+                        "D": 3647,
+                        "E": 2020
+                    }
+                },
+                {
+                    "number": 6,
+                    "name": "LES ENGAGÉS",
+                    "votes": 58077,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 31172,
+                        "C": 19851,
+                        "D": 5355,
+                        "E": 1699
+                    }
+                },
+                {
+                    "number": 7,
+                    "name": "Agora",
+                    "votes": 802,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 452,
+                        "C": 146,
+                        "D": 54,
+                        "E": 150
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PTB",
+                    "votes": 20221,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 14634,
+                        "C": 3233,
+                        "D": 1916,
+                        "E": 438
+                    }
+                }
+            ]
+        },
+        "BE:west-vlaanderen": {
+            "code": "BE:west-vlaanderen",
+            "level": "constituency",
+            "parent": "BE",
+            "labels": {
+                "de": "Wahlkreis Westflandern",
+                "en": "Constituency of West-Flanders",
+                "fr": "Circonscription de Flandre occidentale",
+                "nl": "Kieskring West-Vlaanderen"
+            },
+            "totals": {
+                "registered_voters": 952999,
+                "cast_ballots": 866870,
+                "blank_or_invalid_ballots": 39815,
+                "valid_ballots": 827055,
+                "seats": 16
+            },
+            "breakdown": {
+                "registered_voters": {
+                    "BB": 934481,
+                    "E1/E2": 3679,
+                    "E3/E4": 2198,
+                    "E5": 12641
+                },
+                "cast_ballots": {
+                    "BB/E1/E2": 858847,
+                    "E3/E4": 1379,
+                    "E5": 6644
+                },
+                "blank_or_invalid_ballots": {
+                    "BB/E1/E2/E5": 39755,
+                    "E3/E4": 60
+                }
+            },
+            "lists": [
+                {
+                    "number": 10,
+                    "name": "N-VA",
+                    "votes": 192037,
+                    "seats": 4,
+                    "ballot_categories": {
+                        "B": 108894,
+                        "C": 70737,
+                        "D": 10240,
+                        "E": 2166
+                    }
+                },
+                {
+                    "number": 15,
+                    "name": "GROEN",
+                    "votes": 45502,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 29674,
+                        "C": 11215,
+                        "D": 3761,
+                        "E": 852
+                    }
+                },
+                {
+                    "number": 16,
+                    "name": "CD&V",
+                    "votes": 121447,
+                    "seats": 2,
+                    "ballot_categories": {
+                        "B": 57990,
+                        "C": 47115,
+                        "D": 12716,
+                        "E": 3626
+                    }
+                },
+                {
+                    "number": 17,
+                    "name": "Voor U",
+                    "votes": 9700,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 5513,
+                        "C": 3195,
+                        "D": 633,
+                        "E": 359
+                    }
+                },
+                {
+                    "number": 1,
+                    "name": "VLAAMS BELANG",
+                    "votes": 202800,
+                    "seats": 4,
+                    "ballot_categories": {
+                        "B": 150358,
+                        "C": 40297,
+                        "D": 9924,
+                        "E": 2221
+                    }
+                },
+                {
+                    "number": 20,
+                    "name": "Partij BLANCO",
+                    "votes": 8178,
+                    "seats": 0,
+                    "ballot_categories": {
+                        "B": 6105,
+                        "C": 1130,
+                        "D": 315,
+                        "E": 628
+                    }
+                },
+                {
+                    "number": 3,
+                    "name": "open vld",
+                    "votes": 65840,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 32025,
+                        "C": 23939,
+                        "D": 6668,
+                        "E": 3208
+                    }
+                },
+                {
+                    "number": 8,
+                    "name": "PVDA",
+                    "votes": 44129,
+                    "seats": 1,
+                    "ballot_categories": {
+                        "B": 27072,
+                        "C": 11691,
+                        "D": 3499,
+                        "E": 1867
+                    }
+                },
+                {
+                    "number": 9,
+                    "name": "Vooruit",
+                    "votes": 137422,
+                    "seats": 3,
+                    "ballot_categories": {
+                        "B": 62246,
+                        "C": 62688,
+                        "D": 10422,
+                        "E": 2066
+                    }
+                }
+            ]
+        }
+    }
+}

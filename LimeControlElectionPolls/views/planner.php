@@ -44,7 +44,7 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
         <=> [$b['start'], $typeOrder[$b['type']], $b['title'], $b['id']];
 });
 ?>
-<p><?= $h($config['title']) ?> · <?= $config['area'] === 'PL' ? 'Polska' : $h($config['area']) ?></p>
+<p><?= $h($config['title']) ?> · <?= $h($model['scopeLabel'] ?? $config['area']) ?></p>
 <?php if (!empty($model['manageCampaign'])): ?>
 <p class="ep-actions">
     <a href="<?= $h($url(['tab'=>'members'])) ?>">Udostępnij planer zespołowi</a>
@@ -94,7 +94,7 @@ usort($agenda, static function ($a, $b) use ($typeOrder) {
                     <dl class="ep-facts">
                         <div><dt>Osoba odpowiedzialna</dt><dd><?= $item['responsible'] === '' ? 'Nieprzypisana' : $h($item['responsible']) ?></dd></div>
                         <?php if ($isEvent): ?>
-                            <div><dt>Obszar</dt><dd><?= $item['area'] === 'PL' ? 'Polska' : $h($item['area']) ?></dd></div>
+                            <div><dt>Obszar</dt><dd><?= $h(LcepCampaignCountries::label($model['country'] ?? 'PL', $item['area'])) ?></dd></div>
                         <?php else: ?>
                             <div><dt>Powiązanie</dt><dd><?= $h($linkedTitles[$item['link']] ?? 'Odłączona fala') ?></dd></div>
                         <?php endif; ?>

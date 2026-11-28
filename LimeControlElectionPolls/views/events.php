@@ -32,16 +32,20 @@ if (!$config): ?>
                     <input class="input" type="date" name="end" required value="<?= $h($event['end'] ?? '') ?>">
                 </label>
                 <label class="ep-field">Obszar wydarzenia
-                    <input class="input" name="area" list="ep-event-areas" required aria-describedby="ep-event-area-help" value="<?= $h($event['area'] ?? $config['area']) ?>">
+                    <?php if (($model['country'] ?? 'PL') !== 'PL'): ?>
+                    <select class="select" name="area" required><?php foreach ($model['eventAreas'] as $code=>$name): ?>
+                        <option value="<?= $h($code) ?>"<?= $code === ($event['area'] ?? $config['area']) ? ' selected' : '' ?>><?= $h($name) ?></option>
+                    <?php endforeach; ?></select>
+                    <?php else: ?><input class="input" name="area" list="ep-event-areas" required aria-describedby="ep-event-area-help" value="<?= $h($event['area'] ?? $config['area']) ?>"><?php endif; ?>
                 </label>
                 <label class="ep-field">Źródło informacji
                     <input class="input" name="source" required placeholder="np. program debaty lub link do ogłoszenia" value="<?= $h($event['source'] ?? '') ?>">
                 </label>
             </div>
-            <datalist id="ep-event-areas"><option value="PL">Polska</option>
+            <?php if (($model['country'] ?? 'PL') === 'PL'): ?><datalist id="ep-event-areas"><option value="PL">Polska</option>
                 <?php if ($config['area'] !== 'PL'): ?><option value="<?= $h($config['area']) ?>">Obszar badania</option><?php endif; ?>
             </datalist>
-            <p class="ep-help" id="ep-event-area-help">Podaj kod PKW obszaru badania, jego części albo obszaru nadrzędnego. Dla wydarzenia ogólnopolskiego wpisz PL.</p>
+            <p class="ep-help" id="ep-event-area-help">Podaj kod PKW obszaru badania, jego części albo obszaru nadrzędnego. Dla wydarzenia ogólnopolskiego wpisz PL.</p><?php endif; ?>
             <div class="ep-actions"><button class="btn btn-primary" type="submit">Dodaj wydarzenie</button></div>
         </form>
     <?php endif; ?>

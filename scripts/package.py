@@ -10,6 +10,8 @@ root = Path(__file__).resolve().parents[1]
 plugin = root / "LimeControlElectionPolls"
 version = ElementTree.parse(plugin / "config.xml").findtext("metadata/version")
 required = [
+    "src/CampaignCountries.php", "src/WesternCampaignCountries.php", "src/OtherCampaignCountries.php",
+    "views/countryHistory.php", "src/UsArchive.php", "data/us/president-2024.json",
     "LimeControlElectionPolls.php", "src/PkwCatalog.php", "src/PollStore.php", "src/Admin.php", "src/Ballot.php",
     "src/CampaignPlanner.php", "views/planner.php", "views/plannerCalendar.php", "views/plannerForm.php", "views/plannerProjects.php",
     "assets/field-share.js", "src/FieldRoutes.php", "src/FieldNavigation.php", "views/fieldRoute.php", "views/fieldShare.php",
@@ -38,10 +40,12 @@ with TemporaryDirectory(dir=dist) as temp:
     release_notice = root / "scripts" / "release-inputs" / version / "LICENSE.txt"
     files[Path("LICENSE.txt")] = release_notice if release_notice.is_file() else root / "LICENSE"
     files[Path("README.md")] = root / "README.md"
-    for doc in ["README.md", "councils.md", "mayors.md"]:
+    for doc in ["README.md", "councils.md", "mayors.md", "usa.md"]:
         files[Path("data") / doc] = root / "data" / doc
-    for doc in ["plan.md", "planner.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
+    for doc in ["plan.md", "planner.md", "countries.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
         files[Path("docs") / doc] = root / "docs" / doc
+    for doc in (root / "docs/countries").glob("*/*.md"):
+        files[doc.relative_to(root)] = doc
     with ZipFile(out, "w", ZIP_DEFLATED) as archive:
         for key, file in sorted(files.items()):
             if file.is_symlink():

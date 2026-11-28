@@ -63,6 +63,24 @@ final class LcepPkwCatalog
         return ['code' => $code, 'name' => $row['name'], 'level' => self::LEVEL[explode(':', $code)[0]]];
     }
 
+    /** Administrative areas present in this election, without constituency or precinct rows. */
+    public static function planningAreas(int $year): array
+    {
+        static $areas = [];
+        if (!isset($areas[$year])) {
+            $meta = self::metadata($year);
+            $list = [];
+            foreach (array_keys($meta['shards']) as $bucket) {
+                foreach (self::records($meta, (string)$bucket) as $code => $row) {
+                    if (preg_match('/^[WPGB]:/', $code)) $list[$code] = $row['name'];
+                }
+            }
+            asort($list, SORT_NATURAL | SORT_FLAG_CASE);
+            $areas[$year] = ['PL' => 'Polska'] + $list;
+        }
+        return $areas[$year];
+    }
+
     /** The historical polling frame for one sejmik ballot, partitioned by powiat. */
     public static function districtFrame(int $year, string $district): array
     {

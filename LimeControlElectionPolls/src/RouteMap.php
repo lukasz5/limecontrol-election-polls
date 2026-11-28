@@ -12,7 +12,7 @@ final class LcEpRouteMap
         return [($lon + 180) / 360, (1 - asinh(tan($lat)) / M_PI) / 2];
     }
 
-    public static function build(array $points, array $order, bool $tiles, array $road = []): array
+    public static function build(array $points, array $order, bool $tiles, array $road = [], string $country = 'PL'): array
     {
         $stops = [];
         foreach ($order as $index) {
@@ -67,11 +67,11 @@ final class LcEpRouteMap
             }
         }
         static $outline;
-        if ($outline === null) {
+        if ($country === 'PL' && $outline === null) {
             $outline = json_decode(file_get_contents(dirname(__DIR__) . '/data/routes/poland-outline.json'), true, 8, JSON_THROW_ON_ERROR);
         }
         $borders = [];
-        foreach ($outline as $ring) {
+        foreach (($country === 'PL' ? $outline : []) as $ring) {
             $borders[] = array_map(static function ($p) use ($at) { return $at(self::project($p[0],$p[1])); }, $ring);
         }
         $latitude = atan(sinh(M_PI * (1 - 2*$cy)));

@@ -1,0 +1,1548 @@
+{
+  "schema": 1,
+  "country": "AT",
+  "election": {
+    "name": "Nationalratswahl 2024",
+    "date": "2024-09-29",
+    "finalized_on": "2024-10-16"
+  },
+  "source": {
+    "authority": "Bundeswahlbehörde",
+    "publisher": "Bundesministerium für Inneres",
+    "summary_url": "https://www.bmi.gv.at/412/nationalratswahlen/nationalratswahl_2024/",
+    "workbook_url": "https://www.bmi.gv.at/412/nationalratswahlen/nationalratswahl_2024/files/endgueltiges_ergebnis_beschluss_bundeswahlbehoerde_16102024.xlsx",
+    "workbook_sha256": "e85ce931f8f6e4b2eb19d7e2ee39461662a04cfb34aee308ce861f98cfb181dc"
+  },
+  "count_labels": {
+    "eligible": "Wahlberechtigte",
+    "cast": "Abgegebene Stimmen",
+    "invalid": "Ungültige Stimmen",
+    "valid": "Gültige Stimmen"
+  },
+  "parties": {
+    "ÖVP": "Karl Nehammer – Die Volkspartei",
+    "SPÖ": "Sozialdemokratische Partei Österreichs",
+    "FPÖ": "Freiheitliche Partei Österreichs",
+    "GRÜNE": "Die Grünen – Die Grüne Alternative",
+    "NEOS": "NEOS – Die Reformkraft für dein neues Österreich",
+    "BIER": "Die Bierpartei",
+    "MFG": "MFG – Österreich Menschen – Freiheit – Grundrechte",
+    "BGE": "Die Gelben",
+    "LMP": "Liste Madeleine Petrovic",
+    "GAZA": "Liste GAZA – Stimmen gegen den Völkermord",
+    "KPÖ": "Kommunistische Partei Österreichs – KPÖ Plus",
+    "KEINE": "Keine von denen"
+  },
+  "areas": {
+    "G00000": {
+      "code": "G00000",
+      "name": "Österreich",
+      "level": "Bundesgebiet",
+      "parent": null,
+      "counts": {
+        "eligible": 6346059,
+        "cast": 4929745,
+        "invalid": 46857,
+        "valid": 4882888
+      },
+      "party_votes": {
+        "ÖVP": 1282734,
+        "SPÖ": 1032233,
+        "FPÖ": 1408512,
+        "GRÜNE": 402109,
+        "NEOS": 446379,
+        "BIER": 98395,
+        "MFG": 19785,
+        "BGE": 156,
+        "LMP": 28488,
+        "GAZA": 19376,
+        "KPÖ": 116891,
+        "KEINE": 27830
+      }
+    },
+    "G10000": {
+      "code": "G10000",
+      "name": "Burgenland",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 233738,
+        "cast": 192899,
+        "invalid": 2800,
+        "valid": 190099
+      },
+      "party_votes": {
+        "ÖVP": 54287,
+        "SPÖ": 51374,
+        "FPÖ": 54718,
+        "GRÜNE": 8926,
+        "NEOS": 12300,
+        "BIER": 3817,
+        "MFG": null,
+        "BGE": 156,
+        "LMP": 858,
+        "GAZA": 344,
+        "KPÖ": 2425,
+        "KEINE": 894
+      }
+    },
+    "G1A000": {
+      "code": "G1A000",
+      "name": "Burgenland Nord",
+      "level": "Regionalwahlkreis",
+      "parent": "G10000",
+      "counts": {
+        "eligible": 124968,
+        "cast": 103415,
+        "invalid": 1389,
+        "valid": 102026
+      },
+      "party_votes": {
+        "ÖVP": 28008,
+        "SPÖ": 27565,
+        "FPÖ": 28837,
+        "GRÜNE": 5280,
+        "NEOS": 7434,
+        "BIER": 2212,
+        "MFG": null,
+        "BGE": 40,
+        "LMP": 479,
+        "GAZA": 292,
+        "KPÖ": 1366,
+        "KEINE": 513
+      }
+    },
+    "G1B000": {
+      "code": "G1B000",
+      "name": "Burgenland Süd",
+      "level": "Regionalwahlkreis",
+      "parent": "G10000",
+      "counts": {
+        "eligible": 108770,
+        "cast": 89443,
+        "invalid": 1370,
+        "valid": 88073
+      },
+      "party_votes": {
+        "ÖVP": 26279,
+        "SPÖ": 23809,
+        "FPÖ": 25881,
+        "GRÜNE": 3646,
+        "NEOS": 4866,
+        "BIER": 1605,
+        "MFG": null,
+        "BGE": 116,
+        "LMP": 379,
+        "GAZA": 52,
+        "KPÖ": 1059,
+        "KEINE": 381
+      }
+    },
+    "G20000": {
+      "code": "G20000",
+      "name": "Kärnten",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 432330,
+        "cast": 332399,
+        "invalid": 3571,
+        "valid": 328828
+      },
+      "party_votes": {
+        "ÖVP": 68404,
+        "SPÖ": 76034,
+        "FPÖ": 126219,
+        "GRÜNE": 15511,
+        "NEOS": 25785,
+        "BIER": 7293,
+        "MFG": null,
+        "BGE": null,
+        "LMP": 1845,
+        "GAZA": null,
+        "KPÖ": 5438,
+        "KEINE": 2299
+      }
+    },
+    "G2A000": {
+      "code": "G2A000",
+      "name": "Klagenfurt",
+      "level": "Regionalwahlkreis",
+      "parent": "G20000",
+      "counts": {
+        "eligible": 120983,
+        "cast": 90094,
+        "invalid": 892,
+        "valid": 89202
+      },
+      "party_votes": {
+        "ÖVP": 18634,
+        "SPÖ": 21187,
+        "FPÖ": 29393,
+        "GRÜNE": 5770,
+        "NEOS": 9012,
+        "BIER": 1997,
+        "MFG": null,
+        "BGE": null,
+        "LMP": 672,
+        "GAZA": null,
+        "KPÖ": 1969,
+        "KEINE": 568
+      }
+    },
+    "G2B000": {
+      "code": "G2B000",
+      "name": "Villach",
+      "level": "Regionalwahlkreis",
+      "parent": "G20000",
+      "counts": {
+        "eligible": 95502,
+        "cast": 73351,
+        "invalid": 777,
+        "valid": 72574
+      },
+      "party_votes": {
+        "ÖVP": 13055,
+        "SPÖ": 17998,
+        "FPÖ": 28054,
+        "GRÜNE": 3749,
+        "NEOS": 5878,
+        "BIER": 1651,
+        "MFG": null,
+        "BGE": null,
+        "LMP": 439,
+        "GAZA": null,
+        "KPÖ": 1243,
+        "KEINE": 507
+      }
+    },
+    "G2C000": {
+      "code": "G2C000",
+      "name": "Kärnten West",
+      "level": "Regionalwahlkreis",
+      "parent": "G20000",
+      "counts": {
+        "eligible": 97683,
+        "cast": 77129,
+        "invalid": 861,
+        "valid": 76268
+      },
+      "party_votes": {
+        "ÖVP": 17416,
+        "SPÖ": 15193,
+        "FPÖ": 32236,
+        "GRÜNE": 2723,
+        "NEOS": 5272,
+        "BIER": 1644,
+        "MFG": null,
+        "BGE": null,
+        "LMP": 353,
+        "GAZA": null,
+        "KPÖ": 892,
+        "KEINE": 539
+      }
+    },
+    "G2D000": {
+      "code": "G2D000",
+      "name": "Kärnten Ost",
+      "level": "Regionalwahlkreis",
+      "parent": "G20000",
+      "counts": {
+        "eligible": 118162,
+        "cast": 91825,
+        "invalid": 1041,
+        "valid": 90784
+      },
+      "party_votes": {
+        "ÖVP": 19299,
+        "SPÖ": 21656,
+        "FPÖ": 36536,
+        "GRÜNE": 3269,
+        "NEOS": 5623,
+        "BIER": 2001,
+        "MFG": null,
+        "BGE": null,
+        "LMP": 381,
+        "GAZA": null,
+        "KPÖ": 1334,
+        "KEINE": 685
+      }
+    },
+    "G30000": {
+      "code": "G30000",
+      "name": "Niederösterreich",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 1296084,
+        "cast": 1062474,
+        "invalid": 11510,
+        "valid": 1050964
+      },
+      "party_votes": {
+        "ÖVP": 314587,
+        "SPÖ": 212564,
+        "FPÖ": 306506,
+        "GRÜNE": 69912,
+        "NEOS": 89256,
+        "BIER": 21711,
+        "MFG": 3743,
+        "BGE": null,
+        "LMP": 6619,
+        "GAZA": 3227,
+        "KPÖ": 16738,
+        "KEINE": 6101
+      }
+    },
+    "G3A000": {
+      "code": "G3A000",
+      "name": "Weinviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 172783,
+        "cast": 143483,
+        "invalid": 1525,
+        "valid": 141958
+      },
+      "party_votes": {
+        "ÖVP": 47566,
+        "SPÖ": 25312,
+        "FPÖ": 39404,
+        "GRÜNE": 9719,
+        "NEOS": 12462,
+        "BIER": 3265,
+        "MFG": 360,
+        "BGE": null,
+        "LMP": 740,
+        "GAZA": 173,
+        "KPÖ": 2138,
+        "KEINE": 819
+      }
+    },
+    "G3B000": {
+      "code": "G3B000",
+      "name": "Waldviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 173679,
+        "cast": 145953,
+        "invalid": 2073,
+        "valid": 143880
+      },
+      "party_votes": {
+        "ÖVP": 52456,
+        "SPÖ": 22732,
+        "FPÖ": 43749,
+        "GRÜNE": 7795,
+        "NEOS": 10078,
+        "BIER": 2955,
+        "MFG": 547,
+        "BGE": null,
+        "LMP": 882,
+        "GAZA": 139,
+        "KPÖ": 1817,
+        "KEINE": 730
+      }
+    },
+    "G3C000": {
+      "code": "G3C000",
+      "name": "Mostviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 194196,
+        "cast": 163995,
+        "invalid": 2035,
+        "valid": 161960
+      },
+      "party_votes": {
+        "ÖVP": 51711,
+        "SPÖ": 30069,
+        "FPÖ": 49735,
+        "GRÜNE": 9962,
+        "NEOS": 11416,
+        "BIER": 3247,
+        "MFG": 892,
+        "BGE": null,
+        "LMP": 997,
+        "GAZA": 181,
+        "KPÖ": 2595,
+        "KEINE": 1155
+      }
+    },
+    "G3D000": {
+      "code": "G3D000",
+      "name": "Niederösterreich Mitte",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 243188,
+        "cast": 200021,
+        "invalid": 2062,
+        "valid": 197959
+      },
+      "party_votes": {
+        "ÖVP": 56595,
+        "SPÖ": 41071,
+        "FPÖ": 52876,
+        "GRÜNE": 16882,
+        "NEOS": 18675,
+        "BIER": 4242,
+        "MFG": 722,
+        "BGE": null,
+        "LMP": 1636,
+        "GAZA": 446,
+        "KPÖ": 3711,
+        "KEINE": 1103
+      }
+    },
+    "G3E000": {
+      "code": "G3E000",
+      "name": "Niederösterreich Süd",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 161052,
+        "cast": 127572,
+        "invalid": 1458,
+        "valid": 126114
+      },
+      "party_votes": {
+        "ÖVP": 33728,
+        "SPÖ": 27257,
+        "FPÖ": 42144,
+        "GRÜNE": 6259,
+        "NEOS": 8912,
+        "BIER": 2639,
+        "MFG": 478,
+        "BGE": null,
+        "LMP": 845,
+        "GAZA": 992,
+        "KPÖ": 2104,
+        "KEINE": 756
+      }
+    },
+    "G3F000": {
+      "code": "G3F000",
+      "name": "Thermenregion",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 197219,
+        "cast": 160844,
+        "invalid": 1234,
+        "valid": 159610
+      },
+      "party_votes": {
+        "ÖVP": 40323,
+        "SPÖ": 38458,
+        "FPÖ": 40271,
+        "GRÜNE": 13303,
+        "NEOS": 18767,
+        "BIER": 2934,
+        "MFG": 461,
+        "BGE": null,
+        "LMP": 1021,
+        "GAZA": 809,
+        "KPÖ": 2451,
+        "KEINE": 812
+      }
+    },
+    "G3G000": {
+      "code": "G3G000",
+      "name": "Niederösterreich Ost",
+      "level": "Regionalwahlkreis",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 153967,
+        "cast": 120606,
+        "invalid": 1123,
+        "valid": 119483
+      },
+      "party_votes": {
+        "ÖVP": 32208,
+        "SPÖ": 27665,
+        "FPÖ": 38327,
+        "GRÜNE": 5992,
+        "NEOS": 8946,
+        "BIER": 2429,
+        "MFG": 283,
+        "BGE": null,
+        "LMP": 498,
+        "GAZA": 487,
+        "KPÖ": 1922,
+        "KEINE": 726
+      }
+    },
+    "G40000": {
+      "code": "G40000",
+      "name": "Oberösterreich",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 1097771,
+        "cast": 878873,
+        "invalid": 10620,
+        "valid": 868253
+      },
+      "party_votes": {
+        "ÖVP": 228759,
+        "SPÖ": 176003,
+        "FPÖ": 264515,
+        "GRÜNE": 71700,
+        "NEOS": 72630,
+        "BIER": 16467,
+        "MFG": 7283,
+        "BGE": null,
+        "LMP": 5041,
+        "GAZA": 2322,
+        "KPÖ": 17534,
+        "KEINE": 5999
+      }
+    },
+    "G4A000": {
+      "code": "G4A000",
+      "name": "Linz und Umgebung",
+      "level": "Regionalwahlkreis",
+      "parent": "G40000",
+      "counts": {
+        "eligible": 240123,
+        "cast": 180523,
+        "invalid": 1711,
+        "valid": 178812
+      },
+      "party_votes": {
+        "ÖVP": 37367,
+        "SPÖ": 46783,
+        "FPÖ": 46329,
+        "GRÜNE": 18417,
+        "NEOS": 17546,
+        "BIER": 2967,
+        "MFG": 1109,
+        "BGE": null,
+        "LMP": 1090,
+        "GAZA": 832,
+        "KPÖ": 5339,
+        "KEINE": 1033
+      }
+    },
+    "G4B000": {
+      "code": "G4B000",
+      "name": "Innviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G40000",
+      "counts": {
+        "eligible": 165943,
+        "cast": 131044,
+        "invalid": 1658,
+        "valid": 129386
+      },
+      "party_votes": {
+        "ÖVP": 38724,
+        "SPÖ": 18293,
+        "FPÖ": 47535,
+        "GRÜNE": 8102,
+        "NEOS": 9058,
+        "BIER": 2498,
+        "MFG": 1291,
+        "BGE": null,
+        "LMP": 626,
+        "GAZA": 247,
+        "KPÖ": 2128,
+        "KEINE": 884
+      }
+    },
+    "G4C000": {
+      "code": "G4C000",
+      "name": "Hausruckviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G40000",
+      "counts": {
+        "eligible": 273190,
+        "cast": 218656,
+        "invalid": 2841,
+        "valid": 215815
+      },
+      "party_votes": {
+        "ÖVP": 56396,
+        "SPÖ": 41294,
+        "FPÖ": 69815,
+        "GRÜNE": 16731,
+        "NEOS": 18229,
+        "BIER": 4475,
+        "MFG": 1718,
+        "BGE": null,
+        "LMP": 1236,
+        "GAZA": 624,
+        "KPÖ": 3881,
+        "KEINE": 1416
+      }
+    },
+    "G4D000": {
+      "code": "G4D000",
+      "name": "Traunviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G40000",
+      "counts": {
+        "eligible": 195450,
+        "cast": 158234,
+        "invalid": 1933,
+        "valid": 156301
+      },
+      "party_votes": {
+        "ÖVP": 38746,
+        "SPÖ": 34768,
+        "FPÖ": 47293,
+        "GRÜNE": 12724,
+        "NEOS": 12839,
+        "BIER": 3066,
+        "MFG": 1449,
+        "BGE": null,
+        "LMP": 948,
+        "GAZA": 350,
+        "KPÖ": 3080,
+        "KEINE": 1038
+      }
+    },
+    "G4E000": {
+      "code": "G4E000",
+      "name": "Mühlviertel",
+      "level": "Regionalwahlkreis",
+      "parent": "G40000",
+      "counts": {
+        "eligible": 223065,
+        "cast": 190398,
+        "invalid": 2459,
+        "valid": 187939
+      },
+      "party_votes": {
+        "ÖVP": 57526,
+        "SPÖ": 34865,
+        "FPÖ": 53543,
+        "GRÜNE": 15726,
+        "NEOS": 14958,
+        "BIER": 3461,
+        "MFG": 1716,
+        "BGE": null,
+        "LMP": 1141,
+        "GAZA": 269,
+        "KPÖ": 3106,
+        "KEINE": 1628
+      }
+    },
+    "G50000": {
+      "code": "G50000",
+      "name": "Salzburg",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 391220,
+        "cast": 306563,
+        "invalid": 3124,
+        "valid": 303439
+      },
+      "party_votes": {
+        "ÖVP": 95736,
+        "SPÖ": 50955,
+        "FPÖ": 83981,
+        "GRÜNE": 25883,
+        "NEOS": 27376,
+        "BIER": 4635,
+        "MFG": 1279,
+        "BGE": null,
+        "LMP": 1585,
+        "GAZA": null,
+        "KPÖ": 10081,
+        "KEINE": 1928
+      }
+    },
+    "G5A000": {
+      "code": "G5A000",
+      "name": "Salzburg Stadt",
+      "level": "Regionalwahlkreis",
+      "parent": "G50000",
+      "counts": {
+        "eligible": 94828,
+        "cast": 68260,
+        "invalid": 524,
+        "valid": 67736
+      },
+      "party_votes": {
+        "ÖVP": 17585,
+        "SPÖ": 14089,
+        "FPÖ": 14176,
+        "GRÜNE": 9134,
+        "NEOS": 6758,
+        "BIER": 761,
+        "MFG": 226,
+        "BGE": null,
+        "LMP": 455,
+        "GAZA": null,
+        "KPÖ": 4207,
+        "KEINE": 345
+      }
+    },
+    "G5B000": {
+      "code": "G5B000",
+      "name": "Flachgau/Tennengau",
+      "level": "Regionalwahlkreis",
+      "parent": "G50000",
+      "counts": {
+        "eligible": 158777,
+        "cast": 127943,
+        "invalid": 1307,
+        "valid": 126636
+      },
+      "party_votes": {
+        "ÖVP": 40513,
+        "SPÖ": 18962,
+        "FPÖ": 35581,
+        "GRÜNE": 11411,
+        "NEOS": 11916,
+        "BIER": 2102,
+        "MFG": 655,
+        "BGE": null,
+        "LMP": 753,
+        "GAZA": null,
+        "KPÖ": 3857,
+        "KEINE": 886
+      }
+    },
+    "G5C000": {
+      "code": "G5C000",
+      "name": "Lungau/Pinzgau/Pongau",
+      "level": "Regionalwahlkreis",
+      "parent": "G50000",
+      "counts": {
+        "eligible": 137615,
+        "cast": 110354,
+        "invalid": 1287,
+        "valid": 109067
+      },
+      "party_votes": {
+        "ÖVP": 37638,
+        "SPÖ": 17904,
+        "FPÖ": 34224,
+        "GRÜNE": 5338,
+        "NEOS": 8702,
+        "BIER": 1772,
+        "MFG": 398,
+        "BGE": null,
+        "LMP": 377,
+        "GAZA": null,
+        "KPÖ": 2017,
+        "KEINE": 697
+      }
+    },
+    "G60000": {
+      "code": "G60000",
+      "name": "Steiermark",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 951115,
+        "cast": 746356,
+        "invalid": 6110,
+        "valid": 740246
+      },
+      "party_votes": {
+        "ÖVP": 199697,
+        "SPÖ": 137646,
+        "FPÖ": 238267,
+        "GRÜNE": 55994,
+        "NEOS": 60429,
+        "BIER": 13932,
+        "MFG": 2750,
+        "BGE": null,
+        "LMP": 3746,
+        "GAZA": 1128,
+        "KPÖ": 22764,
+        "KEINE": 3893
+      }
+    },
+    "G6A000": {
+      "code": "G6A000",
+      "name": "Graz und Umgebung",
+      "level": "Regionalwahlkreis",
+      "parent": "G60000",
+      "counts": {
+        "eligible": 316057,
+        "cast": 245398,
+        "invalid": 1602,
+        "valid": 243796
+      },
+      "party_votes": {
+        "ÖVP": 56360,
+        "SPÖ": 49565,
+        "FPÖ": 60161,
+        "GRÜNE": 31026,
+        "NEOS": 26787,
+        "BIER": 4136,
+        "MFG": 836,
+        "BGE": null,
+        "LMP": 1502,
+        "GAZA": 826,
+        "KPÖ": 11378,
+        "KEINE": 1219
+      }
+    },
+    "G6B000": {
+      "code": "G6B000",
+      "name": "Oststeiermark",
+      "level": "Regionalwahlkreis",
+      "parent": "G60000",
+      "counts": {
+        "eligible": 214694,
+        "cast": 172501,
+        "invalid": 1651,
+        "valid": 170850
+      },
+      "party_votes": {
+        "ÖVP": 58140,
+        "SPÖ": 22208,
+        "FPÖ": 60540,
+        "GRÜNE": 9671,
+        "NEOS": 11205,
+        "BIER": 3365,
+        "MFG": 690,
+        "BGE": null,
+        "LMP": 834,
+        "GAZA": 100,
+        "KPÖ": 3167,
+        "KEINE": 930
+      }
+    },
+    "G6C000": {
+      "code": "G6C000",
+      "name": "Weststeiermark",
+      "level": "Regionalwahlkreis",
+      "parent": "G60000",
+      "counts": {
+        "eligible": 159920,
+        "cast": 125021,
+        "invalid": 1075,
+        "valid": 123946
+      },
+      "party_votes": {
+        "ÖVP": 34244,
+        "SPÖ": 20768,
+        "FPÖ": 48448,
+        "GRÜNE": 6084,
+        "NEOS": 7971,
+        "BIER": 2195,
+        "MFG": 458,
+        "BGE": null,
+        "LMP": 586,
+        "GAZA": 50,
+        "KPÖ": 2544,
+        "KEINE": 598
+      }
+    },
+    "G6D000": {
+      "code": "G6D000",
+      "name": "Obersteiermark",
+      "level": "Regionalwahlkreis",
+      "parent": "G60000",
+      "counts": {
+        "eligible": 260444,
+        "cast": 203403,
+        "invalid": 1749,
+        "valid": 201654
+      },
+      "party_votes": {
+        "ÖVP": 50953,
+        "SPÖ": 45105,
+        "FPÖ": 69118,
+        "GRÜNE": 9213,
+        "NEOS": 14466,
+        "BIER": 4236,
+        "MFG": 766,
+        "BGE": null,
+        "LMP": 824,
+        "GAZA": 152,
+        "KPÖ": 5675,
+        "KEINE": 1146
+      }
+    },
+    "G70000": {
+      "code": "G70000",
+      "name": "Tirol",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 539833,
+        "cast": 401307,
+        "invalid": 2553,
+        "valid": 398754
+      },
+      "party_votes": {
+        "ÖVP": 123612,
+        "SPÖ": 61270,
+        "FPÖ": 114510,
+        "GRÜNE": 32414,
+        "NEOS": 42284,
+        "BIER": 8798,
+        "MFG": 1995,
+        "BGE": null,
+        "LMP": 2173,
+        "GAZA": 1534,
+        "KPÖ": 8094,
+        "KEINE": 2070
+      }
+    },
+    "G7A000": {
+      "code": "G7A000",
+      "name": "Innsbruck",
+      "level": "Regionalwahlkreis",
+      "parent": "G70000",
+      "counts": {
+        "eligible": 81342,
+        "cast": 58592,
+        "invalid": 287,
+        "valid": 58305
+      },
+      "party_votes": {
+        "ÖVP": 12054,
+        "SPÖ": 13439,
+        "FPÖ": 12828,
+        "GRÜNE": 8649,
+        "NEOS": 6834,
+        "BIER": 929,
+        "MFG": 181,
+        "BGE": null,
+        "LMP": 336,
+        "GAZA": 555,
+        "KPÖ": 2272,
+        "KEINE": 228
+      }
+    },
+    "G7B000": {
+      "code": "G7B000",
+      "name": "Innsbruck-Land",
+      "level": "Regionalwahlkreis",
+      "parent": "G70000",
+      "counts": {
+        "eligible": 195140,
+        "cast": 146975,
+        "invalid": 929,
+        "valid": 146046
+      },
+      "party_votes": {
+        "ÖVP": 43077,
+        "SPÖ": 23198,
+        "FPÖ": 43130,
+        "GRÜNE": 11592,
+        "NEOS": 16323,
+        "BIER": 2999,
+        "MFG": 711,
+        "BGE": null,
+        "LMP": 916,
+        "GAZA": 552,
+        "KPÖ": 2822,
+        "KEINE": 726
+      }
+    },
+    "G7C000": {
+      "code": "G7C000",
+      "name": "Unterland",
+      "level": "Regionalwahlkreis",
+      "parent": "G70000",
+      "counts": {
+        "eligible": 122654,
+        "cast": 91583,
+        "invalid": 513,
+        "valid": 91070
+      },
+      "party_votes": {
+        "ÖVP": 30381,
+        "SPÖ": 11963,
+        "FPÖ": 28261,
+        "GRÜNE": 6112,
+        "NEOS": 9046,
+        "BIER": 2124,
+        "MFG": 633,
+        "BGE": null,
+        "LMP": 403,
+        "GAZA": 210,
+        "KPÖ": 1448,
+        "KEINE": 489
+      }
+    },
+    "G7D000": {
+      "code": "G7D000",
+      "name": "Oberland",
+      "level": "Regionalwahlkreis",
+      "parent": "G70000",
+      "counts": {
+        "eligible": 101447,
+        "cast": 74573,
+        "invalid": 533,
+        "valid": 74040
+      },
+      "party_votes": {
+        "ÖVP": 26522,
+        "SPÖ": 9561,
+        "FPÖ": 21501,
+        "GRÜNE": 4336,
+        "NEOS": 7642,
+        "BIER": 1927,
+        "MFG": 370,
+        "BGE": null,
+        "LMP": 409,
+        "GAZA": 187,
+        "KPÖ": 1141,
+        "KEINE": 444
+      }
+    },
+    "G7E000": {
+      "code": "G7E000",
+      "name": "Osttirol",
+      "level": "Regionalwahlkreis",
+      "parent": "G70000",
+      "counts": {
+        "eligible": 39250,
+        "cast": 29575,
+        "invalid": 282,
+        "valid": 29293
+      },
+      "party_votes": {
+        "ÖVP": 11578,
+        "SPÖ": 3109,
+        "FPÖ": 8790,
+        "GRÜNE": 1725,
+        "NEOS": 2439,
+        "BIER": 819,
+        "MFG": 100,
+        "BGE": null,
+        "LMP": 109,
+        "GAZA": 30,
+        "KPÖ": 411,
+        "KEINE": 183
+      }
+    },
+    "G80000": {
+      "code": "G80000",
+      "name": "Vorarlberg",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 276039,
+        "cast": 198310,
+        "invalid": 1042,
+        "valid": 197268
+      },
+      "party_votes": {
+        "ÖVP": 57435,
+        "SPÖ": 25828,
+        "FPÖ": 53508,
+        "GRÜNE": 22415,
+        "NEOS": 24931,
+        "BIER": 4692,
+        "MFG": 1110,
+        "BGE": null,
+        "LMP": 1474,
+        "GAZA": 1768,
+        "KPÖ": 2972,
+        "KEINE": 1135
+      }
+    },
+    "G8A000": {
+      "code": "G8A000",
+      "name": "Vorarlberg Nord",
+      "level": "Regionalwahlkreis",
+      "parent": "G80000",
+      "counts": {
+        "eligible": 153345,
+        "cast": 108733,
+        "invalid": 529,
+        "valid": 108204
+      },
+      "party_votes": {
+        "ÖVP": 32390,
+        "SPÖ": 13901,
+        "FPÖ": 28493,
+        "GRÜNE": 12473,
+        "NEOS": 13844,
+        "BIER": 2456,
+        "MFG": 563,
+        "BGE": null,
+        "LMP": 699,
+        "GAZA": 1198,
+        "KPÖ": 1618,
+        "KEINE": 569
+      }
+    },
+    "G8B000": {
+      "code": "G8B000",
+      "name": "Vorarlberg Süd",
+      "level": "Regionalwahlkreis",
+      "parent": "G80000",
+      "counts": {
+        "eligible": 122694,
+        "cast": 89566,
+        "invalid": 502,
+        "valid": 89064
+      },
+      "party_votes": {
+        "ÖVP": 25045,
+        "SPÖ": 11927,
+        "FPÖ": 25015,
+        "GRÜNE": 9942,
+        "NEOS": 11087,
+        "BIER": 2236,
+        "MFG": 547,
+        "BGE": null,
+        "LMP": 775,
+        "GAZA": 570,
+        "KPÖ": 1354,
+        "KEINE": 566
+      }
+    },
+    "G90000": {
+      "code": "G90000",
+      "name": "Wien",
+      "level": "Landeswahlkreis",
+      "parent": "G00000",
+      "counts": {
+        "eligible": 1127929,
+        "cast": 810564,
+        "invalid": 5527,
+        "valid": 805037
+      },
+      "party_votes": {
+        "ÖVP": 140217,
+        "SPÖ": 240559,
+        "FPÖ": 166288,
+        "GRÜNE": 99354,
+        "NEOS": 91388,
+        "BIER": 17050,
+        "MFG": 1625,
+        "BGE": null,
+        "LMP": 5147,
+        "GAZA": 9053,
+        "KPÖ": 30845,
+        "KEINE": 3511
+      }
+    },
+    "G9A000": {
+      "code": "G9A000",
+      "name": "Wien Innen-Süd",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 102947,
+        "cast": 77382,
+        "invalid": 392,
+        "valid": 76990
+      },
+      "party_votes": {
+        "ÖVP": 12712,
+        "SPÖ": 23676,
+        "FPÖ": 10688,
+        "GRÜNE": 12694,
+        "NEOS": 10761,
+        "BIER": 1374,
+        "MFG": 156,
+        "BGE": null,
+        "LMP": 540,
+        "GAZA": 582,
+        "KPÖ": 3501,
+        "KEINE": 306
+      }
+    },
+    "G9B000": {
+      "code": "G9B000",
+      "name": "Wien Innen-West",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 88589,
+        "cast": 70878,
+        "invalid": 296,
+        "valid": 70582
+      },
+      "party_votes": {
+        "ÖVP": 12630,
+        "SPÖ": 20027,
+        "FPÖ": 7782,
+        "GRÜNE": 13440,
+        "NEOS": 11413,
+        "BIER": 1004,
+        "MFG": 132,
+        "BGE": null,
+        "LMP": 521,
+        "GAZA": 334,
+        "KPÖ": 3092,
+        "KEINE": 207
+      }
+    },
+    "G9C000": {
+      "code": "G9C000",
+      "name": "Wien Innen-Ost",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 102685,
+        "cast": 71396,
+        "invalid": 440,
+        "valid": 70956
+      },
+      "party_votes": {
+        "ÖVP": 9767,
+        "SPÖ": 23832,
+        "FPÖ": 12239,
+        "GRÜNE": 10926,
+        "NEOS": 7330,
+        "BIER": 1394,
+        "MFG": 144,
+        "BGE": null,
+        "LMP": 400,
+        "GAZA": 1170,
+        "KPÖ": 3499,
+        "KEINE": 255
+      }
+    },
+    "G9D000": {
+      "code": "G9D000",
+      "name": "Wien Süd",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 216702,
+        "cast": 140577,
+        "invalid": 1095,
+        "valid": 139482
+      },
+      "party_votes": {
+        "ÖVP": 21407,
+        "SPÖ": 45708,
+        "FPÖ": 37376,
+        "GRÜNE": 10923,
+        "NEOS": 10783,
+        "BIER": 3773,
+        "MFG": 280,
+        "BGE": null,
+        "LMP": 680,
+        "GAZA": 2830,
+        "KPÖ": 5108,
+        "KEINE": 614
+      }
+    },
+    "G9E000": {
+      "code": "G9E000",
+      "name": "Wien Süd-West",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 210621,
+        "cast": 156565,
+        "invalid": 1054,
+        "valid": 155511
+      },
+      "party_votes": {
+        "ÖVP": 30434,
+        "SPÖ": 43712,
+        "FPÖ": 30752,
+        "GRÜNE": 19968,
+        "NEOS": 18571,
+        "BIER": 3158,
+        "MFG": 310,
+        "BGE": null,
+        "LMP": 1133,
+        "GAZA": 1350,
+        "KPÖ": 5462,
+        "KEINE": 661
+      }
+    },
+    "G9F000": {
+      "code": "G9F000",
+      "name": "Wien Nord-West",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 163019,
+        "cast": 122791,
+        "invalid": 751,
+        "valid": 122040
+      },
+      "party_votes": {
+        "ÖVP": 24251,
+        "SPÖ": 33208,
+        "FPÖ": 19245,
+        "GRÜNE": 18755,
+        "NEOS": 16948,
+        "BIER": 2081,
+        "MFG": 208,
+        "BGE": null,
+        "LMP": 936,
+        "GAZA": 979,
+        "KPÖ": 4977,
+        "KEINE": 452
+      }
+    },
+    "G9G000": {
+      "code": "G9G000",
+      "name": "Wien Nord",
+      "level": "Regionalwahlkreis",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 243366,
+        "cast": 170888,
+        "invalid": 1412,
+        "valid": 169476
+      },
+      "party_votes": {
+        "ÖVP": 29016,
+        "SPÖ": 50396,
+        "FPÖ": 48206,
+        "GRÜNE": 12648,
+        "NEOS": 15582,
+        "BIER": 4266,
+        "MFG": 395,
+        "BGE": null,
+        "LMP": 937,
+        "GAZA": 1808,
+        "KPÖ": 5206,
+        "KEINE": 1016
+      }
+    }
+  },
+  "landeswahlkreis_wahlkarten": {
+    "G10099": {
+      "code": "G10099",
+      "name": "Wahlkarten - Burgenland",
+      "level": "Wahlkarten",
+      "parent": "G10000",
+      "counts": {
+        "eligible": 0,
+        "cast": 41,
+        "invalid": 41,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": null,
+        "BGE": 0,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G20099": {
+      "code": "G20099",
+      "name": "Wahlkarten - Kärnten",
+      "level": "Wahlkarten",
+      "parent": "G20000",
+      "counts": {
+        "eligible": 0,
+        "cast": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": null,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": null,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G30099": {
+      "code": "G30099",
+      "name": "Wahlkarten - Niederösterreich",
+      "level": "Wahlkarten",
+      "parent": "G30000",
+      "counts": {
+        "eligible": 0,
+        "cast": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G40099": {
+      "code": "G40099",
+      "name": "Wahlkarten - Oberösterreich",
+      "level": "Wahlkarten",
+      "parent": "G40000",
+      "counts": {
+        "eligible": 0,
+        "cast": 18,
+        "invalid": 18,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G50099": {
+      "code": "G50099",
+      "name": "Wahlkarten - Salzburg",
+      "level": "Wahlkarten",
+      "parent": "G50000",
+      "counts": {
+        "eligible": 0,
+        "cast": 6,
+        "invalid": 6,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": null,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G60099": {
+      "code": "G60099",
+      "name": "Wahlkarten - Steiermark",
+      "level": "Wahlkarten",
+      "parent": "G60000",
+      "counts": {
+        "eligible": 0,
+        "cast": 33,
+        "invalid": 33,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G70099": {
+      "code": "G70099",
+      "name": "Wahlkarten - Tirol",
+      "level": "Wahlkarten",
+      "parent": "G70000",
+      "counts": {
+        "eligible": 0,
+        "cast": 9,
+        "invalid": 9,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G80099": {
+      "code": "G80099",
+      "name": "Wahlkarten - Vorarlberg",
+      "level": "Wahlkarten",
+      "parent": "G80000",
+      "counts": {
+        "eligible": 0,
+        "cast": 11,
+        "invalid": 11,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    },
+    "G90099": {
+      "code": "G90099",
+      "name": "Wahlkarten - Wien",
+      "level": "Wahlkarten",
+      "parent": "G90000",
+      "counts": {
+        "eligible": 0,
+        "cast": 87,
+        "invalid": 87,
+        "valid": 0
+      },
+      "party_votes": {
+        "ÖVP": 0,
+        "SPÖ": 0,
+        "FPÖ": 0,
+        "GRÜNE": 0,
+        "NEOS": 0,
+        "BIER": 0,
+        "MFG": 0,
+        "BGE": null,
+        "LMP": 0,
+        "GAZA": 0,
+        "KPÖ": 0,
+        "KEINE": 0
+      }
+    }
+  }
+}

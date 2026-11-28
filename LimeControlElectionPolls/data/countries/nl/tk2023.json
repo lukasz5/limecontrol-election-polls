@@ -1,0 +1,2955 @@
+{
+  "schema": 1,
+  "country": "NL",
+  "election": {
+    "id": "TK20231122",
+    "name": "Tweede Kamer",
+    "date": "2023-11-22",
+    "certified": "2023-12-04"
+  },
+  "source": {
+    "authority": "Kiesraad (centraal stembureau)",
+    "dataset": "https://data.overheid.nl/en/dataset/verkiezingsuitslag-tweede-kamer-2023",
+    "archive_sha256": "5fc106bf26e22d6b16e071eb509a09f7b4e13a58f9019a16c185064b4b5895cd",
+    "member": "TK2023_uitslag.csv",
+    "protocol": "https://www.kiesraad.nl/documenten/2023/12/04/proces-verbaal-van-de-uitslag-van-de-verkiezing-van-de-tweede-kamerverkiezing-2023"
+  },
+  "areas": [
+    {
+      "code": "L528",
+      "name": "Nederland",
+      "level": "land",
+      "parent": null,
+      "totals": {
+        "Kiesgerechtigden": 13473750,
+        "Opkomst": 10475203,
+        "AantalGeldigeStemmen": 10432726,
+        "AantalBlancoStemmen": 19655,
+        "AantalOngeldigeStemmen": 22822
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalZetels": 24,
+          "LijstAantalStemmen": 1589519
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalZetels": 9,
+          "LijstAantalStemmen": 656292
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalZetels": 25,
+          "LijstAantalStemmen": 1643073
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalZetels": 37,
+          "LijstAantalStemmen": 2450878
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalZetels": 5,
+          "LijstAantalStemmen": 345822
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalZetels": 5,
+          "LijstAantalStemmen": 328225
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalZetels": 3,
+          "LijstAantalStemmen": 232963
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalZetels": 3,
+          "LijstAantalStemmen": 235148
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalZetels": 3,
+          "LijstAantalStemmen": 212532
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalZetels": 2,
+          "LijstAantalStemmen": 178802
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalZetels": 1,
+          "LijstAantalStemmen": 71345
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalZetels": 3,
+          "LijstAantalStemmen": 217270
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalZetels": 3,
+          "LijstAantalStemmen": 246765
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 51043,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalZetels": 7,
+          "LijstAantalStemmen": 485551
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 44253,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 9117,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 52913,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalZetels": 20,
+          "LijstAantalStemmen": 1343287
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 12838,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 4152,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 5122,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 5325,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 5487,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 3966,
+          "LijstAantalZetels": 0
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 1038,
+          "LijstAantalZetels": 0
+        }
+      ]
+    },
+    {
+      "code": "K1",
+      "name": "Groningen",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 467390,
+        "Opkomst": 367088,
+        "AantalGeldigeStemmen": 365627,
+        "AantalBlancoStemmen": 779,
+        "AantalOngeldigeStemmen": 682
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 36092
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 20899
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 73774
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 79811
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 10792
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 16564
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 8358
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 9828
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 12374
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 7082
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 2013
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 3280
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 2794
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1432
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 22356
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1182
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 370
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1870
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 53539
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 377
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 142
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 212
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 295
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 191
+        }
+      ]
+    },
+    {
+      "code": "K2",
+      "name": "Leeuwarden",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 520759,
+        "Opkomst": 421121,
+        "AantalGeldigeStemmen": 419599,
+        "AantalBlancoStemmen": 849,
+        "AantalOngeldigeStemmen": 673
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 47098
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 18249
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 61194
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 102524
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 22478
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 14266
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 11312
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 7635
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 11469
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 3689
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 2737
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 4197
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 1675
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1756
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 35010
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 685
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 377
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3450
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 68451
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 437
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 182
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 202
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 263
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 161
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 102
+        }
+      ]
+    },
+    {
+      "code": "K3",
+      "name": "Assen",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 400588,
+        "Opkomst": 325938,
+        "AantalGeldigeStemmen": 324893,
+        "AantalBlancoStemmen": 506,
+        "AantalOngeldigeStemmen": 539
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 40761
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 14467
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 45404
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 84505
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 11928
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 10736
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 7729
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 5967
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 8541
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 3254
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 1993
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 2569
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 1487
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1470
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 28602
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 449
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 217
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1965
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 51907
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 306
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 111
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 126
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 399
+        }
+      ]
+    },
+    {
+      "code": "K4",
+      "name": "Zwolle",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 915361,
+        "Opkomst": 748466,
+        "AantalGeldigeStemmen": 745788,
+        "AantalBlancoStemmen": 1221,
+        "AantalOngeldigeStemmen": 1457
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 83052
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 32251
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 86650
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 163887
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 26019
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 18051
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 15816
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 11264
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 25645
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 9850
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 4230
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 22334
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 10138
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 2154
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 63533
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1347
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 466
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3375
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 163693
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 617
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 220
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 278
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 321
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 283
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 314
+        }
+      ]
+    },
+    {
+      "code": "K5",
+      "name": "Lelystad",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 315742,
+        "Opkomst": 228763,
+        "AantalGeldigeStemmen": 227609,
+        "AantalBlancoStemmen": 525,
+        "AantalOngeldigeStemmen": 629
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 33539
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 10232
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 26859
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 60434
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 5716
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 7193
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 7422
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 4389
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 5963
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 2392
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 1597
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 8656
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 7505
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1498
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 11774
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1900
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 252
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1447
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 27822
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 342
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 104
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 153
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 173
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 180
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 67
+        }
+      ]
+    },
+    {
+      "code": "K6",
+      "name": "Nijmegen",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 448218,
+        "Opkomst": 362850,
+        "AantalGeldigeStemmen": 361564,
+        "AantalBlancoStemmen": 651,
+        "AantalOngeldigeStemmen": 635
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 52272
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 25200
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 69483
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 85943
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 9976
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 11852
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 6308
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 9068
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 4464
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 7111
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 2205
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 12668
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 5220
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1543
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 13369
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1265
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 271
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1571
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 40648
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 350
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 145
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 162
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 134
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 158
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 178
+        }
+      ]
+    },
+    {
+      "code": "K7",
+      "name": "Arnhem",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 1215724,
+        "Opkomst": 986590,
+        "AantalGeldigeStemmen": 983436,
+        "AantalBlancoStemmen": 1481,
+        "AantalOngeldigeStemmen": 1673
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 139971
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 54342
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 137007
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 213507
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 38824
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 27147
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 20296
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 20058
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 33325
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 13517
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 6059
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 43277
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 14383
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 3971
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 69882
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 2132
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 712
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 4415
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 137796
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 1038
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 328
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 409
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 546
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 494
+        }
+      ]
+    },
+    {
+      "code": "K8",
+      "name": "Utrecht",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 1040462,
+        "Opkomst": 847972,
+        "AantalGeldigeStemmen": 844926,
+        "AantalBlancoStemmen": 1440,
+        "AantalOngeldigeStemmen": 1606
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 136880
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 70842
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 172801
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 148706
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 28464
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 19566
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 14872
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 23493
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 25108
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 21620
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 5229
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 23436
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 26230
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 3362
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 24167
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 4173
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 706
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3361
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 88727
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 1184
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 391
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 394
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 295
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 376
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 383
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 160
+        }
+      ]
+    },
+    {
+      "code": "K9",
+      "name": "Amsterdam",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 595930,
+        "Opkomst": 422873,
+        "AantalGeldigeStemmen": 420359,
+        "AantalBlancoStemmen": 864,
+        "AantalOngeldigeStemmen": 1650
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 49517
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 41418
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 141976
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 40470
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 3717
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 13383
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 8672
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 20059
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 4113
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 16062
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 1736
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 527
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 31609
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1236
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 4183
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 9707
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 793
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1447
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 27787
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 521
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 255
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 357
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 128
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 342
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 195
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 149
+        }
+      ]
+    },
+    {
+      "code": "K10",
+      "name": "Haarlem",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 714664,
+        "Opkomst": 565456,
+        "AantalGeldigeStemmen": 563110,
+        "AantalBlancoStemmen": 967,
+        "AantalOngeldigeStemmen": 1379
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 116494
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 48721
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 98975
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 115220
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 14626
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 15826
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 13072
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 15379
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 6771
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 12466
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 4178
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 2289
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 12464
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 3124
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 13936
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 2332
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 553
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3166
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 61026
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 847
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 263
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 313
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 279
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 389
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 401
+        }
+      ]
+    },
+    {
+      "code": "K11",
+      "name": "Den Helder",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 796546,
+        "Opkomst": 626729,
+        "AantalGeldigeStemmen": 624166,
+        "AantalBlancoStemmen": 1201,
+        "AantalOngeldigeStemmen": 1362
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 108848
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 37593
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 91075
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 161596
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 18301
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 21314
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 17873
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 14753
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 5605
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 8766
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 5365
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 1989
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 10323
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 4439
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 33151
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 2066
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 775
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 4346
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 73081
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 969
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 296
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 351
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 401
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 441
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 449
+        }
+      ]
+    },
+    {
+      "code": "K12",
+      "name": "'s-Gravenhage",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 465275,
+        "Opkomst": 315428,
+        "AantalGeldigeStemmen": 313486,
+        "AantalBlancoStemmen": 623,
+        "AantalOngeldigeStemmen": 1319
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 48959
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 27653
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 67045
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 57582
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 5971
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 7741
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 8577
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 11045
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 3992
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 9150
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 1706
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 1423
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 21200
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1206
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 5334
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 2456
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 395
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1419
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 29181
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 497
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 160
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 300
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 136
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 258
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 100
+        }
+      ]
+    },
+    {
+      "code": "K13",
+      "name": "Rotterdam",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 461855,
+        "Opkomst": 296330,
+        "AantalGeldigeStemmen": 294040,
+        "AantalBlancoStemmen": 769,
+        "AantalOngeldigeStemmen": 1521
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 34543
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 20606
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 58867
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 63126
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 5820
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 9564
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 7576
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 9177
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 4266
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 7587
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 2572
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 1873
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 29175
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1251
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 3858
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 4917
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 330
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1201
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 26561
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 408
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 136
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 168
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 134
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 324
+        }
+      ]
+    },
+    {
+      "code": "K14",
+      "name": "Dordrecht",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 973559,
+        "Opkomst": 749296,
+        "AantalGeldigeStemmen": 746454,
+        "AantalBlancoStemmen": 1320,
+        "AantalOngeldigeStemmen": 1522
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 117000
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 36879
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 85660
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 207280
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 27933
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 21122
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 18318
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 13630
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 22318
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 9637
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 6434
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 35340
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 21766
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 4019
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 21989
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 2276
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 545
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3567
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 87980
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 1033
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 236
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 282
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 385
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 374
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 451
+        }
+      ]
+    },
+    {
+      "code": "K15",
+      "name": "Leiden",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 964169,
+        "Opkomst": 774039,
+        "AantalGeldigeStemmen": 771057,
+        "AantalBlancoStemmen": 1389,
+        "AantalOngeldigeStemmen": 1593
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 141131
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 53360
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 111504
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 178943
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 29614
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 19320
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 16728
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 16839
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 19814
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 13761
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 6698
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 23628
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 13627
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 3833
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 24110
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 2466
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 594
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3728
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 88347
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 1040
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 321
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 318
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 344
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 458
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 406
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 125
+        }
+      ]
+    },
+    {
+      "code": "K16",
+      "name": "Middelburg",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 294220,
+        "Opkomst": 231729,
+        "AantalGeldigeStemmen": 230885,
+        "AantalBlancoStemmen": 385,
+        "AantalOngeldigeStemmen": 459
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 33962
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 9537
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 25606
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 55151
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 10015
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 7068
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 5711
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 4166
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 6799
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 1655
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 1612
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 22384
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 1818
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 1297
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 13535
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 327
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 169
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 1434
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 28102
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 185
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 117
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 92
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 143
+        }
+      ]
+    },
+    {
+      "code": "K17",
+      "name": "Tilburg",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 878885,
+        "Opkomst": 667487,
+        "AantalGeldigeStemmen": 665004,
+        "AantalBlancoStemmen": 1236,
+        "AantalOngeldigeStemmen": 1247
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 122323
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 41777
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 86338
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 184391
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 21472
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 24055
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 12977
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 12045
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 5430
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 9572
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 4999
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 5698
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 13477
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 4371
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 26429
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1654
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 460
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3314
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 81678
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 859
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 240
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 305
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 306
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 316
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 371
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 147
+        }
+      ]
+    },
+    {
+      "code": "K18",
+      "name": "'s-Hertogenbosch",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 1113437,
+        "Opkomst": 877097,
+        "AantalGeldigeStemmen": 873703,
+        "AantalBlancoStemmen": 1767,
+        "AantalOngeldigeStemmen": 1627
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 156370
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 59652
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 114183
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 230161
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 31807
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 39458
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 16165
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 15009
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 3907
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 15061
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 6078
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 1021
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 13850
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 5405
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 41274
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1738
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 640
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 4218
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 114442
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 1110
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 295
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 402
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 375
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 453
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 441
+        },
+        {
+          "number": 26,
+          "name": "Politieke Partij voor Basisinkomen",
+          "LijstAantalStemmen": 188
+        }
+      ]
+    },
+    {
+      "code": "K19",
+      "name": "Maastricht",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 873398,
+        "Opkomst": 655914,
+        "AantalGeldigeStemmen": 653053,
+        "AantalBlancoStemmen": 1641,
+        "AantalOngeldigeStemmen": 1220
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 90273
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 31572
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 88122
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 217216
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 22287
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 23940
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 15092
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 11258
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 2164
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 6515
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 3893
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 665
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 8007
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 3670
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 28862
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 1137
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 482
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 3562
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 92191
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 703
+        },
+        {
+          "number": 21,
+          "name": "LP (Libertaire Partij)",
+          "LijstAantalStemmen": 210
+        },
+        {
+          "number": 22,
+          "name": "LEF - Voor de Nieuwe Generatie",
+          "LijstAantalStemmen": 298
+        },
+        {
+          "number": 23,
+          "name": "Samen voor Nederland",
+          "LijstAantalStemmen": 268
+        },
+        {
+          "number": 24,
+          "name": "Nederland met een PLAN",
+          "LijstAantalStemmen": 289
+        },
+        {
+          "number": 25,
+          "name": "PartijvdSport",
+          "LijstAantalStemmen": 377
+        }
+      ]
+    },
+    {
+      "code": "K20",
+      "name": "Bonaire",
+      "level": "kieskring",
+      "parent": "L528",
+      "totals": {
+        "Kiesgerechtigden": 17568,
+        "Opkomst": 4037,
+        "AantalGeldigeStemmen": 3967,
+        "AantalBlancoStemmen": 41,
+        "AantalOngeldigeStemmen": 29
+      },
+      "lists": [
+        {
+          "number": 1,
+          "name": "VVD",
+          "LijstAantalStemmen": 434
+        },
+        {
+          "number": 2,
+          "name": "D66",
+          "LijstAantalStemmen": 1042
+        },
+        {
+          "number": 3,
+          "name": "GROENLINKS / Partij van de Arbeid (PvdA)",
+          "LijstAantalStemmen": 550
+        },
+        {
+          "number": 4,
+          "name": "PVV (Partij voor de Vrijheid)",
+          "LijstAantalStemmen": 425
+        },
+        {
+          "number": 5,
+          "name": "CDA",
+          "LijstAantalStemmen": 62
+        },
+        {
+          "number": 6,
+          "name": "SP (Socialistische Partij)",
+          "LijstAantalStemmen": 59
+        },
+        {
+          "number": 7,
+          "name": "Forum voor Democratie",
+          "LijstAantalStemmen": 89
+        },
+        {
+          "number": 8,
+          "name": "Partij voor de Dieren",
+          "LijstAantalStemmen": 86
+        },
+        {
+          "number": 9,
+          "name": "ChristenUnie",
+          "LijstAantalStemmen": 464
+        },
+        {
+          "number": 10,
+          "name": "Volt",
+          "LijstAantalStemmen": 55
+        },
+        {
+          "number": 11,
+          "name": "JA21",
+          "LijstAantalStemmen": 11
+        },
+        {
+          "number": 12,
+          "name": "Staatkundig Gereformeerde Partij (SGP)",
+          "LijstAantalStemmen": 16
+        },
+        {
+          "number": 13,
+          "name": "DENK",
+          "LijstAantalStemmen": 17
+        },
+        {
+          "number": 14,
+          "name": "50PLUS",
+          "LijstAantalStemmen": 6
+        },
+        {
+          "number": 15,
+          "name": "BBB",
+          "LijstAantalStemmen": 197
+        },
+        {
+          "number": 16,
+          "name": "BIJ1",
+          "LijstAantalStemmen": 44
+        },
+        {
+          "number": 17,
+          "name": "Piratenpartij - De Groenen",
+          "LijstAantalStemmen": 10
+        },
+        {
+          "number": 18,
+          "name": "BVNL / Groep Van Haga",
+          "LijstAantalStemmen": 57
+        },
+        {
+          "number": 19,
+          "name": "Nieuw Sociaal Contract",
+          "LijstAantalStemmen": 328
+        },
+        {
+          "number": 20,
+          "name": "Splinter",
+          "LijstAantalStemmen": 15
+        }
+      ]
+    }
+  ]
+}

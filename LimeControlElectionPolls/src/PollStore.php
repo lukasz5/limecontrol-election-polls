@@ -4,6 +4,7 @@
 require_once __DIR__ . '/PollSurvey.php';
 require_once __DIR__ . '/CampaignPlanner.php';
 require_once __DIR__ . '/IndependentCampaigns.php';
+require_once __DIR__ . '/CampaignCountries.php';
 
 /** Positive storage keys are legacy survey projects. New campaigns retain an independent key for their lifetime. */
 final class LcEpPollStore
@@ -82,7 +83,8 @@ final class LcEpPollStore
                     if ((int)($settings['wave1']['sid'] ?? 0) !== $sid && (int)$row['wave2_sid'] !== $sid) {
                         continue;
                     }
-                    $settings = ['title'=>$settings['title'], 'area'=>$settings['area'], 'wave1'=>null, 'wave2'=>null];
+                    $settings = ['title'=>$settings['title'], 'area'=>$settings['area'], 'wave1'=>null, 'wave2'=>null,
+                        'country'=>$settings['country']];
                     $db->createCommand()->update(self::PROJECT, ['revision'=>(int)$row['revision']+1, 'wave2_sid'=>0,
                         'settings'=>json_encode($settings, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)], 'sid=:s', [':s'=>$projectKey]);
                     // Tasks survive loss of the wave they referenced. Do not silently associate them with a future survey.
@@ -204,6 +206,15 @@ final class LcEpPollStore
         return self::plannerAccess($sid, self::projectRow($sid), false);
     }
 
+    public static function plannerCountry($sid): string
+    {
+        $row = self::authorizedRow($sid, false, true);
+        if (!$row) {
+            throw new DomainException('Najpierw utwórz kampanię.');
+        }
+        return self::settings($row)['country'];
+    }
+
     public static function canEditPlanner($sid)
     {
         return self::plannerAccess($sid, self::projectRow($sid), true);
@@ -254,7 +265,7 @@ final class LcEpPollStore
                 $settings = json_decode($row['settings'], true, 64, JSON_THROW_ON_ERROR);
                 $key = (int)$row['sid'];
                 $project = ['sid'=>$key, 'title'=>$settings['title'], 'area'=>$settings['area'],
-                    'campaign_id'=>-$key, 'wave1_sid'=>$settings['wave1']['sid'] ?? null];
+                    'country'=>$settings['country'] ?? 'PL', 'campaign_id'=>-$key, 'wave1_sid'=>$settings['wave1']['sid'] ?? null];
                 if ($includeEntryTab) {
                     $project['entryTab'] = 'planner';
                 }
@@ -268,7 +279,7 @@ final class LcEpPollStore
             $planner = self::plannerAccess($sid, $row, false);
             if ($planner || self::committeeAccess($sid, $row)) {
                 $settings = json_decode($row['settings'], true, 64, JSON_THROW_ON_ERROR);
-                $project = ['sid'=>$sid, 'title'=>$settings['title'], 'area'=>$settings['area']];
+                $project = ['sid'=>$sid, 'title'=>$settings['title'], 'area'=>$settings['area'], 'country'=>$settings['country'] ?? 'PL'];
                 if ($includeEntryTab) {
                     $project['entryTab'] = $planner ? 'planner' : 'committee';
                 }
@@ -291,6 +302,7 @@ final class LcEpPollStore
     private static function settings($row)
     {
         $data = json_decode($row['settings'], true, 64, JSON_THROW_ON_ERROR);
+        $data += ['country'=>'PL'];
         $data['revision'] = (int)$row['revision'];
         return $data;
     }
@@ -345,8 +357,15 @@ final class LcEpPollStore
         return $dates;
     }
 
-    private static function geography(array $input)
+    private static function geography(array $input, string $country)
     {
+        if ($country !== 'PL') {
+            $code = self::text($input, 'area', 255);
+            if (!isset(LcEpCampaignCountries::territories($country)[$code])) {
+                throw new DomainException('Wybierz obszar z podziału terytorialnego kraju kampanii.');
+            }
+            return $code;
+        }
         $code = self::text($input, 'area', 8);
         if ($code === 'PL') {
             return $code;
@@ -363,8 +382,12 @@ final class LcEpPollStore
         throw new DomainException('Wskaż kod obszaru PKW z archiwum, np. PL, W:22, P:2204 lub G:220404.');
     }
 
-    private static function related($left, $right)
+    private static function related($left, $right, string $country)
     {
+        if ($country !== 'PL') {
+            require_once __DIR__ . '/CommitteeAreas.php';
+            return LcEpCommitteeAreas::contains($left, $right, $country) || LcEpCommitteeAreas::contains($right, $left, $country);
+        }
         if ($left === 'PL' || $right === 'PL') {
             return true;
         }
@@ -393,10 +416,10 @@ final class LcEpPollStore
         return new CHttpException(409, 'Projekt zmienił się od otwarcia formularza. Odśwież panel i ponów zapis.');
     }
 
-    private static function validatedSettings($sid, array $input)
+    private static function validatedSettings($sid, array $input, string $country)
     {
         $config = [
-            'title' => self::text($input, 'title', 180), 'area' => self::geography($input),
+            'title' => self::text($input, 'title', 180), 'area' => self::geography($input, $country),
             'sponsor' => self::text($input, 'sponsor', 180), 'method' => self::text($input, 'method', 500),
             'design' => self::text($input, 'design', 24),
             'wave1' => self::wave($input['wave1'] ?? null), 'wave2' => self::wave($input['wave2'] ?? null),
@@ -419,6 +442,9 @@ final class LcEpPollStore
         $one = new LcEpPollSurvey($first);
         $two = new LcEpPollSurvey($second);
         if ($first['geo'] !== '' || $second['geo'] !== '') {
+            if ($country !== 'PL') {
+                throw new DomainException('Dla tego kraju fale obejmują cały obszar kampanii. Pozostaw pola pytań o obszar puste.');
+            }
             if ($first['geo'] === '' || $second['geo'] === '' || $one->geoSignature() !== $two->geoSignature()) {
                 throw new DomainException('W obu falach wskaż porównywalne pytania o obszar z tymi samymi kodami odpowiedzi.');
             }
@@ -432,7 +458,7 @@ final class LcEpPollStore
         }
         $config['question_ids'] = [$one->identity(), $two->identity()];
 
-        return $config;
+        return $config + ['country'=>$country];
     }
 
     private static function lockWaveSurveys($first, $second, $previousSecond = null)
@@ -475,7 +501,7 @@ final class LcEpPollStore
         $settings = self::settings($row);
         $input['title'] = $settings['title'];
         $input['area'] = $settings['area'];
-        $config = self::validatedSettings($first, $input);
+        $config = self::validatedSettings($first, $input, $settings['country']);
         $db = App()->db;
         $tx = $db->beginTransaction();
         try {
@@ -534,7 +560,7 @@ final class LcEpPollStore
             $project = self::settings($old);
             $first = (int)$project['wave1']['sid'];
         }
-        $config = self::validatedSettings($first, $input);
+        $config = self::validatedSettings($first, $input, $project['country'] ?? 'PL');
         self::installCampaigns();
         $db = App()->db;
         $tx = $db->beginTransaction();
@@ -576,7 +602,7 @@ final class LcEpPollStore
         return $value;
     }
 
-    private static function plannerPayload($kind, array $input)
+    private static function plannerPayload($kind, array $input, string $country)
     {
         $status = self::text($input, 'status', 12);
         if ($kind === 'event') {
@@ -585,7 +611,7 @@ final class LcEpPollStore
             }
             $entry = self::dates($input) + [
                 'title'=>self::text($input, 'title', 180), 'source'=>self::text($input, 'source', 500),
-                'area'=>self::geography($input), 'status'=>$status,
+                'area'=>self::geography($input, $country), 'status'=>$status,
             ];
         } else {
             if (!in_array($status, ['todo', 'doing', 'done'], true)) {
@@ -640,7 +666,11 @@ final class LcEpPollStore
     private static function writePlannerItem($sid, $kind, array $input, $usePlannerGrant)
     {
         $sid = (int)$sid;
-        self::authorizedRow($sid, true, $usePlannerGrant);
+        $initial = self::authorizedRow($sid, true, $usePlannerGrant);
+        if (!$initial) {
+            throw new DomainException('Najpierw utwórz kampanię lub skonfiguruj obie fale.');
+        }
+        $country = self::settings($initial)['country'];
         $operation = self::plannerId($input['request_id'] ?? '');
         $create = !isset($input['id']) || $input['id'] === '';
         $id = $create ? $operation : self::plannerId($input['id']);
@@ -648,7 +678,7 @@ final class LcEpPollStore
             throw self::conflict();
         }
         $revision = self::integer($input['revision'] ?? null, 1);
-        $entry = self::plannerPayload($kind, $input);
+        $entry = self::plannerPayload($kind, $input, $country);
         $digest = self::operationDigest($kind, $id, $create, $entry);
         $table = $kind === 'event' ? self::EVENT : self::TASK;
         self::installPlanner(); // DDL precedes the write transaction on MariaDB.
@@ -656,8 +686,8 @@ final class LcEpPollStore
         $tx = $db->beginTransaction();
         try {
             $row = self::authorizedRow($sid, true, $usePlannerGrant, true);
-            if (!$row) {
-                throw new DomainException('Najpierw skonfiguruj projekt i obie fale.');
+            if (!$row || (int)$row['sid'] !== (int)$initial['sid']) {
+                throw self::conflict();
             }
             $sid = (int)$row['sid'];
             $receipt = self::itemQuery(self::OPERATION, $sid, $operation)->select('digest')->queryScalar();
@@ -688,7 +718,7 @@ final class LcEpPollStore
             if ((int)$row['revision'] !== $revision) {
                 throw self::conflict();
             }
-            if ($kind === 'event' && !self::related(self::settings($row)['area'], $entry['area'])) {
+            if ($kind === 'event' && !self::related(self::settings($row)['area'], $entry['area'], $country)) {
                 throw new DomainException('Obszar wydarzenia musi pokrywać się z obszarem projektu.');
             }
             if ($kind === 'event' && !$create) {
@@ -753,7 +783,7 @@ final class LcEpPollStore
         $project = self::settings($row);
         $sid = (int)$row['sid'];
         $data = ['storage_key'=>$sid, 'campaign_id'=>$sid < 0 ? -$sid : null, 'wave1_sid'=>$project['wave1']['sid'] ?? null,
-            'sid'=>$sid, 'revision'=>$project['revision'], 'title'=>$project['title'], 'area'=>$project['area']];
+            'sid'=>$sid, 'revision'=>$project['revision'], 'title'=>$project['title'], 'area'=>$project['area'], 'country'=>$project['country']];
         foreach (['wave1','wave2'] as $wave) {
             $data[$wave] = empty($project[$wave]) ? null : array_intersect_key($project[$wave], ['start'=>true, 'end'=>true]);
         }
@@ -801,14 +831,14 @@ final class LcEpPollStore
         require_once __DIR__ . '/CommitteeAreas.php';
         require_once __DIR__ . '/CommitteeSupport.php';
         $project = self::settings($row);
-        $report = ['title'=>$project['title'], 'area'=>$project['area'], 'design'=>$project['design'],
+        $report = ['title'=>$project['title'], 'area'=>$project['area'], 'country'=>$project['country'], 'design'=>$project['design'],
             'mapped'=>!empty($project['geo_signature']), 'weighted'=>($project['wave1']['weight'] ?? '') !== '',
-            'catalog'=>LcEpCommitteeAreas::catalog($project['area']), 'selected'=>[], 'support'=>[], 'activity'=>null];
+            'catalog'=>LcEpCommitteeAreas::catalog($project['area'], $project['country']), 'selected'=>[], 'support'=>[], 'activity'=>null];
         foreach (['wave1','wave2'] as $wave) {
             $report[$wave] = array_intersect_key($project[$wave], ['start'=>true, 'end'=>true]);
         }
         try {
-            $report['selected'] = LcEpCommitteeAreas::selection($project['area'], $requested);
+            $report['selected'] = LcEpCommitteeAreas::selection($project['area'], $requested, $project['country']);
         } catch (DomainException $error) {
             $report['selection_error'] = $error->getMessage();
             $report['inputAreas'] = array_filter(array_slice((array)$requested, 0, 4), 'is_string');
@@ -845,7 +875,7 @@ final class LcEpPollStore
         $events = [];
         foreach ($records as $json) {
             $event = json_decode($json, true, 16, JSON_THROW_ON_ERROR);
-            if (self::related($project['area'], $event['area'])) {
+            if (self::related($project['area'], $event['area'], $project['country'])) {
                 $events[] = $event + LcEpPollAnalysis::eventRelation($event, $waves[0], $waves[1]);
             }
         }

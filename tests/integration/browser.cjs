@@ -12,7 +12,7 @@ const name = 'LimeControlElectionPolls';
 const config = fs.readFileSync(path.join(folder, '../LimeControlElectionPolls/config.xml'), 'utf8');
 const currentVersion = config.match(/<version>([0-9.]+)<\/version>/)[1];
 const upgradeFrom = process.env.LCEP_TEST_UPGRADE_FROM;
-if (upgradeFrom) assert.ok(['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0'].includes(upgradeFrom), 'Unsupported integration upgrade fixture');
+if (upgradeFrom) assert.ok(['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0','0.10.0'].includes(upgradeFrom), 'Unsupported integration upgrade fixture');
 const panel = (tab, query = {}) => base + '/index.php/plugins/direct?' + new URLSearchParams({plugin: name, function: 'panel', sid: first, tab, ...query});
 
 async function qualify(page, browser) {
@@ -70,8 +70,19 @@ async function qualify(page, browser) {
 
   if (upgradeFrom) {
     if (['0.5.0','0.6.0'].includes(upgradeFrom)) assert.equal(await page.getByRole('link', {name:'Raport dla komitetu', exact:true}).count(), 0);
+    let originalCampaign;
+    if (upgradeFrom === '0.10.0') {
+      const directory = base + '/index.php/plugins/direct?' + new URLSearchParams({plugin:name, function:'plannerProjects'});
+      await page.goto(directory);
+      const create = page.locator('#ep-create-campaign');
+      await create.locator('[name=title]').fill('Samodzielna kampania z wersji 0.10');
+      await create.locator('[name=area]').fill('W:22');
+      await create.getByRole('button', {name:'Utwórz kampanię',exact:true}).click();
+      await page.getByRole('form', {name:'Dodaj wydarzenie',exact:true}).waitFor();
+      originalCampaign = page.url();
+    }
     const oldRoute = panel('routes',{route_date:'2024-03-09'});
-    if (['0.8.0','0.9.0'].includes(upgradeFrom)) {
+    if (['0.8.0','0.9.0','0.10.0'].includes(upgradeFrom)) {
       await page.goto(oldRoute);
       const route = page.locator('#ep-route-form');
       await route.locator('[name="stops[0][location]"]').fill('Warszawa');
@@ -82,10 +93,10 @@ async function qualify(page, browser) {
       await route.getByRole('button',{name:'Zapisz trasę',exact:true}).click();
       assert.equal(await page.locator('#ep-route-stops li').count(),2);
       assert.equal(await page.locator('#ep-saved-schedule').count(),upgradeFrom === '0.8.0' ? 0 : 1);
-      assert.equal(await page.locator('#ep-field-share').count(),0);
+      assert.equal(await page.locator('#ep-field-share').count(),upgradeFrom === '0.10.0' ? 1 : 0);
     }
     await install(page, base, currentVersion, true);
-    if (['0.8.0','0.9.0'].includes(upgradeFrom)) {
+    if (['0.8.0','0.9.0','0.10.0'].includes(upgradeFrom)) {
       assert.equal((await page.goto(oldRoute)).status(),200);
       const stops = page.locator('#ep-route-stops li');
       assert.equal(await stops.count(),2);
@@ -97,6 +108,15 @@ async function qualify(page, browser) {
       assert.match(await page.locator('#ep-saved-schedule').innerText(),/Brak danych/);
       assert.ok(await page.locator('#ep-field-publish').isVisible());
       assert.equal(await page.locator('#ep-field-link,#ep-field-open').count(),0,'an upgrade must not publish existing routes');
+    }
+    if (originalCampaign) {
+      assert.equal((await page.goto(originalCampaign)).status(), 200);
+      await page.getByRole('link', {name:'Archiwum PKW', exact:true}).first().click();
+      assert.match(await page.locator('main h2').first().innerText(),/pomorskie/i,'Existing independent campaign retains its Polish PKW area');
+      const archiveLink = page.getByRole('link', {name:'2024',exact:true}).first();
+      assert.equal(new URL(await archiveLink.getAttribute('href'),base).searchParams.get('area'),'W:22');
+      assert.ok(await page.getByText('Wyniki komitetów w 2024 r.',{exact:true}).isVisible());
+      console.log('PASS pre-upgrade independent campaign retains Poland, its original region and PKW results');
     }
     assert.equal((await page.goto(panel('report'))).status(), 200);
     const exportAfterUpdate = await page.request.get(csv.url());

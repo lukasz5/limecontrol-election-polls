@@ -8,17 +8,19 @@ const folder = path.resolve(__dirname, '../../dist');
 const name = 'LimeControlElectionPolls';
 
 async function install(page, base, version, isUpdate = false) {
+  // Uploading and extracting the complete archive on a slow disk can take longer than a normal form click.
+  const installTimeout = Number(process.env.LCEP_TEST_INSTALL_TIMEOUT_MS || 240000);
   const manager = base + '/index.php/admin/pluginmanager/sa';
   await page.goto(manager + '/index');
   const file = name + '-' + version + '.zip';
-  const upload = await page.request.post(manager + '/upload', {multipart: {...await csrf(page),
+  const upload = await page.request.post(manager + '/upload', {timeout: installTimeout, multipart: {...await csrf(page),
     the_file: {name: file, mimeType: 'application/zip', buffer: fs.readFileSync(path.join(folder, file))}}});
   assert.match(upload.url(), /uploadConfirm/i, 'LimeSurvey did not recognize the package');
   await page.goto(upload.url());
   const confirmation = page.locator('form[action*=installUploadedPlugin]');
   assert.equal(await confirmation.locator('[name=isUpdate]').inputValue(), String(isUpdate));
   assert.ok((await confirmation.innerText()).includes(version), 'Unexpected ZIP version in the native manager');
-  await confirmation.locator('button[type=submit],input[type=submit]').last().click();
+  await confirmation.locator('button[type=submit],input[type=submit]').last().click({timeout: installTimeout});
   await page.goto(manager + '/index?pageSize=100');
   const plugin = page.locator('tr').filter({hasText: name}).first();
   await plugin.waitFor();

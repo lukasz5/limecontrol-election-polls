@@ -10,19 +10,20 @@ final class LcEpRoutePlanning
     {
         $stops = $planner['route_stops'];
         $departure = $planner['departure'];
-        $points = array_map(['LcEpRouteGeography','point'], $stops);
+        $country = $planner['country'] ?? 'PL';
+        $points = array_map(static function ($stop) use ($country) { return LcEpRouteGeography::point($stop, $country); }, $stops);
         $order = array_keys($stops);
         $missing = array_keys(array_filter($points, static function ($p) { return $p === null; }));
         $result = ['stops'=>$stops,'departure'=>$departure,'missing'=>$missing,'tiles'=>$tiles,
-            'roadAvailable'=>LcEpRouteGeography::roadAvailable(),'geocodeAvailable'=>LcEpRouteGeography::geocodeAvailable(),
+            'roadAvailable'=>LcEpRouteGeography::roadAvailable(),'geocodeAvailable'=>$country === 'PL' && LcEpRouteGeography::geocodeAvailable(),
             'suggestion'=>null,'proposalMap'=>null,'error'=>'','roadGeometry'=>false,'token'=>null];
         $road = $mode === 'road';
         try {
-            $data = LcEpRouteGeography::matrix($stops, $road);
+            $data = LcEpRouteGeography::matrix($stops, $road, $country);
         } catch (DomainException $e) {
             if (!$road) throw $e;
             $result['error'] = $e->getMessage();
-            $data = LcEpRouteGeography::matrix($stops, false);
+            $data = LcEpRouteGeography::matrix($stops, false, $country);
             // A failed road request must not offer a proposal pretending to use the road network.
             $mode = '';
         }
@@ -31,17 +32,17 @@ final class LcEpRoutePlanning
         $geometry = [];
         if ($mode === 'road' && !$missing && count($stops) > 1) {
             try {
-                $geometry = LcEpRouteGeography::geometry($stops, $order);
+                $geometry = LcEpRouteGeography::geometry($stops, $order, $country);
                 $result['roadGeometry'] = (bool)$geometry;
             } catch (DomainException $e) {
                 $result['error'] = $e->getMessage();
             }
         }
-        $result['map'] = LcEpRouteMap::build($points, $order, $tiles, $geometry);
+        $result['map'] = LcEpRouteMap::build($points, $order, $tiles, $geometry, $country);
         if (in_array($mode, ['road','suggest'], true) && !$missing && count($stops) > 1) {
             $next = LcEpRouteSchedule::suggest($stops, $data['matrix'], $departure);
             $result['suggestion'] = $next;
-            $result['proposalMap'] = $next['changed'] ? LcEpRouteMap::build($points, $next['order'], false) : null;
+            $result['proposalMap'] = $next['changed'] ? LcEpRouteMap::build($points, $next['order'], false, [], $country) : null;
             if ($next['changed'] && $next['feasible'] === true) {
                 $result['token'] = self::remember($planner, $next['order']);
             }
@@ -75,8 +76,11 @@ final class LcEpRoutePlanning
     }
 
     /** Look up one address or copy a selected coordinate into this draft. No campaign write occurs. */
-    public static function locate(array &$input, $searchIndex, $choice, $choiceIndex): ?array
+    public static function locate(array &$input, $searchIndex, $choice, $choiceIndex, string $country = 'PL'): ?array
     {
+        if ($country !== 'PL') {
+            throw new DomainException('Dla trasy w tym kraju wpisz współrzędne przystanku.');
+        }
         LcEpCampaignRoute::submittedDay($input);
         $rows = $input['stops'] ?? null;
         $index = filter_var($searchIndex ?? $choiceIndex, FILTER_VALIDATE_INT, ['options'=>['min_range'=>0,'max_range'=>79]]);

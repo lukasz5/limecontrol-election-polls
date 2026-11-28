@@ -1,0 +1,284 @@
+{
+    "schema": 1,
+    "country_code": "MT",
+    "election": "Elezzjoni Ġenerali 2022",
+    "election_date": "2022-03-26",
+    "authority": "Kummissjoni Elettorali",
+    "sources": {
+        "district_report": "https://electoral.gov.mt/Media/Default/Documents/GEElectionReport/GE_Election_Report.pdf",
+        "district_results": "https://electoral.gov.mt/ElectionResults/General?v=null&year=248",
+        "national_first_count": "https://electoral.gov.mt/pr2-28-03-22-mt"
+    },
+    "category_labels": {
+        "registered_voters": "Votanti Reġistrati",
+        "votes_cast": "Voti Mitfugħa",
+        "valid_votes": "Voti Validi",
+        "invalid_votes": "Voti Invalidi",
+        "first_preferences": "L-Ewwel Preferenza"
+    },
+    "first_preference_labels": {
+        "ABBA": "ABBA",
+        "AD+PD": "AD+PD",
+        "PL": "Partit Laburista",
+        "PN": "Partit Nazzjonalista",
+        "PP": "Partit Popolari",
+        "Volt": "Volt",
+        "IND": "Indipendenti"
+    },
+    "district_first_preference_derivations": {
+        "PP": "valid_votes_minus_other_first_preferences"
+    },
+    "national": {
+        "code": "MT",
+        "name": "Malta",
+        "registered_voters": 355075,
+        "votes_cast": 304050,
+        "valid_votes": 295248,
+        "invalid_votes": 8802,
+        "first_preferences": {
+            "ABBA": 1364,
+            "AD+PD": 4747,
+            "PL": 162707,
+            "PN": 123233,
+            "PP": 1533,
+            "Volt": 382,
+            "IND": 1282
+        }
+    },
+    "districts": [
+        {
+            "code": "MT-D01",
+            "name": "Distrett Elettorali 1",
+            "district_number": 1,
+            "registered_voters": 25863,
+            "votes_cast": 22229,
+            "valid_votes": 21684,
+            "invalid_votes": 545,
+            "first_preferences": {
+                "ABBA": 104,
+                "AD+PD": 244,
+                "PL": 13025,
+                "PN": 8144,
+                "PP": 138,
+                "Volt": 0,
+                "IND": 29
+            }
+        },
+        {
+            "code": "MT-D02",
+            "name": "Distrett Elettorali 2",
+            "district_number": 2,
+            "registered_voters": 26942,
+            "votes_cast": 23467,
+            "valid_votes": 22816,
+            "invalid_votes": 651,
+            "first_preferences": {
+                "ABBA": 134,
+                "AD+PD": 311,
+                "PL": 16243,
+                "PN": 5995,
+                "PP": 115,
+                "Volt": 0,
+                "IND": 18
+            }
+        },
+        {
+            "code": "MT-D03",
+            "name": "Distrett Elettorali 3",
+            "district_number": 3,
+            "registered_voters": 27566,
+            "votes_cast": 23806,
+            "valid_votes": 23106,
+            "invalid_votes": 700,
+            "first_preferences": {
+                "ABBA": 107,
+                "AD+PD": 378,
+                "PL": 15950,
+                "PN": 6409,
+                "PP": 104,
+                "Volt": 0,
+                "IND": 158
+            }
+        },
+        {
+            "code": "MT-D04",
+            "name": "Distrett Elettorali 4",
+            "district_number": 4,
+            "registered_voters": 26688,
+            "votes_cast": 23185,
+            "valid_votes": 22506,
+            "invalid_votes": 679,
+            "first_preferences": {
+                "ABBA": 136,
+                "AD+PD": 391,
+                "PL": 15219,
+                "PN": 6638,
+                "PP": 122,
+                "Volt": 0,
+                "IND": 0
+            }
+        },
+        {
+            "code": "MT-D05",
+            "name": "Distrett Elettorali 5",
+            "district_number": 5,
+            "registered_voters": 27056,
+            "votes_cast": 23636,
+            "valid_votes": 22789,
+            "invalid_votes": 847,
+            "first_preferences": {
+                "ABBA": 117,
+                "AD+PD": 409,
+                "PL": 14865,
+                "PN": 7244,
+                "PP": 154,
+                "Volt": 0,
+                "IND": 0
+            }
+        },
+        {
+            "code": "MT-D06",
+            "name": "Distrett Elettorali 6",
+            "district_number": 6,
+            "registered_voters": 27321,
+            "votes_cast": 23914,
+            "valid_votes": 23285,
+            "invalid_votes": 629,
+            "first_preferences": {
+                "ABBA": 86,
+                "AD+PD": 320,
+                "PL": 14106,
+                "PN": 8677,
+                "PP": 96,
+                "Volt": 0,
+                "IND": 0
+            }
+        },
+        {
+            "code": "MT-D07",
+            "name": "Distrett Elettorali 7",
+            "district_number": 7,
+            "registered_voters": 27925,
+            "votes_cast": 24460,
+            "valid_votes": 23559,
+            "invalid_votes": 901,
+            "first_preferences": {
+                "ABBA": 99,
+                "AD+PD": 510,
+                "PL": 13084,
+                "PN": 9754,
+                "PP": 112,
+                "Volt": 0,
+                "IND": 0
+            }
+        },
+        {
+            "code": "MT-D08",
+            "name": "Distrett Elettorali 8",
+            "district_number": 8,
+            "registered_voters": 26360,
+            "votes_cast": 22682,
+            "valid_votes": 22076,
+            "invalid_votes": 606,
+            "first_preferences": {
+                "ABBA": 91,
+                "AD+PD": 415,
+                "PL": 9807,
+                "PN": 11514,
+                "PP": 137,
+                "Volt": 112,
+                "IND": 0
+            }
+        },
+        {
+            "code": "MT-D09",
+            "name": "Distrett Elettorali 9",
+            "district_number": 9,
+            "registered_voters": 26007,
+            "votes_cast": 21768,
+            "valid_votes": 21222,
+            "invalid_votes": 546,
+            "first_preferences": {
+                "ABBA": 87,
+                "AD+PD": 439,
+                "PL": 8626,
+                "PN": 11871,
+                "PP": 97,
+                "Volt": 102,
+                "IND": 0
+            }
+        },
+        {
+            "code": "MT-D10",
+            "name": "Distrett Elettorali 10",
+            "district_number": 10,
+            "registered_voters": 26776,
+            "votes_cast": 21667,
+            "valid_votes": 21168,
+            "invalid_votes": 499,
+            "first_preferences": {
+                "ABBA": 86,
+                "AD+PD": 203,
+                "PL": 7839,
+                "PN": 12415,
+                "PP": 126,
+                "Volt": 72,
+                "IND": 427
+            }
+        },
+        {
+            "code": "MT-D11",
+            "name": "Distrett Elettorali 11",
+            "district_number": 11,
+            "registered_voters": 27402,
+            "votes_cast": 23451,
+            "valid_votes": 22801,
+            "invalid_votes": 650,
+            "first_preferences": {
+                "ABBA": 106,
+                "AD+PD": 269,
+                "PL": 9588,
+                "PN": 12163,
+                "PP": 102,
+                "Volt": 96,
+                "IND": 477
+            }
+        },
+        {
+            "code": "MT-D12",
+            "name": "Distrett Elettorali 12",
+            "district_number": 12,
+            "registered_voters": 28245,
+            "votes_cast": 22586,
+            "valid_votes": 21881,
+            "invalid_votes": 705,
+            "first_preferences": {
+                "ABBA": 122,
+                "AD+PD": 527,
+                "PL": 10245,
+                "PN": 10829,
+                "PP": 142,
+                "Volt": 0,
+                "IND": 16
+            }
+        },
+        {
+            "code": "MT-D13",
+            "name": "Distrett Elettorali 13",
+            "district_number": 13,
+            "registered_voters": 30924,
+            "votes_cast": 27199,
+            "valid_votes": 26355,
+            "invalid_votes": 844,
+            "first_preferences": {
+                "ABBA": 89,
+                "AD+PD": 331,
+                "PL": 14110,
+                "PN": 11580,
+                "PP": 88,
+                "Volt": 0,
+                "IND": 157
+            }
+        }
+    ]
+}

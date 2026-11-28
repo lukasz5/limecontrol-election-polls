@@ -48,7 +48,7 @@ $historyUrl = static function ($y, $code) use ($url) {
             </nav>
         <?php endif; ?>
         <h2><?= $h($area['name']) ?></h2>
-        <?php if ($canEdit && in_array($area['level'], ['kraj', 'wojewodztwo', 'powiat', 'gmina'], true)): ?>
+        <?php if ($canEdit && empty($model['isCampaign']) && in_array($area['level'], ['kraj', 'wojewodztwo', 'powiat', 'gmina'], true)): ?>
             <p><a href="<?= $h($url(['tab' => 'setup', 'scope' => $area['code']])) ?>">Użyj tego obszaru w ustawieniach fal</a></p>
         <?php endif; ?>
         <dl class="ep-facts">

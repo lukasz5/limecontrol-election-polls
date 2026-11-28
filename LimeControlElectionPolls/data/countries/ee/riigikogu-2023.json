@@ -1,0 +1,382 @@
+{
+  "country": {
+    "eligible_voters": 966129,
+    "invalid_ballots": 3502,
+    "lists": {
+      "EE200": {
+        "kind": "party",
+        "mandates": 14,
+        "name": "Erakond Eesti 200",
+        "votes": 81329
+      },
+      "EKRE": {
+        "kind": "party",
+        "mandates": 17,
+        "name": "Eesti Konservatiivne Rahvaerakond",
+        "votes": 97966
+      },
+      "EÜVP": {
+        "kind": "party",
+        "mandates": 0,
+        "name": "EESTIMAA ÜHENDATUD VASAKPARTEI",
+        "votes": 14605
+      },
+      "IE": {
+        "kind": "party",
+        "mandates": 8,
+        "name": "ISAMAA Erakond",
+        "votes": 50118
+      },
+      "KESK": {
+        "kind": "party",
+        "mandates": 16,
+        "name": "Eesti Keskerakond",
+        "votes": 93254
+      },
+      "PP": {
+        "kind": "party",
+        "mandates": 0,
+        "name": "Erakond Parempoolsed",
+        "votes": 14037
+      },
+      "REF": {
+        "kind": "party",
+        "mandates": 37,
+        "name": "Eesti Reformierakond",
+        "votes": 190632
+      },
+      "ROH": {
+        "kind": "party",
+        "mandates": 0,
+        "name": "Erakond Eestimaa Rohelised",
+        "votes": 5886
+      },
+      "SDE": {
+        "kind": "party",
+        "mandates": 9,
+        "name": "Sotsiaaldemokraatlik Erakond",
+        "votes": 56584
+      },
+      "ÜKSIK": {
+        "kind": "independent_candidates",
+        "mandates": 0,
+        "name": "Üksikkandidaadid",
+        "votes": 5888
+      }
+    },
+    "name": "Eesti Vabariik",
+    "turnout_percent": 63.5,
+    "valid_e_votes": 312181,
+    "valid_paper_votes": 298118,
+    "valid_votes": 610299,
+    "voters": 613801
+  },
+  "country_code": "EE",
+  "districts": [
+    {
+      "code": "EE-RK-01",
+      "eligible_voters": 95660,
+      "invalid_ballots": 400,
+      "list_votes": {
+        "EE200": 9638,
+        "EKRE": 5956,
+        "EÜVP": 2016,
+        "IE": 3471,
+        "KESK": 12870,
+        "PP": 1404,
+        "REF": 19346,
+        "ROH": 665,
+        "SDE": 6165,
+        "ÜKSIK": 79
+      },
+      "name": "Tallinna Haabersti, Põhja-Tallinna ja Kristiine linnaosa",
+      "number": 1,
+      "turnout_percent": 64.8,
+      "valid_e_votes": 34242,
+      "valid_paper_votes": 27368,
+      "valid_votes": 61610,
+      "voters": 62010
+    },
+    {
+      "code": "EE-RK-02",
+      "eligible_voters": 121703,
+      "invalid_ballots": 451,
+      "list_votes": {
+        "EE200": 8147,
+        "EKRE": 6772,
+        "EÜVP": 3697,
+        "IE": 4020,
+        "KESK": 21693,
+        "PP": 1202,
+        "REF": 22012,
+        "ROH": 765,
+        "SDE": 6434,
+        "ÜKSIK": 71
+      },
+      "name": "Tallinna Kesklinna, Lasnamäe ja Pirita linnaosa",
+      "number": 2,
+      "turnout_percent": 61.8,
+      "valid_e_votes": 37637,
+      "valid_paper_votes": 37176,
+      "valid_votes": 74813,
+      "voters": 75264
+    },
+    {
+      "code": "EE-RK-03",
+      "eligible_voters": 74270,
+      "invalid_ballots": 226,
+      "list_votes": {
+        "EE200": 7263,
+        "EKRE": 5960,
+        "EÜVP": 953,
+        "IE": 3305,
+        "KESK": 9654,
+        "PP": 1072,
+        "REF": 17730,
+        "ROH": 584,
+        "SDE": 4563
+      },
+      "name": "Tallinna Mustamäe ja Nõmme linnaosa",
+      "number": 3,
+      "turnout_percent": 69.1,
+      "valid_e_votes": 27112,
+      "valid_paper_votes": 23972,
+      "valid_votes": 51084,
+      "voters": 51310
+    },
+    {
+      "code": "EE-RK-04",
+      "eligible_voters": 151230,
+      "invalid_ballots": 489,
+      "list_votes": {
+        "EE200": 14423,
+        "EKRE": 15380,
+        "EÜVP": 1334,
+        "IE": 8796,
+        "KESK": 10724,
+        "PP": 3544,
+        "REF": 42277,
+        "ROH": 747,
+        "SDE": 7483,
+        "ÜKSIK": 878
+      },
+      "name": "Harju- (v.a Tallinn) ja Raplamaa",
+      "number": 4,
+      "turnout_percent": 70.1,
+      "valid_e_votes": 61322,
+      "valid_paper_votes": 44264,
+      "valid_votes": 105586,
+      "voters": 106075
+    },
+    {
+      "code": "EE-RK-05",
+      "eligible_voters": 54833,
+      "invalid_ballots": 161,
+      "list_votes": {
+        "EE200": 6116,
+        "EKRE": 6951,
+        "IE": 2814,
+        "KESK": 4030,
+        "PP": 745,
+        "REF": 9912,
+        "ROH": 311,
+        "SDE": 4977
+      },
+      "name": "Hiiu-, Lääne- ja Saaremaa",
+      "number": 5,
+      "turnout_percent": 65.7,
+      "valid_e_votes": 18844,
+      "valid_paper_votes": 17012,
+      "valid_votes": 35856,
+      "voters": 36017
+    },
+    {
+      "code": "EE-RK-06",
+      "eligible_voters": 46777,
+      "invalid_ballots": 172,
+      "list_votes": {
+        "EE200": 2474,
+        "EKRE": 5779,
+        "EÜVP": 415,
+        "IE": 3881,
+        "KESK": 3788,
+        "PP": 844,
+        "REF": 8783,
+        "ROH": 150,
+        "SDE": 2110,
+        "ÜKSIK": 53
+      },
+      "name": "Lääne-Virumaa",
+      "number": 6,
+      "turnout_percent": 60.8,
+      "valid_e_votes": 14045,
+      "valid_paper_votes": 14232,
+      "valid_votes": 28277,
+      "voters": 28449
+    },
+    {
+      "code": "EE-RK-07",
+      "eligible_voters": 63897,
+      "invalid_ballots": 265,
+      "list_votes": {
+        "EE200": 2454,
+        "EKRE": 2476,
+        "EÜVP": 4397,
+        "IE": 1171,
+        "KESK": 7621,
+        "PP": 282,
+        "REF": 4173,
+        "ROH": 140,
+        "SDE": 2250,
+        "ÜKSIK": 4578
+      },
+      "name": "Ida-Virumaa",
+      "number": 7,
+      "turnout_percent": 46.6,
+      "valid_e_votes": 10294,
+      "valid_paper_votes": 19248,
+      "valid_votes": 29542,
+      "voters": 29807
+    },
+    {
+      "code": "EE-RK-08",
+      "eligible_voters": 64186,
+      "invalid_ballots": 247,
+      "list_votes": {
+        "EE200": 4195,
+        "EKRE": 9153,
+        "IE": 4673,
+        "KESK": 4021,
+        "PP": 806,
+        "REF": 10933,
+        "ROH": 308,
+        "SDE": 5084,
+        "ÜKSIK": 124
+      },
+      "name": "Järva- ja Viljandimaa",
+      "number": 8,
+      "turnout_percent": 61.6,
+      "valid_e_votes": 19298,
+      "valid_paper_votes": 19999,
+      "valid_votes": 39297,
+      "voters": 39544
+    },
+    {
+      "code": "EE-RK-09",
+      "eligible_voters": 72900,
+      "invalid_ballots": 313,
+      "list_votes": {
+        "EE200": 6860,
+        "EKRE": 9244,
+        "EÜVP": 719,
+        "IE": 5609,
+        "KESK": 4298,
+        "PP": 1207,
+        "REF": 14229,
+        "ROH": 490,
+        "SDE": 4235
+      },
+      "name": "Jõgeva- ja Tartumaa (v.a Tartu linn)",
+      "number": 9,
+      "turnout_percent": 64.8,
+      "valid_e_votes": 24489,
+      "valid_paper_votes": 22402,
+      "valid_votes": 46891,
+      "voters": 47204
+    },
+    {
+      "code": "EE-RK-10",
+      "eligible_voters": 73456,
+      "invalid_ballots": 195,
+      "list_votes": {
+        "EE200": 9043,
+        "EKRE": 7138,
+        "EÜVP": 786,
+        "IE": 4219,
+        "KESK": 3600,
+        "PP": 965,
+        "REF": 17627,
+        "ROH": 821,
+        "SDE": 4869
+      },
+      "name": "Tartu linn",
+      "number": 10,
+      "turnout_percent": 67.1,
+      "valid_e_votes": 25433,
+      "valid_paper_votes": 23635,
+      "valid_votes": 49068,
+      "voters": 49263
+    },
+    {
+      "code": "EE-RK-11",
+      "eligible_voters": 76214,
+      "invalid_ballots": 342,
+      "list_votes": {
+        "EE200": 5105,
+        "EKRE": 11759,
+        "IE": 3784,
+        "KESK": 5949,
+        "PP": 1015,
+        "REF": 10655,
+        "ROH": 555,
+        "SDE": 5476,
+        "ÜKSIK": 105
+      },
+      "name": "Võru-, Valga- ja Põlvamaa",
+      "number": 11,
+      "turnout_percent": 58.7,
+      "valid_e_votes": 20081,
+      "valid_paper_votes": 24322,
+      "valid_votes": 44403,
+      "voters": 44745
+    },
+    {
+      "code": "EE-RK-12",
+      "eligible_voters": 71003,
+      "invalid_ballots": 241,
+      "list_votes": {
+        "EE200": 5611,
+        "EKRE": 11398,
+        "EÜVP": 288,
+        "IE": 4375,
+        "KESK": 5006,
+        "PP": 951,
+        "REF": 12955,
+        "ROH": 350,
+        "SDE": 2938
+      },
+      "name": "Pärnumaa",
+      "number": 12,
+      "turnout_percent": 62.1,
+      "valid_e_votes": 19384,
+      "valid_paper_votes": 24488,
+      "valid_votes": 43872,
+      "voters": 44113
+    }
+  ],
+  "election": {
+    "code": "RK_2023",
+    "date": "2023-03-05",
+    "name": "Riigikogu valimised 2023"
+  },
+  "labels_et": {
+    "district": "Valimisringkond",
+    "eligible_voters": "Valijaid nimekirjas",
+    "invalid_ballots": "Kehtetuid sedeleid",
+    "mandates": "Mandaate",
+    "turnout_percent": "Hääletanute osakaal",
+    "valid_e_votes": "E-hääled",
+    "valid_paper_votes": "Pabersedeliga antud hääled",
+    "valid_votes": "Kehtivaid hääli kokku",
+    "voters": "Hääletanuid"
+  },
+  "schema": 1,
+  "source": {
+    "licence": "CC BY 4.0",
+    "publisher": "Riigi valimisteenistus",
+    "reports": [
+      "https://opendata.valimised.ee/api/RK_2023/RESULTS.xml",
+      "https://opendata.valimised.ee/api/RK_2023/VOTING_RESULT_IN_COUNTIES.xml"
+    ]
+  }
+}

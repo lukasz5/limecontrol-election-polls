@@ -1,0 +1,79 @@
+name: Native campaign-country qualification
+on:
+  push:
+    branches: [codex/qa-country-planner-011]
+permissions:
+  contents: read
+jobs:
+  native:
+    name: LimeSurvey ${{ matrix.ce }} · ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        ce: ['6.17.19', '7.11.0']
+        mode: [fresh, upgrade]
+    steps:
+      - name: Check out QA snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq php8.3-cli php8.3-gd php8.3-mysql php8.3-sqlite3 php8.3-xml php8.3-mbstring php8.3-intl php8.3-zip php8.3-curl php8.3-ldap php8.3-bcmath mariadb-server
+          npm install --prefix tests/integration --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          php8.3 --version | head -n 1
+          mariadbd --version
+          google-chrome --version
+          python3.12 --version
+          node --version
+          node -p "'Playwright ' + require('./tests/integration/node_modules/playwright/package.json').version"
+      - name: Get the official LimeSurvey distribution
+        env:
+          MATRIX_CE: ${{ matrix.ce }}
+        run: |
+          if [[ "$MATRIX_CE" == 6.17.19 ]]; then
+            url='https://codeload.github.com/LimeSurvey/LimeSurvey/tar.gz/a4a39361bd5ca1afefb85b4726d9d179ae4bad7c'
+            digest=2f33d1d3f7a2ca2a0910ae7abd017838850949d7f0606c89ee885adfa6797c31
+          else
+            url='https://download.limesurvey.org/latest-master/limesurvey7.11.0+261116.zip'
+            digest=cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f
+          fi
+          curl --fail --location --retry 3 -sS "$url" -o "$RUNNER_TEMP/limesurvey"
+          echo "$digest  $RUNNER_TEMP/limesurvey" | sha256sum --check
+      - name: Verify release candidate and previous version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRIX_MODE: ${{ matrix.mode }}
+        run: |
+          python3.12 scripts/package.py
+          package=dist/LimeControlElectionPolls-0.11.0.zip
+          expected=a959488a254ac8dcb9a5f2e52c312033ab4ac0de14ac87126e178a85f66656fc
+          if [[ "$(sha256sum "$package" | cut -d' ' -f1)" != "$expected" ]]; then
+            gh api -H 'Accept: application/octet-stream' repos/lukasz5/limecontrol-election-polls/releases/assets/804134367 > "$package"
+          fi
+          echo "$expected  $package" | sha256sum --check
+          if [[ "$MATRIX_MODE" == upgrade ]]; then
+            old=LimeControlElectionPolls-0.10.0.zip
+            curl --fail --location --retry 3 -sS "https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.10.0/$old" -o "dist/$old"
+            echo "c87ae0f3cc9720476cbb8b32906dc6d05d1e05cdfa67253982be57dda72ca67c  dist/$old" | sha256sum --check
+          fi
+      - name: Install and exercise LimeSurvey, the plugin and its countries in Chrome
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+          LCEP_TEST_BROWSER_TIMEOUT_MS: '60000'
+          LCEP_TEST_INSTALL_TIMEOUT_MS: '240000'
+          LCEP_TEST_RELAXED_FSYNC: '1'
+          LCEP_TEST_TMPDIR: /tmp
+          MATRIX_MODE: ${{ matrix.mode }}
+        run: |
+          if [[ "$MATRIX_MODE" == upgrade ]]; then
+            export LCEP_TEST_UPGRADE_FROM=0.10.0
+          else
+            export LCEP_TEST_GEO_LEVEL=gmina
+          fi
+          set -o pipefail
+          python3.12 -u tests/integration/run.py "$RUNNER_TEMP/limesurvey" --php /usr/bin/php8.3 2>&1 | tee "$RUNNER_TEMP/native.log"
+          { echo '### Native qualification'; echo '~~~'; grep '^PASS' "$RUNNER_TEMP/native.log"; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"

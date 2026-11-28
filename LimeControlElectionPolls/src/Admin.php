@@ -4,6 +4,7 @@ require_once __DIR__ . '/ReportCsv.php';
 require_once __DIR__ . '/LocalArchive.php';
 require_once __DIR__ . '/RoutePlanning.php';
 require_once __DIR__ . '/FieldRoutes.php';
+require_once __DIR__ . '/CampaignCountries.php';
 
 class LcepAdmin
 {
@@ -89,7 +90,8 @@ class LcepAdmin
         }
         $sid = $isCampaign ? -$id : $id;
         $tab = $request->getQuery('tab', $isCampaign ? 'planner' : 'report');
-        $planning = ($action === 'panel' && in_array($tab, ['planner','routes'], true)) || in_array($action, ['savePlannerEvent', 'savePlannerTask','saveRoute','fieldManage'], true);
+        $planning = ($action === 'panel' && (in_array($tab, ['planner','routes'], true) || ($isCampaign && $tab === 'history')))
+            || in_array($action, ['savePlannerEvent', 'savePlannerTask','saveRoute','fieldManage'], true);
         $management = ($action === 'panel' && in_array($tab, ['attach','members'], true)) || in_array($action, ['attachWaves','saveCampaignMember'], true);
         if (($management && !$isCampaign) || ($isCampaign && !$management && !$planning)) {
             throw new CHttpException(404);
@@ -106,6 +108,7 @@ class LcepAdmin
         } elseif ($action === 'export') {
             $this->export($sid);
         } elseif ($action === 'ballot') {
+            if ((LcEpPollStore::load($sid)['country'] ?? 'PL') !== 'PL') throw new CHttpException(404);
             $this->ballot();
         } else {
             if (!$canEdit) {
@@ -157,19 +160,29 @@ class LcepAdmin
     {
         $request = App()->request;
         $canCreate = LcEpPollStore::canCreateCampaign();
+        $countries = LcepCampaignCountries::names();
+        $country = 'PL';
         $input = [];
         $error = '';
         if ($create) {
             if (!$canCreate) throw new CHttpException(403);
-            foreach (['title','area','request_id'] as $field) {
+            foreach (['title','area','request_id','country'] as $field) {
                 $value = $request->getPost($field);
                 if ($value !== null) $input[$field] = $value;
             }
             try {
-                $id = LcEpPollStore::createCampaign($input);
-                App()->user->setState('lcep-notice-' . (-$id), 'Utworzono kampanię.');
-                App()->getController()->redirect(self::url(-$id, 'panel', ['tab'=>'planner']));
-                return;
+                $selection = $input['country'] ?? 'PL';
+                if (!is_string($selection) || !isset($countries[$selection])) throw new DomainException('Wybierz kraj dostępny w planerze.');
+                $country = $selection;
+                $previous = $request->getPost('area_country', $country);
+                if ($request->getPost('intent') === 'choose_country' || $previous !== $country) {
+                    if ($previous !== $country) $input['area'] = $country;
+                } else {
+                    $id = LcEpPollStore::createCampaign($input);
+                    App()->user->setState('lcep-notice-' . (-$id), 'Utworzono kampanię.');
+                    App()->getController()->redirect(self::url(-$id, 'panel', ['tab'=>'planner']));
+                    return;
+                }
             } catch (DomainException $e) {
                 http_response_code(422);
                 $error = $e->getMessage();
@@ -179,9 +192,11 @@ class LcepAdmin
         foreach ($projects as &$project) {
             $sid = $project['entryTab'] === 'committee' && !empty($project['campaign_id']) ? $project['wave1_sid'] : $project['sid'];
             $project['url'] = self::url($sid, 'panel', ['tab'=>$project['entryTab']]);
+            $project['areaLabel'] = LcepCampaignCountries::label($project['country'] ?? 'PL', $project['area']);
         }
         unset($project);
         $model = ['projects'=>$projects, 'canCreate'=>$canCreate, 'input'=>$input, 'error'=>$error,
+            'countries'=>$countries, 'country'=>$country, 'territories'=>$canCreate ? LcepCampaignCountries::territories($country) : [],
             'csrfName'=>$request->csrfTokenName, 'csrfToken'=>$request->csrfToken,
             'createUrl'=>self::projectsUrl('createCampaign'), 'assets'=>App()->assetManager->publish(dirname(__DIR__) . '/assets'),
             'backUrl'=>App()->createUrl('dashboard/view')];
@@ -318,7 +333,7 @@ class LcepAdmin
                     $locate = $request->getPost('locate_index');
                     $choice = $request->getPost('geocoded_point');
                     if ($locate !== null || $choice !== null) {
-                        $candidates = LcEpRoutePlanning::locate($input, $locate, $choice, $request->getPost('candidate_index'));
+                        $candidates = LcEpRoutePlanning::locate($input, $locate, $choice, $request->getPost('candidate_index'), LcEpPollStore::plannerCountry($sid));
                         $this->render($sid, true, 'routes', '', $input, $action, '', $candidates);
                         return;
                     }
@@ -377,6 +392,26 @@ class LcepAdmin
         return $month;
     }
 
+    private function countryArchive(string $country, string $scope): array
+    {
+        $request = App()->request;
+        $contests = LcepCampaignCountries::contests($country);
+        $contest = $request->getQuery('contest');
+        if ($contest === null) {
+            $contest = array_key_first($contests);
+            foreach ($contests as $key => $title) {
+                if (isset(LcepCampaignCountries::areas($country, $key)[$scope])) { $contest = $key; break; }
+            }
+        }
+        if (!is_string($contest) || !isset($contests[$contest])) throw new CHttpException(404, 'Brak takich wyborów w kraju kampanii.');
+        $areas = LcepCampaignCountries::areas($country, $contest);
+        $requested = $request->getQuery('area');
+        $area = $requested ?? (isset($areas[$scope]) ? $scope : $country);
+        if (!is_string($area) || !isset($areas[$area])) throw new CHttpException(404, 'Brak wyniku dla tego obszaru w wybranych wyborach.');
+        return ['contests'=>$contests, 'contest'=>$contest, 'areas'=>$areas, 'area'=>$area,
+            'fallback'=>$requested === null && $area !== $scope, 'result'=>LcepCampaignCountries::result($country, $contest, $area)];
+    }
+
     private function plannerEntry($id, array $entries, $canEdit)
     {
         if ($id === null || $id === '') {
@@ -407,12 +442,12 @@ class LcepAdmin
         $planner = $editEvent = $editTask = $month = $committee = $routeDate = null;
         if ($tab === 'committee') {
             $committee = LcEpPollStore::committeeReport($sid, $request->getQuery('areas', []));
-            $config = $committee ? array_intersect_key($committee, array_flip(['title','area','wave1','wave2'])) : null;
+            $config = $committee ? array_intersect_key($committee, array_flip(['title','country','area','wave1','wave2'])) : null;
             if (!empty($committee['selection_error'])) {
                 http_response_code(422);
                 $error = $committee['selection_error'];
             }
-        } elseif (in_array($tab, ['planner','routes','attach','members'], true)) {
+        } elseif (in_array($tab, ['planner','routes','attach','members'], true) || ($sid < 0 && $tab === 'history')) {
             $month = $this->plannerMonth($request);
             if ($tab === 'routes') {
                 $routeWrite = in_array($action, ['saveRoute','fieldManage'], true);
@@ -448,22 +483,29 @@ class LcepAdmin
                 $error = $error ?: $e->getMessage();
             }
         }
-        $organ = $tab === 'history' ? $request->getQuery('organ', 'sejmik') : 'sejmik';
+        $country = $config['country'] ?? 'PL';
+        $isPkw = $country === 'PL';
+        $pkwHistory = $isPkw && $tab === 'history';
+        if ($tab === 'history' && $request->getQuery('country', $country) !== $country) throw new CHttpException(404);
+        $foreignArchive = !$isPkw && $tab === 'history' ? $this->countryArchive($country, $config['area']) : null;
+        $organ = $pkwHistory ? $request->getQuery('organ', 'sejmik') : 'sejmik';
         if (!is_string($organ) || !isset(LcepLocalArchive::ORGANS[$organ])) {
             throw new CHttpException(404);
         }
         $years = $organ === 'sejmik' ? LcepPkwCatalog::years() : LcepLocalArchive::years($organ);
-        $year = filter_var($request->getQuery('year', 2024), FILTER_VALIDATE_INT);
+        $year = $pkwHistory ? filter_var($request->getQuery('year', 2024), FILTER_VALIDATE_INT) : 2024;
         if (!in_array($year, $years, true)) {
             throw new CHttpException(404, 'Ten rocznik jest niedostępny.');
         }
-        $code = $request->getQuery('area', 'PL');
+        $code = $pkwHistory ? $request->getQuery('area', 'PL') : 'PL';
+        if ($pkwHistory && $sid < 0 && $organ === 'sejmik' && $request->getQuery('area') === null
+            && LcepPkwCatalog::area($year, $config['area'])) $code = $config['area'];
         if (!is_string($code) || strlen($code) > 64) {
             throw new CHttpException(400);
         }
-        $sejmikHistory = $tab === 'history' && $organ === 'sejmik';
+        $sejmikHistory = $pkwHistory && $organ === 'sejmik';
         $local = $organ === 'sejmik' ? null : $this->localPage($year, $organ, $code);
-        $precinct = $request->getQuery('precinct');
+        $precinct = $pkwHistory ? $request->getQuery('precinct') : null;
         if ($precinct !== null && (!is_string($precinct) || !isset($local['race']['precincts'][$precinct]))) {
             throw new CHttpException(404, 'Brak obwodu na wybranej karcie.');
         }
@@ -482,7 +524,7 @@ class LcepAdmin
         $historicalLinks = [];
         $yearAreas = [];
         $scope = $tab === 'history' ? $code : ($config['area'] ?? '');
-        if (($tab === 'report' || $sejmikHistory) && preg_match('/^(?:PL|W:\d{2}|P:\d{4}|[GB]:\d{6})$/D', $scope)) {
+        if ($isPkw && ($tab === 'report' || $sejmikHistory) && preg_match('/^(?:PL|W:\d{2}|P:\d{4}|[GB]:\d{6})$/D', $scope)) {
             foreach ($years as $vintage) {
                 $match = $area && $vintage === $year ? $area : LcepPkwCatalog::area($vintage, $scope);
                 if ($match) {
@@ -510,12 +552,15 @@ class LcepAdmin
         $manageCampaign = $campaignId && LcEpPollStore::canManageCampaign($campaignId);
         $panelUrl = static function (array $params) use ($sid, $researchSid, $campaignId) {
             $targetTab = $params['tab'] ?? null;
-            if ($campaignId && in_array($targetTab, ['members','attach','planner','routes'], true)) {
+            if ($campaignId && in_array($targetTab, ['members','attach','planner','routes','history'], true)) {
                 return self::url(-$campaignId, 'panel', $params);
             }
             return self::url($researchSid ?: $sid, 'panel', $params);
         };
         $model = [
+            'country'=>$country, 'countryName'=>LcepCampaignCountries::names()[$country],
+            'scopeLabel'=>$config ? LcepCampaignCountries::label($country, $config['area']) : '',
+            'countryArchive'=>$foreignArchive,
             'manageCampaign'=>$manageCampaign, 'isCampaign'=>$isCampaign, 'hasWaves'=>!empty($config['wave1']),
             'campaignMembers'=>$tab === 'members' ? LcEpPollStore::campaignMembers($campaignId) : [],
             'memberInput'=>$tab === 'members' ? $input : [], 'memberUrl'=>self::url($sid, 'saveCampaignMember'),
@@ -538,9 +583,9 @@ class LcepAdmin
             'metadata' => $area ? LcepPkwCatalog::metadata($year) : [],
             'historicalLinks' => $historicalLinks, 'yearAreas' => $yearAreas,
             'organ' => $organ, 'local' => $local, 'localYearAreas' => $localYearAreas, 'precinct' => $precinct,
-            'exitUrl' => $researchSid && LcepExitAdmin::canView($researchSid) ? self::url($researchSid, 'exitPoll') : '',
+            'exitUrl' => $isPkw && $researchSid && LcepExitAdmin::canView($researchSid) ? self::url($researchSid, 'exitPoll') : '',
             'exitPresetUrl' => $canManageExit && $canDraw ? self::url($sid, 'exitPoll', ['preset' => 1] + $raceQuery) : '',
-            'ballotUrls' => $raceQuery ? [
+            'ballotUrls' => $raceQuery && !$isCampaign ? [
                 1 => self::url($sid, 'ballot', ['wave' => 1] + $raceQuery),
                 2 => self::url($sid, 'ballot', ['wave' => 2] + $raceQuery),
             ] : [],
@@ -558,6 +603,16 @@ class LcepAdmin
             'saveUrl' => self::url($sid, $tab === 'attach' ? 'attachWaves' : 'save'), 'eventUrl' => self::url($sid, 'addEvent'),
             'backUrl' => $isCampaign ? self::projectsUrl() : App()->createUrl('surveyAdministration/view', ['surveyid' => $sid]),
         ];
+        if ($config && in_array($tab, ['planner', 'events', 'setup'], true) && $canEdit) {
+            $model['eventAreas'] = LcepCampaignCountries::territories($country);
+            if (!$isPkw && $tab !== 'setup' && $config['area'] !== $country) {
+                $parents = LcepCampaignCountries::parents($country);
+                $model['eventAreas'] = array_filter($model['eventAreas'], static function ($code) use ($parents, $config) {
+                    return LcepCampaignCountries::contains($parents, $config['area'], $code)
+                        || LcepCampaignCountries::contains($parents, $code, $config['area']);
+                }, ARRAY_FILTER_USE_KEY);
+            }
+        }
         $tiles = $tab === 'routes' && $request->getQuery('map_tiles') === '1';
         if ($tab === 'routes') {
             if ($routeMode !== '' && (string)$planner['revision'] !== ($input['revision'] ?? null)) {
