@@ -41,18 +41,29 @@ final class LcepCoordinationAdmin
         }
         $error = '';
         $draft = [];
+        $releasePreview = null;
         if ($post) {
             $input = [];
             foreach (['intent','title','country','request_id','revision','uid','due','body','material_name','material_url',
-                'join_code','kind','team','allocation_amount','event_id','brief_version','planner_revision'] as $field) {
+                'join_code','kind','team','allocation_amount','event_id','event_map','map_route','map_events','map_routes','activity_form','activity_complete','preview_publication','brief_version','planner_revision'] as $field) {
                 $input[$field] = $request->getPost($field);
             }
             try {
-                $this->redirect($this->save($context, $input));
-                return;
+                if (isset($context['campaign']) && $input['intent'] === 'publish' && $input['preview_publication'] === '1') {
+                    $input['intent'] = 'previewPublication';
+                    $releasePreview = LcepCoordination::localAction($context['campaign'], $input);
+                    $draft = $input;
+                } else {
+                    $this->redirect($this->save($context, $input));
+                    return;
+                }
             } catch (DomainException $e) {
                 http_response_code(422);
                 $draft = array_filter($input, 'is_string');
+                foreach (['map_events','map_routes'] as $field) {
+                    unset($draft[$field]);
+                    if (is_array($input[$field])) $draft[$field] = array_filter($input[$field], 'is_string');
+                }
                 $error = $e->getMessage();
             } catch (CHttpException $e) {
                 if ($e->statusCode !== 409) throw $e;
@@ -61,6 +72,13 @@ final class LcepCoordinationAdmin
             }
         }
         $campaign = isset($context['campaign']) ? LcepCoordination::campaign($context['campaign']) : null;
+        if ($releasePreview !== null && (empty($campaign['edit']) || $campaign['state'] !== 'active'
+            || $campaign['revision'] !== (int)$draft['revision'] || $campaign['planner_revision'] !== (int)$draft['planner_revision'])) {
+            $releasePreview = null;
+            $draft = [];
+            $error = 'Zestawienie zmieniło się. Wybierz aktywności ponownie.';
+            http_response_code(409);
+        }
         $org = isset($context['org']) ? LcepCoordination::dashboard($context['org']) : null;
         $directory = !$context ? LcepCoordination::directory() : [];
         $canCreate = !$context && LcEpPollStore::canCreateCampaign();

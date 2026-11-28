@@ -6,14 +6,14 @@ final class LcEpRouteMap
     private const WIDTH = 720;
     private const HEIGHT = 400;
 
-    private static function project($lon, $lat): array
+    public static function project($lon, $lat): array
     {
         $lat = deg2rad(max(-85.05112878, min(85.05112878, $lat)));
         return [($lon + 180) / 360, (1 - asinh(tan($lat)) / M_PI) / 2];
     }
 
     /** Fit the shortest longitude arc so routes crossing 180° stay together. */
-    private static function viewport(array $points): array
+    public static function viewport(array $points): array
     {
         $x = array_column($points, 0);
         sort($x, SORT_NUMERIC);

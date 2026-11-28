@@ -45,6 +45,23 @@ $showAllocation = static function ($allocation, $currency, $snapshot) use ($h, $
 };
 $progress = static function (array $tasks) { return $tasks['done'] . '/' . $tasks['total'] . ' wykonanych, po terminie ' . $tasks['overdue']; };
 $eventText = static function (array $event) { return $event['title'] . ' · ' . $event['start'] . ($event['end'] !== $event['start'] ? ' – ' . $event['end'] : ''); };
+$showActivity = static function (array $snapshot, bool $details = false) use ($eventText, $h) {
+    $activity = LcepElectionMapActivities::reported($snapshot);
+    foreach ($activity['events'] as $event) {
+        echo '<p>' . $h($eventText($event));
+        if ($details && !empty($event['area'])) echo ' · obszar ' . $h($event['area']);
+        if ($details) foreach ($event['points'] ?? [] as $point) echo ' · ' . $h($point['lat'] . ', ' . $point['lon']);
+        echo '</p>';
+    }
+    foreach ($activity['routes'] as $route) {
+        echo '<p>Trasa ' . $h($route['date']) . ' · przystanki: ' . count($route['stops']) . '</p>';
+        if ($details) {
+            echo '<ol>';
+            foreach ($route['stops'] as $stop) echo '<li>' . ($stop['point'] ? $h($stop['point']['lat'] . ', ' . $stop['point']['lon']) : 'Brak współrzędnych') . '</li>';
+            echo '</ol>';
+        }
+    }
+};
 $countries = LcEpCampaignCountries::names();
 $briefFields = $org['brief'] ?? [];
 $materialFields = $briefFields['material'] ?? [];
@@ -65,6 +82,7 @@ if (($draft['intent'] ?? '') === 'brief') {
 <?php if ($org): ?>
 <p><a href="<?= $h(LcepCoordinationAdmin::url()) ?>">Moje centrale</a></p>
 <h1><?= $h($org['title']) ?></h1><p><?= $h($countries[$org['country']]) ?></p>
+<p><a class="btn" href="<?= $h(LcepCoordinationAdmin::url(['org'=>$org['id']], 'electionMap')) ?>">Mapa wyborów i kampanii</a></p>
 <section class="ep-section" aria-labelledby="ep-hq-budget"><h2 id="ep-hq-budget">Budżet zgłoszony centrali</h2>
 <?php if (!$org['report_count']): ?><p>Zespoły jeszcze nie opublikowały zestawień.</p><?php else: ?>
 <p>Zespoły z opublikowanym zestawieniem: <?= (int)$org['report_count'] ?>. Daty zgłoszeń znajdziesz przy zespołach poniżej.</p>
@@ -92,7 +110,7 @@ if (($draft['intent'] ?? '') === 'allocation' && ($draft['team'] ?? '') === (str
 <?php if ($org['brief']): ?><p>Wytyczne <?= (int)$org['brief_version'] ?> · <?= (int)$team['ack_version'] === (int)$org['brief_version'] ? 'Przyjęto ' . $h($team['ack_at']) . ' UTC' : 'Oczekuje na potwierdzenie' ?></p><?php endif; ?>
 <?php if ($snap): ?><p>Opublikowano <?= $h($snap['published_at']) ?> UTC.</p>
 <dl><dt>Koszt planowany</dt><dd><?= $h($budgetText($snap['budget'],'planned',$snap['currency'])) ?></dd><dt>Koszt rzeczywisty</dt><dd><?= $h($budgetText($snap['budget'],'actual',$snap['currency'])) ?></dd>
-<dt>Zadania</dt><dd><?= $h($progress($snap['tasks'])) ?></dd><?php if ($snap['event']): ?><dt>Zgłoszone wydarzenie</dt><dd><?= $h($eventText($snap['event'])) ?></dd><?php endif; ?></dl>
+<dt>Zadania</dt><dd><?= $h($progress($snap['tasks'])) ?></dd></dl><?php $showActivity($snap); ?>
 <?php else: ?><p>Zespół nie udostępnia obecnie zestawienia.</p><?php endif; endif; ?>
 <form method="post" action="<?= $h($saveUrl) ?>"><?php $fields('disconnect', ['revision'=>$team['revision'],'team'=>$team['campaign_id']]); ?><button class="btn"><?= $team['state'] === 'pending' ? 'Odrzuć zgłoszenie' : 'Odłącz zespół' ?></button></form>
 </article><?php endforeach; ?></section>
@@ -136,16 +154,24 @@ if (($draft['intent'] ?? '') === 'allocation' && ($draft['team'] ?? '') === (str
 <section class="ep-section" aria-labelledby="ep-local-report"><h2 id="ep-local-report">Zestawienie dla centrali</h2>
 <?php if ($snap = $campaign['snapshot']): ?><p>Centrala widzi zestawienie opublikowane <?= $h($snap['published_at']) ?> UTC.</p>
 <p>Planowane <?= $h($budgetText($snap['budget'],'planned',$snap['currency'])) ?> · rzeczywiste <?= $h($budgetText($snap['budget'],'actual',$snap['currency'])) ?> · <?= $h($progress($snap['tasks'])) ?></p>
-<?php if ($snap['event']): ?><p><?= $h($eventText($snap['event'])) ?></p><?php endif; ?>
+<?php $showActivity($snap); ?>
 <?php if ($campaign['edit']): ?><form method="post" action="<?= $h($saveUrl) ?>"><?php $fields('withdraw',['revision'=>$campaign['revision']]); ?><button class="btn">Wycofaj zestawienie</button></form><?php endif; ?>
 <?php else: ?><p>Zespół nie udostępnia obecnie zestawienia centrali.</p><?php endif; ?>
 <?php if ($campaign['edit']): $p = $campaign['preview']; ?>
 <h3>Podgląd przed publikacją</h3><p>Planowane <?= $h($budgetText($p['budget'],'planned',$p['currency'])) ?> · rzeczywiste <?= $h($budgetText($p['budget'],'actual',$p['currency'])) ?> · <?= $h($progress($p['tasks'])) ?></p>
-<form method="post" action="<?= $h($saveUrl) ?>"><?php $fields('publish',['revision'=>$campaign['revision'],'planner_revision'=>$campaign['planner_revision']]); ?>
-<label class="ep-field">Wydarzenie do pokazania centrali<select class="select" name="event_id"><option value="">Pomiń wydarzenie</option>
-<?php foreach ($p['events'] as $key=>$event): ?><option value="<?= $h($key) ?>"><?= $h($eventText($event)) ?></option><?php endforeach; ?></select></label>
-<p>Centrala dostanie widoczne tu kwoty, liczbę pozycji bez kosztu, liczniki zadań oraz tytuł i daty wybranego wydarzenia. Każda publikacja zastępuje poprzednie zestawienie.</p>
-<button class="btn btn-primary">Opublikuj zestawienie dla centrali</button></form><?php endif; ?></section>
+<form method="post" action="<?= $h($saveUrl) ?>"><?php $fields('publish',['activity_form'=>'multiple','revision'=>$campaign['revision'],'planner_revision'=>$campaign['planner_revision']]); ?>
+<fieldset><legend>Wydarzenia do przekazania centrali</legend>
+<?php if (!$p['events']): ?><p>Brak wydarzeń w kalendarzu kampanii.</p><?php endif; ?>
+<?php foreach ($p['events'] as $key=>$event): ?><label class="ep-field"><span><input class="checkbox" type="checkbox" name="map_events[]" value="<?= $h($key) ?>"<?= in_array($key,$draft['map_events'] ?? [],true) ? ' checked' : '' ?>> <?= $h($eventText($event)) ?></span></label><?php endforeach; ?>
+<label class="ep-field"><span><input class="checkbox" type="checkbox" name="event_map" value="1"<?= ($draft['event_map'] ?? '') === '1' ? ' checked' : '' ?>> Udostępnij obszary zaznaczonych wydarzeń i ich punkty z dołączonych tras</span></label></fieldset>
+<fieldset><legend>Zatwierdzone trasy na mapie centrali</legend>
+<?php foreach ($p['route_days'] as $day): ?><label class="ep-field"><span><input class="checkbox" type="checkbox" name="map_routes[]" value="<?= $h($day) ?>"<?= in_array($day,$draft['map_routes'] ?? [],true) ? ' checked' : '' ?>> <?= $h($day) ?></span></label><?php endforeach; ?></fieldset>
+<?php if (!$p['route_days']): ?><p>Trasa pojawi się na liście po zatwierdzeniu jej w <a href="<?= $h(LcepAdmin::url(-$campaign['id'], 'panel', ['tab'=>'routes'])) ?>">Trasach kampanii</a>.</p><?php endif; ?>
+<p>Centrala dostanie powyższe kwoty i liczniki, tytuły i daty zaznaczonych wydarzeń oraz kolejność i współrzędne przystanków wybranych tras. Każda publikacja zastępuje poprzednie zestawienie.</p>
+<input type="hidden" name="activity_complete" value="1"><button class="btn" type="submit" name="preview_publication" value="1">Sprawdź wybrane aktywności</button>
+<?php if (isset($releasePreview)): ?><section id="ep-publication-preview" aria-label="Podgląd wybranych aktywności"><h4>Aktywności przygotowane do publikacji</h4>
+<?php $showActivity($releasePreview, true); if (!$releasePreview['event'] && !$releasePreview['route']): ?><p>Zestawienie obejmie jedynie budżet i liczniki zadań.</p><?php endif; ?></section><?php endif; ?>
+<button class="btn btn-primary" type="submit">Opublikuj zestawienie dla centrali</button></form><?php endif; ?></section>
 <?php endif; if ($campaign['owner']): ?><form method="post" action="<?= $h($saveUrl) ?>" class="ep-section"><?php $fields('leave',['revision'=>$campaign['revision']]); ?><button class="btn"><?= $campaign['state'] === 'pending' ? 'Wycofaj zgłoszenie' : 'Odłącz kampanię od centrali' ?></button></form><?php endif; endif; ?>
 <?php else: ?><h1>Moje centrale kampanii</h1>
 <section class="ep-section" aria-label="Centrale dostępne na tym koncie">

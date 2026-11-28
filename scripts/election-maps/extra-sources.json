@@ -1,0 +1,26 @@
+{
+  "lu-polys": {
+    "url": "https://download.data.public.lu/resources/limites-administratives-du-grand-duche-de-luxembourg/20231123-101528/communes4326.geojson",
+    "sha256": "48fa4e6f293740017ed1ab941a9a2f3024a7b326f0e21f5b3689329785c515c9"
+  },
+  "lv.geojson": {
+    "url": "https://data.gov.lv/dati/dataset/7bb04db9-97ce-4a30-b93a-10ba8dafd104/resource/3ded58bd-c0dc-419a-97ff-59ba45a7b1b0/download/administrativas_teritorijas_2021.geojson",
+    "sha256": "ed32d76444b1e6305e00f5b81b2b61be9cfe091054f5f7c386663696bcd90680"
+  },
+  "ee.zip": {
+    "url": "https://geoportaal.maaruum.ee/docs/haldus_asustus/ajaloolised/omavalitsus_2023.zip",
+    "sha256": "211efef2a871ec58ec8b4f5b9fb89c5a7579608a9f101ed0889f7c62f7c13314"
+  },
+  "ee-a.zip": {
+    "url": "https://geoportaal.maaruum.ee/docs/haldus_asustus/ajaloolised/asustusyksus_2023.zip",
+    "sha256": "09890a33de2464f88ca190745637e5eff89d16b133b9b30beadb415b4b5c1509"
+  },
+  "cy-old.zip": {
+    "url": "https://www.data.gov.cy/sites/default/files/%CE%94%CE%B9%CE%BF%CE%B9%CE%BA%CE%B7%CF%84%CE%B9%CE%BA%CE%AC_%CE%8C%CF%81%CE%B9%CE%B1_%CE%94%CE%AE%CE%BC%CF%89%CE%BD_%CE%9A%CE%BF%CE%B9%CE%BD%CE%BF%CF%84%CE%AE%CF%84%CF%89%CE%BD.zip",
+    "sha256": "9a97b6d88722da81cc7aade127f10bb2e4186919bcadbd9086ce9b00c1a72488"
+  },
+  "si33.json": {
+    "url": "https://www.dvk-rs.si/arhivi/dz2022/assets/maps/D33_topojson_simplifiedV2.json",
+    "sha256": "1ca4891141082e5b3186770452748b037c1b39ad66921064a30284ce2cda2114"
+  }
+}

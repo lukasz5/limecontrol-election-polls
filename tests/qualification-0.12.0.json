@@ -1,0 +1,41 @@
+{
+  "package": "LimeControlElectionPolls-0.12.0.zip",
+  "sha256": "35fd0998e5d08209b28691702b10d6907b0c1ad7258f0939117d987c7e6e9388",
+  "date": "2026-11-28",
+  "previous_qualification": "qualification-0.11.0.json",
+  "tested_source_commit": "7fa1c4aa053a21a3cf7fe6e5144a1534e8411b3a",
+  "environment": "Local macOS arm64, disposable MariaDB databases, native ZIP installation through the LimeSurvey plugin manager, synthetic users only.",
+  "php": "8.3.28",
+  "mariadb": "12.2.2",
+  "browser": "Google Chrome 158.0.8127.89",
+  "playwright": "1.56.1",
+  "limesurvey": {
+    "6.17.19": {
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_11_0": "passed"
+    },
+    "7.11.0": {
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_11_0": "passed"
+    }
+  },
+  "campaign_scenarios": [
+    "Linked a local team to a separate headquarters coordinator. Checked acceptance, budget allocation and local display, versioned brief acknowledgment and publication and withdrawal of a local summary.",
+    "Verified that a headquarters coordinator cannot enter the linked local planner or its materials. A local reader opened a shared document, could not add a resource, and a non-member could not use the same material URL.",
+    "Created campaigns for all 29 countries and checked their selected geography, historical results and official sources. The native French and German campaign forms suggested EUR.",
+    "Verified all 29 offline outlines and geographic wrapping in PHP. In the native browser checked Poland, Malta and the USA. Picked an Alaskan point with mouse and keyboard, saved it, checked navigation coordinates and opened the day from the whole-campaign map without external map requests.",
+    "Verified both optional survey waves, campaign permissions, routing, field-team operations and retention of historic results and reports during upgrades."
+  ],
+  "external_services": {
+    "canva": "OAuth with PKCE, scoped credentials, three design formats, permission errors, personal open URLs and duplicate writes exercised with simulated provider responses. No vendor account authorization or live design creation.",
+    "nextcloud": "Client used verified HTTPS with real PHP cURL and a local Apache WebDAV server for authenticated Depth 0/1, UTF-8 paths and failure handling. oc:fileid and its corresponding open URL were emulated. Service-specific ACLs on a live Nextcloud deployment were not qualified.",
+    "google_drive": "Native test checked the authorized redirect to a user-supplied document URL without following it or contacting an account."
+  },
+  "checks": {
+    "php_suites": 27,
+    "country_php_suites": 26,
+    "country_python_tests": 7,
+    "archive_files": 445,
+    "reproducible_from_git_tree": true
+  }
+}

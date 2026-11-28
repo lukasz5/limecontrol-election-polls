@@ -259,4 +259,127 @@ $ui->dispatch('coordinationSave');
 check([LcepCoordinationAdmin::url(['campaign'=>$c]),303],$app->redirectTo,'successful POST to local campaign');
 uid(0);
 rejects(401, fn()=>$ui->dispatch('coordinationSave'));
-echo "Coordination OK: bilateral affiliation, ACLs, scoped release, withdrawal, versioned briefs and web forms.\n";
+
+// The HQ model must not read the local planner to build its map.
+uid(1);
+$mapOffice = LcepCoordination::create(['title'=>'Centrala mapy','country'=>'PL','request_id'=>token()]);
+$mapCode = LcepCoordination::dashboard($mapOffice)['join_code'];
+uid(2);
+$mapCampaign = LcEpPollStore::createCampaign(['title'=>'Sztab miejski','request_id'=>token()]);
+$key = -$mapCampaign;
+$mapEvent = token();
+$mapDay = '2024-03-03';
+$planRevision = fn() => LcEpPollStore::planner($key)['revision'];
+$actionRevision = fn() => LcepCoordination::campaign($mapCampaign)['revision'];
+LcEpPollStore::setCampaignMember($mapCampaign,4,'read',$planRevision());
+LcEpPollStore::saveEvent($key, array_replace($event, ['title'=>'Debata archiwalna', 'area'=>'W:22', 'status'=>'held','start'=>$mapDay,'end'=>$mapDay,
+    'revision'=>$planRevision(),'request_id'=>$mapEvent]));
+$stops = [
+    ['position'=>1, 'label'=>'Wejście boczne', 'location'=>'Klub', 'point'=>'54.35,18.64', 'event_id'=>$mapEvent],
+    ['position'=>2, 'label'=>'Skład ekipy', 'location'=>'Gdańsk'],
+    ['position'=>3, 'location'=>'54.36,18.65', 'event_id'=>$mapEvent],
+];
+$save = function($day,$rows) use ($key,$planRevision) {
+    LcEpCampaignRoute::save($key,['revision'=>$planRevision(),'request_id'=>token(),'route_date'=>$day,'form_complete'=>'1','stops'=>$rows]);
+};
+$save($mapDay,$stops);
+$save('2024-03-04',[['position'=>1,'location'=>'Prywatny wyjazd','point'=>'53.01,18.6']]);
+LcepCoordination::request($mapCampaign,['join_code'=>$mapCode,'kind'=>'district','revision'=>0]);
+uid(1);
+LcepCoordination::centralAction($mapOffice,$mapCampaign,['intent'=>'approve','revision'=>1]);
+check([],LcepElectionMapActivities::headquarters($mapOffice)['events'],'no publication, no map events');
+rejects(403,fn()=>LcepElectionMapActivities::local($mapCampaign));
+uid(4);
+$local = LcepElectionMapActivities::local($mapCampaign);
+check(['W:22',2,2,null],[$local['events'][0]['area'],count($local['events'][0]['points']),count($local['routes']),$local['routes'][0]['stops'][1]['point']],
+    'local reader gets every saved route and only explicitly located points for linked event');
+rejects(403,fn()=>LcepElectionMapActivities::headquarters($mapOffice));
+uid(2);
+$publishMap = function(array $input=[]) use($mapCampaign,$actionRevision,$planRevision,$mapEvent) {
+    LcepCoordination::localAction($mapCampaign,$input+['event_id'=>$mapEvent,'intent'=>'publish','revision'=>$actionRevision(),'planner_revision'=>$planRevision()]);
+};
+rejects(422,fn()=>$publishMap(['map_route'=>$mapDay]));
+rejects(422,fn()=>$publishMap(['event_map'=>'1','event_id'=>'']));
+LcEpFieldRoutes::publish($key,['revision'=>$planRevision(),'request_id'=>token(),'route_date'=>$mapDay,'recipients'=>'4']);
+$stops[0]['point']='52.11,20.22';
+$save($mapDay,$stops);
+check([$mapDay],LcepCoordination::campaign($mapCampaign)['preview']['route_days'],'only approved field route available for publication');
+$publishMap(['map_route'=>$mapDay,'event_map'=>'1']);
+uid(1);
+$released = LcepElectionMapActivities::headquarters($mapOffice);
+$firstPoint = ['lat'=>54.35, 'lon'=>18.64];
+check([$firstPoint,['lat'=>54.36,'lon'=>18.65]],$released['events'][0]['points'],'published event uses the approved route version');
+check([$mapDay,'Przystanek 1',$firstPoint,null],[$released['routes'][0]['date'],$released['routes'][0]['stops'][0]['label'],
+    $released['routes'][0]['stops'][0]['point'],$released['routes'][0]['stops'][1]['point']], 'preserves route order and unlocated stops');
+foreach (['Prywatny wyjazd','Wejście boczne','Skład ekipy','recipients','share_id','Private person','20.22'] as $secret) {
+    check(false, str_contains(json_encode($released,JSON_UNESCAPED_UNICODE),$secret), 'HQ map leaks '.$secret);
+}
+uid(2);
+$secondDay = '2024-03-04';
+$secondEvent = token();
+LcEpPollStore::saveEvent($key, array_replace($event, ['title'=>'Drugi dzień objazdu','area'=>'W:22','status'=>'held',
+    'start'=>$secondDay,'end'=>$secondDay,'revision'=>$planRevision(),'request_id'=>$secondEvent]));
+$save($secondDay, [['position'=>1,'location'=>'Lokalny adres','point'=>'54.88,18.12','event_id'=>$secondEvent]]);
+LcEpFieldRoutes::publish($key,['revision'=>$planRevision(),'request_id'=>token(),'route_date'=>$secondDay,'recipients'=>'4']);
+$multi = ['map_events'=>[$secondEvent,$mapEvent,$mapEvent],'map_routes'=>[$secondDay,$mapDay,$secondDay],'event_map'=>'1'];
+$before = $actionRevision();
+$preview = LcepCoordination::localAction($mapCampaign,$multi + ['intent'=>'previewPublication','revision'=>$before,'planner_revision'=>$planRevision()]);
+check($before,$actionRevision(),'preview must preserve the previous publication and revision');
+$app->request->get = ['campaign'=>$mapCampaign];
+$app->request->requestType = 'POST';
+$app->request->post = $multi + ['csrf'=>'xyz','intent'=>'publish','preview_publication'=>'1','planner_revision'=>$planRevision(),'revision'=>$before];
+ob_start(); $ui->dispatch('coordinationSave'); $html = ob_get_clean();
+check(true,strpos($html,'id="ep-publication-preview"') !== false && strpos($html,'54.88, 18.12') !== false,
+    'render an exact coordinates preview before publication');
+check(false,str_contains($html,'Lokalny adres'),'publication preview leaks private stop description');
+$app->request->post['map_events'] = 'invalid list';
+ob_start(); $ui->dispatch('coordinationSave'); $html = ob_get_clean();
+check(422,http_response_code(),'invalid multi-select returns a recoverable form error');
+http_response_code(200);
+check($before,$actionRevision(),'web preview does not mutate the released report');
+$previewActivity = LcepElectionMapActivities::reported($preview);
+check([2,2], [count($previewActivity['events']),count($previewActivity['routes'])], 'duplicate IDs/days are deduplicated');
+check([$mapDay,$secondDay],array_column($previewActivity['routes'],'date'),'route days are chronological');
+check([['lat'=>54.88,'lon'=>18.12]],$previewActivity['events'][0]['points'],'second day is linked to its selected event');
+rejects(409,fn()=>LcepCoordination::localAction($mapCampaign,$multi+['intent'=>'previewPublication','revision'=>$before-1,'planner_revision'=>$planRevision()]));
+rejects(422,fn()=>$publishMap(['map_events'=>[[token()]]]));
+rejects(422,fn()=>$publishMap(['map_events'=>[token()]]));
+rejects(422,fn()=>$publishMap(['map_routes'=>['2024-03-09']]));
+rejects(422,fn()=>$publishMap(['activity_form'=>'multiple']));
+uid(1);
+check($released,LcepElectionMapActivities::headquarters($mapOffice),'preview and failed POSTs must preserve the released snapshot');
+uid(2);
+$publishMap($multi);
+uid(1);
+$released = LcepElectionMapActivities::headquarters($mapOffice);
+check([$mapCampaign=>'Sztab miejski'],$released['teams'],'HQ has stable IDs for reporting teams');
+check([$mapCampaign,$mapCampaign],array_column($released['routes'],'teamId'),'teams can be filtered independently of their display name');
+check(['Drugi dzień objazdu','Debata archiwalna'],array_column($released['events'],'title'),'all and only selected events are published');
+uid(2);
+// Fill the portable TEXT limit with valid 80-stop days. Atomic rejection preserves the previous report.
+$manyDays = [];
+$row = App()->db->createCommand()->from('{{lcep_field_routes}}')->where('sid=:s AND route_day=:d',[':s'=>$key,':d'=>$mapDay])->queryRow();
+$source = json_decode($row['snapshot'],true,8,JSON_THROW_ON_ERROR);
+$source['stops'] = array_fill(0,LcEpCampaignRoute::MAX_STOPS,$source['stops'][0]);
+for ($day = 1; $day <= 25; ++$day) {
+    $manyDays[] = $row['route_day'] = sprintf('2024-04-%02d',$day);
+    $row['share_id'] = token();
+    $row['snapshot'] = json_encode($source,JSON_THROW_ON_ERROR);
+    App()->db->createCommand()->insert('{{lcep_field_routes}}',$row);
+}
+rejects(422,fn()=>$publishMap(['map_routes'=>$manyDays]));
+LcEpFieldRoutes::revoke($key,['revision'=>$planRevision(),'request_id'=>token(),'route_date'=>$mapDay]);
+rejects(422,fn()=>$publishMap(['map_route'=>$mapDay,'event_map'=>'1']));
+uid(1);
+check($released,LcepElectionMapActivities::headquarters($mapOffice),'published HQ copy remains exactly as approved');
+uid(2);
+$publishMap();
+uid(1);
+$republished = LcepElectionMapActivities::headquarters($mapOffice);
+check([1,[],null,[]], [count($republished['events']),$republished['events'][0]['points'],$republished['events'][0]['area'],$republished['routes']],
+    'old-style publication does not share new location details');
+uid(2);
+LcepCoordination::localAction($mapCampaign,['intent'=>'withdraw','revision'=>$actionRevision()]);
+uid(1);
+check([[],[]], array_values(array_intersect_key(LcepElectionMapActivities::headquarters($mapOffice),array_flip(['events','routes']))),'withdraw removes all regional map data');
+echo "Coordination OK: bilateral affiliation, ACLs, budgets, versioned briefs, multi-day map publication, preview, size limits, legacy reports and withdrawal.\n";

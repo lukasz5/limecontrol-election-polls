@@ -72,10 +72,22 @@ final class LcEpFieldRoutes
     public static function activeDays($key): array
     {
         $storageKey = LcEpPollStore::editablePlannerKey($key);
-        if ($storageKey === null) return [];
-        self::install();
+        if ($storageKey === null || !App()->db->schema->getTable(App()->db->tablePrefix . 'lcep_field_routes')) return [];
         return App()->db->createCommand()->select('route_day')->from(self::TABLE)
             ->where('sid=:s AND active=1', [':s'=>$storageKey])->order('route_day')->queryColumn();
+    }
+
+    /** Under the planner write lock, read the approved version even if a different draft exists. */
+    public static function approvedStopsForMap($key, string $day): array
+    {
+        $storageKey = LcEpPollStore::editablePlannerKey($key);
+        if ($storageKey === null) throw new CHttpException(403);
+        $query = self::forDay($storageKey, self::day($day))->select('snapshot')->andWhere('active=1');
+        if (App()->db->schema->getTable(App()->db->tablePrefix . 'lcep_field_routes')) {
+            $value = $query->queryScalar();
+            if ($value !== false) return json_decode($value, true, 8, JSON_THROW_ON_ERROR)['stops'];
+        }
+        throw new DomainException('Wybierz zatwierdzoną trasę terenową tej kampanii.');
     }
 
     public static function manage($key, $day, ?array $planner = null): ?array

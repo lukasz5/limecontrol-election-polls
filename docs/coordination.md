@@ -7,7 +7,7 @@ Partia lub komitet może założyć centralę dla konkretnej kampanii i kraju. Z
 1. Osoba z uprawnieniem tworzenia planerów otwiera **Planery kampanii → Centrale i zespoły**, wybiera kraj i tworzy centralę. Otrzymuje kod do przekazania właścicielom lokalnych planerów. Właściciel centrali może dodać koordynatora po loginie lub ID istniejącego konta LimeSurvey.
 2. Właściciel lokalnego planera wybiera **Współpraca z centralą**, podaje kod i wskazuje typ zespołu. Centrala widzi nazwę kampanii, obszar, rodzaj zespołu i walutę budżetu. Przyjmuje albo odrzuca zgłoszenie. Jedna kampania może współpracować z jedną centralą w swoim kraju. Centrala może przyjąć wiele kampanii.
 3. Po przyjęciu centrala publikuje wytyczne ze wspólnym terminem i opcjonalnym nazwanym materiałem. Lokalni czytelnicy widzą treść, a właściciel lub redaktor potwierdza jej przyjęcie w imieniu zespołu. Centrala widzi wersję i czas potwierdzenia. Opublikowanie nowych wytycznych wymaga nowego potwierdzenia. W każdej chwili obowiązuje jedna wersja dla wszystkich połączonych zespołów.
-4. Przed odprawą lokalny redaktor sprawdza **Podgląd przed publikacją**. Może dołączyć tytuł i daty jednego nadchodzącego lub trwającego planowanego wydarzenia. Po wybraniu **Opublikuj zestawienie dla centrali** koordynator otrzymuje dokładnie ten zakres i czas publikacji w UTC.
+4. Przed odprawą lokalny redaktor sprawdza **Podgląd przed publikacją**. Może wybrać wydarzenie z kalendarza i zatwierdzoną trasę terenową jednego dnia. Po wybraniu **Opublikuj zestawienie dla centrali** koordynator otrzymuje dokładnie ten zakres i czas publikacji w UTC.
 5. Właściciel lokalnego planera może wycofać zgłoszenie lub odłączyć kampanię. Koordynator centrali może odrzucić zgłoszenie lub odłączyć aktywny zespół. Kolejne dołączenie wymaga ponownego zgłoszenia i przyjęcia. Właściciel centrali może w dowolnym momencie odebrać dostęp koordynatorowi.
 
 ## Przydział operacyjny budżetu
@@ -24,11 +24,23 @@ Po publikacji zestawienia oba zespoły widzą osobno różnicę względem koszt�
 | Potwierdzenie aktualnych wytycznych | Po przyjęciu konkretnej wersji przez właściciela lub redaktora lokalnego |
 | Suma kosztów planowanych, rzeczywistych, liczba pozycji oraz brakujących kwot | Po opublikowaniu zestawienia przez lokalny zespół |
 | Liczba zadań wykonanych, wszystkich oraz niewykonanych po terminie | Obliczona w dniu publikacji zestawienia |
-| Tytuł i daty wybranego wydarzenia | Jeżeli lokalny zespół wybierze je podczas publikacji |
+| Tytuły i daty wybranych wydarzeń | Jeżeli lokalny zespół wybierze je podczas publikacji |
+| Obszar wydarzenia oraz współrzędne powiązanych z nim przystanków | Po zaznaczeniu opcji mapy wydarzenia. Punkty pochodzą z dołączonych zatwierdzonych tras. |
+| Dni, kolejność i zapisane współrzędne przystanków | Po wskazaniu zatwierdzonych tras przy publikacji |
 
 Pulpit sumuje wyłącznie opublikowane kwoty, oddzielnie dla każdej waluty. Brak kwoty, jawne zero i brak zestawienia mają oddzielne oznaczenia. Jeżeli jeden koszt pokrywany jest wspólnie, zespoły ustalają, który planer ujmuje go w budżecie. Publikacja zapisuje stan na dany moment. Zmiany w kalendarzu i kosztach pojawią się po kolejnej publikacji. Każdy lokalny redaktor może wycofać zestawienie. Wycofanie usuwa je z pulpitu i sum. Odłączenie usuwa także potwierdzenie wytycznych i wpis zespołu z widoku centrali.
 
-Dostęp koordynatora do centrali jest odrębny od uprawnień lokalnego planera. Szczegóły zadań i kosztów, osoby odpowiedzialne, prywatne materiały, trasa, treść ankiet i odpowiedzi pozostają dostępne według swoich dotychczasowych uprawnień. Administrator instalacji zachowuje natywne uprawnienia administracyjne LimeSurvey.
+Dostęp koordynatora do centrali jest odrębny od uprawnień lokalnego planera. Szczegóły zadań i kosztów, osoby odpowiedzialne, prywatne materiały, robocze trasy, treść ankiet i odpowiedzi pozostają dostępne według swoich dotychczasowych uprawnień. Administrator instalacji zachowuje natywne uprawnienia administracyjne LimeSurvey.
+
+## Wydarzenie i trasa na mapie centrali
+
+Lokalny sztab może nałożyć własne zapisane trasy i wydarzenia na warstwę historycznych wyników w widoku **Mapa wyborów i kampanii**. Punkt wydarzenia pochodzi z zapisanych współrzędnych przystanku powiązanego z nim w dniu wydarzenia. Przy wydarzeniu przypisanym wyłącznie do jednostki terytorialnej mapa pokazuje ten obszar w wykazie aktywności. Nazwa miejscowości lub kod jednostki nie wyznaczają dokładnego miejsca spotkania.
+
+Jako redaktor sztabu otwórz **Współpraca z centralą → Podgląd przed publikacją**. Zaznacz wydarzenia z kalendarza oraz dni zatwierdzone wcześniej w **Trasach kampanii**. Dla wydarzeń można dołączyć obszar i zapisane punkty powiązanych przystanków. Tytuły i daty można przekazać również bez lokalizacji wydarzeń. Trasy przekazują daty, kolejność i współrzędne przystanków. Adresy tekstowe, nazwy przystanków, godziny, stan odwiedzin i skład ekipy pozostają w lokalnym planerze.
+
+Wybierz **Sprawdź wybrane aktywności**, aby obejrzeć tytuły, daty, obszary oraz dokładne punkty, które dostanie centrala. **Opublikuj zestawienie dla centrali** zastępuje aktualne zestawienie. Jeśli wybrane dni z dużą liczbą przystanków przekraczają pojemność raportu (65 535 bajtów), formularz poprosi o ograniczenie wyboru i zachowa dotychczasowy raport. Budżet i liczniki zadań można opublikować także bez aktywności.
+
+Na pulpicie centrali wybierz **Mapa wyborów i kampanii**. Możesz porównać aktywności zgłoszone przez jeden lub kilka zespołów. Zmiana lokalnej trasy lub jej dostępu dla ekipy terenowej nie aktualizuje kopii centrali. Wycofanie zestawienia lub odłączenie kampanii usuwa wszystkie jej aktywności z mapy centrali. Zestawienia opublikowane w 0.12 zachowują zakres ujawniony w tamtej wersji.
 
 ## Przekazanie projektu graficznego
 

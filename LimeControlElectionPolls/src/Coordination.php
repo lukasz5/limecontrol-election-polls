@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 require_once __DIR__ . '/PollStore.php';
 require_once __DIR__ . '/CoordinationAdmin.php';
+require_once __DIR__ . '/ElectionMapActivities.php';
 
 /** The HQ reads only what a local team explicitly releases. No campaign or survey ACL is inherited. */
 final class LcepCoordination
@@ -312,18 +313,16 @@ final class LcepCoordination
         }
         $events = [];
         foreach ($plan['events'] as $event) {
-            if ($event['status'] === 'planned' && $event['end'] >= $today) {
-                $events[$event['id']] = ['title'=>$event['title'], 'start'=>$event['start'], 'end'=>$event['end']];
-            }
+            $events[$event['id']] = LcepElectionMapActivities::event($event);
         }
         return ['budget'=>$plan['budget'], 'currency'=>$plan['currency'] ?? 'PLN', 'tasks'=>$progress, 'events'=>$events];
     }
 
-    public static function localAction(int $campaign, array $input): void
+    public static function localAction(int $campaign, array $input): ?array
     {
-        self::tx(static function () use ($campaign, $input) {
+        return self::tx(static function () use ($campaign, $input) {
             $op = $input['intent'] ?? '';
-            if ($campaign < 1 || !in_array($op, ['leave','publish','withdraw','ack'], true)) throw new CHttpException(403);
+            if ($campaign < 1 || !in_array($op, ['leave','publish','previewPublication','withdraw','ack'], true)) throw new CHttpException(403);
             // Match the planner membership writer's lock, then re-check the effective grant.
             self::lockCampaign($campaign);
             if (!($op === 'leave' ? LcEpPollStore::canManageCampaign($campaign) : LcEpPollStore::canEditPlanner(-$campaign))) throw new CHttpException(403);
@@ -342,12 +341,20 @@ final class LcepCoordination
                 $plan = LcEpPollStore::planner(-$campaign);
                 if (self::number($input['planner_revision'] ?? null) !== (int)$plan['revision']) throw self::conflict();
                 $summary = self::summary($plan);
-                $id = self::text($input, 'event_id', 64, false);
-                if ($id !== '' && !isset($summary['events'][$id])) throw new DomainException('Wybierz aktualne wydarzenie z tej kampanii.');
-                $changes = ['currency'=>$summary['currency'], 'snapshot'=>self::json(['budget'=>$summary['budget'], 'currency'=>$summary['currency'], 'tasks'=>$summary['tasks'],
-                    'event'=>$summary['events'][$id] ?? null, 'published_at'=>gmdate('Y-m-d H:i:s')])];
+                $published = LcepElectionMapActivities::publication($campaign, $input, $summary['events']);
+                $snapshot = ['budget'=>$summary['budget'], 'currency'=>$summary['currency'], 'tasks'=>$summary['tasks'],
+                    'published_at'=>gmdate('Y-m-d H:i:s')] + $published;
+                $encoded = self::json($snapshot);
+                // MariaDB/MySQL TEXT is limited to 65,535 bytes, including UTF-8 and JSON punctuation.
+                if (strlen($encoded) > 65535) throw new DomainException('Zestawienie jest za duże. Wybierz mniej tras lub wydarzeń.');
+                if ($op === 'previewPublication') {
+                    if (self::number($input['revision'] ?? null) !== (int)$link['revision']) throw self::conflict();
+                    return $snapshot;
+                }
+                $changes = ['currency'=>$summary['currency'], 'snapshot'=>$encoded];
             }
             self::writeLink($campaign, $link, $input['revision'] ?? null, $changes);
+            return null;
         });
     }
 
@@ -374,7 +381,9 @@ final class LcepCoordination
             if ($link['state'] === 'active') {
                 $model += ['allocation_cents'=>isset($link['allocation_cents']) ? (int)$link['allocation_cents'] : null, 'brief'=>self::decode($org['brief']), 'brief_version'=>(int)$org['brief_version'],
                     'ack_version'=>(int)$link['ack_version'], 'snapshot'=>self::decode($link['snapshot'])];
-                if ($model['edit']) $model['preview'] = self::summary($plan);
+                if ($model['edit']) {
+                    $model['preview'] = self::summary($plan) + ['route_days'=>LcEpFieldRoutes::activeDays(-$campaign)];
+                }
             }
             return $model;
         });

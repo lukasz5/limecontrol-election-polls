@@ -6,6 +6,7 @@ require_once __DIR__ . '/src/Admin.php';
 require_once __DIR__ . '/src/ExitAdmin.php';
 require_once __DIR__ . '/src/Coordination.php';
 require_once __DIR__ . '/src/MaterialsAdmin.php';
+require_once __DIR__ . '/src/ElectionMapAdmin.php';
 
 class LimeControlElectionPolls extends PluginBase
 {
@@ -99,6 +100,10 @@ class LimeControlElectionPolls extends PluginBase
             }
             if (in_array($action, ['coordination','coordinationSave'], true)) {
                 (new LcepCoordinationAdmin())->dispatch($action);
+                return;
+            }
+            if ($action === 'electionMap') {
+                (new LcepElectionMapAdmin())->dispatch();
                 return;
             }
             if (LcepMaterialsAdmin::handles($action)) {

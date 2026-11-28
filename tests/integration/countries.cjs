@@ -114,6 +114,7 @@ async function remainingCountries(page, directory) {
     history.searchParams.set('tab', 'history');
     assert.equal((await page.goto(history.href)).status(), 200, country + ' historical results');
     await checkArchive(page, country, fields.area);
+    await require('./election-maps.cjs')(page, history, country);
     if (['PL','MT','US'].includes(country)) await require('./world-map.cjs')(page, history, country);
   }
   console.log('PASS first subnational area, result rows and source for all 29 country choices, including native PKW');
@@ -178,6 +179,8 @@ module.exports = async function countries({owner, outsider, ownerSession, fresh,
   for (const url of [german, germanHistory, french, owner.url()]) {
     assert.ok([403, 404].includes((await outsider.request.get(url)).status()), 'Country results require access to the campaign');
   }
+  await require('./election-maps.cjs')(owner, german, 'DE');
+  await require('./election-maps.cjs')(owner, french, 'FR');
   if (fresh) await remainingCountries(owner, directory);
   console.log('PASS country selection, persisted German Land and event, district results, French rounds, foreign geography and project access');
 };

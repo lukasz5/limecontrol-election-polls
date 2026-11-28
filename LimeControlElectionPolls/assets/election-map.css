@@ -1,0 +1,14 @@
+#ep-election-map { display:block; width:100%; max-height:70vh; border:1px solid #91a8a9; border-radius:.4rem; background:#f4f8f8; touch-action:pan-y; }
+#ep-election-map:focus-visible { outline:3px solid #185a80; }
+.ep-country-shape { fill:#f4f2ed; stroke:#92aaa7; stroke-width:1; }
+.ep-vote-shape { stroke:#51696b; stroke-width:.7; vector-effect:non-scaling-stroke; }
+a[aria-current] > .ep-vote-shape, a:hover > .ep-vote-shape, a:focus > .ep-vote-shape { stroke:#132d50; stroke-width:2.3; }
+.ep-event-outline { stroke:#8c4511; stroke-width:2; stroke-dasharray:4 3; vector-effect:non-scaling-stroke; pointer-events:none; }
+.ep-campaign-event { fill:#963d12; stroke:white; stroke-width:1; }
+.ep-day-route polyline { stroke:#514698; stroke-width:2; vector-effect:non-scaling-stroke; pointer-events:none; }
+.ep-day-route circle { fill:#514698; stroke:white; stroke-width:1; }
+.ep-map-controls, .ep-map-legend, .ep-map-key { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.ep-map-controls[hidden] { display:none; }
+.ep-map-legend { list-style:none; padding:0; } .ep-map-legend svg { vertical-align:middle; }
+.ep-map-key span { color:#74431b; } .ep-map-key .ep-route-key { color:#393275; }
+#ep-election-map-filter .ep-field { min-width:0; } #ep-election-map-filter select { max-width:100%; }

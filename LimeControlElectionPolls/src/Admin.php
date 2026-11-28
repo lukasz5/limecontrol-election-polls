@@ -577,6 +577,8 @@ class LcepAdmin
             'committee' => $committee, 'canReadCommittee' => $researchSid && LcEpPollStore::canReadCommittee($researchSid),
             'canReadPlanner' => $canReadPlanner,
             'coordinationUrl' => $ownPlanner ? LcepCoordinationAdmin::url(['campaign'=>$campaignId]) : '',
+            'electionMapUrl' => $canReadPlanner && $config
+                ? LcepElectionMapAdmin::url($ownPlanner || $isCampaign ? ['campaign'=>$campaignId ?: -$sid] : ['sid'=>$sid]) : '',
             'materialsUrl' => $ownPlanner ? self::url(-$campaignId, 'campaignMaterials') : '',
             'plannerOnly' => !$canResearch,
             'canConfigure' => $canConfigure,

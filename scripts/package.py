@@ -14,6 +14,10 @@ required = [
     "views/countryHistory.php", "src/UsArchive.php", "data/us/president-2024.json",
     "LimeControlElectionPolls.php", "src/PkwCatalog.php", "src/PollStore.php", "src/Admin.php", "src/Ballot.php",
     "src/CampaignPlanner.php", "views/planner.php", "views/plannerCalendar.php", "views/plannerForm.php", "views/plannerProjects.php",
+    "src/ElectionMapAdmin.php", "src/ElectionMapCanvas.php", "src/ElectionMapUnit.php", "src/ElectionMapActivities.php", "src/ElectionMapData.php",
+    "src/PolishElectionMap.php", "src/GermanAmericanElectionMap.php", "src/InternationalElectionMap.php", "src/ExtraElectionMap.php", "src/MediterraneanElectionMap.php",
+    "data/election-maps/pl/sejmik-2018.json", "data/election-maps/pl/sejmik-2024.json", "data/election-maps/DE.json", "data/election-maps/US.json",
+    "views/electionMap.php", "assets/election-map.js", "assets/election-map.css",
     "src/Coordination.php", "src/CoordinationAdmin.php", "src/MaterialProviders.php", "src/CampaignMaterials.php", "src/MaterialsAdmin.php", "views/materials.php", "views/coordination.php",
     "data/routes/country-outlines.json", "assets/route-map-picker.js", "views/routePointPicker.php",
     "assets/field-share.js", "src/FieldRoutes.php", "src/FieldNavigation.php", "views/fieldRoute.php", "views/fieldShare.php",
@@ -30,6 +34,12 @@ required = [
 ]
 for collection, years in {"pkw": [2018, 2024], "councils": [2014, 2018, 2024], "mayors": [2014, 2018, 2024]}.items():
     required.extend(f"data/{collection}/{year}.json" for year in years)
+for collection, countries in {
+    "world": "AT BE BG CH CZ DK ES FI FR HR HU IE IT LT NL PT RO SE SK",
+    "extra": "CY EE LU LV SI",
+    "mediterranean": "GR MT",
+}.items():
+    required.extend(f"data/election-maps/{collection}/{code}.json" for code in countries.split())
 for file in required:
     if not (plugin / file).is_file():
         raise SystemExit(f"Missing plugin file: {file}")
@@ -44,8 +54,11 @@ with TemporaryDirectory(dir=dist) as temp:
     files[Path("README.md")] = root / "README.md"
     for doc in ["README.md", "councils.md", "mayors.md", "usa.md"]:
         files[Path("data") / doc] = root / "data" / doc
-    for doc in ["plan.md", "planner.md", "coordination.md", "campaign-organisation.md", "materials.md", "countries.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
+    for doc in ["plan.md", "planner.md", "election-maps.md", "polish-election-map.md", "international-election-maps.md", "extra-election-maps.md", "mediterranean-election-maps.md", "coordination.md", "campaign-organisation.md", "materials.md", "countries.md", "route-providers.md", "committee-report.md", "exit-intervals.md", "coverage-2024.md", "refusal-sensitivity.md", "design-2018-2024.md", "adaptive-step.md", "exit-frame-sizes.md"]:
         files[Path("docs") / doc] = root / "docs" / doc
+    for name in ["international-sources.json", "extra-sources.json"]:
+        manifest = Path("scripts/election-maps") / name
+        files[manifest] = root / manifest
     for doc in (root / "docs/countries").glob("*/*.md"):
         files[doc.relative_to(root)] = doc
     with ZipFile(out, "w", ZIP_DEFLATED) as archive:

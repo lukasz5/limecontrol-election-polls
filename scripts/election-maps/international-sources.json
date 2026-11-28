@@ -1,0 +1,130 @@
+{
+  "admin1.geojson": {
+    "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson"
+  },
+  "dk.geojson": {
+    "sha256": "62b205bd3e28236b0e5de77410ddca11ef49848287fadffd23be28505dcb3371",
+    "url": "https://services-eu1.arcgis.com/ralETAUbDxi38gnU/arcgis/rest/services/dagi_storkreds/FeatureServer/43/query?where=1%3D1&outFields=*&outSR=4326&maxAllowableOffset=0.001&f=geojson"
+  },
+  "fi.geojson": {
+    "sha256": "7c8d1138f60f4467cd0354e5c813642a76372704432bd7d9f3bc8c1a314dc6e0",
+    "url": "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=tilastointialueet:vaalipiiri4500k_2023&srsName=EPSG:4326&outputFormat=application/json"
+  },
+  "fr.geojson": {
+    "sha256": "100ad1038eb160334e10564b63953d8c9287cce2cf59d3fa05a7d74e2c73b0a5",
+    "url": "https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/2022/geojson/departements-1000m.geojson"
+  },
+  "hr.geojson": {
+    "sha256": "74b67c91fcd5e784ebd8073ac9d22a5e7c22cda4297d538c36f9cfe567b046ac",
+    "url": "https://ekarta.hakom.hr/server/rest/services/DGU/RPJ/MapServer/6/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson&maxAllowableOffset=0.002"
+  },
+  "ie.geojson": {
+    "sha256": "c86360456a48f9156b14fa2101f8542eea5e6886c91c058ea33235fb4d2a8849",
+    "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/ConstituencyBoundariesUngeneralised_National_Electoral_Boundaries_2023/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&maxAllowableOffset=0.001&f=geojson"
+  },
+  "it.zip": {
+    "sha256": "d539d6eb06a5cc4fed5b5b1822e84cba4ca32a7af34d90f92329bb0eabeefa1f",
+    "url": "https://www.istat.it/storage/Basi%20Geografiche%202022/Collegi_Elettorali_BasiGeografiche.zip"
+  },
+  "lt-registry.geojson": {
+    "sha256": "b9cb35cbebf57629efb88771fc43dce2c4e7be8ebbb5c9a1f385d1820b3c6daa",
+    "url": "https://data.gov.lt/datasets/1345/distribution/9364/download/"
+  },
+  "nl-results.zip": {
+    "sha256": "5fc106bf26e22d6b16e071eb509a09f7b4e13a58f9019a16c185064b4b5895cd",
+    "url": "https://data.overheid.nl/sites/default/files/dataset/e3fe6e42-06ab-4559-a466-a32b04247f68/resources/Verkiezingsuitslag%20Tweede%20Kamer%202023%20%28CSV%20formaat%29.zip"
+  },
+  "nl.geojson": {
+    "sha256": "545ff6c9e664a409755828e45c71e4ccf664faebc11f9676f4aec052a15d5bd8",
+    "url": "https://service.pdok.nl/cbs/gebiedsindelingen/2023/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typeNames=gebiedsindelingen:gemeente_gegeneraliseerd&outputFormat=application%2Fjson&srsName=urn:ogc:def:crs:EPSG::4326"
+  },
+  "se-results.xlsx": {
+    "sha256": "02220e73a7f497d02e23e11cc0765b9891f3a11b3738a5750182ca0c2c58a04d",
+    "url": "https://www.val.se/download/18.162047b519a91d0533118f4b/1764336897948/Roster-per-distrikt-slutligt-antal-roster-inklusive-totalt-valdeltagande-riksdagsvalet-2022.xlsx"
+  },
+  "valdistrikt-blekinge-lan.zip": {
+    "sha256": "c81795f5770927801ddeb853bc217c98c687635450ef9eea238b85c1d3ea4579",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a213/1662820376999/valdistrikt-blekinge-lan.zip"
+  },
+  "valdistrikt-dalarnas-lan.zip": {
+    "sha256": "b0392cd0237d847090fa78883383a96bda063a3284a48890726f8d96f7c31b88",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a21b/1662820377075/valdistrikt-dalarnas-lan.zip"
+  },
+  "valdistrikt-gavleborgs-lan.zip": {
+    "sha256": "9b45b8654124a3f6d353bf7aeb9ea333c65550a3a909a679f9ad5e123f4ec699",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a21a/1662820377161/valdistrikt-gavleborgs-lan.zip"
+  },
+  "valdistrikt-gotlands-lan.zip": {
+    "sha256": "3a57ecc71a00856f6cb265299fd6b8acb1c78afea0920c189e1595992e9229bc",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a219/1662820377252/valdistrikt-gotlands-lan.zip"
+  },
+  "valdistrikt-hallands-lan.zip": {
+    "sha256": "dc4744911f7d868d864f3052d4926259d56c1805ea04ec7a8dfa2d740c4b2473",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a218/1662820377293/valdistrikt-hallands-lan.zip"
+  },
+  "valdistrikt-jamtlands-lan.zip": {
+    "sha256": "948e49914e6fa984a1b817b16e5caed607134590858f380d09e6867c27492e94",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a217/1662820377388/valdistrikt-jamtlands-lan.zip"
+  },
+  "valdistrikt-jonkopings-lan.zip": {
+    "sha256": "f9bbe0eac9bd88b35df46dbbd9c84852afe98a70a01bc39cf2e4187edc64a1a9",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a216/1662820377456/valdistrikt-jonkopings-lan.zip"
+  },
+  "valdistrikt-kalmar-lan.zip": {
+    "sha256": "7cb6e6fc3ecb8f86b0be1aac1f965a2611ca41dc59c5d577ddd270fcd5f8cdcc",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a215/1662820377582/valdistrikt-kalmar-lan.zip"
+  },
+  "valdistrikt-kronobergs-lan.zip": {
+    "sha256": "37b3b6dc9c0195f8537867c5ab341c0ec479cbe6e2c56edd46482cf1ac7e664e",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a214/1662820377669/valdistrikt-kronobergs-lan.zip"
+  },
+  "valdistrikt-norrbottens-lan.zip": {
+    "sha256": "71c6d3cd5b6ddc9cfb497005825998bc06600b2f2cfb2f8c069da4b87b54a88b",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1f7/1662820377760/valdistrikt-norrbottens-lan.zip"
+  },
+  "valdistrikt-orebro-lan.zip": {
+    "sha256": "4cedb45e60b084280dc179bc5d77e9742a949bde05fbb3265a201485b5691c08",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a206/1662820377828/valdistrikt-orebro-lan.zip"
+  },
+  "valdistrikt-ostergotlands-lan.zip": {
+    "sha256": "02f64746627231f06b7531410fe8dbb637984487230d385a358cf90cf1a6cbfa",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a204/1662820377920/valdistrikt-ostergotlands-lan.zip"
+  },
+  "valdistrikt-skane-lan.zip": {
+    "sha256": "326d9791f5f78edcf89a6c0e5ab62a60fa5949c70de0528989493cfb80febd11",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a203/1662820378016/valdistrikt-skane-lan.zip"
+  },
+  "valdistrikt-sodermanlands-lan.zip": {
+    "sha256": "d2ca056138152a9a20b1689381496c78e9a81d82596d67086accd67fcd3ab153",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a202/1662820378175/valdistrikt-sodermanlands-lan.zip"
+  },
+  "valdistrikt-stockholms-lan.zip": {
+    "sha256": "30c865dfcbbd7bdc9966e1fc7f6656df20d0470c1e08e2db8e30f556e364b8a8",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a201/1662820378259/valdistrikt-stockholms-lan.zip"
+  },
+  "valdistrikt-uppsala-lan.zip": {
+    "sha256": "6c503f38742614c46d34b58445a6e321dcce01a69c5ce14f8c8dee7f23f549ed",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1ff/1662820378349/valdistrikt-uppsala-lan.zip"
+  },
+  "valdistrikt-varmlands-lan.zip": {
+    "sha256": "9c6609ee62a945e249416397568b0de0f784e136c665b6a500fcf001779111a2",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1f2/1662820378429/valdistrikt-varmlands-lan.zip"
+  },
+  "valdistrikt-vasterbottens-lan.zip": {
+    "sha256": "4bcac382b2107bb71ad04cdb5b6ae4ecfa180e87d318e3db237d598a018d20e0",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1f1/1662820378537/valdistrikt-vasterbottens-lan.zip"
+  },
+  "valdistrikt-vasternorrlands-lan.zip": {
+    "sha256": "5e318382cc26937050cbbb88c1ec0d8e16248650bbc3ae55c3346403600004ae",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1f5/1662820378604/valdistrikt-vasternorrlands-lan.zip"
+  },
+  "valdistrikt-vastmanlands-lan.zip": {
+    "sha256": "424046a59f75273a197e0d18abc862d86a91e8f0ba516c97761395e496db1976",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1f4/1662820378694/valdistrikt-vastmanlands-lan.zip"
+  },
+  "valdistrikt-vastra-gotalands-lan.zip": {
+    "sha256": "06676acfd5f24e16accbaef5c6e56074fc43036f23c39883a7bfdeefef6ac4ca",
+    "url": "https://www.val.se/download/18.162047b519a91d053311a1f3/1662820378765/valdistrikt-vastra-gotalands-lan.zip"
+  }
+}

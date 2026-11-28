@@ -27,26 +27,27 @@ final class LcEpRouteGeography
         return ['lat'=>(float)$parts[1], 'lon'=>(float)$parts[2]];
     }
 
-    /** Only exact, unambiguous locality names and explicit coordinates resolve offline. */
-    public static function point(array $stop, string $country = 'PL'): ?array
+    /** A saved WGS84 point, including coordinates entered as the address on older routes. */
+    public static function confirmedPoint(array $stop): ?array
     {
-        if (isset($stop['point']) && trim($stop['point']) !== '') {
-            return self::coordinates($stop['point']);
-        }
+        if (trim($stop['point'] ?? '') !== '') return self::coordinates($stop['point']);
         $name = trim($stop['location'] ?? '');
-        if ($name === '') {
-            return null;
-        }
         if (preg_match('/^[+-]?\d/', $name)) {
             try {
                 return self::coordinates($name);
             } catch (DomainException $ignored) {
-                // A postal code or a street number is not an explicit point.
+                // A postal code or a street number is not a point.
             }
         }
-        if ($country !== 'PL') {
-            return null;
-        }
+        return null;
+    }
+
+    /** Only exact, unambiguous locality names and explicit coordinates resolve offline. */
+    public static function point(array $stop, string $country = 'PL'): ?array
+    {
+        $point = self::confirmedPoint($stop);
+        $name = trim($stop['location'] ?? '');
+        if ($point !== null || $country !== 'PL' || $name === '') return $point;
         static $index;
         if ($index === null) {
             $index = json_decode(file_get_contents(__DIR__ . '/../data/route-localities-pl.json'), true, 4, JSON_THROW_ON_ERROR);

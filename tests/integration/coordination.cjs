@@ -10,9 +10,11 @@ async function send(page, intent, fields = {}) {
   for (const [name, value] of Object.entries(fields)) {
     const element = current.locator('[name="' + name + '"]');
     if (await element.evaluate(el => el.tagName === 'SELECT')) await element.selectOption(value);
+    else if (await element.getAttribute('type') === 'checkbox') await element.setChecked(value);
     else await element.fill(value);
   }
-  await current.getByRole('button').click();
+  const button = intent === 'publish' ? current.getByRole('button',{name:'Opublikuj zestawienie dla centrali'}) : current.getByRole('button');
+  await button.click();
   assert.equal(await page.getByRole('alert').count(), 0, 'Submission ' + intent);
 }
 
@@ -36,11 +38,63 @@ module.exports = async function coordination({admin,owner,member,outsider,direct
   await owner.goto(team);
   assert.match((await owner.locator('main').innerText()).replace(/\s/g,''), /1800,00PLN/);
   await send(owner,'ack');
+  const selected = form(owner,'publish').locator('input[name="map_events[]"]').first();
+  const eventId = await selected.getAttribute('value');
+  const [title, day] = (await selected.locator('xpath=ancestor::label').innerText()).trim().split(' · ');
+  const route = new URL(project);
+  route.searchParams.set('tab','routes');
+  route.searchParams.set('route_date',day);
+  await owner.goto(route.href);
+  await owner.locator('#ep-field-publish button[type=submit]').click();
+  assert.ok(await owner.locator('#ep-field-revoke').isVisible());
+  const secondDay = '2024-03-17';
+  const nextRoute = new URL(route);
+  nextRoute.searchParams.set('route_date',secondDay);
+  await owner.goto(nextRoute.href);
+  const nextForm = owner.locator('#ep-route-form');
+  await nextForm.locator('[name="stops[0][location]"]').fill('54.36, 18.65');
+  await nextForm.getByRole('button',{name:'Zapisz trasę',exact:true}).click();
+  await owner.locator('#ep-field-publish button[type=submit]').click();
+  await owner.goto(team);
+  const publish = form(owner,'publish');
+  await publish.locator('input[name="map_events[]"][value="'+eventId+'"]').check();
+  await publish.locator('[name=event_map]').check();
+  for (const date of [day,secondDay]) await publish.locator('input[name="map_routes[]"][value="'+date+'"]').check();
+  await publish.getByRole('button',{name:'Sprawdź wybrane aktywności'}).click();
+  const preview = await owner.locator('#ep-publication-preview').innerText();
+  assert.ok(preview.includes(day) && preview.includes(secondDay) && preview.includes('54.36, 18.65'));
+  assert.equal(await form(owner,'withdraw').count(),0, 'Preview does not publish');
   await send(owner,'publish');
   await outsider.goto(office);
   assert.match((await outsider.locator('main').innerText()).replace(/\s/g,''),/1650,00PLN/);
   assert.match(await outsider.locator('article').innerText(),/Przyjęto/);
   assert.ok([403,404].includes((await outsider.request.get(project)).status()));
+  const officeMap = new URL(await outsider.getByRole('link',{name:'Mapa wyborów i kampanii'}).getAttribute('href'),office).href;
+  assert.equal((await outsider.goto(officeMap)).status(),200);
+  assert.ok((await outsider.locator('#ep-map-activity').innerText()).includes(title));
+  assert.ok((await outsider.locator('#ep-map-activity').innerText()).includes(day));
+  assert.ok((await outsider.locator('#ep-map-activity').innerText()).includes(secondDay));
+  assert.ok(!(await outsider.locator('#ep-map-activity').innerText()).includes('Sala przy rynku'), 'The HQ map does not reveal local stop labels');
+  const teamFilter = outsider.locator('#ep-election-map-filter [name=team]');
+  await teamFilter.selectOption(new URL(project).searchParams.get('campaign'));
+  const display = outsider.locator('#ep-election-map-filter');
+  await display.locator('[name=metric]').selectOption('KKW KOALICJA OBYWATELSKA');
+  await Promise.all([outsider.waitForNavigation(), display.getByRole('button',{name:'Pokaż na mapie'}).click()]);
+  assert.ok((await outsider.locator('#ep-map-activity').innerText()).includes(title));
+  assert.ok(await outsider.locator('svg .ep-day-route circle').count() >= 1);
+  if (process.env.LCEP_TEST_MAP_PREVIEWS) {
+    const initial = outsider.viewportSize();
+    await outsider.setViewportSize({width:1100,height:820});
+    await outsider.locator('section[aria-labelledby=ep-map-layer]').screenshot({
+      path:require('node:path').join(process.env.LCEP_TEST_MAP_PREVIEWS,'centrala-polska.png')});
+    await outsider.setViewportSize(initial);
+  }
+  await member.goto(project);
+  await member.getByRole('link',{name:'Mapa wyborów i kampanii',exact:true}).first().click();
+  assert.ok((await member.locator('#ep-map-activity').innerText()).includes(title));
+  assert.ok([403,404].includes((await outsider.request.get(member.url())).status()));
+  assert.ok([403,404].includes((await member.request.get(officeMap)).status()));
+  await outsider.goto(office);
   await owner.goto(project);
   await owner.getByRole('link',{name:'Materiały kampanii'}).click();
   const library = owner.url();
@@ -58,7 +112,14 @@ module.exports = async function coordination({admin,owner,member,outsider,direct
   assert.doesNotMatch(await outsider.locator('main').innerText(),/Dokument lokalny/);
   await owner.goto(team);
   await send(owner,'withdraw');
-  await outsider.reload();
+  await outsider.goto(officeMap);
+  assert.ok(!(await outsider.locator('#ep-map-activity').innerText()).includes(title), 'Withdrawal clears the previously released map event');
+  for (const saved of [route,nextRoute]) {
+    await owner.goto(saved.href);
+    await owner.locator('#ep-field-revoke button[type=submit]').click();
+  }
+  await owner.goto(team);
+  await outsider.goto(office);
   assert.ok(await outsider.getByText('Zespół nie udostępnia obecnie zestawienia.').isVisible());
   await send(owner,'leave');
   await outsider.reload();

@@ -10,6 +10,8 @@ Komitet może założyć kampanię i od razu planować zadania, budżet oraz tra
 
 Po obu falach komitet może zestawić swój kalendarz i wydatki ze zmianą deklarowanego poparcia w wybranych obszarach. Pracownia ma do dyspozycji archiwum PKW i osobny tryb exit poll. [Przykładowy raport dla dwóch powiatów](https://limecontrol.eu/sondaze-wyborcze/polska/#report)
 
+W wersji rozwojowej 0.13.0 lokalny planer i centrala mają wspólną mapę historycznych wyników, wydarzeń i przystanków tras. [Instrukcja dla tej wersji](../docs/election-maps.md)
+
 ## Pobranie i instalacja
 
 1. Pobierz [ZIP wtyczki 0.11.0](https://github.com/lukasz5/limecontrol-election-polls/releases/download/v0.11.0/LimeControlElectionPolls-0.11.0.zip). W LimeSurvey wybierz **Konfiguracja → Wtyczki → Wgraj i zainstaluj**, a następnie aktywuj wtyczkę.
