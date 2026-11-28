@@ -1,0 +1,73 @@
+{
+  "package": "LimeControlElectionPolls-0.11.0.zip",
+  "sha256": "a959488a254ac8dcb9a5f2e52c312033ab4ac0de14ac87126e178a85f66656fc",
+  "date": "2026-11-28",
+  "previous_qualification": "qualification-0.10.0.json",
+  "php": "8.3.6",
+  "mariadb": "10.11.14",
+  "browser": "Google Chrome 158.0.8127.36",
+  "playwright": "1.56.1",
+  "limesurvey": {
+    "6.17.19": {
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_10_0": "passed"
+    },
+    "7.11.0": {
+      "native_clean_install": "passed",
+      "native_upgrade_from_0_10_0": "passed"
+    }
+  },
+  "ci": "https://github.com/lukasz5/limecontrol-election-polls/actions/runs/46134752474",
+  "tested_source_commit": "fe9605de4518a1dabacbab7ec77ae782951b6a98",
+  "environment": "Four Ubuntu 24.04 GitHub-hosted runners, native LimeSurvey on loopback; synthetic users and campaigns. Official archived election results bundled with the plugin.",
+  "coverage": {
+    "countries": 29,
+    "country_codes": [
+      "AT",
+      "BE",
+      "BG",
+      "CH",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK",
+      "US"
+    ],
+    "election_or_round_selections_outside_poland": 33,
+    "election_round_area_tables_outside_poland": 1319
+  },
+  "country_scenarios": [
+    "Used the project directory and authenticated native campaign forms to create campaigns for all 29 countries with a local area and open the corresponding territorial result and source.",
+    "Saved a German Land, reopened the project in a new owner session, checked both vote types for a constituency, and saved a constituency event. Verified the area stayed selected after browsing other results.",
+    "Switched between both rounds of the French presidential election, checked historical candidate votes for France and Paris, and rejected a foreign territory, another country’s contest and an unrelated user.",
+    "Created a Polish campaign in 0.10.0 and verified its original region and official PKW results after upgrade.",
+    "Verified campaign ownership, survey attachment and removal, shared field routes, regional budget attribution and legacy survey reports. The bundled country archives cover different election types and territorial depths."
+  ],
+  "checks": {
+    "php_suites": 24,
+    "source_tests_php": 26,
+    "source_suites_python": 2,
+    "archive_files": 432,
+    "reproducible_from_git_tree": true
+  }
+}
