@@ -26,8 +26,8 @@ from shapely import (
     make_valid,
     set_precision,
     to_wkt,
-    union_all,
     transform,
+    union_all,
 )
 from shapely.geometry import shape
 from shapely.ops import unary_union
@@ -200,27 +200,27 @@ SPECIAL = {
         "29 okręgów utworzonych z obwodów wyborczych według identyfikatorów w wynikach końcowych z tych samych wyborów.",
     ),
 }
-COUNTS = dict(
-    AT=9,
-    BE=11,
-    BG=26,
-    CH=26,
-    CZ=14,
-    DK=10,
-    ES=52,
-    FI=13,
-    FR=106,
-    HR=21,
-    HU=20,
-    IE=43,
-    IT=27,
-    LT=59,
-    NL=19,
-    PT=20,
-    RO=3,
-    SE=29,
-    SK=8,
-)
+COUNTS = {
+    "AT": 9,
+    "BE": 11,
+    "BG": 26,
+    "CH": 26,
+    "CZ": 14,
+    "DK": 10,
+    "ES": 52,
+    "FI": 13,
+    "FR": 106,
+    "HR": 21,
+    "HU": 20,
+    "IE": 43,
+    "IT": 27,
+    "LT": 59,
+    "NL": 19,
+    "PT": 20,
+    "RO": 3,
+    "SE": 29,
+    "SK": 8,
+}
 CONTESTS = {
     "AT": ["nationalrat-2024"],
     "BE": ["chamber-2024"],
@@ -389,7 +389,7 @@ def geojson(country, areas):
     return groups
 
 
-def italy(areas):
+def italy():
     groups = defaultdict(list)
     with ZipFile(raw("it.zip")) as z:
         base = next(x[:-4] for x in z.namelist() if x.endswith("/Circo_Camera_2020.shp"))
@@ -414,9 +414,10 @@ def netherlands():
             code, district = row["RegioCode"], row["OuderRegioCode"]
             if code == "G9010" and district == "K12" and row["Regio"] == "NBSB":
                 continue  # overseas polling board
-            if code.startswith("G") and district.startswith("K"):
-                if municipalities.setdefault("GM" + code[1:], district) != district:
-                    raise ValueError(code)
+            if not code.startswith("G") or not district.startswith("K"):
+                continue
+            if municipalities.setdefault("GM" + code[1:], district) != district:
+                raise ValueError(code)
     found = set()
     for f in json.loads(raw("nl.geojson").read_bytes())["features"]:
         code = f["properties"]["statcode"]
@@ -435,21 +436,21 @@ def sweden(areas):
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     with ZipFile(raw("se-results.xlsx")) as z:
         strings = ["".join(n.itertext()) for n in ET.parse(z.open("xl/sharedStrings.xml")).getroot()]
+
+        def cell(element):
+            value = element.findtext(ns + "v")
+            return strings[int(value)] if element.get("t") == "s" else value
+
         with z.open("xl/worksheets/sheet2.xml") as sheet:
             for _, row in ET.iterparse(sheet, events=("end",)):
                 if row.tag != ns + "row":
                     continue
                 cells = {c.get("r").rstrip("0123456789"): c for c in row}
 
-                def cell(key):
-                    c = cells[key]
-                    value = c.findtext(ns + "v")
-                    return strings[int(value)] if c.get("t") == "s" else value
-
-                distr = cell("B")
+                distr = cell(cells["B"])
                 if re.fullmatch(r"RD-\d{2}-\d{2}-\d{4}", distr or ""):
                     key = "".join(distr.split("-")[1:])
-                    val = names[norm(cell("I"))]
+                    val = names[norm(cell(cells["I"]))]
                     if codes.setdefault(key, val) != val:
                         raise ValueError(key)
                 row.clear()
@@ -487,22 +488,22 @@ def build(country):
         if country == "SE":
             groups = sweden(areas)
         elif country == "IT":
-            groups = italy(areas)
+            groups = italy()
         elif country == "NL":
             groups = netherlands()
         else:
             groups = geojson(country, areas)
     if len(groups) != COUNTS[country] or set(groups) - set(areas):
         raise ValueError((country, len(groups), sorted(set(groups) - set(areas))))
-    result = dict(
-        unit=unit,
-        source=source,
-        attribution=attribution,
-        note=note,
-        metricLabel=METRICS.get(country, VOTES),
-        contests=contests,
-        features=boundaries(groups),
-    )
+    result = {
+        "unit": unit,
+        "source": source,
+        "attribution": attribution,
+        "note": note,
+        "metricLabel": METRICS.get(country, VOTES),
+        "contests": contests,
+        "features": boundaries(groups),
+    }
     out = OUT / (country + ".json")
     out.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
     print(f"{country}: {len(groups)} jednostek, {out.stat().st_size} bajtów", flush=True)
