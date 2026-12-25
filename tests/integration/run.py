@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ARCHIVES = {
     "2f33d1d3f7a2ca2a0910ae7abd017838850949d7f0606c89ee885adfa6797c31": "6.17.19",
     "cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f": "7.11.0",
+    "7f256fcc37f35a406688257d2ac6a370f94c4494a00706f54a504efcfea1f261": "7.16.0",
 }
 
 @contextlib.contextmanager
