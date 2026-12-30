@@ -4,7 +4,7 @@
   "bytes": 21996059,
   "date": "2026-12-30",
   "previous_qualification": "qualification-0.13.0.json",
-  "tested_source": "Working tree based on ddd299f. The package checksum above identifies the tested files.",
+  "tested_source_commit": "5fa725df93c465ccb12c692d3e2a59e165ff9d44",
   "environment": "Local macOS arm64, disposable MariaDB, synthetic campaign teams and survey users, actual plugin ZIP installer and Chrome.",
   "php": "8.3.28",
   "mariadb": "12.2.2",
@@ -27,7 +27,8 @@
     "country_php_suites": 26,
     "country_python_tests": 7,
     "adaptive_evidence_verified": true,
-    "archive_files": 498
+    "archive_files": 498,
+    "reproducible_from_git_tree": true
   },
   "map_coverage": {
     "countries": 29,
