@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 if (!$config): ?>
     <div class="ep-section">
-        <h2>Połącz dwie fale badania</h2>
-        <p>Do porównania potrzebne są dwie ankiety LimeSurvey, kody pytań o wybór listy i faktyczne daty prowadzenia wywiadów.</p>
-        <?php if ($canEdit): ?><p class="ep-actions"><a class="btn btn-primary" href="<?= $h($url(['tab' => 'setup'])) ?>">Skonfiguruj fale</a></p><?php endif; ?>
+        <h2><?= LcepText::t('Połącz dwie fale badania') ?></h2>
+        <p><?= LcepText::t('Do porównania potrzebne są dwie ankiety LimeSurvey, kody pytań o wybór listy i faktyczne daty prowadzenia wywiadów.') ?></p>
+        <?php if ($canEdit): ?><p class="ep-actions"><a class="btn btn-primary" href="<?= $h($url(['tab' => 'setup'])) ?>"><?= LcepText::t('Skonfiguruj fale') ?></a></p><?php endif; ?>
     </div>
 <?php else:
     $waves = $report['waves'] ?? [];
@@ -41,36 +41,36 @@ if (!$config): ?>
     <section class="ep-section">
         <h2><?= $h($config['title']) ?></h2>
         <dl class="ep-facts">
-            <div><dt>Badany obszar</dt><dd><?= $h($areaName) ?></dd></div>
-            <div><dt>Zleceniodawca</dt><dd><?= $h($config['sponsor']) ?></dd></div>
-            <div><dt>Rekrutacja</dt><dd><?= $h($config['method']) ?></dd></div>
-            <div><dt>Schemat</dt><dd><?= $config['design'] === 'independent_srs' ? 'Dwie niezależne proste próby losowe' : 'Opis odpowiedzi uczestników' ?></dd></div>
+            <div><dt><?= LcepText::t('Badany obszar') ?></dt><dd><?= $h($areaName) ?></dd></div>
+            <div><dt><?= LcepText::t('Zleceniodawca') ?></dt><dd><?= $h($config['sponsor']) ?></dd></div>
+            <div><dt><?= LcepText::t('Rekrutacja') ?></dt><dd><?= $h($config['method']) ?></dd></div>
+            <div><dt><?= LcepText::t('Schemat') ?></dt><dd><?= $config['design'] === 'independent_srs' ? LcepText::t('Dwie niezależne proste próby losowe') : LcepText::t('Opis odpowiedzi uczestników') ?></dd></div>
         </dl>
         <?php if ($historical): ?>
-            <nav class="ep-actions" aria-label="Archiwum wyborów w badanym obszarze"><span>Wyniki sejmikowe PKW</span>
+            <nav class="ep-actions" aria-label="<?= LcepText::t('Archiwum wyborów w badanym obszarze') ?>"><span><?= LcepText::t('Wyniki sejmikowe PKW') ?></span>
                 <?php foreach ($historical as $link): ?>
                     <a href="<?= $h($link['url']) ?>"><?= $h($link['label'] ?? $link['year']) ?></a>
                 <?php endforeach; ?>
             </nav>
         <?php endif; ?>
-        <?php if (!empty($model['exportUrl'])): ?><div class="ep-actions"><a class="btn" href="<?= $h($model['exportUrl']) ?>">Pobierz raport CSV</a></div><?php endif; ?>
+        <?php if (!empty($model['exportUrl'])): ?><div class="ep-actions"><a class="btn" href="<?= $h($model['exportUrl']) ?>"><?= LcepText::t('Pobierz raport CSV') ?></a></div><?php endif; ?>
     </section>
     <?php if (!$waves): ?>
-        <p class="ep-section">Raport z fal jest obecnie niedostępny.</p>
+        <p class="ep-section"><?= LcepText::t('Raport z fal jest obecnie niedostępny.') ?></p>
     <?php else: ?>
         <div class="ep-grid">
         <?php foreach ($waves as $index => $wave): ?>
             <section class="ep-section">
-                <h2>Fala <?= (int) $index + 1 ?></h2>
+                <h2><?= LcepText::t('Fala {0}', [(int) $index + 1]) ?></h2>
                 <p><?= $h($period($wave['start'], $wave['end'])) ?></p>
                 <?php if ($wave['status'] === 'ready'): ?>
                     <dl class="ep-facts">
-                        <div><dt>Ukończone wywiady</dt><dd class="ep-total"><?= $h($number($wave['total'])) ?></dd></div>
-                        <div><dt>Zdecydowani</dt><dd class="ep-total"><?= $h($number($wave['decided'])) ?></dd></div>
-                        <?php if (($wave['effective_n'] ?? null) !== null): ?><div><dt>Efektywna liczebność Kisha</dt><dd><?= $h($number($wave['effective_n'], 1)) ?></dd></div><?php endif; ?>
+                        <div><dt><?= LcepText::t('Ukończone wywiady') ?></dt><dd class="ep-total"><?= $h($number($wave['total'])) ?></dd></div>
+                        <div><dt><?= LcepText::t('Zdecydowani') ?></dt><dd class="ep-total"><?= $h($number($wave['decided'])) ?></dd></div>
+                        <?php if (($wave['effective_n'] ?? null) !== null): ?><div><dt><?= LcepText::t('Efektywna liczebność Kisha') ?></dt><dd><?= $h($number($wave['effective_n'], 1)) ?></dd></div><?php endif; ?>
                     </dl>
                 <?php else: ?>
-                    <p class="ep-status"><?= $wave['status'] === 'suppressed' ? 'Wynik objęty ochroną małych liczebności' : 'Wynik fali niedostępny' ?></p>
+                    <p class="ep-status"><?= $wave['status'] === 'suppressed' ? LcepText::t('Wynik objęty ochroną małych liczebności') : LcepText::t('Wynik fali niedostępny') ?></p>
                 <?php endif; ?>
                 <?php if (!empty($wave['reason'])): ?><p class="ep-help"><?= $h($wave['reason']) ?></p><?php endif; ?>
             </section>
@@ -81,15 +81,15 @@ if (!$config): ?>
     <?php foreach ([true, false] as $lists):
         $group = array_filter($rows, static function ($entry) use ($lists) { return ($entry['kind'] === 'list') === $lists; });
         if (!$group) { continue; }
-        $caption = $lists ? 'Wybór listy wśród zdecydowanych' : 'Pozostałe odpowiedzi wśród uczestników';
+        $caption = $lists ? LcepText::t('Wybór listy wśród zdecydowanych') : LcepText::t('Pozostałe odpowiedzi wśród uczestników');
     ?>
         <section class="ep-section">
             <h2><?= $h($caption) ?></h2>
-            <p class="ep-help"><?= $lists ? 'Mianownik obejmuje osoby, które wskazały jedną z list.' : 'Mianownik obejmuje wszystkie ukończone wywiady w danej fali.' ?>
-                <?= $weighted ? 'Główny odsetek i zmiana uwzględniają wagi.' : 'Odsetki obliczono bez wag.' ?></p>
+            <p class="ep-help"><?= $lists ? LcepText::t('Mianownik obejmuje osoby, które wskazały jedną z list.') : LcepText::t('Mianownik obejmuje wszystkie ukończone wywiady w danej fali.') ?>
+                <?= $weighted ? LcepText::t('Główny odsetek i zmiana uwzględniają wagi.') : LcepText::t('Odsetki obliczono bez wag.') ?></p>
             <div class="ep-scroll" tabindex="0" role="region" aria-label="<?= $h($caption) ?>">
                 <table class="table ep-table"><thead><tr>
-                    <th scope="col">Odpowiedź</th><th scope="col" class="ep-num">Fala 1</th><th scope="col" class="ep-num">Fala 2</th><th scope="col" class="ep-num">Zmiana w p.p.</th>
+                    <th scope="col"><?= LcepText::t('Odpowiedź') ?></th><th scope="col" class="ep-num"><?= LcepText::t('Fala 1') ?></th><th scope="col" class="ep-num"><?= LcepText::t('Fala 2') ?></th><th scope="col" class="ep-num"><?= LcepText::t('Zmiana w p.p.') ?></th>
                 </tr></thead><tbody>
                 <?php foreach ($group as $entry): ?>
                     <tr><th scope="row"><?= $h($entry['label']) ?></th>
@@ -97,13 +97,13 @@ if (!$config): ?>
                         <td class="ep-num">
                             <?php if ($row !== null): ?>
                                 <?= $h($percent($row['percent'])) ?><small>n = <?= $h($number($row['count'])) ?></small>
-                                <?php if ($weighted): ?><small>Bez wag <?= $h($percent($row['raw_percent'])) ?></small><?php endif; ?>
+                                <?php if ($weighted): ?><small><?= LcepText::t('Bez wag {0}', [$h($percent($row['raw_percent']))]) ?></small><?php endif; ?>
                                 <?php if (isset($row['ci'][0], $row['ci'][1])): ?><small>95%: <?= $h($percent($row['ci'][0])) ?> – <?= $h($percent($row['ci'][1])) ?></small><?php endif; ?>
                             <?php else: ?>—<?php endif; ?>
                         </td>
                     <?php endforeach; ?>
                     <td class="ep-num"><?= $h($points($entry['change']['delta'] ?? null)) ?>
-                        <?php if (isset($entry['change']['ci'][0], $entry['change']['ci'][1])): ?><small>95%: <?= $h($points($entry['change']['ci'][0])) ?> do <?= $h($points($entry['change']['ci'][1])) ?> p.p.</small><?php endif; ?>
+                        <?php if (isset($entry['change']['ci'][0], $entry['change']['ci'][1])): ?><small><?= LcepText::t('95%: {0} do {1} p.p.', [$h($points($entry['change']['ci'][0])), $h($points($entry['change']['ci'][1]))]) ?></small><?php endif; ?>
                     </td></tr>
                 <?php endforeach; ?>
                 </tbody></table>

@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/ExitInterval.php';
 
 /** Hájek ratio of weighted valid choices; official counts substitute an entire sampled precinct. */
@@ -81,10 +82,10 @@ final class LcepExitEstimate
             'estimated_official_share'=>null, 'missing_shifts'=>$missing];
         if ($missing) {
             $result['status'] = 'incomplete';
-            $result['note'] = 'Brak ukończonych ankiet w ' . $missing . ' zmianach nieobjętych protokołami. Potrzebne jest pełne pokrycie wylosowanych punktów i zmian.';
+            $result['note'] = LcepText::t('Brak ukończonych ankiet w {0} zmianach nieobjętych protokołami. Potrzebne jest pełne pokrycie wylosowanych punktów i zmian.', [$missing]);
         } elseif ($total <= 0 || array_sum($raw) < 30 || array_filter($raw, static function ($n) { return $n > 0 && $n < 5; })) {
             $result['status'] = 'suppressed';
-            $result['note'] = 'Wynik ukryty. Wymagane jest co najmniej 30 ważnych wskazań i co najmniej 5 w każdej niepustej opcji.';
+            $result['note'] = LcepText::t('Wynik ukryty. Wymagane jest co najmniej 30 ważnych wskazań i co najmniej 5 w każdej niepustej opcji.');
         } else {
             foreach ($sums as $code => $weighted) {
                 $result['shares'][$code] = 100.0 * $weighted / $total;

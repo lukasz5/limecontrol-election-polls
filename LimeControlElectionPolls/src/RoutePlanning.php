@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignRoute.php';
 require_once __DIR__ . '/RouteSchedule.php';
 require_once __DIR__ . '/RouteMap.php';
@@ -90,7 +91,7 @@ final class LcEpRoutePlanning
         $planner = LcEpCampaignRoute::planner($sid, $day);
         if (!$proposal || !$planner || $proposal['until'] < time() || $proposal['key'] !== $planner['storage_key']
             || $proposal['day'] !== $day || (string)$proposal['revision'] !== ($input['revision'] ?? null)) {
-            throw new CHttpException(409, 'Propozycja wygasła lub dotyczy innej wersji trasy. Oblicz ją ponownie.');
+            throw new CHttpException(409, LcepText::t('Propozycja wygasła lub dotyczy innej wersji trasy. Oblicz ją ponownie.'));
         }
         LcEpCampaignRoute::applyOrder($sid, $day, $proposal['order'], $proposal['revision'], $input['request_id'] ?? '');
     }
@@ -99,23 +100,23 @@ final class LcEpRoutePlanning
     public static function locate(array &$input, $searchIndex, $choice, $choiceIndex, string $country = 'PL'): ?array
     {
         if ($country !== 'PL') {
-            throw new DomainException('Dla trasy w tym kraju wpisz współrzędne przystanku.');
+            throw new DomainException(LcepText::t('Dla trasy w tym kraju wpisz współrzędne przystanku.'));
         }
         LcEpCampaignRoute::submittedDay($input);
         $rows = $input['stops'] ?? null;
         $index = filter_var($searchIndex ?? $choiceIndex, FILTER_VALIDATE_INT, ['options'=>['min_range'=>0,'max_range'=>79]]);
         if ($index === false || !is_array($rows) || count($rows) > LcEpCampaignRoute::MAX_STOPS || !isset($rows[$index]) || !is_array($rows[$index])) {
-            throw new DomainException('Wskaż przystanek w formularzu.');
+            throw new DomainException(LcepText::t('Wskaż przystanek w formularzu.'));
         }
         if ($searchIndex !== null) {
             $address = $rows[$index]['location'] ?? '';
             if (!is_string($address) || trim($address) === '' || mb_strlen($address)>300) {
-                throw new DomainException('Najpierw wpisz adres przystanku.');
+                throw new DomainException(LcepText::t('Najpierw wpisz adres przystanku.'));
             }
             return ['index'=>$index,'choices'=>LcEpRouteGeography::geocode($address)];
         }
         if (!is_string($choice) || strlen($choice)>80 || !LcEpRouteGeography::coordinates($choice)) {
-            throw new DomainException('Wybierz poprawne współrzędne przystanku.');
+            throw new DomainException(LcepText::t('Wybierz poprawne współrzędne przystanku.'));
         }
         $input['stops'][$index]['point'] = $choice;
         return null;

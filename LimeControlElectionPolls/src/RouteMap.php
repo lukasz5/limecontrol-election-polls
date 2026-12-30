@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 /** Fixed-size Web Mercator viewport shared by the local outline and optional street tiles. */
 final class LcEpRouteMap
 {
@@ -152,8 +153,9 @@ final class LcEpRouteMap
         return implode(' ', array_map(static function ($p) { return implode(',', $p); }, $points));
     }
 
-    public static function svg(array $map, array $links = [], string $description = 'Mapa kolejnych przystanków trasy'): string
+    public static function svg(array $map, array $links = [], ?string $description = null): string
     {
+        $description = $description ?? LcepText::t('Mapa kolejnych przystanków trasy');
         if (!$map) return '';
         $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="100%" role="img" aria-label="'.htmlspecialchars($description, ENT_QUOTES, 'UTF-8').'">';
         $svg .= '<rect width="720" height="400" fill="#edf2f5"/>';
@@ -173,7 +175,7 @@ final class LcEpRouteMap
             $pairs = self::pairs($path);
             $svg .= '<polyline points="'.$pairs.'" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>';
             $svg .= '<polyline points="'.$pairs.'" fill="none" stroke="#16665c" stroke-width="3" stroke-linejoin="round"'
-                . ($map['road'] ? '' : ' stroke-dasharray="8 4"') . '/>';
+                . ($map['road'] ? '' : ' ' . 'stroke-dasharray="8 4"') . '/>';
         }
         foreach ($map['markers'] as $marker) {
             [$x, $y] = $marker['xy'];
@@ -182,7 +184,7 @@ final class LcEpRouteMap
             $linked = isset($links[$numbers[0]]);
             if ($linked) $svg .= '<a href="'.htmlspecialchars($links[$numbers[0]]['url'], ENT_QUOTES, 'UTF-8').'" aria-label="'
                 .htmlspecialchars($links[$numbers[0]]['name'], ENT_QUOTES, 'UTF-8').'">';
-            $svg .= '<g transform="translate('.$x.' '.$y.')"><title>Przystanki: '.implode(', ', $numbers).'</title>'
+            $svg .= '<g transform="translate('.$x.' '.$y.')"><title>'.LcepText::t('Przystanki: {0}', [implode(', ', $numbers)]).'</title>'
                 . '<circle r="13" stroke="white" stroke-width="2" fill="#134e4a"/><text text-anchor="middle" y="4.5" font-size="13" fill="#fff">'.$label.'</text></g>';
             if ($linked) $svg .= '</a>';
         }

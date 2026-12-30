@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/GermanAmericanElectionMap.php';
 require_once __DIR__ . '/PolishElectionMap.php';
 require_once __DIR__ . '/RouteMap.php';
@@ -18,10 +19,10 @@ final class LcepElectionMapData
             require_once __DIR__ . '/InternationalElectionMap.php';
             $layer = LcepInternationalElectionMap::layer($country, $contest);
         }
-        return $layer ?? ['features'=>[], 'unit'=>'Podkład kraju', 'metricLabel'=>'',
+        return $layer ?? ['features'=>[], 'unit'=>LcepText::t('Podkład kraju'), 'metricLabel'=>'',
             'source'=>'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/',
             'attribution'=>'Natural Earth 1:50m, v5.1.2, public domain.',
-            'note'=>'Dla tych wyborów dostępne są wyniki tabelaryczne. W tym pakiecie brakuje zweryfikowanych granic jednostek zgodnych z archiwum.'];
+            'note'=>LcepText::t('Dla tych wyborów dostępne są wyniki tabelaryczne. W tym pakiecie brakuje zweryfikowanych granic jednostek zgodnych z archiwum.')];
     }
 
     public static function result(string $country, string $contest, string $area): array
@@ -35,8 +36,8 @@ final class LcepElectionMapData
             $pct = $unit['valid_votes'] > 0 ? round(100*$committee['votes']/$unit['valid_votes'],2) : null;
             $rows[] = [$committee['name'], $committee['votes'], $pct];
         }
-        return ['columns'=>['Komitet','Głosy','Udział w głosach ważnych (%)'],'rows'=>$rows,
-            'source'=>LcepPkwCatalog::metadata($year)['source_page'], 'note'=>'Głosy ważne w obszarze: ' . number_format($unit['valid_votes'],0,',',' ') . '.'];
+        return ['columns'=>[LcepText::t('Komitet'),LcepText::t('Głosy'),LcepText::t('Udział w głosach ważnych (%)')],'rows'=>$rows,
+            'source'=>LcepPkwCatalog::metadata($year)['source_page'], 'note'=>LcepText::t('Głosy ważne w obszarze: {0}.', [LcepText::number($unit['valid_votes'], 0, ' ')])];
     }
 
     /** Only attribute the whole event area when it belongs to one mapped unit. */

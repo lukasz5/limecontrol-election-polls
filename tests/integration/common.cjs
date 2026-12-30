@@ -25,12 +25,13 @@ function local(base) {
     return base;
 }
 
-async function login(page, base, user, password) {
+// The browser scenarios assert Polish texts. english.cjs signs in with 'en'.
+async function login(page, base, user, password, interfaceLanguage = 'pl') {
     await page.goto(base + '/index.php/admin/authentication/sa/login');
     await page.locator('#user').fill(user || process.env.LCEP_TEST_USER);
     await page.locator('#password').fill(password || process.env.LCEP_TEST_PASSWORD);
     const language = page.locator('select[name=loginlang]');
-    if (await language.count()) await language.selectOption('en', { force: true });
+    if (await language.count()) await language.selectOption(interfaceLanguage, { force: true });
     await page.locator('[name=login_submit]').click();
     await page.locator('#user').waitFor({ state: 'detached' });
 }

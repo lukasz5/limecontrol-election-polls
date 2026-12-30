@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Official KBW executive election results, isolated by year, municipality and round. */
 final class LcepMayorCatalog
@@ -17,7 +18,7 @@ final class LcepMayorCatalog
     public static function metadata(int $year): array
     {
         if (!in_array($year, self::years(), true)) {
-            throw new InvalidArgumentException('Nieobsługiwany rok wyborów wójtów, burmistrzów i prezydentów miast.');
+            throw new InvalidArgumentException(LcepText::t('Nieobsługiwany rok wyborów wójtów, burmistrzów i prezydentów miast.'));
         }
         if (!isset(self::$metadata[$year])) {
             $raw = file_get_contents(self::DATA . $year . '.json');
@@ -25,7 +26,7 @@ final class LcepMayorCatalog
             if (!is_array($index) || ($index['year'] ?? null) !== $year || empty($index['areas'])
                 || !preg_match('/^' . $year . '-[a-f0-9]{16}$/D', $index['revision'] ?? '') || empty($index['totals'])
                 || count($index['shards'] ?? []) !== 16 || count($index['dates'] ?? []) !== 2 || empty($index['sources'])) {
-                throw new RuntimeException('Niekompletny indeks wyników wyborów PKW dla roku ' . $year . '.');
+                throw new RuntimeException(LcepText::t('Niekompletny indeks wyników wyborów PKW dla roku {0}.', [$year]));
             }
             self::$metadata[$year] = $index;
         }
@@ -63,17 +64,17 @@ final class LcepMayorCatalog
             self::$shardKey = null;
             $data = file_get_contents(self::DATA . $key . '.json');
             if ($data === false || hash('sha256', $data) !== ($meta['shards'][$province] ?? null)) {
-                throw new RuntimeException('Uszkodzony plik wojewódzkich wyników wyborów PKW.');
+                throw new RuntimeException(LcepText::t('Uszkodzony plik wojewódzkich wyników wyborów PKW.'));
             }
             self::$records = json_decode($data, true);
             if (!is_array(self::$records)) {
-                throw new RuntimeException('Nie można odczytać wyników wyborów PKW.');
+                throw new RuntimeException(LcepText::t('Nie można odczytać wyników wyborów PKW.'));
             }
             self::$shardKey = $key;
         }
         $record = self::$records[$code][$round] ?? null;
         if (!is_array($record)) {
-            throw new RuntimeException('Brak wyników gminy lub tury wskazanej przez indeks PKW.');
+            throw new RuntimeException(LcepText::t('Brak wyników gminy lub tury wskazanej przez indeks PKW.'));
         }
         foreach ($record['precincts'] as $number => $values) {
             $record['precincts'][$number] = [

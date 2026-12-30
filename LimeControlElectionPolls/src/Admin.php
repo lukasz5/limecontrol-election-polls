@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/ReportCsv.php';
 require_once __DIR__ . '/LocalArchive.php';
 require_once __DIR__ . '/RoutePlanning.php';
@@ -69,7 +70,7 @@ class LcepAdmin
         if ($methods[$action] === 'POST') {
             $submitted = $request->getPost($request->csrfTokenName);
             if (!is_string($submitted) || !hash_equals((string) $request->csrfToken, $submitted)) {
-                throw new CHttpException(403, 'Odśwież formularz i spróbuj ponownie.');
+                throw new CHttpException(403, LcepText::t('Odśwież formularz i spróbuj ponownie.'));
             }
         }
         if ($action === 'plannerProjects' || $action === 'createCampaign') {
@@ -142,7 +143,7 @@ class LcepAdmin
             } catch (CHttpException $e) {
                 if ($e->statusCode !== 409) throw $e;
                 http_response_code(409);
-                $error = 'Trasa została ponownie zatwierdzona. Sprawdź aktualną listę przed oznaczeniem wizyty.';
+                $error = LcepText::t('Trasa została ponownie zatwierdzona. Sprawdź aktualną listę przed oznaczeniem wizyty.');
             } catch (DomainException $e) {
                 http_response_code(422);
                 $error = $e->getMessage();
@@ -151,7 +152,7 @@ class LcepAdmin
         $model = ['field'=>LcEpFieldRoutes::view($share), 'visitUrl'=>self::fieldUrl($share, 'fieldVisit'),
             'fieldUrl'=>$url, 'assets'=>App()->assetManager->publish(dirname(__DIR__) . '/assets'),
             'csrfName'=>$request->csrfTokenName, 'csrfToken'=>$request->csrfToken,
-            'notice'=>self::takeNotice('lcep-field-notice') === $share ? 'Zapisano wizytę.' : '', 'error'=>$error];
+            'notice'=>self::takeNotice('lcep-field-notice') === $share ? LcepText::t('Zapisano wizytę.') : '', 'error'=>$error];
         $this->htmlHeaders();
         require dirname(__DIR__) . '/views/fieldRoute.php';
     }
@@ -172,7 +173,7 @@ class LcepAdmin
             }
             try {
                 $selection = $input['country'] ?? 'PL';
-                if (!is_string($selection) || !isset($countries[$selection])) throw new DomainException('Wybierz kraj dostępny w planerze.');
+                if (!is_string($selection) || !isset($countries[$selection])) throw new DomainException(LcepText::t('Wybierz kraj dostępny w planerze.'));
                 $country = $selection;
                 $previous = $request->getPost('area_country', $country);
                 if ($request->getPost('intent') === 'choose_country' || $previous !== $country) {
@@ -182,7 +183,7 @@ class LcepAdmin
                     }
                 } else {
                     $id = LcEpPollStore::createCampaign($input);
-                    App()->user->setState('lcep-notice-' . (-$id), 'Utworzono kampanię.');
+                    App()->user->setState('lcep-notice-' . (-$id), LcepText::t('Utworzono kampanię.'));
                     App()->getController()->redirect(self::url(-$id, 'panel', ['tab'=>'planner']));
                     return;
                 }
@@ -232,15 +233,19 @@ class LcepAdmin
         } else {
             $page = $this->localPage($year, $organ, $code);
             if (!LcepLocalArchive::hasBallot($page)) {
-                throw new CHttpException(404, 'W tym okręgu lub turze brak karty do głosowania.');
+                throw new CHttpException(404, LcepText::t('W tym okręgu lub turze brak karty do głosowania.'));
             }
-            $title = LcepLocalArchive::title($page);
-            $question = ($page['race']['card_type'] ?? '') === 'yes_no'
-                ? 'Którą odpowiedź wybrałaby Pani lub wybrałby Pan na tej karcie z jednym kandydatem?'
-                : 'Na kogo oddałaby Pani lub oddałby Pan głos spośród kandydatów na tej karcie?';
-            $xml = LcepBallot::survey($wave, LcepLocalArchive::options($page), $title . ' · ' . $year,
-                'Rekonstrukcja historycznej karty z danych PKW. ' . $title . ' · ' . $year,
-                $question . ' ' . $title . ' · ' . $year);
+            // Respondents get a Polish ballot whatever the administrator's language.
+            $xml = LcepText::using('pl', function () use ($year, $organ, $code, $wave) {
+                $page = $this->localPage($year, $organ, $code);
+                $title = LcepLocalArchive::title($page);
+                $question = ($page['race']['card_type'] ?? '') === 'yes_no'
+                    ? 'Którą odpowiedź wybrałaby Pani lub wybrałby Pan na tej karcie z jednym kandydatem?'
+                    : 'Na kogo oddałaby Pani lub oddałby Pan głos spośród kandydatów na tej karcie?';
+                return LcepBallot::survey($wave, LcepLocalArchive::options($page), $title . ' · ' . $year,
+                    'Rekonstrukcja historycznej karty z danych PKW. ' . $title . ' · ' . $year,
+                    $question . ' ' . $title . ' · ' . $year);
+            });
             $filename = sprintf('%s-%d-%s-okreg-%d-tura-%d-fala-%d.lss', $organ, $year,
                 str_replace(':', '-', $code), $page['district'], $page['round'], $wave);
         }
@@ -258,7 +263,7 @@ class LcepAdmin
         }
         $page = LcepLocalArchive::page($year, $organ, $area, $district, $round);
         if (!$page) {
-            throw new CHttpException(404, 'Brak wyników dla wybranego organu, obszaru, okręgu lub tury.');
+            throw new CHttpException(404, LcepText::t('Brak wyników dla wybranego organu, obszaru, okręgu lub tury.'));
         }
         return $page;
     }
@@ -289,7 +294,7 @@ class LcepAdmin
         }
         $current = LcEpPollStore::load($sid);
         if (!$current || $current['revision'] !== $config['revision'] || !$this->canExport($current)) {
-            throw new CHttpException(409, 'Projekt uległ zmianie. Odśwież raport.');
+            throw new CHttpException(409, LcepText::t('Projekt uległ zmianie. Odśwież raport.'));
         }
         header('Content-Type: text/csv; charset=UTF-8');
         header('Content-Disposition: attachment; filename="sondaz-' . (int) $sid . '.csv"');
@@ -355,7 +360,7 @@ class LcepAdmin
                     } elseif ($op === 'save') {
                         LcEpCampaignRoute::save($sid, $input);
                     } else {
-                        throw new DomainException('Wybierz działanie dla trasy.');
+                        throw new DomainException(LcepText::t('Wybierz działanie dla trasy.'));
                     }
                     $redirectQuery['route_date'] = $input['route_date'];
                     break;
@@ -364,7 +369,7 @@ class LcepAdmin
                         case 'publish': LcEpFieldRoutes::publish($sid, $input); break;
                         case 'team': LcEpFieldRoutes::audience($sid, $input); break;
                         case 'revoke': LcEpFieldRoutes::revoke($sid, $input); break;
-                        default: throw new DomainException('Wybierz działanie dla zespołu w terenie.');
+                        default: throw new DomainException(LcepText::t('Wybierz działanie dla zespołu w terenie.'));
                     }
                     $redirectQuery['route_date'] = $input['route_date'];
                     break;
@@ -373,10 +378,10 @@ class LcepAdmin
                     LcEpPollStore::setCampaignMember(-$sid, $input['uid'] ?? null, $input['role'] ?? null, $input['revision'] ?? null);
                     break;
             }
-            $message = ['save' => 'Zapisano konfigurację fal.', 'addEvent' => 'Zapisano wydarzenie.',
-                'savePlannerEvent' => 'Zapisano wydarzenie.', 'savePlannerTask' => 'Zapisano zadanie.',
-                'fieldManage'=>['publish'=>'Zatwierdzono trasę dla zespołu w terenie.', 'team'=>'Zapisano skład zespołu terenowego.',
-                    'revoke'=>'Wycofano udostępnienie trasy.'][$input['field_action'] ?? ''] ?? '', 'saveRoute'=>'Zapisano trasę.', 'attachWaves'=>'Podłączono obie fale do kampanii.', 'saveCampaignMember'=>'Zapisano dostęp do kampanii.'];
+            $message = ['save' => LcepText::t('Zapisano konfigurację fal.'), 'addEvent' => LcepText::t('Zapisano wydarzenie.'),
+                'savePlannerEvent' => LcepText::t('Zapisano wydarzenie.'), 'savePlannerTask' => LcepText::t('Zapisano zadanie.'),
+                'fieldManage'=>['publish'=>LcepText::t('Zatwierdzono trasę dla zespołu w terenie.'), 'team'=>LcepText::t('Zapisano skład zespołu terenowego.'),
+                    'revoke'=>LcepText::t('Wycofano udostępnienie trasy.')][$input['field_action'] ?? ''] ?? '', 'saveRoute'=>LcepText::t('Zapisano trasę.'), 'attachWaves'=>LcepText::t('Podłączono obie fale do kampanii.'), 'saveCampaignMember'=>LcepText::t('Zapisano dostęp do kampanii.')];
             App()->user->setState('lcep-notice-' . $sid, $message[$action]);
             App()->getController()->redirect(self::url($sid, 'panel', $redirectQuery) . ($action === 'fieldManage' ? '#ep-field-share' : ($action === 'saveRoute' ? '#ep-route' : '')));
         } catch (DomainException $e) {
@@ -390,7 +395,7 @@ class LcepAdmin
         $month = $request->getQuery('month');
         if ($month !== null && (!is_string($month) || !preg_match('/^\d{4}-(?:0[1-9]|1[0-2])$/D', $month)
                 || $month < '1900-01' || $month > '9998-12')) {
-            throw new CHttpException(400, 'Wybierz poprawny miesiąc kalendarza.');
+            throw new CHttpException(400, LcepText::t('Wybierz poprawny miesiąc kalendarza.'));
         }
         return $month;
     }
@@ -406,11 +411,11 @@ class LcepAdmin
                 if (isset(LcepCampaignCountries::areas($country, $key)[$scope])) { $contest = $key; break; }
             }
         }
-        if (!is_string($contest) || !isset($contests[$contest])) throw new CHttpException(404, 'Brak takich wyborów w kraju kampanii.');
+        if (!is_string($contest) || !isset($contests[$contest])) throw new CHttpException(404, LcepText::t('Brak takich wyborów w kraju kampanii.'));
         $areas = LcepCampaignCountries::areas($country, $contest);
         $requested = $request->getQuery('area');
         $area = $requested ?? (isset($areas[$scope]) ? $scope : $country);
-        if (!is_string($area) || !isset($areas[$area])) throw new CHttpException(404, 'Brak wyniku dla tego obszaru w wybranych wyborach.');
+        if (!is_string($area) || !isset($areas[$area])) throw new CHttpException(404, LcepText::t('Brak wyniku dla tego obszaru w wybranych wyborach.'));
         return ['contests'=>$contests, 'contest'=>$contest, 'areas'=>$areas, 'area'=>$area,
             'fallback'=>$requested === null && $area !== $scope, 'result'=>LcepCampaignCountries::result($country, $contest, $area)];
     }
@@ -430,7 +435,7 @@ class LcepAdmin
                 }
             }
         }
-        throw new CHttpException(404, 'Brak wpisu w tym projekcie.');
+        throw new CHttpException(404, LcepText::t('Brak wpisu w tym projekcie.'));
     }
 
     private function render($sid, $canEdit, $tab, $error = '', array $input = [], $action = '', $routeMode = '', $candidates = null)
@@ -456,7 +461,7 @@ class LcepAdmin
                 $routeWrite = in_array($action, ['saveRoute','fieldManage'], true);
                 $routeDate = $routeWrite ? ($input['route_date'] ?? null) : $request->getQuery('route_date');
                 if ($routeDate !== null && !LcEpCampaignRoute::validDay($routeDate)) {
-                    if (!$routeWrite) throw new CHttpException(400, 'Wybierz poprawną datę trasy.');
+                    if (!$routeWrite) throw new CHttpException(400, LcepText::t('Wybierz poprawną datę trasy.'));
                     $routeDate = null;
                 }
                 $planner = LcEpCampaignRoute::planner($sid, $routeDate);
@@ -466,12 +471,12 @@ class LcepAdmin
             $config = $planner;
             if ($tab !== 'planner' && !$planner) throw new CHttpException(404);
             if ($tab === 'attach' && !empty($planner['wave1'])) {
-                throw new CHttpException(409, 'Kampania ma już podłączone fale.');
+                throw new CHttpException(409, LcepText::t('Kampania ma już podłączone fale.'));
             }
             $eventId = $action === 'savePlannerEvent' ? ($input['id'] ?? null) : $request->getQuery('edit_event');
             $taskId = $action === 'savePlannerTask' ? ($input['id'] ?? null) : $request->getQuery('edit_task');
             if ($eventId && $taskId) {
-                throw new CHttpException(400, 'Wybierz jeden wpis do edycji.');
+                throw new CHttpException(400, LcepText::t('Wybierz jeden wpis do edycji.'));
             }
             $editEvent = $this->plannerEntry($eventId, $planner['events'] ?? [], $canEdit);
             $editTask = $this->plannerEntry($taskId, $planner['tasks'] ?? [], $canEdit);
@@ -498,7 +503,7 @@ class LcepAdmin
         $years = $organ === 'sejmik' ? LcepPkwCatalog::years() : LcepLocalArchive::years($organ);
         $year = $pkwHistory ? filter_var($request->getQuery('year', 2024), FILTER_VALIDATE_INT) : 2024;
         if (!in_array($year, $years, true)) {
-            throw new CHttpException(404, 'Ten rocznik jest niedostępny.');
+            throw new CHttpException(404, LcepText::t('Ten rocznik jest niedostępny.'));
         }
         $code = $pkwHistory ? $request->getQuery('area', 'PL') : 'PL';
         if ($pkwHistory && $sid < 0 && $organ === 'sejmik' && $request->getQuery('area') === null
@@ -510,7 +515,7 @@ class LcepAdmin
         $local = $organ === 'sejmik' ? null : $this->localPage($year, $organ, $code);
         $precinct = $pkwHistory ? $request->getQuery('precinct') : null;
         if ($precinct !== null && (!is_string($precinct) || !isset($local['race']['precincts'][$precinct]))) {
-            throw new CHttpException(404, 'Brak obwodu na wybranej karcie.');
+            throw new CHttpException(404, LcepText::t('Brak obwodu na wybranej karcie.'));
         }
         $localYearAreas = [];
         if ($local) {
@@ -522,7 +527,7 @@ class LcepAdmin
         }
         $area = $sejmikHistory ? LcepPkwCatalog::area($year, $code) : null;
         if ($sejmikHistory && $area === null) {
-            throw new CHttpException(404, 'Brak jednostki w wybranej elekcji.');
+            throw new CHttpException(404, LcepText::t('Brak jednostki w wybranej elekcji.'));
         }
         $historicalLinks = [];
         $yearAreas = [];
@@ -625,7 +630,7 @@ class LcepAdmin
         $tiles = $tab === 'routes' && $request->getQuery('map_tiles') === '1';
         if ($tab === 'routes') {
             if ($routeMode !== '' && (string)$planner['revision'] !== ($input['revision'] ?? null)) {
-                throw new CHttpException(409, 'Trasa uległa zmianie. Wczytaj jej aktualną wersję.');
+                throw new CHttpException(409, LcepText::t('Trasa uległa zmianie. Wczytaj jej aktualną wersję.'));
             }
             $model['routeAnalysis'] = LcEpRoutePlanning::overview($planner, $routeMode, $tiles);
             if ($request->getQuery('campaign_map') === '1') {
@@ -662,7 +667,7 @@ class LcepAdmin
     {
         header('Content-Type: text/html; charset=UTF-8');
         $script = $fieldNonce === null ? '' : " script-src 'nonce-$fieldNonce';";
-        $tileOrigin = $tiles ? ' https://tile.openstreetmap.org' : '';
+        $tileOrigin = $tiles ? ' ' . 'https://tile.openstreetmap.org' : '';
         if ($tiles) header('Referrer-Policy: strict-origin');
         header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:$tileOrigin; form-action 'self'; frame-ancestors 'self'; base-uri 'none';$script");
     }

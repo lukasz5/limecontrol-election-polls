@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 require_once __DIR__ . '/CouncilCatalog.php';
 require_once __DIR__ . '/MayorCatalog.php';
@@ -18,7 +19,7 @@ final class LcepLocalArchive
             return LcepMayorCatalog::years();
         }
         if (!isset(self::ORGANS[$organ]) || $organ === 'sejmik') {
-            throw new InvalidArgumentException('Nieobsługiwany organ.');
+            throw new InvalidArgumentException(LcepText::t('Nieobsługiwany organ.'));
         }
         return LcepCouncilCatalog::years();
     }
@@ -61,7 +62,7 @@ final class LcepLocalArchive
     {
         $parent = self::parent($area);
         if ($area === 'PL') {
-            return 'Polska';
+            return LcepText::t('Polska');
         }
         if ($parent !== null) {
             foreach (self::children($year, $organ, $parent) as $row) {
@@ -136,9 +137,9 @@ final class LcepLocalArchive
     {
         $race = $page['race'];
         if ($page['organ'] === 'mayor') {
-            return $race['office'] . ' · ' . $page['name'] . ' · tura ' . $page['round'];
+            return LcepText::t('{0} · {1} · tura {2}', [$race['office'], $page['name'], $page['round']]);
         }
-        return self::ORGANS[$page['organ']] . ' · ' . $page['name'] . ' · okręg ' . $page['district'];
+        return LcepText::t('{0} · {1} · okręg {2}', [LcepText::t(self::ORGANS[$page['organ']]), $page['name'], $page['district']]);
     }
 
     public static function options(array $page): array

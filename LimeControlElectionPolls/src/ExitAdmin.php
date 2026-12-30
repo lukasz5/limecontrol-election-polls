@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/ExitStore.php';
 require_once __DIR__ . '/ExitSensitivity.php';
 
@@ -58,7 +59,7 @@ final class LcepExitAdmin
         if ($request->requestType === 'POST') {
             $token = $request->getPost($request->csrfTokenName);
             if (!is_string($token) || !hash_equals((string)$request->csrfToken, $token)) {
-                throw new CHttpException(403, 'Odśwież formularz.');
+                throw new CHttpException(403, LcepText::t('Odśwież formularz.'));
             }
             $fields = [
                 'exitCreate'=>['title','scope','source','date','seed','frame_text','options_text','opening','change','closing','per_stratum','step','step_mode','sizes_text','size_source'],
@@ -78,7 +79,7 @@ final class LcepExitAdmin
                     case 'exitFreeze': LcepExitStore::freeze($sid, $draft); break;
                     case 'exitProtocol': LcepExitStore::protocol($sid, $draft); break;
                 }
-                App()->user->setState('exit-ok-' . $sid, 'Zapisano dane exit poll.');
+                App()->user->setState('exit-ok-' . $sid, LcepText::t('Zapisano dane exit poll.'));
                 App()->getController()->redirect(LcepAdmin::url($sid, 'exitPoll'));
             } catch (DomainException $e) {
                 http_response_code(422);
@@ -105,9 +106,9 @@ final class LcepExitAdmin
         if (!$project && $manage && $action === 'exitPoll' && $request->getQuery('preset') !== null) {
             require_once __DIR__ . '/ExitArchive.php';
             try {
-                $preset = $request->getQuery('preset') === '1' ? LcepExitArchive::preset($_GET) : null;
+                $preset = $request->getQuery('preset') === '1' ? LcepText::using('pl', static function () { return LcepExitArchive::preset($_GET); }) : null;
                 if (!$preset) {
-                    throw new DomainException('Brak kompletnej karty lub operatu dla wybranego głosowania.');
+                    throw new DomainException(LcepText::t('Brak kompletnej karty lub operatu dla wybranego głosowania.'));
                 }
                 $draft = $preset;
                 $formRows = [];

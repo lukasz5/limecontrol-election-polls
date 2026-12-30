@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignCountries.php';
 
 final class LcepMediterraneanElectionMap
@@ -21,7 +22,7 @@ final class LcepMediterraneanElectionMap
         $areas = LcepCampaignCountries::areas($country, $contest);
         unset($areas[$country]);
         if (array_diff_key($areas, $layer['features']) || array_diff_key($layer['features'], $areas)) {
-            throw new UnexpectedValueException('Zasięg granic i wyników wyborów jest różny.');
+            throw new UnexpectedValueException(LcepText::t('Zasięg granic i wyników wyborów jest różny.'));
         }
         foreach ($layer['features'] as $code=>$polygons) {
             $result = LcepCampaignCountries::result($country, $contest, $code);
@@ -30,7 +31,7 @@ final class LcepMediterraneanElectionMap
                 $number = (int)substr($code, 4);
                 foreach (self::MT_NOMINATIONS as $option=>$districts) {
                     if (!in_array($number, $districts, true)) {
-                        if ($counts[$option] !== 0) throw new UnexpectedValueException('Głosy poza listą nominacji.');
+                        if ($counts[$option] !== 0) throw new UnexpectedValueException(LcepText::t('Głosy poza listą nominacji.'));
                         unset($counts[$option]);
                     }
                 }

@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/ElectionMapData.php';
 require_once __DIR__ . '/ElectionMapCanvas.php';
 require_once __DIR__ . '/ElectionMapUnit.php';
@@ -23,7 +24,7 @@ final class LcepElectionMapAdmin
     {
         $value = $this->input($name);
         if ($value !== '' && (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D',$value,$m) || !checkdate((int)$m[2],(int)$m[3],(int)$m[1]))) {
-            throw new CHttpException(422,'Wybierz prawidłową datę.');
+            throw new CHttpException(422,LcepText::t('Wybierz prawidłową datę.'));
         }
         return $value;
     }
@@ -61,10 +62,11 @@ final class LcepElectionMapAdmin
         $contests = LcepCampaignCountries::contests($country);
         $contest = $this->input('contest',array_key_first($contests));
         $layer = LcepElectionMapData::layer($country,$contest);
+        foreach (['unit','note','metricLabel','attribution'] as $key) $layer[$key] = LcepText::t($layer[$key] ?? '');
         $features = $layer['features'];
         $oldContest = $this->input('previous',$contest);
         $defaultArea = $activity['area'] ?? $country;
-        $archiveAreas = $country === 'PL' ? [$country=>'Polska'] : LcepCampaignCountries::areas($country,$contest);
+        $archiveAreas = $country === 'PL' ? [$country=>LcepText::t('Polska')] : LcepCampaignCountries::areas($country,$contest);
         $areas = [$country=>LcepCampaignCountries::names()[$country]] + array_map(static function ($f){return $f['name'];},$features) + $archiveAreas;
         if ($country === 'PL' && !isset($areas[$defaultArea])) {
             $scope = LcepPkwCatalog::area((int)substr($contest,-4),$defaultArea);
@@ -72,15 +74,15 @@ final class LcepElectionMapAdmin
         }
         $area = $oldContest === $contest ? $this->input('area',$defaultArea) : $defaultArea;
         if (!isset($areas[$area]) && $area === $defaultArea) $area = $country;
-        if (!isset($areas[$area])) throw new CHttpException(404,'Obszar nie występuje w tych wyborach.');
+        if (!isset($areas[$area])) throw new CHttpException(404,LcepText::t('Obszar nie występuje w tych wyborach.'));
         $metrics = [];
         foreach ($features as $feature) foreach ($feature['values'] as $option=>$value) $metrics[(string)$option] = true;
         ksort($metrics,SORT_NATURAL | SORT_FLAG_CASE);
         $metric = $oldContest === $contest ? $this->input('metric') : '';
-        if ($metric !== '' && !isset($metrics[$metric])) throw new CHttpException(404,'Miara nie występuje w tych wyborach.');
+        if ($metric !== '' && !isset($metrics[$metric])) throw new CHttpException(404,LcepText::t('Miara nie występuje w tych wyborach.'));
         $from = $this->date('from');
         $to = $this->date('to');
-        if ($from && $to && $from>$to) throw new CHttpException(422,'Data końcowa poprzedza początek zakresu.');
+        if ($from && $to && $from>$to) throw new CHttpException(422,LcepText::t('Data końcowa poprzedza początek zakresu.'));
         $show = $this->input('show','both');
         if (!in_array($show,['both','events','routes','none'],true)) throw new CHttpException(400);
         $events = $routes = $eventAreas = $related = [];

@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignRoute.php';
 require_once __DIR__ . '/FieldRoutes.php';
 
@@ -11,7 +12,7 @@ final class LcepElectionMapActivities
         $result = [];
         foreach ($stops as $index=>$stop) {
             $point = LcEpRouteGeography::confirmedPoint($stop);
-            $label = $numbered ? 'Przystanek ' . ($index + 1) : (($stop['label'] ?? '') ?: $stop['location']);
+            $label = $numbered ? LcepText::t('Przystanek {0}', [($index + 1)]) : (($stop['label'] ?? '') ?: $stop['location']);
             $result[] = ['label'=>$label, 'point'=>$point];
             $id = $stop['event_id'] ?? '';
             if ($point !== null && isset($events[$id]) && $events[$id]['start'] <= $day && $events[$id]['end'] >= $day
@@ -48,7 +49,7 @@ final class LcepElectionMapActivities
         }
         if (!LcEpPollStore::canReadPlanner($key) || !LcEpPollStore::canReadPlanner($storageKey)) throw new CHttpException(403);
         $revision = $db->createCommand()->select('revision')->from(LcEpPollStore::PROJECT)->where('sid=:s', [':s'=>$storageKey])->queryScalar();
-        if ((int)$revision !== (int)$plan['revision']) throw new CHttpException(409, 'Kampania zmieniła się. Wczytaj mapę ponownie.');
+        if ((int)$revision !== (int)$plan['revision']) throw new CHttpException(409, LcepText::t('Kampania zmieniła się. Wczytaj mapę ponownie.'));
         return ['country'=>$plan['country'], 'title'=>$plan['title'], 'area'=>$plan['area'], 'events'=>array_values($events), 'routes'=>$routes];
     }
 
@@ -61,11 +62,11 @@ final class LcepElectionMapActivities
     private static function selection(array $input, string $many, string $one, int $width): array
     {
         $values = $input[$many] ?? [];
-        if (!is_array($values)) throw new DomainException('Wybierz pozycje z listy kampanii.');
+        if (!is_array($values)) throw new DomainException(LcepText::t('Wybierz pozycje z listy kampanii.'));
         if (($input[$one] ?? '') !== '') $values[] = $input[$one];
         $selected = [];
         foreach ($values as $value) {
-            if (!is_string($value) || $value === '' || strlen($value) > $width) throw new DomainException('Nieprawidłowy wybór aktywności.');
+            if (!is_string($value) || $value === '' || strlen($value) > $width) throw new DomainException(LcepText::t('Nieprawidłowy wybór aktywności.'));
             $selected[$value] = true;
         }
         return array_keys($selected);
@@ -75,16 +76,16 @@ final class LcepElectionMapActivities
     public static function publication(int $campaignId, array $input, array $available): array
     {
         if (($input['activity_form'] ?? '') === 'multiple' && ($input['activity_complete'] ?? '') !== '1') {
-            throw new DomainException('Nie odebrano pełnego wyboru. Wskaż mniej pozycji i spróbuj ponownie.');
+            throw new DomainException(LcepText::t('Nie odebrano pełnego wyboru. Wskaż mniej pozycji i spróbuj ponownie.'));
         }
         $ids = self::selection($input, 'map_events', 'event_id', 64);
         $days = self::selection($input, 'map_routes', 'map_route', 10);
         sort($days, SORT_STRING);
         $locations = ($input['event_map'] ?? '') === '1';
-        if ($locations && !$ids) throw new DomainException('Wybierz wydarzenia, których lokalizację chcesz opublikować.');
+        if ($locations && !$ids) throw new DomainException(LcepText::t('Wybierz wydarzenia, których lokalizację chcesz opublikować.'));
         $events = [];
         foreach ($ids as $id) {
-            if (!isset($available[$id])) throw new DomainException('Wybierz aktualne wydarzenie z tej kampanii.');
+            if (!isset($available[$id])) throw new DomainException(LcepText::t('Wybierz aktualne wydarzenie z tej kampanii.'));
             $event = $available[$id];
             $events[$id] = $locations ? $event : array_intersect_key($event, array_flip(['title','start','end']));
         }

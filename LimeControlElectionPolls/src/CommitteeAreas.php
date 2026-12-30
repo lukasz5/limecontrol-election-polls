@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/MayorCatalog.php';
 require_once __DIR__ . '/CouncilCatalog.php';
 require_once __DIR__ . '/CampaignPlanner.php';
@@ -14,7 +15,7 @@ final class LcEpCommitteeAreas
     private static function index(int $year): array
     {
         if (!isset(self::$indexes[$year])) {
-            $names = ['PL' => 'Polska'];
+            $names = ['PL' => LcepText::t('Polska')];
             $parents = ['PL' => null];
             foreach (LcepMayorCatalog::metadata($year)['areas'] as $code => $unit) {
                 $province = 'W:' . $unit['province'];
@@ -46,7 +47,7 @@ final class LcEpCommitteeAreas
         }
         $index = self::$indexes[$country];
         if (!isset($index['names'][$scope])) {
-            throw new DomainException('Obszar kampanii jest niedostępny w module tego kraju.');
+            throw new DomainException(LcepText::t('Obszar kampanii jest niedostępny w module tego kraju.'));
         }
         return $index;
     }
@@ -68,7 +69,7 @@ final class LcEpCommitteeAreas
     {
         $year = self::knownYear($scope);
         if ($year === null) {
-            throw new DomainException('Brak obszaru projektu w archiwum PKW.');
+            throw new DomainException(LcepText::t('Brak obszaru projektu w archiwum PKW.'));
         }
         return $year;
     }
@@ -123,7 +124,7 @@ final class LcEpCommitteeAreas
             return [$scope];
         }
         if (!is_array($requested) || count($requested) > self::MAX_SELECTED) {
-            throw new DomainException('Wybierz najwyżej cztery obszary do porównania.');
+            throw new DomainException(LcepText::t('Wybierz najwyżej cztery obszary do porównania.'));
         }
         $selected = [];
         foreach ($requested as $code) {
@@ -131,15 +132,15 @@ final class LcEpCommitteeAreas
                 continue;
             }
             if (!is_string($code) || !self::inArea($scope, $code, $index)) {
-                throw new DomainException('Wybierz jednostkę z obszaru tego projektu.');
+                throw new DomainException(LcepText::t('Wybierz jednostkę z obszaru tego projektu.'));
             }
             // Electoral and administrative boundaries may overlap without forming one tree.
             if ($country !== 'PL' && $selected) {
-                throw new DomainException('W tym kraju wybierz jeden obszar raportu.');
+                throw new DomainException(LcepText::t('W tym kraju wybierz jeden obszar raportu.'));
             }
             foreach ($selected as $other) {
                 if (self::inArea($other, $code, $index) || self::inArea($code, $other, $index)) {
-                    throw new DomainException('Wybierz odrębne obszary. Porównywane jednostki nie mogą się pokrywać.');
+                    throw new DomainException(LcepText::t('Wybierz odrębne obszary. Porównywane jednostki nie mogą się pokrywać.'));
                 }
             }
             $selected[] = $code;

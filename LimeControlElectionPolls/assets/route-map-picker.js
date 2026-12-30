@@ -109,7 +109,7 @@
         }
         layer('pins').replaceChildren(fragment);
         confirm.disabled = !selected;
-        status.textContent = 'Celownik WGS84 · ' + coordinates() + ' · powiększenie ' + view.z;
+        status.textContent = status.dataset.target.replace('{point}', coordinates()).replace('{zoom}', view.z);
     }
 
     function move(action) {
@@ -161,7 +161,7 @@
         if (useCoordinatesAsLocation) location.value = point.value;
         selected = false;
         render();
-        status.textContent = 'Uzupełniono przystanek ' + (Number(target.value) + 1) + ' · ' + point.value + '. Zapisz trasę, aby utrwalić zmianę.';
+        status.textContent = status.dataset.filled.replace('{stop}', Number(target.value) + 1).replace('{point}', point.value);
     });
     form.addEventListener('change', event => {
         if (/^stops\[\d+\]\[(point|location)\]$/.test(event.target.name || '')) render();

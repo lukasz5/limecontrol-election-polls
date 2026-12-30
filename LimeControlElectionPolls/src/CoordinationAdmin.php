@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 final class LcepCoordinationAdmin
 {
     public static function url(array $context = [], $action = 'coordination'): string
@@ -76,7 +77,7 @@ final class LcepCoordinationAdmin
             || $campaign['revision'] !== (int)$draft['revision'] || $campaign['planner_revision'] !== (int)$draft['planner_revision'])) {
             $releasePreview = null;
             $draft = [];
-            $error = 'Zestawienie zmieniło się. Wybierz aktywności ponownie.';
+            $error = LcepText::t('Zestawienie zmieniło się. Wybierz aktywności ponownie.');
             http_response_code(409);
         }
         $org = isset($context['org']) ? LcepCoordination::dashboard($context['org']) : null;

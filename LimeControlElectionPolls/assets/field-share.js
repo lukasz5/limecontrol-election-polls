@@ -8,13 +8,13 @@
     const status = document.getElementById('ep-field-share-status');
     const copy = document.getElementById('ep-field-copy');
     const share = document.getElementById('ep-field-native-share');
-    const payload = {title: 'Trasa zespołu', url: input.value};
+    const payload = {title: status.dataset.title, url: input.value};
 
     function selectLink() {
         input.focus();
         input.select();
         input.setSelectionRange(0, input.value.length);
-        status.textContent = 'Link zaznaczony. Użyj polecenia Kopiuj na swoim urządzeniu.';
+        status.textContent = status.dataset.selected;
     }
 
     copy.addEventListener('click', async () => {
@@ -24,7 +24,7 @@
         }
         try {
             await navigator.clipboard.writeText(input.value);
-            status.textContent = 'Skopiowano link.';
+            status.textContent = status.dataset.copied;
         } catch {
             selectLink();
         }

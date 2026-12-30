@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/PollStore.php';
 require_once __DIR__ . '/CoordinationAdmin.php';
 require_once __DIR__ . '/ElectionMapActivities.php';
@@ -82,13 +83,13 @@ final class LcepCoordination
 
     private static function conflict(): CHttpException
     {
-        return new CHttpException(409, 'Dane zmieniły się. Sprawdź aktualny stan przed ponownym zapisem.');
+        return new CHttpException(409, LcepText::t('Dane zmieniły się. Sprawdź aktualny stan przed ponownym zapisem.'));
     }
 
     public static function number($value, int $min = 1): int
     {
         $n = filter_var($value, FILTER_VALIDATE_INT, ['options'=>['min_range'=>$min]]);
-        if ($n === false || is_bool($value)) throw new DomainException('Nieprawidłowy identyfikator lub wersja.');
+        if ($n === false || is_bool($value)) throw new DomainException(LcepText::t('Nieprawidłowy identyfikator lub wersja.'));
         return $n;
     }
 
@@ -96,7 +97,7 @@ final class LcepCoordination
     {
         $s = $input[$field] ?? '';
         if (!is_string($s) || mb_strlen($s, 'UTF-8') > $max || ($required && trim($s) === '')) {
-            throw new DomainException('Uzupełnij pola formularza i sprawdź długość tekstu.');
+            throw new DomainException(LcepText::t('Uzupełnij pola formularza i sprawdź długość tekstu.'));
         }
         return trim($s);
     }
@@ -134,7 +135,7 @@ final class LcepCoordination
         $country = self::text($input, 'country', 2);
         $key = self::text($input, 'request_id', 32);
         if (!isset(LcEpCampaignCountries::names()[$country]) || !preg_match('/^[0-9a-f]{32}$/D', $key)) {
-            throw new DomainException('Sprawdź kraj i odśwież formularz.');
+            throw new DomainException(LcepText::t('Sprawdź kraj i odśwież formularz.'));
         }
         self::install();
         $existing = static function () use ($uid, $key, $title, $country) {
@@ -160,14 +161,14 @@ final class LcepCoordination
             $account = self::text($input, 'uid', 150);
             $uid = ctype_digit($account) ? self::number($account) : (int)self::command()->select('uid')->from('{{users}}')
                 ->where('users_name=:n', [':n'=>$account])->queryScalar();
-            if (!$uid) throw new DomainException('Wskaż istniejące konto użytkownika LimeSurvey.');
+            if (!$uid) throw new DomainException(LcepText::t('Wskaż istniejące konto użytkownika LimeSurvey.'));
             $op = $input['intent'] ?? '';
-            if (!in_array($op, ['addMember','removeMember'], true)) throw new DomainException('Wybierz operację.');
-            if ($uid === (int)$org['owner_uid']) throw new DomainException('Właściciel zachowuje dostęp do centrali.');
+            if (!in_array($op, ['addMember','removeMember'], true)) throw new DomainException(LcepText::t('Wybierz operację.'));
+            if ($uid === (int)$org['owner_uid']) throw new DomainException(LcepText::t('Właściciel zachowuje dostęp do centrali.'));
             $where = 'org_id=:i AND uid=:u';
             $params = [':i'=>$id, ':u'=>$uid];
             if ($op === 'addMember' && !self::command()->select('uid')->from('{{users}}')->where('uid=:u', [':u'=>$uid])->queryScalar()) {
-                throw new DomainException('Wskaż istniejące konto użytkownika LimeSurvey.');
+                throw new DomainException(LcepText::t('Wskaż istniejące konto użytkownika LimeSurvey.'));
             }
             self::writeOrg($org, $input['revision'] ?? null, []);
             if ($op === 'removeMember') self::command()->delete(self::MEMBER, $where, $params);
@@ -185,14 +186,14 @@ final class LcepCoordination
         if (!$name || !$p || ($p['scheme'] ?? '') !== 'https' || empty($p['host']) || isset($p['user']) || isset($p['pass'])
             || isset($p['fragment']) || isset($p['port']) || !filter_var($url, FILTER_VALIDATE_URL)
             || preg_match('/[\x00-\x20\x7f\\\\]/', $url)) {
-            throw new DomainException('Podaj nazwę materiału i poprawny adres HTTPS do udostępniania.');
+            throw new DomainException(LcepText::t('Podaj nazwę materiału i poprawny adres HTTPS do udostępniania.'));
         }
         $host = strtolower(rtrim($p['host'], '.'));
         // Only known public template / view shapes; personal editor URLs must stay within a designer account.
         if (preg_match('/(^|\.)canva\.com$/D', $host) &&
             (!in_array($host, ['www.canva.com', 'canva.com'], true)
             || !preg_match('~^/(?:templates/[A-Za-z0-9_-]+|design/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)?/view)/?$~D', $p['path'] ?? ''))) {
-            throw new DomainException('W Canvie użyj adresu widoku projektu lub katalogu szablonów.');
+            throw new DomainException(LcepText::t('W Canvie użyj adresu widoku projektu lub katalogu szablonów.'));
         }
         if (isset($p['query'])) {
             // Provider share dialogs append tracking. Strip it before publishing, reject access tokens and unknown parameters.
@@ -203,7 +204,7 @@ final class LcepCoordination
                 $canvaPreview = $param === 'mode=preview' && in_array($host, ['www.canva.com', 'canva.com'], true);
                 $resourceKey = $driveFolder && preg_match('/^resourcekey=[A-Za-z0-9_-]{1,256}$/D', $param);
                 if ($shareParam !== '' || (!$canvaPreview && !$resourceKey)) {
-                    throw new DomainException('Użyj adresu do udostępnienia utworzonego przez dostawcę materiału.');
+                    throw new DomainException(LcepText::t('Użyj adresu do udostępnienia utworzonego przez dostawcę materiału.'));
                 }
                 $shareParam = '?' . $param;
             }
@@ -218,7 +219,7 @@ final class LcepCoordination
             $org = self::office($id, true);
             $due = self::text($input, 'due', 10, false);
             if ($due !== '' && (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $due, $m) ||
-                !checkdate((int)$m[2], (int)$m[3], (int)$m[1]))) throw new DomainException('Sprawdź termin wytycznych.');
+                !checkdate((int)$m[2], (int)$m[3], (int)$m[1]))) throw new DomainException(LcepText::t('Sprawdź termin wytycznych.'));
             $brief = ['title'=>self::text($input, 'title', 180), 'body'=>self::text($input, 'body', 3000),
                 'due'=>$due, 'material'=>self::material($input), 'published_at'=>gmdate('Y-m-d H:i:s')];
             self::writeOrg($org, $input['revision'] ?? null, ['brief_version'=>(int)$org['brief_version']+1, 'brief'=>self::json($brief)]);
@@ -267,9 +268,9 @@ final class LcepCoordination
             $plan = LcEpPollStore::planner(-$campaign);
             $code = self::text($input, 'join_code', 32);
             $org = self::row(self::ORG, 'join_code=:c AND country=:k', [':c'=>$code, ':k'=>$plan['country']], true);
-            if (!$org) throw new DomainException('Sprawdź kod centrali i kraj kampanii.');
+            if (!$org) throw new DomainException(LcepText::t('Sprawdź kod centrali i kraj kampanii.'));
             $kind = self::text($input, 'kind', 12);
-            if (!isset(self::KINDS[$kind])) throw new DomainException('Wybierz rodzaj zespołu.');
+            if (!isset(self::KINDS[$kind])) throw new DomainException(LcepText::t('Wybierz rodzaj zespołu.'));
             $link = self::link($campaign, true);
             if ($link && $link['state'] !== 'closed') throw self::conflict();
             self::writeLink($campaign, $link, $input['revision'] ?? null, ['org_id'=>$org['id'], 'state'=>'pending', 'kind'=>$kind,
@@ -293,9 +294,9 @@ final class LcepCoordination
             $op = $input['intent'] ?? '';
             if ($op === 'approve' && $link['state'] === 'pending') $changes = ['state'=>'active'];
             elseif ($op === 'allocation' && $link['state'] === 'active') {
-                if (!$link['currency']) throw new DomainException('Poproś zespół o publikację zestawienia z walutą kampanii.');
+                if (!$link['currency']) throw new DomainException(LcepText::t('Poproś zespół o publikację zestawienia z walutą kampanii.'));
                 $raw = $input['allocation_amount'] ?? null;
-                if (!is_string($raw)) throw new DomainException('Podaj kwotę przydziału lub wyczyść pole, aby zdjąć przydział.');
+                if (!is_string($raw)) throw new DomainException(LcepText::t('Podaj kwotę przydziału lub wyczyść pole, aby zdjąć przydział.'));
                 $changes = ['allocation_cents'=>LcEpCampaignPlanner::money(trim($raw))];
             } elseif ($op === 'disconnect') $changes = self::closed();
             else throw self::conflict();
@@ -346,7 +347,7 @@ final class LcepCoordination
                     'published_at'=>gmdate('Y-m-d H:i:s')] + $published;
                 $encoded = self::json($snapshot);
                 // MariaDB/MySQL TEXT is limited to 65,535 bytes, including UTF-8 and JSON punctuation.
-                if (strlen($encoded) > 65535) throw new DomainException('Zestawienie jest za duże. Wybierz mniej tras lub wydarzeń.');
+                if (strlen($encoded) > 65535) throw new DomainException(LcepText::t('Zestawienie jest za duże. Wybierz mniej tras lub wydarzeń.'));
                 if ($op === 'previewPublication') {
                     if (self::number($input['revision'] ?? null) !== (int)$link['revision']) throw self::conflict();
                     return $snapshot;

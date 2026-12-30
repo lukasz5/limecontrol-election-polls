@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/src/Text.php';
 require_once __DIR__ . '/src/PkwCatalog.php';
 require_once __DIR__ . '/src/PollStore.php';
 require_once __DIR__ . '/src/Admin.php';
@@ -11,7 +12,7 @@ require_once __DIR__ . '/src/ElectionMapAdmin.php';
 class LimeControlElectionPolls extends PluginBase
 {
     protected static $name = 'LimeControlElectionPolls';
-    protected static $description = 'Planer kampanii, centrala i zespoły, mapy, materiały, sondaże i polski moduł exit poll';
+    protected static $description = 'Planer kampanii, centrala i zespoły, mapy, materiały, sondaże i polski moduł exit poll. Campaign planner, headquarters and teams, maps, materials, polls and a Polish exit poll module';
 
     public function init()
     {
@@ -34,11 +35,11 @@ class LimeControlElectionPolls extends PluginBase
     public function getGlobalBasePermissions()
     {
         $this->getEvent()->append('globalBasePermissions', ['lcep_planner' => [
-            'title' => 'Planer kampanii wyborczej', 'description' => 'Tworzenie samodzielnych kampanii. Odczyt i aktualizacja dotyczą planerów dostępnych przez obie ankiety. W samodzielnej kampanii dostęp nadaje właściciel.',
+            'title' => LcepText::t('Planer kampanii wyborczej'), 'description' => LcepText::t('Tworzenie samodzielnych kampanii. Odczyt i aktualizacja dotyczą planerów dostępnych przez obie ankiety. W samodzielnej kampanii dostęp nadaje właściciel.'),
             'img' => 'ri-calendar-line', 'read' => true, 'update' => true,
             'create' => true, 'delete' => false, 'import' => false, 'export' => false,
         ], 'lcep_committee_report' => [
-            'title' => 'Raport dla komitetu', 'description' => 'Porównanie zbiorczego poparcia, wydarzeń i kosztów w projektach, do których użytkownik ma dostęp do obu ankiet.',
+            'title' => LcepText::t('Raport dla komitetu'), 'description' => LcepText::t('Porównanie zbiorczego poparcia, wydarzeń i kosztów w projektach, do których użytkownik ma dostęp do obu ankiet.'),
             'img' => 'ri-bar-chart-line', 'read' => true, 'update' => false,
             'create' => false, 'delete' => false, 'import' => false, 'export' => false,
         ]]);
@@ -62,19 +63,19 @@ class LimeControlElectionPolls extends PluginBase
         }
         $items = $event->get('menuItems') ?: [];
         if (LcEpPollStore::canRead($sid)) {
-            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => 'Sondaże wyborcze',
+            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => LcepText::t('Sondaże wyborcze'),
                 'href' => LcepAdmin::url($sid, 'panel'), 'iconClass' => 'ri-bar-chart-line']);
         }
         if (LcEpPollStore::canReadPlanner($sid)) {
-            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => 'Planer kampanii',
+            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => LcepText::t('Planer kampanii'),
                 'href' => LcepAdmin::url($sid, 'panel', ['tab' => 'planner']), 'iconClass' => 'ri-calendar-line']);
         }
         if (LcEpPollStore::canReadCommittee($sid)) {
-            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => 'Raport dla komitetu',
+            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => LcepText::t('Raport dla komitetu'),
                 'href' => LcepAdmin::url($sid, 'panel', ['tab' => 'committee']), 'iconClass' => 'ri-bar-chart-line']);
         }
         if (LcepExitAdmin::canView($sid)) {
-            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => 'Exit poll',
+            $items[] = new \LimeSurvey\Menu\MenuItem(['label' => LcepText::t('Exit poll'),
                 'href' => LcepAdmin::url($sid, 'exitPoll'), 'iconClass' => 'ri-survey-line']);
         }
         $event->set('menuItems', $items);
@@ -84,7 +85,7 @@ class LimeControlElectionPolls extends PluginBase
     {
         if (!App()->user->isGuest) {
             $this->getEvent()->append('extraMenus', [new \LimeSurvey\Menu\Menu([
-                'label' => 'Planery kampanii', 'href' => LcepAdmin::projectsUrl(), 'iconClass' => 'ri-calendar-line',
+                'label' => LcepText::t('Planery kampanii'), 'href' => LcepAdmin::projectsUrl(), 'iconClass' => 'ri-calendar-line',
             ])]);
         }
     }

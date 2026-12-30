@@ -27,7 +27,7 @@ async function install(page, base, version, isUpdate = false) {
   const pluginId = await plugin.getAttribute('data-id');
   if (isUpdate) {
     assert.equal((await page.goto(manager + '/configure?id=' + pluginId)).status(), 200);
-    const installed = page.locator('#overview .row').filter({has:page.getByText('Version:',{exact:true})});
+    const installed = page.locator('#overview .row').filter({has:page.getByText(/^\s*(Version|Wersja):\s*$/)});
     assert.equal(await installed.locator('.col-md-8').innerText(), version, 'Native plugin registry version after update');
     return;
   }

@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignRoute.php';
 
 /** A published day is independent of its editable itinerary. Access always requires an authenticated account. */
@@ -31,7 +32,7 @@ final class LcEpFieldRoutes
 
     private static function day($value): string
     {
-        if (!LcEpCampaignRoute::validDay($value)) throw new DomainException('Wybierz dzień trasy.');
+        if (!LcEpCampaignRoute::validDay($value)) throw new DomainException(LcepText::t('Wybierz dzień trasy.'));
         return $value;
     }
 
@@ -87,7 +88,7 @@ final class LcEpFieldRoutes
             $value = $query->queryScalar();
             if ($value !== false) return json_decode($value, true, 8, JSON_THROW_ON_ERROR)['stops'];
         }
-        throw new DomainException('Wybierz zatwierdzoną trasę terenową tej kampanii.');
+        throw new DomainException(LcepText::t('Wybierz zatwierdzoną trasę terenową tej kampanii.'));
     }
 
     public static function manage($key, $day, ?array $planner = null): ?array
@@ -113,12 +114,12 @@ final class LcEpFieldRoutes
             $value = preg_split('/[\s,;]+/u', trim($value), -1, PREG_SPLIT_NO_EMPTY);
         }
         if (!is_array($value) || count($value) > 200) {
-            throw new DomainException('Podaj do 200 identyfikatorów kont zespołu.');
+            throw new DomainException(LcepText::t('Podaj do 200 identyfikatorów kont zespołu.'));
         }
         $uids = [];
         foreach ($value as $v) {
             $uid = filter_var($v, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1, 'max_range'=>2147483647]]);
-            if ((!is_string($v) && !is_int($v)) || $uid === false) throw new DomainException('Sprawdź identyfikatory kont odbiorców.');
+            if ((!is_string($v) && !is_int($v)) || $uid === false) throw new DomainException(LcepText::t('Sprawdź identyfikatory kont odbiorców.'));
             $uids[$uid] = $uid;
         }
         sort($uids, SORT_NUMERIC);
@@ -129,7 +130,7 @@ final class LcEpFieldRoutes
     {
         if (!$uids) return;
         $n = App()->db->createCommand()->select('COUNT(*)')->from('{{users}}')->where(['in', 'uid', $uids])->queryScalar();
-        if ((int)$n !== count($uids)) throw new DomainException('Co najmniej jeden identyfikator odbiorcy nie wskazuje istniejącego konta.');
+        if ((int)$n !== count($uids)) throw new DomainException(LcepText::t('Co najmniej jeden identyfikator odbiorcy nie wskazuje istniejącego konta.'));
     }
 
     private static function stopKeys(array $stops): array
@@ -164,7 +165,7 @@ final class LcEpFieldRoutes
         $changes['row_revision'] = (int)$row['row_revision'] + 1;
         $saved = App()->db->createCommand()->update(self::TABLE, $changes,
             'share_id=:id AND row_revision=:v', [':id'=>$row['share_id'],':v'=>(int)$row['row_revision']]);
-        if (!$saved) throw new CHttpException(409, 'Stan trasy zmienił się. Odśwież widok.');
+        if (!$saved) throw new CHttpException(409, LcepText::t('Stan trasy zmienił się. Odśwież widok.'));
     }
 
     public static function publish($key, array $input): void { self::change($key, $input, 'publish'); }
@@ -188,15 +189,15 @@ final class LcEpFieldRoutes
                 $row = LcEpPollStore::lockedRows(self::forDay($storageKey, $day))[0] ?? null;
                 self::existingRecipients($uids);
                 if ($operation !== 'publish') {
-                    if (!$row || !$row['active']) throw new DomainException('Najpierw udostępnij trasę na ten dzień.');
+                    if (!$row || !$row['active']) throw new DomainException(LcepText::t('Najpierw udostępnij trasę na ten dzień.'));
                     $changes = ['recipients'=>self::encode($uids)];
                     if ($operation === 'revoke') $changes['active'] = 0;
                     self::updateRow($row, $changes);
                     return;
                 }
-                if (!$planner || (int)$revision !== $planner['revision']) throw new CHttpException(409, 'Trasa zmieniła się. Odśwież formularz.');
+                if (!$planner || (int)$revision !== $planner['revision']) throw new CHttpException(409, LcepText::t('Trasa zmieniła się. Odśwież formularz.'));
                 $snapshot = self::snapshot($planner);
-                if (!$snapshot['stops']) throw new DomainException('Przed udostępnieniem zapisz co najmniej jeden przystanek.');
+                if (!$snapshot['stops']) throw new DomainException(LcepText::t('Przed udostępnieniem zapisz co najmniej jeden przystanek.'));
                 $data = ['active'=>1,'recipients'=>self::encode($uids),'snapshot'=>self::encode($snapshot)];
                 if (!$row) {
                     $db->createCommand()->insert(self::TABLE, $data + ['sid'=>$storageKey,'route_day'=>$day,
@@ -240,10 +241,10 @@ final class LcEpFieldRoutes
         try {
             $row = self::fieldRow($shareId, true);
             $version = filter_var($version, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
-            if ($version !== (int)$row['version']) throw new CHttpException(409, 'Trasa została ponownie zatwierdzona. Wczytaj aktualną listę przystanków.');
+            if ($version !== (int)$row['version']) throw new CHttpException(409, LcepText::t('Trasa została ponownie zatwierdzona. Wczytaj aktualną listę przystanków.'));
             $index = filter_var($stop, FILTER_VALIDATE_INT, ['options'=>['min_range'=>0,'max_range'=>LcEpCampaignRoute::MAX_STOPS-1]]);
             $visits = json_decode($row['visits'], true, 4, JSON_THROW_ON_ERROR);
-            if ($index === false || !array_key_exists($index, $visits)) throw new DomainException('Wybierz przystanek udostępnionej trasy.');
+            if ($index === false || !array_key_exists($index, $visits)) throw new DomainException(LcepText::t('Wybierz przystanek udostępnionej trasy.'));
             if (!$visits[$index]) {
                 $visits[$index] = true;
                 self::updateRow($row, ['visits'=>self::encode($visits)]);

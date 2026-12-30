@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 final class LcepUsArchive
 {
@@ -27,8 +28,8 @@ final class LcepUsArchive
         $labels = [
             'TRUMP' => 'Donald J. Trump',
             'HARRIS' => 'Kamala D. Harris',
-            'NONE OF THESE CANDIDATES' => 'Żaden z tych kandydatów',
-            'WRITE-INS (SCATTERED)' => 'Pozostałe głosy na dopisane osoby',
+            'NONE OF THESE CANDIDATES' => LcepText::t('Żaden z tych kandydatów'),
+            'WRITE-INS (SCATTERED)' => LcepText::t('Pozostałe głosy na dopisane osoby'),
         ];
         return [
             'year' => $data['year'],

@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignCountries.php';
 
 final class LcepExtraElectionMap
@@ -17,7 +18,7 @@ final class LcepExtraElectionMap
         if (!in_array($contest, $layer['contests'], true)) return null;
         $areas = LcepCampaignCountries::areas($country, $contest);
         foreach ($layer['features'] as $area => $polygons) {
-            if (!isset($areas[$area])) throw new UnexpectedValueException('Brak jednostki wyników ' . $area);
+            if (!isset($areas[$area])) throw new UnexpectedValueException(LcepText::t('Brak jednostki wyników {0}', [$area]));
             $result = LcepCampaignCountries::result($country, $contest, $area);
             $counts = [];
             foreach ($result['rows'] as $row) $counts[$row[0]] = (int)$row[1];

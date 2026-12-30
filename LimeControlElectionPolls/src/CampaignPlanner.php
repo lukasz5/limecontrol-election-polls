@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 final class LcEpCampaignPlanner
 {
@@ -11,7 +12,7 @@ final class LcEpCampaignPlanner
         }
         if ((!is_string($value) && !is_int($value))
             || !preg_match('/^([0-9]{1,9})(?:[,.]([0-9]{1,2}))?$/D', trim((string)$value), $matches)) {
-            throw new DomainException('Koszt podaj w walucie kampanii od 0 do 999999999,99, z najwyżej dwiema cyframi po przecinku.');
+            throw new DomainException(LcepText::t('Koszt podaj w walucie kampanii od 0 do 999999999,99, z najwyżej dwiema cyframi po przecinku.'));
         }
         return (int)$matches[1] * 100 + (int)str_pad($matches[2] ?? '', 2, '0');
     }
@@ -25,20 +26,20 @@ final class LcEpCampaignPlanner
         $first = $project['wave1'];
         $second = $project['wave2'];
         if ($end < $first['start']) {
-            return 'Przed falą 1';
+            return LcepText::t('Przed falą 1');
         }
         if ($start > $second['end']) {
-            return 'Po fali 2';
+            return LcepText::t('Po fali 2');
         }
         $inFirst = $start <= $first['end'];
         $inSecond = $end >= $second['start'];
         if ($inFirst && $inSecond) {
-            return 'W trakcie fal 1 i 2';
+            return LcepText::t('W trakcie fal 1 i 2');
         }
         if ($inFirst) {
-            return 'W trakcie fali 1';
+            return LcepText::t('W trakcie fali 1');
         }
-        return $inSecond ? 'W trakcie fali 2' : 'Między falami';
+        return $inSecond ? LcepText::t('W trakcie fali 2') : LcepText::t('Między falami');
     }
 
     public static function budget(array $events, array $tasks)

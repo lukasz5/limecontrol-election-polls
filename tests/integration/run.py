@@ -22,6 +22,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCHIVES = {
+    "b37650df05f22d12457dc69f05dca672b541cafed1653fc11aaec88fa09d46af": "6.17.19",  # official ZIP
     "2f33d1d3f7a2ca2a0910ae7abd017838850949d7f0606c89ee885adfa6797c31": "6.17.19",
     "cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f": "7.11.0",
     "7f256fcc37f35a406688257d2ac6a370f94c4494a00706f54a504efcfea1f261": "7.16.0",
@@ -149,6 +150,11 @@ def exercise(base, env, version, tree, php):
     committee_uid, = [line.split("=", 1)[1] for line in fixture.stdout.splitlines() if line.startswith("LCEP_TEST_COMMITTEE_UID=")]
     assert committee_uid.isdigit() and int(committee_uid) > 0
     env["LCEP_TEST_COMMITTEE_UID"] = committee_uid
+    catalog = tree / "tmp/english-interface.json"
+    with catalog.open("w") as out:
+        subprocess.run([php, "-r", "echo json_encode(require $argv[1]);", str(ROOT / "LimeControlElectionPolls/lang/en.php")],
+                       check=True, stdout=out)
+    env["LCEP_ENGLISH_CATALOG"] = str(catalog)
     subprocess.run(["node", str(ROOT / "tests/integration/browser.cjs"), base, *map(str, sids)], env=env, check=True)
 
 def exercise_campaign(base, env, tree, php, mode):

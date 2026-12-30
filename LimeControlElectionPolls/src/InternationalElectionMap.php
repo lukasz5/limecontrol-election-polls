@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignCountries.php';
 
 /** Match geometry to the existing archive before reading results for the selected election/round. */
@@ -17,7 +18,7 @@ final class LcepInternationalElectionMap
         $areas = LcepCampaignCountries::areas($country, $contest);
         $features = [];
         foreach ($layer['features'] as $code=>$polygons) {
-            if (!isset($areas[$code])) throw new UnexpectedValueException('Geometria nie ma odpowiednika w wybranych wynikach: ' . $code);
+            if (!isset($areas[$code])) throw new UnexpectedValueException(LcepText::t('Geometria nie ma odpowiednika w wybranych wynikach: {0}', [$code]));
             $table = LcepCampaignCountries::result($country, $contest, $code);
             $features[$code] = ['name'=>$areas[$code], 'polygons'=>$polygons, 'values'=>self::values($country, $table['rows'])];
         }

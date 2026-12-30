@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/CampaignMaterials.php';
 
 final class LcepMaterialsAdmin
@@ -36,12 +37,12 @@ final class LcepMaterialsAdmin
             $pending = LcepMaterialSession::pending($r->getQuery('state'));
             $id = $pending['campaign'];
             LcepCampaignMaterials::access($id, $pending['edit']);
-            $notice = 'Połączono konto Canva.';
+            $notice = LcepText::t('Połączono konto Canva.');
             try {
                 $token = $this->providers->exchange($pending, $r->getQuery('code'));
                 LcepMaterialSession::put('canva.' . $id, $token, $token['ttl']);
             } catch (DomainException $error) {
-                $notice = $r->getQuery('error') ? 'Połączenie z Canva nie zostało zatwierdzone.' : $error->getMessage();
+                $notice = $r->getQuery('error') ? LcepText::t('Połączenie z Canva nie zostało zatwierdzone.') : $error->getMessage();
             }
             $this->finish($id, $notice);
             return;
@@ -87,7 +88,7 @@ final class LcepMaterialsAdmin
     private function account(string $name, int $id): array
     {
         $account = LcepMaterialSession::get($name . '.' . $id);
-        if (!$account) throw new DomainException('Połącz swoje konto ' . ($name === 'canva' ? 'Canva' : 'Nextcloud') . ' w tej kampanii.');
+        if (!$account) throw new DomainException(LcepText::t('Połącz swoje konto {0} w tej kampanii.', [$name === 'canva' ? 'Canva' : 'Nextcloud']));
         return $account;
     }
 
@@ -106,15 +107,15 @@ final class LcepMaterialsAdmin
                 LcepCampaignMaterials::attach($id,$link['provider'],$link['target'],LcepCampaignMaterials::label($r->getPost('label')));
                 break;
             case 'cloudConnect':
-                if (!LcepMaterialSession::available() || !LcepMaterialProviders::cloudBase()) throw new DomainException('Administrator musi skonfigurować połączenie Nextcloud.');
+                if (!LcepMaterialSession::available() || !LcepMaterialProviders::cloudBase()) throw new DomainException(LcepText::t('Administrator musi skonfigurować połączenie Nextcloud.'));
                 $account = LcepMaterialProviders::cloudLogin($r->getPost('cloud_user'),$r->getPost('app_password'));
                 $this->providers->cloud($account,'',false);
                 LcepMaterialSession::put($cloud,$account,28800);
-                $this->finish($id,'Połączono konto Nextcloud.');
+                $this->finish($id,LcepText::t('Połączono konto Nextcloud.'));
                 return;
             case 'cloudAttach':
                 $path = LcepMaterialProviders::cloudPath($r->getPost('path'));
-                if ($path === '') throw new DomainException('Wybierz folder lub plik z listy.');
+                if ($path === '') throw new DomainException(LcepText::t('Wybierz folder lub plik z listy.'));
                 $object = $this->providers->cloud($this->account('cloud',$id),$path,false);
                 LcepCampaignMaterials::attach($id,'nextcloud',LcepMaterialProviders::cloudBase() . '/index.php/f/' . $object['id'],$object['title']);
                 break;
@@ -127,7 +128,7 @@ final class LcepMaterialsAdmin
             case 'canvaForget':
                 LcepMaterialSession::forget($intent === 'cloudForget' ? $cloud : $canva);
                 if ($intent === 'canvaForget') LcepMaterialSession::forget('oauth');
-                $this->finish($id,'Odłączono konto w tej sesji.');
+                $this->finish($id,LcepText::t('Odłączono konto w tej sesji.'));
                 return;
             case 'createDesign':
                 $account = $this->account('canva',$id);
@@ -140,12 +141,12 @@ final class LcepMaterialsAdmin
                 break;
             case 'remove':
                 LcepCampaignMaterials::remove($id,$r->getPost('material_id'));
-                $this->finish($id,'Usunięto pozycję z biblioteki kampanii.');
+                $this->finish($id,LcepText::t('Usunięto pozycję z biblioteki kampanii.'));
                 return;
             default:
                 throw new CHttpException(404);
         }
-        $this->finish($id,'Materiał znajduje się w bibliotece kampanii.');
+        $this->finish($id,LcepText::t('Materiał znajduje się w bibliotece kampanii.'));
     }
 
     private function open(int $id, $key): void
@@ -156,7 +157,7 @@ final class LcepMaterialsAdmin
             $url = LcepMaterialProviders::designUrl($design,(bool)LcEpPollStore::canEditPlanner(-$id));
         } elseif ($row['provider'] === 'nextcloud') {
             $base = LcepMaterialProviders::cloudBase();
-            if (!$base || !preg_match('~^' . preg_quote($base,'~') . '/index\.php/f/[1-9][0-9]{0,19}$~D',$row['target'])) throw new DomainException('Sprawdź konfigurację serwera Nextcloud.');
+            if (!$base || !preg_match('~^' . preg_quote($base,'~') . '/index\.php/f/[1-9][0-9]{0,19}$~D',$row['target'])) throw new DomainException(LcepText::t('Sprawdź konfigurację serwera Nextcloud.'));
             $url = $row['target'];
         } else {
             $url = LcepCampaignMaterials::link($row['target'])['target'];

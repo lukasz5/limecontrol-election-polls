@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /**
  * Read-only official provincial assembly results. Read one territorial shard
@@ -25,7 +26,7 @@ final class LcepPkwCatalog
     public static function metadata(int $year): array
     {
         if (!in_array($year, self::years(), true)) {
-            throw new InvalidArgumentException('Nieobsługiwany rok wyborów do sejmików.');
+            throw new InvalidArgumentException(LcepText::t('Nieobsługiwany rok wyborów do sejmików.'));
         }
         if (!isset(self::$manifests[$year])) {
             $content = file_get_contents(self::DATA . $year . '.json');
@@ -33,7 +34,7 @@ final class LcepPkwCatalog
             if (!is_array($meta) || ($meta['schema'] ?? null) !== 1 || ($meta['year'] ?? null) !== $year
                 || !preg_match('/^' . $year . '-[0-9a-f]{16}$/D', $meta['revision'] ?? '')
                 || empty($meta['shards']) || empty($meta['ballots']) || empty($meta['committees'])) {
-                throw new RuntimeException('Brak poprawnego manifestu danych PKW dla roku ' . $year . '.');
+                throw new RuntimeException(LcepText::t('Brak poprawnego manifestu danych PKW dla roku {0}.', [$year]));
             }
             self::$manifests[$year] = $meta;
         }
@@ -46,11 +47,11 @@ final class LcepPkwCatalog
         if (self::$lastShard !== $cacheKey) {
             $contents = file_get_contents(self::DATA . $cacheKey . '.json');
             if ($contents === false || hash('sha256', $contents) !== $meta['shards'][$bucket]) {
-                throw new RuntimeException('Dane PKW są niekompletne. Sprawdź instalację paczki.');
+                throw new RuntimeException(LcepText::t('Dane PKW są niekompletne. Sprawdź instalację paczki.'));
             }
             $records = json_decode($contents, true);
             if (!is_array($records)) {
-                throw new RuntimeException('Nie można odczytać wyników PKW.');
+                throw new RuntimeException(LcepText::t('Nie można odczytać wyników PKW.'));
             }
             self::$records = $records;
             self::$lastShard = $cacheKey;
@@ -76,7 +77,7 @@ final class LcepPkwCatalog
                 }
             }
             asort($list, SORT_NATURAL | SORT_FLAG_CASE);
-            $areas[$year] = ['PL' => 'Polska'] + $list;
+            $areas[$year] = ['PL' => LcepText::t('Polska')] + $list;
         }
         return $areas[$year];
     }

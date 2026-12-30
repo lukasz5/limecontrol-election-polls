@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 require_once __DIR__ . '/PkwCatalog.php';
 
@@ -12,12 +13,12 @@ final class LcepBallot
         if (!in_array($wave, [1, 2], true) || !in_array($year, LcepPkwCatalog::years(), true)
             || ($area['level'] ?? '') !== 'okreg' || !is_string($code)
             || !preg_match('/^D:(\d{2}):([1-9]\d*)$/D', $code, $parts)) {
-            throw new DomainException('Wybierz okręg sejmikowy, rok wyborów i falę 1 lub 2.');
+            throw new DomainException(LcepText::t('Wybierz okręg sejmikowy, rok wyborów i falę 1 lub 2.'));
         }
         $catalog = LcepPkwCatalog::metadata($year);
         $numbers = $catalog['ballots'][$code] ?? [];
         if (!$numbers) {
-            throw new DomainException('Brak zarejestrowanych list w wybranym okręgu.');
+            throw new DomainException(LcepText::t('Brak zarejestrowanych list w wybranym okręgu.'));
         }
         $province = LcepPkwCatalog::area($year, 'W:' . $parts[1])['name'];
         $location = 'woj. ' . $province . ', okręg nr ' . $parts[2];
@@ -37,18 +38,18 @@ final class LcepBallot
     public static function survey(int $wave, array $options, string $title, string $description, string $question): string
     {
         if (!in_array($wave, [1, 2], true) || !$options || array_intersect(array_keys($options), ['DK','REF','NOST'])) {
-            throw new DomainException('Niepoprawny wariant historycznej karty wyborczej.');
+            throw new DomainException(LcepText::t('Niepoprawny wariant historycznej karty wyborczej.'));
         }
         foreach (array_keys($options) as $option) {
             if (!preg_match('/^[a-zA-Z0-9]{1,5}$/D', (string) $option)) {
-                throw new DomainException('Niepoprawny kod opcji w karcie.');
+                throw new DomainException(LcepText::t('Niepoprawny kod opcji w karcie.'));
             }
         }
         $doc = new DOMDocument();
         $doc->preserveWhiteSpace = false;
         $doc->formatOutput = true;
         if (!$doc->load(dirname(__DIR__) . '/examples/fala-' . $wave . '.lss', LIBXML_NONET)) {
-            throw new RuntimeException('Nie udało się odczytać wzoru fali w paczce wtyczki.');
+            throw new RuntimeException(LcepText::t('Nie udało się odczytać wzoru fali w paczce wtyczki.'));
         }
         $xpath = new DOMXPath($doc);
         $answers = $xpath->query('/document/answers/rows')->item(0);

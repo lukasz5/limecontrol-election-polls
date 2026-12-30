@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Campaigns use a stable negative planner key, separate from native positive survey IDs. */
 trait LcEpIndependentCampaigns
@@ -70,7 +71,7 @@ trait LcEpIndependentCampaigns
         $title = self::text($input, 'title', 180);
         $country = $input['country'] ?? 'PL';
         if (!is_string($country) || !isset(LcEpCampaignCountries::names()[$country])) {
-            throw new DomainException('Wybierz kraj z dostępnych modułów wyborczych.');
+            throw new DomainException(LcepText::t('Wybierz kraj z dostępnych modułów wyborczych.'));
         }
         $defaultArea = $country === 'PL' ? 'PL' : array_key_first(LcEpCampaignCountries::territories($country));
         $area = self::geography($input + ['area'=>$defaultArea], $country);
@@ -79,7 +80,7 @@ trait LcEpIndependentCampaigns
         // Forms from earlier releases carried amounts in PLN, including foreign campaigns.
         $currency = $input['currency'] ?? 'PLN';
         if (!in_array($currency, LcEpCampaignCountries::currencies(), true)) {
-            throw new DomainException('Wybierz obsługiwaną walutę budżetu.');
+            throw new DomainException(LcepText::t('Wybierz obsługiwaną walutę budżetu.'));
         }
         $settings = json_encode($project + ['country'=>$country, 'currency'=>$currency], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         $receipt = $project;
@@ -142,7 +143,7 @@ trait LcEpIndependentCampaigns
         $uid = self::integer($uid, 1);
         $revision = self::integer($revision, 1);
         if (!in_array($role, ['read','edit','remove'], true)) {
-            throw new DomainException('Wybierz uprawnienie do kampanii.');
+            throw new DomainException(LcepText::t('Wybierz uprawnienie do kampanii.'));
         }
         $db = App()->db;
         $tx = $db->beginTransaction();
@@ -153,10 +154,10 @@ trait LcEpIndependentCampaigns
             }
             $owner = $db->createCommand()->select('owner_uid')->from(self::CAMPAIGN)->where('id=:i', [':i'=>$id])->queryScalar();
             if ((int)$owner === $uid) {
-                throw new DomainException('Właściciel kampanii zachowuje dostęp do zarządzania.');
+                throw new DomainException(LcepText::t('Właściciel kampanii zachowuje dostęp do zarządzania.'));
             }
             if ($role !== 'remove' && !$db->createCommand()->select('uid')->from('{{users}}')->where('uid=:u', [':u'=>$uid])->queryScalar()) {
-                throw new DomainException('Wskaż istniejące konto użytkownika.');
+                throw new DomainException(LcepText::t('Wskaż istniejące konto użytkownika.'));
             }
             $where = 'campaign_id=:i AND uid=:u';
             $params = [':i'=>$id, ':u'=>$uid];
@@ -200,7 +201,7 @@ trait LcEpIndependentCampaigns
         try {
             $row = self::authorizedRow($key, true, true, true);
             if (!$row) {
-                throw new DomainException('Najpierw utwórz kampanię.');
+                throw new DomainException(LcepText::t('Najpierw utwórz kampanię.'));
             }
             $key = (int)$row['sid'];
             $old = self::itemQuery(self::OPERATION, $key, $requestId)->select('digest')->queryScalar();

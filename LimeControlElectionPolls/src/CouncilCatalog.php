@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Historical council ballots. Each shard contains neighbouring authorities for one election. */
 final class LcepCouncilCatalog
@@ -19,7 +20,7 @@ final class LcepCouncilCatalog
     public static function metadata(int $year): array
     {
         if (!in_array($year, self::years(), true)) {
-            throw new InvalidArgumentException('Nieobsługiwany rok wyborów do rad.');
+            throw new InvalidArgumentException(LcepText::t('Nieobsługiwany rok wyborów do rad.'));
         }
         if (!isset(self::$manifests[$year])) {
             $json = file_get_contents(self::DATA . $year . '.json');
@@ -27,7 +28,7 @@ final class LcepCouncilCatalog
             if (($meta['year'] ?? 0) !== $year || ($meta['schema'] ?? 0) !== 1 ||
                 !preg_match('/^' . $year . '-[a-f0-9]{16}$/D', $meta['revision'] ?? '') ||
                 empty($meta['shards']) || empty($meta['coverage']) || empty($meta['areas'])) {
-                throw new RuntimeException('Błąd odczytu katalogu wyborów do rad z roku ' . $year . '.');
+                throw new RuntimeException(LcepText::t('Błąd odczytu katalogu wyborów do rad z roku {0}.', [$year]));
             }
             self::$manifests[$year] = $meta;
         }
@@ -69,11 +70,11 @@ final class LcepCouncilCatalog
         if (self::$bucket !== $key) {
             $raw = file_get_contents(self::DATA . $key . '.json');
             if ($raw === false || hash('sha256', $raw) !== $meta['shards'][$bucket]) {
-                throw new RuntimeException('Niekompletne archiwum wyborów do rad.');
+                throw new RuntimeException(LcepText::t('Niekompletne archiwum wyborów do rad.'));
             }
             self::$records = json_decode($raw, true);
             if (!isset(self::$records['units'], self::$records['committees'], self::$records['stations'])) {
-                throw new RuntimeException('Niepoprawny format wyników wyborów do rad.');
+                throw new RuntimeException(LcepText::t('Niepoprawny format wyników wyborów do rad.'));
             }
             self::$bucket = $key;
         }
@@ -88,7 +89,7 @@ final class LcepCouncilCatalog
         $districts = [];
         foreach (self::$records['units'][$unit] as $number => $race) {
             $districts[] = [
-                'code' => (string) $number, 'name' => 'Okręg nr ' . $number,
+                'code' => (string) $number, 'name' => LcepText::t('Okręg nr {0}', [$number]),
                 'status' => $race[0], 'valid_votes' => $race[1], 'seats' => $race[2],
             ];
         }
@@ -114,7 +115,7 @@ final class LcepCouncilCatalog
             $precincts[$code] = ['name' => self::$records['stations'][$station[2]],
                 'valid_votes' => $station[0], 'votes' => $station[1] === null ? null : array_combine($codes, $station[1])];
         }
-        return ['name' => 'Okręg nr ' . $district, 'status' => $status,
+        return ['name' => LcepText::t('Okręg nr {0}', [$district]), 'status' => $status,
             'valid_votes' => $valid, 'seats' => $seats, 'options' => $options, 'precincts' => $precincts];
     }
 }

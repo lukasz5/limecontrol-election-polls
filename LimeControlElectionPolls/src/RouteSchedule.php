@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** A one-day, open itinerary. The first stop is the starting location. */
 final class LcEpRouteSchedule
@@ -12,7 +13,7 @@ final class LcEpRouteSchedule
     private static function clock($value): int
     {
         if (!is_string($value) || !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $value)) {
-            throw new DomainException('Podaj godzinę w formacie GG:MM.');
+            throw new DomainException(LcepText::t('Podaj godzinę w formacie GG:MM.'));
         }
         return 3600 * (int)substr($value, 0, 2) + 60 * (int)substr($value, 3, 2);
     }
@@ -20,7 +21,7 @@ final class LcEpRouteSchedule
     private function __construct(array $stops, array $matrix, string $start)
     {
         if (count($stops) > 80) {
-            throw new DomainException('Plan dnia mieści do 80 przystanków.');
+            throw new DomainException(LcepText::t('Plan dnia mieści do 80 przystanków.'));
         }
         $this->start = self::clock($start);
         foreach ($stops as $stop) {
@@ -32,7 +33,7 @@ final class LcEpRouteSchedule
             }
             if ((!is_int($dwell) && !(is_string($dwell) && preg_match('/^\d{1,4}$/D', $dwell)))
                 || (int)$dwell < 0 || (int)$dwell > 1440) {
-                throw new DomainException('Czas postoju podaj w pełnych minutach od 0 do 1440.');
+                throw new DomainException(LcepText::t('Czas postoju podaj w pełnych minutach od 0 do 1440.'));
             }
             $this->dwell[] = 60 * (int)$dwell;
         }

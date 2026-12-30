@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Survey estimates and fieldwork comparisons. Receives aggregates, never participant records. */
 final class LcEpPollAnalysis
@@ -23,7 +24,7 @@ final class LcEpPollAnalysis
      */
     public static function estimate(array $wave, array $labels, array $buckets, $design, $dateNote)
     {
-        $labels[''] = 'Brak odpowiedzi';
+        $labels[''] = LcepText::t('Brak odpowiedzi');
         $total = 0;
         $decided = 0;
         $totalWeight = 0.0;
@@ -32,7 +33,7 @@ final class LcEpPollAnalysis
         $small = false;
         foreach ($buckets as $code => $values) {
             if (!array_key_exists($code, $labels)) {
-                return self::unavailable($wave, 'Odpowiedzi zawierają kod spoza aktualnego słownika. Sprawdź mapowanie pytania.');
+                return self::unavailable($wave, LcepText::t('Odpowiedzi zawierają kod spoza aktualnego słownika. Sprawdź mapowanie pytania.'));
             }
             $count = (int)$values['count'];
             $total += $count;
@@ -46,10 +47,10 @@ final class LcEpPollAnalysis
         }
         if ($total < self::MIN_COMPLETED || $small) {
             // Hide both denominators and *all* rows. Hiding a single cell would allow subtraction.
-            return self::unavailable($wave, 'Wyniki ukryte ze względu na liczebność fali lub jednej z kategorii.', 'suppressed');
+            return self::unavailable($wave, LcepText::t('Wyniki ukryte ze względu na liczebność fali lub jednej z kategorii.'), 'suppressed');
         }
         if (!is_finite($totalWeight) || !is_finite($sumSquared) || $totalWeight <= 0 || $sumSquared <= 0) {
-            return self::unavailable($wave, 'Wagi fali mają niepoprawne wartości.');
+            return self::unavailable($wave, LcepText::t('Wagi fali mają niepoprawne wartości.'));
         }
         $weighted = ($wave['weight'] ?? '') !== '';
         $rows = [];
@@ -117,7 +118,7 @@ final class LcEpPollAnalysis
     public static function eventRelation(array $event, array $first, array $second)
     {
         if ($event['status'] === 'planned') {
-            return ['relation' => 'planned', 'note' => 'Wydarzenie planowane. Realizacja nie jest jeszcze potwierdzona.'];
+            return ['relation' => 'planned', 'note' => LcepText::t('Wydarzenie planowane. Realizacja nie jest jeszcze potwierdzona.')];
         }
         $overlaps = [];
         foreach ([$first, $second] as $index => $wave) {
@@ -126,14 +127,14 @@ final class LcEpPollAnalysis
             }
         }
         if ($overlaps) {
-            return ['relation' => 'overlap', 'note' => 'Okres wydarzenia nakłada się na teren fali: ' . implode(' i ', $overlaps) . '.'];
+            return ['relation' => 'overlap', 'note' => LcepText::t('Okres wydarzenia nakłada się na teren fali: {0}.', [implode(' ' . LcepText::t('i') . ' ', $overlaps)])];
         }
         if ($event['end'] < $first['start']) {
-            return ['relation' => 'before', 'note' => 'Obie fale przeprowadzono po wydarzeniu.'];
+            return ['relation' => 'before', 'note' => LcepText::t('Obie fale przeprowadzono po wydarzeniu.')];
         }
         if ($event['start'] > $second['end']) {
-            return ['relation' => 'after', 'note' => 'Obie fale przeprowadzono przed wydarzeniem.'];
+            return ['relation' => 'after', 'note' => LcepText::t('Obie fale przeprowadzono przed wydarzeniem.')];
         }
-        return ['relation' => 'between', 'note' => 'Fala 1 przed wydarzeniem, fala 2 po nim. Zbieżność w czasie nie dowodzi wpływu wydarzenia.'];
+        return ['relation' => 'between', 'note' => LcepText::t('Fala 1 przed wydarzeniem, fala 2 po nim. Zbieżność w czasie nie dowodzi wpływu wydarzenia.')];
     }
 }

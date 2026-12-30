@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/ExitDesign.php';
 require_once __DIR__ . '/ExitEstimate.php';
 
@@ -106,7 +107,7 @@ final class LcepExitStore
             App()->db->createCommand()->insert(self::PLAN, ['sid'=>$sid, 'definition'=>self::json($plan)]);
         } catch (CDbException $error) {
             if (self::row($sid)) {
-                throw new DomainException('Ta ankieta ma już własne losowanie. Dla innej karty lub tury wybierz osobną ankietę.');
+                throw new DomainException(LcepText::t('Ta ankieta ma już własne losowanie. Dla innej karty lub tury wybierz osobną ankietę.'));
             }
             throw $error;
         }
@@ -117,7 +118,7 @@ final class LcepExitStore
         self::transaction(static function () use ($sid, $fn) {
             $row = self::row($sid, true);
             if (!$row) {
-                throw new DomainException('Najpierw zapisz operat i wylosuj obwody.');
+                throw new DomainException(LcepText::t('Najpierw zapisz operat i wylosuj obwody.'));
             }
             $fn(self::decode($row['definition']), $row);
         });
@@ -136,20 +137,20 @@ final class LcepExitStore
                 return;
             }
             if ($row['closed']) {
-                throw new DomainException('Exit poll został zamrożony.');
+                throw new DomainException(LcepText::t('Exit poll został zamrożony.'));
             }
             if ($old) {
                 $prior = $input['previous'] ?? '';
                 if (!$canCorrect || !is_string($prior) || !hash_equals(self::fingerprint($sid, $old['payload']), $prior)
                     || $old['batch_key'] !== $batch['batch_id']) {
-                    throw new DomainException('Ta zmiana ma już zapis. Korektę może nanieść koordynator na aktualnej wersji tej samej paczki.');
+                    throw new DomainException(LcepText::t('Ta zmiana ma już zapis. Korektę może nanieść koordynator na aktualnej wersji tej samej paczki.'));
                 }
                 $db->createCommand()->update(self::PACK, ['payload'=>$json], $where, $args);
             } else {
                 $duplicate = $db->createCommand()->select('point')->from(self::PACK)
                     ->where('sid=:sid AND batch_key=:id', [':sid'=>$sid, ':id'=>$batch['batch_id']])->queryScalar();
                 if ($duplicate !== false) {
-                    throw new DomainException('Numer paczki został użyty w innym obwodzie lub na innej zmianie.');
+                    throw new DomainException(LcepText::t('Numer paczki został użyty w innym obwodzie lub na innej zmianie.'));
                 }
                 $db->createCommand()->insert(self::PACK, ['sid'=>$sid, 'point'=>$batch['point'], 'shift_no'=>$batch['shift'],
                     'batch_key'=>$batch['batch_id'], 'payload'=>$json]);
@@ -163,14 +164,14 @@ final class LcepExitStore
             if ($row['closed']) {
                 return;
             }
-            $source = LcepExitDesign::text($input['source'] ?? '', 600, 'potwierdzenie zakończenia głosowania');
+            $source = LcepExitDesign::text($input['source'] ?? '', 600, LcepText::t('potwierdzenie zakończenia głosowania'));
             $scheduled = new DateTimeImmutable($plan['date'] . ' ' . $plan['closing'], new DateTimeZone('Europe/Warsaw'));
             if (($input['confirmation'] ?? '') !== '1' || time() < $scheduled->getTimestamp()) {
-                throw new DomainException('Potwierdź rzeczywiste zakończenie głosowania po planowanym terminie.');
+                throw new DomainException(LcepText::t('Potwierdź rzeczywiste zakończenie głosowania po planowanym terminie.'));
             }
             $received = (int)App()->db->createCommand()->select('COUNT(*)')->from(self::PACK)->where('sid=:sid', [':sid'=>$sid])->queryScalar();
             if ($received !== 2 * count($plan['points'])) {
-                throw new DomainException('Uzgodnij paczki dla obu zmian w każdym punkcie. Zerową realizację zapisz wraz z przyczyną.');
+                throw new DomainException(LcepText::t('Uzgodnij paczki dla obu zmian w każdym punkcie. Zerową realizację zapisz wraz z przyczyną.'));
             }
             App()->db->createCommand()->update(self::PLAN, ['closed'=>self::now(), 'closure_source'=>$source], 'sid=:sid', [':sid'=>$sid]);
         });
@@ -180,7 +181,7 @@ final class LcepExitStore
     {
         self::withProject($sid, static function ($plan, $row) use ($sid, $input) {
             if (!$row['closed']) {
-                throw new DomainException('Najpierw zamroź exit poll po zakończeniu głosowania.');
+                throw new DomainException(LcepText::t('Najpierw zamroź exit poll po zakończeniu głosowania.'));
             }
             $proto = LcepExitDesign::protocol($plan, $input);
             $json = self::json($proto);
@@ -191,7 +192,7 @@ final class LcepExitStore
                 return;
             }
             if ($old !== false) {
-                throw new DomainException('Obwód ma już inny zweryfikowany protokół.');
+                throw new DomainException(LcepText::t('Obwód ma już inny zweryfikowany protokół.'));
             }
             $db->createCommand()->insert(self::PROTOCOL, ['sid'=>$sid, 'point'=>$proto['point'], 'recorded'=>self::now(), 'payload'=>$json]);
         });

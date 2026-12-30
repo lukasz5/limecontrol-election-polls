@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 final class LcEpRouteGeography
 {
@@ -22,7 +23,7 @@ final class LcEpRouteGeography
         }
         if (strlen($value) > 65 || !preg_match('/^([+-]?\d{1,3}(?:\.\d+)?)\s*,\s*([+-]?\d{1,3}(?:\.\d+)?)$/D', $value, $parts)
             || abs((float)$parts[1]) > 90 || abs((float)$parts[2]) > 180) {
-            throw new DomainException('Podaj szerokość i długość geograficzną WGS84, np. 52.22977, 21.01178.');
+            throw new DomainException(LcepText::t('Podaj szerokość i długość geograficzną WGS84, np. 52.22977, 21.01178.'));
         }
         return ['lat'=>(float)$parts[1], 'lon'=>(float)$parts[2]];
     }
@@ -82,7 +83,7 @@ final class LcEpRouteGeography
     private static function response(string $url, string $service, int $limit): array
     {
         if (!self::geocodeAvailable()) {
-            throw new DomainException('Połączenie z usługą mapową wymaga rozszerzenia cURL w PHP.');
+            throw new DomainException(LcepText::t('Połączenie z usługą mapową wymaga rozszerzenia cURL w PHP.'));
         }
         $curl = curl_init($url);
         $body = '';
@@ -101,11 +102,11 @@ final class LcEpRouteGeography
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         unset($curl);
         if ($complete !== true || $status !== 200) {
-            throw new DomainException("Usługa $service nie zwróciła wyniku. Sprawdź adres lub punkty trasy i spróbuj ponownie.");
+            throw new DomainException(LcepText::t('Usługa {0} nie zwróciła wyniku. Sprawdź adres lub punkty trasy i spróbuj ponownie.', [$service]));
         }
         $data = json_decode($body, true, 32);
         if (!is_array($data)) {
-            throw new DomainException("Nie udało się odczytać odpowiedzi usługi $service.");
+            throw new DomainException(LcepText::t('Nie udało się odczytać odpowiedzi usługi {0}.', [$service]));
         }
         return $data;
     }
@@ -115,7 +116,7 @@ final class LcEpRouteGeography
     {
         $address = trim($address);
         if ($address === '' || !mb_check_encoding($address, 'UTF-8') || mb_strlen($address, 'UTF-8') > 300) {
-            throw new DomainException('Podaj adres do wyszukania, np. Marki, Andersa 1.');
+            throw new DomainException(LcepText::t('Podaj adres do wyszukania, np. Marki, Andersa 1.'));
         }
         $query = http_build_query(['request'=>'GetAddress','srid'=>4326,'address'=>$address,'exact_number'=>1], '', '&', PHP_QUERY_RFC3986);
         $response = self::response(self::GUGIK . '?' . $query, 'GUGiK', 131072);
@@ -124,7 +125,7 @@ final class LcEpRouteGeography
             if (isset($response['returned objects']) && (string)$response['returned objects'] === '0') {
                 return [];
             }
-            throw new DomainException('Nie udało się odczytać wyników wyszukiwania w GUGiK.');
+            throw new DomainException(LcepText::t('Nie udało się odczytać wyników wyszukiwania w GUGiK.'));
         }
         $found = [];
         foreach (array_slice((array)$response['results'], 0, 15) as $item) {
@@ -179,7 +180,7 @@ final class LcEpRouteGeography
     {
         $count = count($stops);
         if ($count > self::MAX_STOPS) {
-            throw new DomainException('Można przeliczyć do 80 przystanków.');
+            throw new DomainException(LcepText::t('Można przeliczyć do 80 przystanków.'));
         }
         $points = array_map(static function ($stop) use ($country) { return self::point($stop, $country); }, array_values($stops));
         $cells = array_fill(0, $count, array_fill(0, $count, null));
@@ -194,7 +195,7 @@ final class LcEpRouteGeography
             return ['matrix'=>$cells, 'source'=>'estimate'];
         }
         if (!self::roadAvailable()) {
-            throw new DomainException('Administrator musi skonfigurować serwer tras drogowych OSRM.');
+            throw new DomainException(LcepText::t('Administrator musi skonfigurować serwer tras drogowych OSRM.'));
         }
         $known = array_filter($points, static function ($point) { return $point !== null; });
         if (count($known) === 1) {
@@ -204,20 +205,20 @@ final class LcEpRouteGeography
             $query = '/table/v1/driving/' . self::roadPath($known) . '?annotations=duration,distance&generate_hints=false&skip_waypoints=true';
             $response = self::response(self::roadServer() . $query, 'OSRM', 1048576);
             if (($response['code'] ?? '') !== 'Ok') {
-                throw new DomainException('OSRM nie wyznaczył odległości i czasów dla tej trasy.');
+                throw new DomainException(LcepText::t('OSRM nie wyznaczył odległości i czasów dla tej trasy.'));
             }
             $size = count($known);
             $indices = array_keys($known);
             foreach (['distances','durations'] as $key) {
                 if (!is_array($response[$key] ?? null) || count($response[$key]) !== $size) {
-                    throw new DomainException('OSRM zwrócił niepełną tabelę czasów lub odległości.');
+                    throw new DomainException(LcepText::t('OSRM zwrócił niepełną tabelę czasów lub odległości.'));
                 }
             }
             foreach ($indices as $i=>$from) {
                 $distance = $response['distances'][$i] ?? null;
                 $duration = $response['durations'][$i] ?? null;
                 if (!is_array($distance) || !is_array($duration) || count($distance) !== $size || count($duration) !== $size) {
-                    throw new DomainException('OSRM zwrócił niepełną tabelę czasów lub odległości.');
+                    throw new DomainException(LcepText::t('OSRM zwrócił niepełną tabelę czasów lub odległości.'));
                 }
                 foreach ($indices as $j=>$to) {
                     $meters = $distance[$j] ?? null;
@@ -227,7 +228,7 @@ final class LcEpRouteGeography
                     }
                     if (!is_numeric($meters) || !is_numeric($seconds) || !is_finite((float)$meters)
                         || !is_finite((float)$seconds) || $meters < 0 || $seconds < 0) {
-                        throw new DomainException('OSRM zwrócił błędny czas lub odległość.');
+                        throw new DomainException(LcepText::t('OSRM zwrócił błędny czas lub odległość.'));
                     }
                     $cells[$from][$to] = ['meters'=>(float)$meters, 'seconds'=>(float)$seconds];
                 }
@@ -240,24 +241,24 @@ final class LcEpRouteGeography
     public static function geometry(array $stops, array $order, string $country = 'PL'): array
     {
         if (count($stops) > self::MAX_STOPS || count($order) !== count($stops)) {
-            throw new DomainException('Sprawdź liczbę przystanków na trasie.');
+            throw new DomainException(LcepText::t('Sprawdź liczbę przystanków na trasie.'));
         }
         if (count($order) < 2) {
             return [];
         }
         if (!self::roadAvailable()) {
-            throw new DomainException('Administrator musi skonfigurować serwer tras drogowych OSRM.');
+            throw new DomainException(LcepText::t('Administrator musi skonfigurować serwer tras drogowych OSRM.'));
         }
         $points = [];
         $seen = [];
         foreach ($order as $index) {
             if (!is_int($index) || !isset($stops[$index]) || isset($seen[$index])) {
-                throw new DomainException('Sprawdź kolejność przystanków na trasie.');
+                throw new DomainException(LcepText::t('Sprawdź kolejność przystanków na trasie.'));
             }
             $seen[$index] = true;
             $point = self::point($stops[$index], $country);
             if ($point === null) {
-                throw new DomainException('Do narysowania przejazdu po drogach potrzebne są współrzędne wszystkich przystanków.');
+                throw new DomainException(LcepText::t('Do narysowania przejazdu po drogach potrzebne są współrzędne wszystkich przystanków.'));
             }
             $points[] = $point;
         }
@@ -271,17 +272,17 @@ final class LcEpRouteGeography
             $vertices = $line['coordinates'] ?? [];
             if (($result['code'] ?? '') !== 'Ok' || ($line['type'] ?? '') !== 'LineString'
                 || !is_array($vertices) || count($vertices) < 2 || count($vertices) > 20000) {
-                throw new DomainException('OSRM nie zwrócił przebiegu całej trasy.');
+                throw new DomainException(LcepText::t('OSRM nie zwrócił przebiegu całej trasy.'));
             }
             foreach ($vertices as $i=>$vertex) {
                 if (!is_array($vertex) || !is_numeric($vertex[0] ?? null) || !is_numeric($vertex[1] ?? null)
                     || !is_finite((float)$vertex[0]) || !is_finite((float)$vertex[1]) || abs($vertex[0]) > 180 || abs($vertex[1]) > 90) {
-                    throw new DomainException('OSRM zwrócił błędny przebieg trasy.');
+                    throw new DomainException(LcepText::t('OSRM zwrócił błędny przebieg trasy.'));
                 }
                 $pair = [(float)$vertex[0], (float)$vertex[1]];
                 if ($start > 0 && $i === 0) {
                     if ($pair !== end($geometry)) {
-                        throw new DomainException('OSRM nie zwrócił ciągłego przebiegu całej trasy.');
+                        throw new DomainException(LcepText::t('OSRM nie zwrócił ciągłego przebiegu całej trasy.'));
                     }
                 } else {
                     $geometry[] = $pair;

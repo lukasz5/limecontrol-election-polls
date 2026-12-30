@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Published country packs with country-specific units, voting systems and reporting geography. */
 final class LcepOtherCampaignCountries
@@ -36,7 +37,7 @@ final class LcepOtherCampaignCountries
     {
         $names = [];
         foreach (self::PACKS as $code => $pack) {
-            $names[$code] = $pack[0];
+            $names[$code] = LcepText::t($pack[0]);
         }
         return $names;
     }
@@ -47,8 +48,9 @@ final class LcepOtherCampaignCountries
             return [];
         }
         [, $title, $dataset, $rounds] = self::PACKS[$country];
+        $title = LcepText::t($title);
         if ($rounds === 2) {
-            return [$dataset . '-r1' => $title . ' · I tura', $dataset . '-r2' => $title . ' · II tura'];
+            return [$dataset . '-r1' => LcepText::t('{0} · I tura', [$title]), $dataset . '-r2' => LcepText::t('{0} · II tura', [$title])];
         }
         return [$dataset => $title];
     }
@@ -130,7 +132,7 @@ final class LcepOtherCampaignCountries
             $none = $outcome['validVotes']['none'];
             $rows[] = [$none['name'], $none['votes']];
             $id = $code === 'BG' ? $code : 'BG:' . $code;
-            $records[$id] = self::table($area['name'], ['Lista / opcja', 'Głosy'], $rows, $area['source']);
+            $records[$id] = self::table($area['name'], [LcepText::t('Lista / opcja'), LcepText::t('Głosy')], $rows, $area['source']);
         }
         return $records;
     }
@@ -140,7 +142,7 @@ final class LcepOtherCampaignCountries
         $r = $data['rounds'][$round - 1];
         $records = [];
         foreach ($r['areas'] as $code => $a) {
-            $records[$code] = self::table($a['name'], ['Kandydat', 'Głosy'], self::counts($a['candidate_votes']), $r['source']['url']);
+            $records[$code] = self::table($a['name'], [LcepText::t('Kandydat'), LcepText::t('Głosy')], self::counts($a['candidate_votes']), $r['source']['url']);
         }
         return $records;
     }
@@ -150,7 +152,7 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach ($data['rounds'][$round]['areas'] as $code => $a) {
             $id = $code === 'ZAHRANICI' ? 'CZ:ZAHRANICI' : $code;
-            $records[$id] = self::table($a['name'], ['Kandydat', 'Głosy'], self::counts($a['candidate_votes'], $data['candidates']), $data['source']['summary']);
+            $records[$id] = self::table($a['name'], [LcepText::t('Kandydat'), LcepText::t('Głosy')], self::counts($a['candidate_votes'], $data['candidates']), $data['source']['summary']);
         }
         return $records;
     }
@@ -162,9 +164,9 @@ final class LcepOtherCampaignCountries
             $id = $code === 0 ? 'DK' : 'DK:DST:' . $code;
             $parent = $a['parent_dst_id'];
             $parentId = $parent ? 'DK:DST:' . $parent : 'DK';
-            $name = $code === 0 ? 'Dania właściwa · Hele landet' : $a['level'] . ' · ' . $a['name'];
-            $records[$id] = self::table($name, ['Lista / kategoria', 'Głosy'], self::counts($a['votes'], $data['choices']), $a['source'],
-                'Zestawienie obejmuje Danię właściwą. Grenlandia i Wyspy Owcze mają odrębne zestawienia.');
+            $name = $code === 0 ? LcepText::t('Dania właściwa · Hele landet') : $a['level'] . ' · ' . $a['name'];
+            $records[$id] = self::table($name, [LcepText::t('Lista / kategoria'), LcepText::t('Głosy')], self::counts($a['votes'], $data['choices']), $a['source'],
+                LcepText::t('Zestawienie obejmuje Danię właściwą. Grenlandia i Wyspy Owcze mają odrębne zestawienia.'));
             $records[$id]['parent'] = $parent === null ? null : $parentId;
         }
         return $records;
@@ -180,9 +182,9 @@ final class LcepOtherCampaignCountries
             $rows[] = [$list['name'], $list['votes'], $list['mandates'] ?? '—'];
             $names[$code] = $list['name'];
         }
-        $records = ['EE' => self::table($data['country']['name'], ['Lista', 'Głosy', 'Mandaty'], $rows, $source)];
+        $records = ['EE' => self::table($data['country']['name'], [LcepText::t('Lista'), LcepText::t('Głosy'), LcepText::t('Mandaty')], $rows, $source)];
         foreach ($data['districts'] as $a) {
-            $records[$a['code']] = self::table($a['name'], ['Lista', 'Głosy'], self::counts($a['list_votes'], $names), $source);
+            $records[$a['code']] = self::table($a['name'], [LcepText::t('Lista'), LcepText::t('Głosy')], self::counts($a['list_votes'], $names), $source);
         }
         return $records;
     }
@@ -196,7 +198,7 @@ final class LcepOtherCampaignCountries
                 $rows[] = [$list['name_fi'], $list['votes']['total'], $list['seats']];
             }
             $id = $a['parent'] === null ? 'FI' : 'FI:' . $a['code'];
-            $records[$id] = self::table($a['name_fi'] . ' / ' . $a['name_sv'], ['Lista / ugrupowanie', 'Głosy', 'Mandaty'], $rows, $data['summary_url']);
+            $records[$id] = self::table($a['name_fi'] . ' / ' . $a['name_sv'], [LcepText::t('Lista / ugrupowanie'), LcepText::t('Głosy'), LcepText::t('Mandaty')], $rows, $data['summary_url']);
         }
         return $records;
     }
@@ -208,11 +210,9 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach ($archive['areas'] as $code => $a) {
             $national = $code === 'GR';
-            $records[$code] = self::table($a['name'], ['Lista', $national ? 'Mandaty' : 'Głosy'],
+            $records[$code] = self::table($a['name'], [LcepText::t('Lista'), $national ? LcepText::t('Mandaty') : LcepText::t('Głosy')],
                 self::counts($national ? $a['seats'] : $a['list_votes']), $archive['source']['url'],
-                'Ręczny wyciąg z orzeczenia 174/2023 (s. 5, 7 i 66). Bilans krajowy obejmuje głosowanie za granicą. '
-                . 'Tabela przedstawia mandaty w kraju lub głosy na listy w okręgu Ateny A. Ważne karty w wybranym obszarze: '
-                . number_format($a['counts']['valid_votes'], 0, ',', ' ') . '.');
+                LcepText::t('Ręczny wyciąg z orzeczenia 174/2023 (s. 5, 7 i 66). Bilans krajowy obejmuje głosowanie za granicą. Tabela przedstawia mandaty w kraju lub głosy na listy w okręgu Ateny A. Ważne karty w wybranym obszarze: {0}.', [LcepText::number($a['counts']['valid_votes'], 0, ' ')]));
         }
         return $records;
     }
@@ -221,7 +221,7 @@ final class LcepOtherCampaignCountries
     {
         $records = [];
         foreach ($data['rounds'][$round]['territories'] as $code => $a) {
-            $records[$code] = self::table($a['name'], ['Kandydat', 'Głosy'], self::counts($a['votes']), $data['source']['url']);
+            $records[$code] = self::table($a['name'], [LcepText::t('Kandydat'), LcepText::t('Głosy')], self::counts($a['votes']), $data['source']['url']);
         }
         return $records;
     }
@@ -230,14 +230,14 @@ final class LcepOtherCampaignCountries
     {
         $records = [];
         foreach (array_merge([$data['national']], $data['territorial']) as $a) {
-            $columns = ['Lista', 'Głosy'];
+            $columns = [LcepText::t('Lista'), LcepText::t('Głosy')];
             if (isset($a['mandates_by_list'])) {
-                $columns[] = 'Mandaty';
+                $columns[] = LcepText::t('Mandaty');
             }
             $records[$a['id']] = self::table($a['name'], $columns,
                 self::counts($a['votes_by_list'], $data['lists'], $a['mandates_by_list'] ?? null),
                 $data['sources']['ListasJkv.json']['url'],
-                'Wynik krajowy obejmuje również głosowanie korespondencyjne i konsularne.');
+                LcepText::t('Wynik krajowy obejmuje również głosowanie korespondencyjne i konsularne.'));
         }
         return $records;
     }
@@ -247,7 +247,7 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach (['IE' => $data['national']] + $data['constituencies'] as $code => $a) {
             $source = $data['sources'][$code === 'IE' ? 'national_summary' : 'constituency_results'];
-            $records[$code] = self::table($a['name'], ['Kandydat', 'Głosy pierwszej preferencji'],
+            $records[$code] = self::table($a['name'], [LcepText::t('Kandydat'), LcepText::t('Głosy pierwszej preferencji')],
                 self::counts($a['first_count'], $data['candidates']), $source);
         }
         return $records;
@@ -255,15 +255,15 @@ final class LcepOtherCampaignCountries
 
     private static function recordsIT(array $data): array
     {
-        $areas = ['IT' => ['nome' => 'Italia · 27 okręgów wielomandatowych'] + $data['riepilogo_nazionale']];
+        $areas = ['IT' => ['nome' => LcepText::t('Italia · 27 okręgów wielomandatowych')] + $data['riepilogo_nazionale']];
         foreach ($data['circoscrizioni'] as $a) {
             $areas['IT:C:' . $a['numero']] = $a;
         }
         $records = [];
         foreach ($areas as $code => $a) {
-            $records[$code] = self::table($a['nome'], ['Lista', 'Głosy przypisane liście'],
+            $records[$code] = self::table($a['nome'], [LcepText::t('Lista'), LcepText::t('Głosy przypisane liście')],
                 self::counts($a['cifre_elettorali_di_lista']), $data['source'],
-                'Podsumowanie dotyczy 27 krajowych okręgów z głosowaniem na listy. Dolina Aosty i okręg zagraniczny mają osobne zestawienia.');
+                LcepText::t('Podsumowanie dotyczy 27 krajowych okręgów z głosowaniem na listy. Dolina Aosty i okręg zagraniczny mają osobne zestawienia.'));
         }
         return $records;
     }
@@ -281,9 +281,9 @@ final class LcepOtherCampaignCountries
             foreach ($a['candidates'] as $name => $result) {
                 $rows[] = [$name, $result['ballot_box'], $result['postal'], $result['votes']];
             }
-            $records[$code] = self::table($a['name'], ['Kandydat', 'Głosy w urnie', 'Głosy pocztowe', 'Głosy ogółem'],
+            $records[$code] = self::table($a['name'], [LcepText::t('Kandydat'), LcepText::t('Głosy w urnie'), LcepText::t('Głosy pocztowe'), LcepText::t('Głosy ogółem')],
                 $rows, $r['sources'][$code === 'LT' ? 'national_summary' : 'municipality_summary'],
-                !empty($a['includes_votes_abroad']) ? 'Wynik Wilna obejmuje także głosy z zagranicy.' : '');
+                !empty($a['includes_votes_abroad']) ? LcepText::t('Wynik Wilna obejmuje także głosy z zagranicy.') : '');
         }
         return $records;
     }
@@ -292,7 +292,7 @@ final class LcepOtherCampaignCountries
     {
         $records = [];
         foreach ($data['territoires'] as $code => $a) {
-            $records[$code] = self::table($a['nom'], ['Lista', 'Mandaty'], self::counts($a['mandatsParListe']),
+            $records[$code] = self::table($a['nom'], [LcepText::t('Lista'), LcepText::t('Mandaty')], self::counts($a['mandatsParListe']),
                 $a['procesVerbal']['url'] ?? $data['publication']['url']);
         }
         return $records;
@@ -307,7 +307,7 @@ final class LcepOtherCampaignCountries
             foreach ($a['list_results'] as $list) {
                 $rows[] = [$names[$list['list_number']], $list['valid_ballots'], $list['seats']];
             }
-            $records[$a['code']] = self::table($a['name'], ['Lista', 'Ważne karty', 'Mandaty'], $rows, $data['source']['url']);
+            $records[$a['code']] = self::table($a['name'], [LcepText::t('Lista'), LcepText::t('Ważne karty'), LcepText::t('Mandaty')], $rows, $data['source']['url']);
         }
         return $records;
     }
@@ -317,10 +317,10 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach (array_merge([$data['national']], $data['districts']) as $a) {
             $isNational = $a['code'] === 'MT';
-            $records[$a['code']] = self::table($a['name'], ['Afiliacja kandydatów', 'Głosy pierwszej preferencji'],
+            $records[$a['code']] = self::table($a['name'], [LcepText::t('Afiliacja kandydatów'), LcepText::t('Głosy pierwszej preferencji')],
                 self::counts($a['first_preferences'], $data['first_preference_labels']),
                 $data['sources'][$isNational ? 'national_first_count' : 'district_report'],
-                $isNational ? '' : 'Dla Partit Popolari wynik okręgu wyliczono z ważnych głosów po odjęciu pozostałych pierwszych preferencji.');
+                $isNational ? '' : LcepText::t('Dla Partit Popolari wynik okręgu wyliczono z ważnych głosów po odjęciu pozostałych pierwszych preferencji.'));
         }
         return $records;
     }
@@ -330,7 +330,7 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach ($data['areas'] as $a) {
             $national = $a['parent'] === null;
-            $columns = $national ? ['Lista', 'Głosy', 'Mandaty'] : ['Lista', 'Głosy'];
+            $columns = $national ? [LcepText::t('Lista'), LcepText::t('Głosy'), LcepText::t('Mandaty')] : [LcepText::t('Lista'), LcepText::t('Głosy')];
             $rows = [];
             foreach ($a['lists'] as $list) {
                 $row = [$list['name'], $list['LijstAantalStemmen']];
@@ -349,9 +349,9 @@ final class LcepOtherCampaignCountries
     {
         $records = [];
         foreach ($data['areas'] as $code => $a) {
-            $records[$code] = self::table($a['name'], ['Lista', 'Głosy', 'Mandaty'],
+            $records[$code] = self::table($a['name'], [LcepText::t('Lista'), LcepText::t('Głosy'), LcepText::t('Mandaty')],
                 self::counts($a['votes'], $data['lists'], $a['mandates']), $data['source']['official_map_url'],
-                $a['rejected_lists'] ? 'Odrzucone zgłoszenie: ' . implode(', ', $a['rejected_lists']) . '.' : '');
+                $a['rejected_lists'] ? LcepText::t('Odrzucone zgłoszenie: {0}.', [implode(', ', $a['rejected_lists'])]) : '');
         }
         return $records;
     }
@@ -361,11 +361,11 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach ($data['results'] as $a) {
             $provenance = $a['area_id'] === 'RO'
-                ? 'Kraj obejmuje również głosy z zagranicy. Wynik przepisano z dostępnej kopii orzeczenia CCR nr 43/2025.'
-                : 'Wynik pochodzi z protokołu właściwego Biroul Electoral Județean.';
-            $records[$a['area_id']] = self::table($a['area_name'], ['Kandydat', 'Głosy'],
+                ? LcepText::t('Kraj obejmuje również głosy z zagranicy. Wynik przepisano z dostępnej kopii orzeczenia CCR nr 43/2025.')
+                : LcepText::t('Wynik pochodzi z protokołu właściwego Biroul Electoral Județean.');
+            $records[$a['area_id']] = self::table($a['area_name'], [LcepText::t('Kandydat'), LcepText::t('Głosy')],
                 self::counts($a['candidate_votes'], $data['candidates']), $a['source']['url'],
-                'Dostępny jest wynik krajowy drugiej tury i wyniki trzech jednostek județ: Harghita, Satu Mare i Tulcea. ' . $provenance);
+                LcepText::t('Dostępny jest wynik krajowy drugiej tury i wyniki trzech jednostek județ: Harghita, Satu Mare i Tulcea. {0}', [$provenance]));
         }
         return $records;
     }
@@ -383,7 +383,7 @@ final class LcepOtherCampaignCountries
             foreach ($a['parties'] as $name => $party) {
                 $rows[] = [$name, $party['votes'], $party['seats'] ?? '—'];
             }
-            $records[$code] = self::table($a['name'], ['Lista / kategoria', 'Głosy', 'Mandaty'], $rows, $data['source']['url']);
+            $records[$code] = self::table($a['name'], [LcepText::t('Lista / kategoria'), LcepText::t('Głosy'), LcepText::t('Mandaty')], $rows, $data['source']['url']);
         }
         return $records;
     }
@@ -394,8 +394,8 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach ($data['areas'] as $code => $a) {
             $label = $code === 'SI' ? $a['name'] : $a['level'] . ' · ' . $a['name'];
-            $records[$code] = self::table($label, ['Lista', 'Głosy'], self::counts($a['listVotes'], $names), $data['source']['url'],
-                'Wyniki głosowania powszechnego dotyczą 88 mandatów. Dwa mandaty mniejszości mają osobne głosowanie.');
+            $records[$code] = self::table($label, [LcepText::t('Lista'), LcepText::t('Głosy')], self::counts($a['listVotes'], $names), $data['source']['url'],
+                LcepText::t('Wyniki głosowania powszechnego dotyczą 88 mandatów. Dwa mandaty mniejszości mają osobne głosowanie.'));
             $records[$code]['parent'] = $a['parent'];
         }
         return $records;
@@ -408,7 +408,7 @@ final class LcepOtherCampaignCountries
         $records = [];
         foreach ($data['results'] as $code => $a) {
             $national = $code === 'SK';
-            $columns = $national ? ['Lista', 'Głosy', 'Mandaty'] : ['Lista', 'Głosy'];
+            $columns = $national ? [LcepText::t('Lista'), LcepText::t('Głosy'), LcepText::t('Mandaty')] : [LcepText::t('Lista'), LcepText::t('Głosy')];
             $records[$code] = self::table($a['name'], $columns, self::counts($a['party_votes'], $names, $national ? $seats : null),
                 $data['sources'][$national ? 'tab03a' : 'tab08a1']['url']);
         }

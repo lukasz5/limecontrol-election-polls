@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 require_once __DIR__ . '/PollSurvey.php';
 require_once __DIR__ . '/CampaignPlanner.php';
@@ -210,7 +211,7 @@ final class LcEpPollStore
     {
         $row = self::authorizedRow($sid, false, true);
         if (!$row) {
-            throw new DomainException('Najpierw utwórz kampanię.');
+            throw new DomainException(LcepText::t('Najpierw utwórz kampanię.'));
         }
         return self::settings($row)['country'];
     }
@@ -317,11 +318,11 @@ final class LcEpPollStore
     {
         $value = $input[$key] ?? '';
         if (!is_string($value)) {
-            throw new DomainException('Pole formularza ma nieprawidłowy typ.');
+            throw new DomainException(LcepText::t('Pole formularza ma nieprawidłowy typ.'));
         }
         $value = trim($value);
         if ((!$optional && $value === '') || !mb_check_encoding($value, 'UTF-8') || mb_strlen($value, 'UTF-8') > $max) {
-            throw new DomainException('Sprawdź wymagane pola i długość wpisanych wartości.');
+            throw new DomainException(LcepText::t('Sprawdź wymagane pola i długość wpisanych wartości.'));
         }
         return $value;
     }
@@ -329,11 +330,11 @@ final class LcEpPollStore
     private static function integer($value, $min)
     {
         if (!is_int($value) && !is_string($value)) {
-            throw new DomainException('Podaj prawidłowy numer ankiety lub wersji formularza.');
+            throw new DomainException(LcepText::t('Podaj prawidłowy numer ankiety lub wersji formularza.'));
         }
         $num = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => $min, 'max_range' => 2147483647]]);
         if ($num === false) {
-            throw new DomainException('Podaj prawidłowy numer ankiety lub wersji formularza.');
+            throw new DomainException(LcepText::t('Podaj prawidłowy numer ankiety lub wersji formularza.'));
         }
         return $num;
     }
@@ -343,7 +344,7 @@ final class LcEpPollStore
         $value = self::text($input, $key, 10);
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
         if (!$date || $date->format('Y-m-d') !== $value || $value < '1900-01-01' || $value >= '9999-01-01') {
-            throw new DomainException('Podaj poprawną datę w formacie RRRR-MM-DD.');
+            throw new DomainException(LcepText::t('Podaj poprawną datę w formacie RRRR-MM-DD.'));
         }
         return $value;
     }
@@ -352,7 +353,7 @@ final class LcEpPollStore
     {
         $dates = ['start'=>self::date($input, 'start'), 'end'=>self::date($input, 'end')];
         if ($dates['start'] > $dates['end']) {
-            throw new DomainException('Koniec okresu nie może poprzedzać jego początku.');
+            throw new DomainException(LcepText::t('Koniec okresu nie może poprzedzać jego początku.'));
         }
         return $dates;
     }
@@ -362,7 +363,7 @@ final class LcEpPollStore
         if ($country !== 'PL') {
             $code = self::text($input, 'area', 255);
             if (!isset(LcEpCampaignCountries::territories($country)[$code])) {
-                throw new DomainException('Wybierz obszar z podziału terytorialnego kraju kampanii.');
+                throw new DomainException(LcepText::t('Wybierz obszar z podziału terytorialnego kraju kampanii.'));
             }
             return $code;
         }
@@ -379,7 +380,7 @@ final class LcEpPollStore
                 }
             }
         }
-        throw new DomainException('Wskaż kod obszaru PKW z archiwum, np. PL, W:22, P:2204 lub G:220404.');
+        throw new DomainException(LcepText::t('Wskaż kod obszaru PKW z archiwum, np. PL, W:22, P:2204 lub G:220404.'));
     }
 
     private static function related($left, $right, string $country)
@@ -402,7 +403,7 @@ final class LcEpPollStore
     private static function wave($input)
     {
         if (!is_array($input)) {
-            throw new DomainException('Uzupełnij obie fale badania.');
+            throw new DomainException(LcepText::t('Uzupełnij obie fale badania.'));
         }
         return self::dates($input) + [
             'sid' => self::integer($input['sid'] ?? null, 1),
@@ -413,7 +414,7 @@ final class LcEpPollStore
 
     private static function conflict()
     {
-        return new CHttpException(409, 'Projekt zmienił się od otwarcia formularza. Odśwież panel i ponów zapis.');
+        return new CHttpException(409, LcepText::t('Projekt zmienił się od otwarcia formularza. Odśwież panel i ponów zapis.'));
     }
 
     private static function validatedSettings($sid, array $input, string $country)
@@ -427,26 +428,26 @@ final class LcEpPollStore
         $first = $config['wave1'];
         $second = $config['wave2'];
         if ($first['sid'] !== $sid || $second['sid'] === $sid || $first['end'] >= $second['start']) {
-            throw new DomainException('Fala 1 musi być ankietą bieżącą, a fala 2 osobną ankietą rozpoczynającą się po zakończeniu fali 1.');
+            throw new DomainException(LcepText::t('Fala 1 musi być ankietą bieżącą, a fala 2 osobną ankietą rozpoczynającą się po zakończeniu fali 1.'));
         }
         if (!self::permitted($second['sid'], 'responses', 'read')) {
             throw new CHttpException(403);
         }
         if (!in_array($config['design'], ['descriptive', 'independent_srs'], true)) {
-            throw new DomainException('Wybierz sposób wnioskowania dla dwóch fal.');
+            throw new DomainException(LcepText::t('Wybierz sposób wnioskowania dla dwóch fal.'));
         }
         if (($first['weight'] === '') !== ($second['weight'] === '')
             || ($first['weight'] !== '' && $config['design'] !== 'descriptive')) {
-            throw new DomainException('Wagi wymagają pola liczbowego w obu falach i analizy opisowej.');
+            throw new DomainException(LcepText::t('Wagi wymagają pola liczbowego w obu falach i analizy opisowej.'));
         }
         $one = new LcEpPollSurvey($first);
         $two = new LcEpPollSurvey($second);
         if ($first['geo'] !== '' || $second['geo'] !== '') {
             if ($country !== 'PL') {
-                throw new DomainException('Dla tego kraju fale obejmują cały obszar kampanii. Pozostaw pola pytań o obszar puste.');
+                throw new DomainException(LcepText::t('Dla tego kraju fale obejmują cały obszar kampanii. Pozostaw pola pytań o obszar puste.'));
             }
             if ($first['geo'] === '' || $second['geo'] === '' || $one->geoSignature() !== $two->geoSignature()) {
-                throw new DomainException('W obu falach wskaż porównywalne pytania o obszar z tymi samymi kodami odpowiedzi.');
+                throw new DomainException(LcepText::t('W obu falach wskaż porównywalne pytania o obszar z tymi samymi kodami odpowiedzi.'));
             }
             require_once __DIR__ . '/CommitteeSupport.php';
             LcEpCommitteeSupport::validateGeography($config['area'], $one->geoCodes());
@@ -454,7 +455,7 @@ final class LcEpPollStore
         }
         $config['signature'] = $one->signature();
         if ($config['signature'] !== $two->signature()) {
-            throw new DomainException('Porównanie wymaga tego samego języka bazowego, brzmienia pytania, kodów, kolejności oraz etykiet odpowiedzi w obu falach.');
+            throw new DomainException(LcepText::t('Porównanie wymaga tego samego języka bazowego, brzmienia pytania, kodów, kolejności oraz etykiet odpowiedzi w obu falach.'));
         }
         $config['question_ids'] = [$one->identity(), $two->identity()];
 
@@ -467,7 +468,7 @@ final class LcEpPollStore
         $query = App()->db->createCommand()->select('sid')->from('{{surveys}}')
             ->where(['in','sid',$surveys])->order('sid');
         if (count(self::lockedRows($query)) !== count($surveys)) {
-            throw new DomainException('Jedna z ankiet już nie istnieje. Wybierz dwie dostępne ankiety.');
+            throw new DomainException(LcepText::t('Jedna z ankiet już nie istnieje. Wybierz dwie dostępne ankiety.'));
         }
     }
 
@@ -525,7 +526,7 @@ final class LcEpPollStore
             self::reserveAnchor($first, -$id);
             $legacy = $db->createCommand()->select('sid')->from(self::PROJECT)->where('sid=:s', [':s'=>$first])->queryScalar();
             if ($legacy !== false) {
-                throw new DomainException('Pierwsza ankieta ma już własny projekt.');
+                throw new DomainException(LcepText::t('Pierwsza ankieta ma już własny projekt.'));
             }
             self::updateSettings(-$id, $revision, $config);
             $tx->commit();
@@ -597,7 +598,7 @@ final class LcEpPollStore
     private static function plannerId($value)
     {
         if (!is_string($value) || !preg_match('/^[a-f0-9]{32,64}$/D', $value)) {
-            throw new DomainException('Nieprawidłowy identyfikator wpisu lub zapisu w planerze.');
+            throw new DomainException(LcepText::t('Nieprawidłowy identyfikator wpisu lub zapisu w planerze.'));
         }
         return $value;
     }
@@ -607,7 +608,7 @@ final class LcEpPollStore
         $status = self::text($input, 'status', 12);
         if ($kind === 'event') {
             if (!in_array($status, ['planned', 'held'], true)) {
-                throw new DomainException('Wybierz poprawny status wydarzenia.');
+                throw new DomainException(LcepText::t('Wybierz poprawny status wydarzenia.'));
             }
             $entry = self::dates($input) + [
                 'title'=>self::text($input, 'title', 180), 'source'=>self::text($input, 'source', 500),
@@ -615,11 +616,11 @@ final class LcEpPollStore
             ];
         } else {
             if (!in_array($status, ['todo', 'doing', 'done'], true)) {
-                throw new DomainException('Wybierz poprawny status zadania.');
+                throw new DomainException(LcepText::t('Wybierz poprawny status zadania.'));
             }
             $link = self::text($input + ['link'=>'project'], 'link', 70);
             if (!in_array($link, ['wave1', 'wave2', 'project'], true) && !preg_match('/^event:[0-9a-f]{32,64}$/D', $link)) {
-                throw new DomainException('Wskaż projekt, falę albo wydarzenie tego projektu.');
+                throw new DomainException(LcepText::t('Wskaż projekt, falę albo wydarzenie tego projektu.'));
             }
             $entry = ['title'=>self::text($input, 'title', 180), 'status'=>$status, 'due'=>self::date($input, 'due'), 'link'=>$link];
         }
@@ -668,7 +669,7 @@ final class LcEpPollStore
         $sid = (int)$sid;
         $initial = self::authorizedRow($sid, true, $usePlannerGrant);
         if (!$initial) {
-            throw new DomainException('Najpierw utwórz kampanię lub skonfiguruj obie fale.');
+            throw new DomainException(LcepText::t('Najpierw utwórz kampanię lub skonfiguruj obie fale.'));
         }
         $country = self::settings($initial)['country'];
         $operation = self::plannerId($input['request_id'] ?? '');
@@ -713,24 +714,24 @@ final class LcEpPollStore
                 return;
             }
             if (!$create && $prior === false) {
-                throw new DomainException('Wpis nie należy do tego projektu.');
+                throw new DomainException(LcepText::t('Wpis nie należy do tego projektu.'));
             }
             if ((int)$row['revision'] !== $revision) {
                 throw self::conflict();
             }
             if ($kind === 'event' && !self::related(self::settings($row)['area'], $entry['area'], $country)) {
-                throw new DomainException('Obszar wydarzenia musi pokrywać się z obszarem projektu.');
+                throw new DomainException(LcepText::t('Obszar wydarzenia musi pokrywać się z obszarem projektu.'));
             }
             if ($kind === 'event' && !$create) {
                 require_once __DIR__ . '/CampaignRoute.php';
                 LcEpCampaignRoute::checkEventDates($sid, $id, $entry['start'], $entry['end']);
             }
             if ($kind === 'task' && in_array($entry['link'], ['wave1','wave2'], true) && !(int)$row['wave2_sid']) {
-                throw new DomainException('Podłącz ankiety, zanim przypiszesz zadanie do fali.');
+                throw new DomainException(LcepText::t('Podłącz ankiety, zanim przypiszesz zadanie do fali.'));
             }
             if ($kind === 'task' && strncmp($entry['link'], 'event:', 6) === 0
                 && self::itemQuery(self::EVENT, $sid, substr($entry['link'], 6))->select('request_id')->queryScalar() === false) {
-                throw new DomainException('Powiązane wydarzenie nie należy do tego projektu.');
+                throw new DomainException(LcepText::t('Powiązane wydarzenie nie należy do tego projektu.'));
             }
             $updated = $db->createCommand()->update(self::PROJECT, ['revision'=>$revision+1],
                 'sid = :s AND revision = :v', [':s'=>$sid, ':v'=>$revision]);
@@ -863,7 +864,7 @@ final class LcEpPollStore
             try {
                 $native = new LcEpPollSurvey($wave);
                 if ($native->signature() !== $project['signature'] || $native->identity(false) !== array_slice($project['question_ids'][$index], 0, 2)) {
-                    throw new DomainException('Po zapisaniu projektu zmieniła się karta lub przypisane pytanie. Zweryfikuj konfigurację fal.');
+                    throw new DomainException(LcepText::t('Po zapisaniu projektu zmieniła się karta lub przypisane pytanie. Zweryfikuj konfigurację fal.'));
                 }
                 $waves[] = $native->estimate($wave, $project['design']);
             } catch (DomainException $error) {
@@ -883,11 +884,11 @@ final class LcEpPollStore
             return [$a['start'], $a['end'], $a['title']] <=> [$b['start'], $b['end'], $b['title']];
         });
 
-        $note = 'Obszar projektu opisuje populację zrekrutowaną przez pracownię w obu ankietach. Obliczenie obejmuje tę populację jako całość. Zmiana to różnica udziałów między falami. Zbieżność z wydarzeniem nie ustala jego efektu.';
+        $note = LcepText::t('Obszar projektu opisuje populację zrekrutowaną przez pracownię w obu ankietach. Obliczenie obejmuje tę populację jako całość. Zmiana to różnica udziałów między falami. Zbieżność z wydarzeniem nie ustala jego efektu.');
         if ($project['design'] === 'independent_srs') {
-            $note .= ' Badacz zadeklarował niezależne proste próby losowe bez wag. Przybliżone przedziały 95% obliczono metodą Wilsona dla udziałów i Newcombe’a dla różnic (mała frakcja losowania).';
+            $note .= ' ' . LcepText::t('Badacz zadeklarował niezależne proste próby losowe bez wag. Przybliżone przedziały 95% obliczono metodą Wilsona dla udziałów i Newcombe’a dla różnic (mała frakcja losowania).');
         } else {
-            $note .= ' Analiza opisowa. Klasyczny margines błędu losowania nie jest wyliczany.';
+            $note .= ' ' . LcepText::t('Analiza opisowa. Klasyczny margines błędu losowania nie jest wyliczany.');
         }
         // An editor may replace the linked survey or append an event while a large wave is aggregated.
         $latest = self::authorizedRow($sid, false);

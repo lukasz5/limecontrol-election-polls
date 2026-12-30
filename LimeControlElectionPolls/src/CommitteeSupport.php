@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/PollSurvey.php';
 require_once __DIR__ . '/CommitteeAreas.php';
 
@@ -14,7 +15,7 @@ final class LcEpCommitteeSupport
         $catalog = LcEpCommitteeAreas::catalog($scope);
         foreach ($codes as $code) {
             if (!isset($catalog[$code])) {
-                throw new DomainException('Kod odpowiedzi ' . $code . ' nie należy do obszaru projektu w słowniku PKW.');
+                throw new DomainException(LcepText::t('Kod odpowiedzi {0} nie należy do obszaru projektu w słowniku PKW.', [$code]));
             }
         }
     }
@@ -46,18 +47,18 @@ final class LcEpCommitteeSupport
         $design = $project['design'];
         $survey = new LcEpPollSurvey($wave);
         if ($survey->signature() !== $project['signature'] || $survey->identity(false) !== array_slice($ids, 0, 2)) {
-            throw new DomainException('Zmieniła się karta wyboru lub przypisanie wagi. Badacz musi zweryfikować konfigurację fal.');
+            throw new DomainException(LcepText::t('Zmieniła się karta wyboru lub przypisanie wagi. Badacz musi zweryfikować konfigurację fal.'));
         }
         $mapping = ($wave['geo'] ?? '') !== '';
-        $reason = 'Brak przypisanego pytania o obszar. Dostępny jest wynik całego projektu.';
+        $reason = LcepText::t('Brak przypisanego pytania o obszar. Dostępny jest wynik całego projektu.');
         $codes = [];
         if ($mapping && array_diff($areas, [$scope])) {
             try {
                 if ($survey->geoSignature() !== ($project['geo_signature'] ?? null) || $survey->identity() !== $ids) {
-                    throw new DomainException('Zmieniło się pytanie o obszar lub jego słownik. Badacz musi zweryfikować mapowanie obu fal.');
+                    throw new DomainException(LcepText::t('Zmieniło się pytanie o obszar lub jego słownik. Badacz musi zweryfikować mapowanie obu fal.'));
                 }
                 $codes = $survey->geoMap();
-                $reason = 'Pytanie o obszar nie pozwala przypisać wywiadów do tej jednostki.';
+                $reason = LcepText::t('Pytanie o obszar nie pozwala przypisać wywiadów do tej jednostki.');
             } catch (DomainException $error) {
                 // Whole-project estimates still use the original vote question and sample, irrespective of geography.
                 $reason = $error->getMessage();
@@ -68,7 +69,7 @@ final class LcEpCommitteeSupport
             if (array_key_exists($scope, $result)) {
                 $result[$scope] = $survey->estimate($wave, $design);
                 if ($mapping && $result[$scope]['status'] === 'ready') {
-                    $result[$scope]['reason'] .= ' Cały projekt obejmuje również wywiady bez ustalonego obszaru.';
+                    $result[$scope]['reason'] .= ' ' . LcepText::t('Cały projekt obejmuje również wywiady bez ustalonego obszaru.');
                 }
             }
             return $result;
@@ -84,7 +85,7 @@ final class LcEpCommitteeSupport
             while ($node !== $scope) {
                 $node = LcEpCommitteeAreas::parent($node, $year);
                 if ($node === null) {
-                    throw new DomainException('Sprawdź obszar projektu i kody w słowniku pytania.');
+                    throw new DomainException(LcepText::t('Sprawdź obszar projektu i kody w słowniku pytania.'));
                 }
                 $chain[] = $node;
             }
@@ -141,10 +142,10 @@ final class LcEpCommitteeSupport
             }
             if ($hidden) {
                 $result[$code] = LcEpPollAnalysis::unavailable($wave,
-                    'Podział tej części projektu jest ukryty. Zestawienie obszarów pozwoliłoby odtworzyć dane małej grupy lub grupy o niepełnych danych.', 'suppressed');
+                    LcepText::t('Podział tej części projektu jest ukryty. Zestawienie obszarów pozwoliłoby odtworzyć dane małej grupy lub grupy o niepełnych danych.'), 'suppressed');
             } else {
-                $basis = $code === $scope ? 'Cały projekt obejmuje również wywiady bez ustalonego obszaru.'
-                    : 'Ujęto wyłącznie wywiady z kodem przypisanym do tego obszaru.';
+                $basis = $code === $scope ? LcepText::t('Cały projekt obejmuje również wywiady bez ustalonego obszaru.')
+                    : LcepText::t('Ujęto wyłącznie wywiady z kodem przypisanym do tego obszaru.');
                 $result[$code] = $survey->estimateBuckets($wave, $design, $totals[$code] ?? [], $note . ' ' . $basis);
             }
         }

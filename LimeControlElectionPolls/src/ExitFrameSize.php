@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Size proxies from a prior election. Current election results never enter the allocation. */
 final class LcepExitFrameSize
@@ -12,7 +13,7 @@ final class LcepExitFrameSize
     public static function source(int $year): string
     {
         return isset(self::PREVIOUS[$year])
-            ? 'KBW · liczba wyborców w wykazie obwodów z ' . self::PREVIOUS[$year] . ' r. · zgodne obwody lub mediana tego samego typu'
+            ? LcepText::t('KBW · liczba wyborców w wykazie obwodów z {0} r. · zgodne obwody lub mediana tego samego typu', [self::PREVIOUS[$year]])
             : '';
     }
 
@@ -26,11 +27,11 @@ final class LcepExitFrameSize
             $manifest = json_decode(file_get_contents(self::DIRECTORY . 'manifest.json'), true);
             $data = file_get_contents(self::DIRECTORY . $year . '.json');
             if ($data === false || ($manifest[$year]['sha256'] ?? '') !== hash('sha256', $data)) {
-                throw new RuntimeException('Niespójne dane o wielkości obwodów. Sprawdź paczkę wtyczki.');
+                throw new RuntimeException(LcepText::t('Niespójne dane o wielkości obwodów. Sprawdź paczkę wtyczki.'));
             }
             $sizes = json_decode($data, true);
             if (!is_array($sizes) || count($sizes) !== $manifest[$year]['precincts']) {
-                throw new RuntimeException('Nieprawidłowy wykaz wielkości obwodów.');
+                throw new RuntimeException(LcepText::t('Nieprawidłowy wykaz wielkości obwodów.'));
             }
             self::$sizes = $sizes;
             self::$cachedYear = $year;
@@ -43,7 +44,7 @@ final class LcepExitFrameSize
                 if (strncmp($code, 'O:1465', 6) === 0) {
                     $cityCode = 'O:146501:' . explode(':', $code)[2];
                     if (isset($lookup[$cityCode])) {
-                        throw new RuntimeException('Niejednoznaczny numer obwodu w Warszawie.');
+                        throw new RuntimeException(LcepText::t('Niejednoznaczny numer obwodu w Warszawie.'));
                     }
                     $lookup[$cityCode] = $size;
                 }

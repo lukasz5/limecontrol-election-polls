@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 require_once __DIR__ . '/ExitStep.php';
 
 /** Two-stage Taylor variance for a ratio of weighted valid choices. Inputs come from the private, releasable exit poll. */
@@ -13,7 +14,7 @@ final class LcepExitInterval
         foreach ($plan['strata'] as $stratum) {
             if ($stratum['sample'] < $stratum['total']) {
                 if ($stratum['sample'] < 2) {
-                    $result['interval_note'] = 'W co najmniej jednej warstwie wylosowano tylko jeden z kilku obwodów. Do oszacowania zmienności między obwodami potrzeba co najmniej dwóch.';
+                    $result['interval_note'] = LcepText::t('W co najmniej jednej warstwie wylosowano tylko jeden z kilku obwodów. Do oszacowania zmienności między obwodami potrzeba co najmniej dwóch.');
                     return $result;
                 }
                 $designDf += $stratum['sample'] - 1;
@@ -30,7 +31,7 @@ final class LcepExitInterval
                 // Reconstruct the stream size under random arrival ordering and ignorable response in this shift.
                 $stream = $step * ($batch['invited'] + $batch['missed']);
                 if ($m < 2 && $m < $stream) {
-                    $result['interval_note'] = 'W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.';
+                    $result['interval_note'] = LcepText::t('W co najmniej jednej zmianie z częściową realizacją jest tylko jedna ukończona ankieta. Potrzeba co najmniej dwóch, aby oszacować zmienność w tej zmianie.');
                     return $result;
                 }
                 if ($m < $stream || !empty($batch['declined']) || !empty($batch['interruption'])) {
@@ -53,14 +54,14 @@ final class LcepExitInterval
             }
             $p = $share / 100;
             if ($p <= 0 || $p >= 1) {
-                $result['interval_reasons'][$option] = 'Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.';
+                $result['interval_reasons'][$option] = LcepText::t('Udział na granicy 0% lub 100%. Próba nie pozwala wyznaczyć przedziału t na skali logitowej.');
                 continue;
             }
 
             [$variance, $withinDfDivisor] = self::variance($plan['strata'], $stations, $option, $p);
             $se = sqrt($variance) / $validTotal;
             if ($se <= 16 * PHP_FLOAT_EPSILON) {
-                $result['interval_reasons'][$option] = 'Brak szacowalnej zmienności dla tej opcji przy niepełnych danych. Szerokość przedziału jest nieokreślona.';
+                $result['interval_reasons'][$option] = LcepText::t('Brak szacowalnej zmienności dla tej opcji przy niepełnych danych. Szerokość przedziału jest nieokreślona.');
                 continue;
             }
             // If every PSU is included, use the independent shift components and their individual respondent df.

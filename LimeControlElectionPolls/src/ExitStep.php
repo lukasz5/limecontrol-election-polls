@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Integer steps calibrated on the complete planning frame before drawing any precincts. */
 final class LcepExitStep
@@ -14,7 +15,7 @@ final class LcepExitStep
             $step = $plan['step'] ?? null;
         }
         if (!is_int($step) || $step < 1 || $step > self::MAX_STEP) {
-            throw new DomainException('W zapisanym planie brakuje poprawnego kroku obwodu.');
+            throw new DomainException(LcepText::t('W zapisanym planie brakuje poprawnego kroku obwodu.'));
         }
         return $step;
     }
@@ -23,17 +24,17 @@ final class LcepExitStep
     public static function allocate(array $frame, int $perStratum, int $referenceStep, string $mode = 'size'): array
     {
         if (!$frame || $perStratum < 1 || $referenceStep < 1 || $referenceStep > self::MAX_STEP) {
-            throw new DomainException('Sprawdź operat, liczbę obwodów na warstwę i krok referencyjny.');
+            throw new DomainException(LcepText::t('Sprawdź operat, liczbę obwodów na warstwę i krok referencyjny.'));
         }
         if (!in_array($mode, ['size', 'size_small'], true)) {
-            throw new DomainException('Nieznany sposób doboru kroku według wielkości obwodu.');
+            throw new DomainException(LcepText::t('Nieznany sposób doboru kroku według wielkości obwodu.'));
         }
         ksort($frame, SORT_STRING);
         $totals = [];
         foreach ($frame as $point) {
             if (!isset($point['stratum'], $point['size']) || !is_int($point['size']) || $point['size'] < 0
                 || $point['size'] > 99999999) {
-                throw new DomainException('Podaj nieujemną całkowitą wielkość każdego obwodu.');
+                throw new DomainException(LcepText::t('Podaj nieujemną całkowitą wielkość każdego obwodu.'));
             }
             $h = $point['stratum'];
             $totals[$h] = ($totals[$h] ?? 0) + 1;
@@ -49,7 +50,7 @@ final class LcepExitStep
             }
         }
         if (!$masses) {
-            throw new DomainException('Co najmniej jeden obwód musi mieć dodatnią wielkość.');
+            throw new DomainException(LcepText::t('Co najmniej jeden obwód musi mieć dodatnią wielkość.'));
         }
         ksort($masses, SORT_NUMERIC);
         $totalMass = array_sum($masses);

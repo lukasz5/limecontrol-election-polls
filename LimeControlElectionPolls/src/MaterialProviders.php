@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 /** Outbound origins are either built in (Canva) or set by the installation administrator. */
 final class LcepMaterialProviders
@@ -45,7 +46,7 @@ final class LcepMaterialProviders
 
     public static function http($method, $url, $headers, $body): array
     {
-        if (!function_exists('curl_init')) throw new DomainException('Brakuje rozszerzenia PHP cURL.');
+        if (!function_exists('curl_init')) throw new DomainException(LcepText::t('Brakuje rozszerzenia PHP cURL.'));
         $response = '';
         $handle = curl_init($url);
         curl_setopt_array($handle, [
@@ -60,7 +61,7 @@ final class LcepMaterialProviders
         if ($body !== null) curl_setopt($handle, CURLOPT_POSTFIELDS, $body);
         $ok = curl_exec($handle);
         $status = (int)curl_getinfo($handle, CURLINFO_HTTP_CODE);
-        if (!$ok) throw new DomainException('Nie udało się odczytać odpowiedzi usługi. Sprawdź połączenie lub wybierz mniejszy katalog.');
+        if (!$ok) throw new DomainException(LcepText::t('Nie udało się odczytać odpowiedzi usługi. Sprawdź połączenie lub wybierz mniejszy katalog.'));
         return [$status, $response];
     }
 
@@ -68,18 +69,18 @@ final class LcepMaterialProviders
     {
         [$status, $result] = ($this->transport)($method, $url, $headers, $body);
         if ($status === 401 || $status === 403 || $status === 404) {
-            throw new DomainException('Usługa odmówiła dostępu. Sprawdź uprawnienia do materiału lub połącz konto ponownie.');
+            throw new DomainException(LcepText::t('Usługa odmówiła dostępu. Sprawdź uprawnienia do materiału lub połącz konto ponownie.'));
         }
-        if ($status < 200 || $status >= 300) throw new DomainException('Usługa nie potwierdziła operacji (HTTP ' . (int)$status . ').');
+        if ($status < 200 || $status >= 300) throw new DomainException(LcepText::t('Usługa nie potwierdziła operacji (HTTP {0}).', [(int)$status]));
         return $result;
     }
 
     public static function cloudPath($value): string
     {
-        if (!is_string($value) || strlen($value) > 2048 || !preg_match('//u', $value)) throw new DomainException('Nieprawidłowa ścieżka na dysku.');
+        if (!is_string($value) || strlen($value) > 2048 || !preg_match('//u', $value)) throw new DomainException(LcepText::t('Nieprawidłowa ścieżka na dysku.'));
         if ($value === '') return '';
         foreach (explode('/', $value) as $part) {
-            if ($part === '' || $part === '.' || $part === '..' || preg_match('~[\\\\\x00-\x1f\x7f]~', $part)) throw new DomainException('Nieprawidłowa ścieżka na dysku.');
+            if ($part === '' || $part === '.' || $part === '..' || preg_match('~[\\\\\x00-\x1f\x7f]~', $part)) throw new DomainException(LcepText::t('Nieprawidłowa ścieżka na dysku.'));
         }
         return $value;
     }
@@ -88,7 +89,7 @@ final class LcepMaterialProviders
     {
         if (!is_string($user) || $user === '' || strlen($user) > 255 || strpbrk($user, ':/') !== false ||
             !self::cloudPath($user) || !is_string($password) || $password === '' || strlen($password) > 1024) {
-            throw new DomainException('Podaj identyfikator użytkownika i hasło aplikacji Nextcloud.');
+            throw new DomainException(LcepText::t('Podaj identyfikator użytkownika i hasło aplikacji Nextcloud.'));
         }
         return ['user'=>$user, 'password'=>$password, 'instance'=>self::cloudBase()];
     }
@@ -97,7 +98,7 @@ final class LcepMaterialProviders
     public function cloud(array $account, string $directory, bool $list): array
     {
         $base = self::cloudBase();
-        if (!$base || $base !== $account['instance']) throw new DomainException('Połącz konto z aktualnym serwerem Nextcloud.');
+        if (!$base || $base !== $account['instance']) throw new DomainException(LcepText::t('Połącz konto z aktualnym serwerem Nextcloud.'));
         $root = $base . '/remote.php/dav/files/' . rawurlencode($account['user']) . '/';
         $path = self::cloudPath($directory);
         $url = $root . implode('/', array_map('rawurlencode', explode('/', $path)));
@@ -107,7 +108,7 @@ final class LcepMaterialProviders
         ], '<?xml version="1.0"?><d:propfind xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:prop><d:resourcetype/><oc:fileid/></d:prop></d:propfind>');
         $doc = new DOMDocument();
         if (stripos($xml, '<!DOCTYPE') !== false || !$doc->loadXML($xml, LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING) || $doc->doctype) {
-            throw new DomainException('Niepoprawna lista plików Nextcloud.');
+            throw new DomainException(LcepText::t('Niepoprawna lista plików Nextcloud.'));
         }
         $xp = new DOMXPath($doc);
         $xp->registerNamespace('d', 'DAV:');
@@ -134,7 +135,7 @@ final class LcepMaterialProviders
             $entries[$relative] = ['id'=>$id, 'path'=>$relative, 'title'=>$relative === '' ? 'Nextcloud' : end($segments),
                 'folder'=>(bool)$xp->evaluate('boolean(d:resourcetype/d:collection)', $props)];
         }
-        if (!isset($entries[$path]) || ($list && !$entries[$path]['folder'])) throw new DomainException('Nie znaleziono wskazanego katalogu lub pliku na dysku.');
+        if (!isset($entries[$path]) || ($list && !$entries[$path]['folder'])) throw new DomainException(LcepText::t('Nie znaleziono wskazanego katalogu lub pliku na dysku.'));
         if (!$list) return $entries[$path];
         unset($entries[$path]);
         usort($entries, static function ($a, $b) { return $b['folder'] <=> $a['folder'] ?: strnatcasecmp($a['title'], $b['title']); });
@@ -143,7 +144,7 @@ final class LcepMaterialProviders
 
     public static function oauthStart(int $campaign, bool $edit): array
     {
-        if (!self::canvaConfigured()) throw new DomainException('Administrator musi skonfigurować integrację Canva.');
+        if (!self::canvaConfigured()) throw new DomainException(LcepText::t('Administrator musi skonfigurować integrację Canva.'));
         $b64 = static function ($value) { return rtrim(strtr(base64_encode($value), '+/', '-_'), '='); };
         $verifier = $b64(random_bytes(64));
         $state = $b64(random_bytes(32));
@@ -157,7 +158,7 @@ final class LcepMaterialProviders
 
     public function exchange(array $pending, $code): array
     {
-        if (!self::canvaConfigured() || !is_string($code) || $code === '' || strlen($code) > 4096) throw new DomainException('Połącz konto Canva ponownie.');
+        if (!self::canvaConfigured() || !is_string($code) || $code === '' || strlen($code) > 4096) throw new DomainException(LcepText::t('Połącz konto Canva ponownie.'));
         $response = $this->call('POST', self::CANVA_API . '/oauth/token', [
             'Authorization: Basic ' . base64_encode(getenv('LCEP_CANVA_CLIENT_ID') . ':' . getenv('LCEP_CANVA_CLIENT_SECRET')),
             'Content-Type: application/x-www-form-urlencoded',
@@ -166,7 +167,7 @@ final class LcepMaterialProviders
         $data = json_decode($response, true);
         $token = $data['access_token'] ?? '';
         if (!is_string($token) || !preg_match('/^[\x21-\x7e]{1,16384}$/D', $token) || (int)($data['expires_in'] ?? 0) < 1) {
-            throw new DomainException('Canva nie zwróciła ważnego tokenu dostępu.');
+            throw new DomainException(LcepText::t('Canva nie zwróciła ważnego tokenu dostępu.'));
         }
         return ['token'=>$token, 'edit'=>$pending['edit'], 'ttl'=>min(28800, (int)$data['expires_in'])];
     }
@@ -174,13 +175,13 @@ final class LcepMaterialProviders
     public static function designId($id): string
     {
         if (is_string($id) && preg_match('~^https://www\.canva\.com/design/([A-Za-z0-9_-]{1,128})(?:[/?#]|$)~D', $id, $m)) $id = $m[1];
-        if (!is_string($id) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $id)) throw new DomainException('Podaj identyfikator projektu lub jego adres z Canva.');
+        if (!is_string($id) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $id)) throw new DomainException(LcepText::t('Podaj identyfikator projektu lub jego adres z Canva.'));
         return $id;
     }
 
     public static function format($format): string
     {
-        if (!is_string($format) || !isset(self::FORMATS[$format])) throw new DomainException('Wybierz format projektu Canva.');
+        if (!is_string($format) || !isset(self::FORMATS[$format])) throw new DomainException(LcepText::t('Wybierz format projektu Canva.'));
         return $format;
     }
 
@@ -188,7 +189,7 @@ final class LcepMaterialProviders
     {
         $headers = ['Authorization: Bearer ' . $account['token']];
         if ($id === null) {
-            if (!$account['edit']) throw new DomainException('Połącz ponownie Canva z uprawnieniem do tworzenia projektu.');
+            if (!$account['edit']) throw new DomainException(LcepText::t('Połącz ponownie Canva z uprawnieniem do tworzenia projektu.'));
             $headers[] = 'Content-Type: application/json';
             $body = json_encode(['design_type'=>self::FORMATS[self::format($format)]['type'], 'title'=>$title], JSON_THROW_ON_ERROR);
             $response = $this->call('POST', self::CANVA_API . '/designs', $headers, $body);
@@ -198,7 +199,7 @@ final class LcepMaterialProviders
         }
         $data = json_decode($response, true)['design'] ?? [];
         $result = self::designId($data['id'] ?? null);
-        if ($id !== null && $id !== $result) throw new DomainException('Usługa zwróciła inny projekt.');
+        if ($id !== null && $id !== $result) throw new DomainException(LcepText::t('Usługa zwróciła inny projekt.'));
         return ['id'=>$result, 'title'=>(string)($data['title'] ?? $result), 'urls'=>$data['urls'] ?? []];
     }
 
@@ -206,7 +207,7 @@ final class LcepMaterialProviders
     {
         $value = $design['urls'][$edit ? 'edit_url' : 'view_url'] ?? null;
         $url = self::https($value);
-        if (!in_array($url['host'] ?? '', ['www.canva.com','canva.com'], true) || isset($url['port'])) throw new DomainException('Canva nie udostępniła adresu do otwarcia projektu.');
+        if (!in_array($url['host'] ?? '', ['www.canva.com','canva.com'], true) || isset($url['port'])) throw new DomainException(LcepText::t('Canva nie udostępniła adresu do otwarcia projektu.'));
         return $value;
     }
 }

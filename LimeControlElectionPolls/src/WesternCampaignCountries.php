@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 
 require_once __DIR__ . '/Countries/AT/NationalratswahlCatalog.php';
 require_once __DIR__ . '/Countries/CH/NationalratCatalog.php';
@@ -26,12 +27,12 @@ final class LcepWesternCampaignCountries
 
     public static function names(): array
     {
-        return self::NAMES;
+        return LcepText::map(self::NAMES);
     }
 
     public static function contests(string $country): array
     {
-        return self::CONTESTS[$country] ?? [];
+        return LcepText::map(self::CONTESTS[$country] ?? []);
     }
 
     private static function dataset(string $country): array
@@ -59,13 +60,13 @@ final class LcepWesternCampaignCountries
                 $file = 'be/chamber-2024.json';
                 break;
             default:
-                throw new InvalidArgumentException('Nieznany kraj kampanii.');
+                throw new InvalidArgumentException(LcepText::t('Nieznany kraj kampanii.'));
         }
 
         $json = file_get_contents(__DIR__ . '/../data/countries/' . $file);
         $data = $json === false ? null : json_decode($json, true, 512, JSON_THROW_ON_ERROR);
         if (($data['country_code'] ?? $data['country'] ?? null) !== $country || ($data['schema'] ?? null) !== 1) {
-            throw new RuntimeException('Nie można odczytać katalogu kraju ' . $country . '.');
+            throw new RuntimeException(LcepText::t('Nie można odczytać katalogu kraju {0}.', [$country]));
         }
         return $cache[$country] = $data;
     }
@@ -81,15 +82,15 @@ final class LcepWesternCampaignCountries
         }
 
         $data = self::dataset($country);
-        $areas = [$country => 'Kraj · ' . self::NAMES[$country]];
+        $areas = [$country => LcepText::t('Kraj · {0}', [LcepText::t(self::NAMES[$country])])];
         switch ($country) {
             case 'DE':
             case 'AT':
             case 'CH':
                 $levels = [
-                    'Land' => 'Land', 'Wahlkreis' => 'Okręg',
-                    'Landeswahlkreis' => 'Okręg kraju związkowego', 'Regionalwahlkreis' => 'Okręg regionalny',
-                    'canton' => 'Kanton', 'municipality' => 'Gmina',
+                    'Land' => 'Land', 'Wahlkreis' => LcepText::t('Okręg'),
+                    'Landeswahlkreis' => LcepText::t('Okręg kraju związkowego'), 'Regionalwahlkreis' => LcepText::t('Okręg regionalny'),
+                    'canton' => LcepText::t('Kanton'), 'municipality' => LcepText::t('Gmina'),
                 ];
                 foreach ($data['areas'] as $code => $area) {
                     if ($area['parent'] === null) {
@@ -108,7 +109,7 @@ final class LcepWesternCampaignCountries
                 break;
             case 'ES':
                 foreach ($data['constituencies'] as $code => $area) {
-                    $type = $area['territory_type'] === 'provincia' ? 'Prowincja' : 'Miasto autonomiczne';
+                    $type = $area['territory_type'] === 'provincia' ? LcepText::t('Prowincja') : LcepText::t('Miasto autonomiczne');
                     $areas[$code] = $type . ' · ' . $area['name'];
                 }
                 break;
@@ -119,7 +120,7 @@ final class LcepWesternCampaignCountries
                 break;
             case 'US':
                 foreach ($data['states'] as $code => $name) {
-                    $areas['US:' . $code] = $code === 'DC' ? $name : 'Stan · ' . $name;
+                    $areas['US:' . $code] = $code === 'DC' ? $name : LcepText::t('Stan · {0}', [$name]);
                 }
                 break;
         }
@@ -163,15 +164,15 @@ final class LcepWesternCampaignCountries
                         $rows[] = [$party, $votes];
                     }
                 }
-                return ['columns' => ['Partia', 'Głosy ważne na partię'], 'rows' => $rows, 'source' => $d['source']['summary_url'],
-                    'note' => 'Ważne głosy w obszarze: ' . $a['counts']['valid'] . '. Sumy krajów związkowych obejmują także karty wyborcze rozliczone na poziomie landu.'];
+                return ['columns' => [LcepText::t('Partia'), LcepText::t('Głosy ważne na partię')], 'rows' => $rows, 'source' => $d['source']['summary_url'],
+                    'note' => LcepText::t('Ważne głosy w obszarze: {0}. Sumy krajów związkowych obejmują także karty wyborcze rozliczone na poziomie landu.', [$a['counts']['valid']])];
             case 'BE':
                 $a = $area === 'BE' ? $d['country'] : $d['constituencies'][$area];
                 $rows = [];
                 foreach ($a['lists'] as $list) {
                     $rows[] = [$list['name'], $list['votes'], $list['seats']];
                 }
-                return ['columns' => ['Lista', 'Głosy ważne na listę', 'Mandaty'], 'rows' => $rows, 'source' => $d['source']['url']];
+                return ['columns' => [LcepText::t('Lista'), LcepText::t('Głosy ważne na listę'), LcepText::t('Mandaty')], 'rows' => $rows, 'source' => $d['source']['url']];
             case 'CH':
                 return self::swiss($d['areas'][$area]);
             case 'DE':
@@ -181,9 +182,9 @@ final class LcepWesternCampaignCountries
                 $a = $area === 'ES' ? $d['national'] : $d['constituencies'][$area];
                 $counts = $a['counts'];
                 return [
-                    'columns' => ['Uprawnieni (osoby)', 'Głosujący (osoby)', 'Głosy ważne', 'Głosy na listy łącznie', 'Głosy puste', 'Głosy nieważne'],
+                    'columns' => [LcepText::t('Uprawnieni (osoby)'), LcepText::t('Głosujący (osoby)'), LcepText::t('Głosy ważne'), LcepText::t('Głosy na listy łącznie'), LcepText::t('Głosy puste'), LcepText::t('Głosy nieważne')],
                     'rows' => [[$counts['electores'], $counts['votantes'], $counts['votos_validos'], $counts['votos_a_candidaturas'], $counts['votos_en_blanco'], $counts['votos_nulos']]],
-                    'source' => $d['source']['url'] . '#page=2', 'note' => 'Tabela I zawiera zbiorcze wyniki głosowania dla wszystkich list łącznie.',
+                    'source' => $d['source']['url'] . '#page=2', 'note' => LcepText::t('Tabela I zawiera zbiorcze wyniki głosowania dla wszystkich list łącznie.'),
                 ];
             case 'FR':
                 $round = $d['tours'][$contest === 'president-2022-1' ? 0 : 1];
@@ -192,8 +193,8 @@ final class LcepWesternCampaignCountries
                 foreach ($a['Voix'] as $name => $votes) {
                     $rows[] = [$name, $votes, self::share($votes, $a['Exprimés'])];
                 }
-                return ['columns' => ['Kandydat', 'Głosy', 'Udział w głosach ważnych na kandydatów (%)'], 'rows' => $rows,
-                    'source' => $round['source']['url'], 'note' => 'Głosujący: ' . $a['Votants'] . '. Głosy puste: ' . $a['Blancs'] . '. Głosy nieważne: ' . $a['Nuls'] . '.'];
+                return ['columns' => [LcepText::t('Kandydat'), LcepText::t('Głosy'), LcepText::t('Udział w głosach ważnych na kandydatów (%)')], 'rows' => $rows,
+                    'source' => $round['source']['url'], 'note' => LcepText::t('Głosujący: {0}. Głosy puste: {1}. Głosy nieważne: {2}.', [$a['Votants'], $a['Blancs'], $a['Nuls']])];
             case 'US':
                 $archive = $area === 'US' ? $d : LcepUsArchive::presidential2024(substr($area, 3));
                 $a = $archive['result'];
@@ -201,7 +202,7 @@ final class LcepWesternCampaignCountries
                 foreach ($a['popular'] as $name => $votes) {
                     $rows[] = [$archive['labels'][$name] ?? $name, $votes, self::share($votes, $a['popular_total']), $a['electoral'][$name] ?? 0];
                 }
-                return ['columns' => ['Kandydat lub kategoria FEC', 'Głosy powszechne', 'Udział w głosach powszechnych (%)', 'Głosy elektorskie'],
+                return ['columns' => [LcepText::t('Kandydat lub kategoria FEC'), LcepText::t('Głosy powszechne'), LcepText::t('Udział w głosach powszechnych (%)'), LcepText::t('Głosy elektorskie')],
                     'rows' => $rows, 'source' => $archive['source']['pdf']];
         }
         return [];
@@ -225,22 +226,22 @@ final class LcepWesternCampaignCountries
                 }
             }
         }
-        return ['columns' => ['Partia lub kandydat niezależny', 'Pierwsze głosy (Erststimmen)', 'Drugie głosy (Zweitstimmen)'],
+        return ['columns' => [LcepText::t('Partia lub kandydat niezależny'), LcepText::t('Pierwsze głosy (Erststimmen)'), LcepText::t('Drugie głosy (Zweitstimmen)')],
             'rows' => array_values($byCandidate), 'source' => $source['url'],
-            'note' => $source['copyright'] . ' · ' . $source['license'] . '. Kreska oznacza brak wartości w danym głosowaniu.'];
+            'note' => LcepText::t('{0} · {1}. Kreska oznacza brak wartości w danym głosowaniu.', [$source['copyright'], $source['license']])];
     }
 
     private static function swiss(array $area): array
     {
-        $columns = ['Partia', 'Siła partii (%)'];
+        $columns = [LcepText::t('Partia'), LcepText::t('Siła partii (%)')];
         $metrics = ['parteistaerke'];
         if ($area['level'] !== 'country') {
-            $columns[] = 'Głosy partyjne (Parteistimmen)';
+            $columns[] = LcepText::t('Głosy partyjne (Parteistimmen)');
             $metrics[] = 'parteistimmen';
         }
         if ($area['level'] !== 'municipality') {
-            $columns[] = 'Mandaty';
-            $columns[] = 'Ważona liczba wyborców (Fiktive Wählende)';
+            $columns[] = LcepText::t('Mandaty');
+            $columns[] = LcepText::t('Ważona liczba wyborców (Fiktive Wählende)');
             $metrics[] = 'mandate';
             $metrics[] = 'fiktive_waehlende';
         }
@@ -254,6 +255,6 @@ final class LcepWesternCampaignCountries
             $rows[] = $row;
         }
         return ['columns' => $columns, 'rows' => $rows, 'source' => 'https://statistik.admin.ch/de/asset/28845352',
-            'note' => 'Wynik krajowy, 26 kantonów i przykładowa gmina Zürich. BFS waży siłę partii w kraju według liczby mandatów kantonów. Frekwencja w wybranym obszarze: ' . round($area['turnout']['wahlbeteiligung'], 2) . '%.'];
+            'note' => LcepText::t('Wynik krajowy, 26 kantonów i przykładowa gmina Zürich. BFS waży siłę partii w kraju według liczby mandatów kantonów. Frekwencja w wybranym obszarze: {0}%.', [round($area['turnout']['wahlbeteiligung'], 2)])];
     }
 }

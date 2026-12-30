@@ -1,5 +1,6 @@
 <?php
 // SPDX-License-Identifier: GPL-2.0-or-later
+require_once __DIR__ . '/Text.php';
 /** Point-in-multipolygon for an explicitly selected historical unit. Only observed stops count. */
 final class LcepElectionMapUnit
 {
@@ -66,12 +67,12 @@ final class LcepElectionMapUnit
         $stops = $edgeStops = $missingStops = 0;
         foreach ($events as $event) {
             if (!$event['points']) {
-                if ($event['unit'] === $code) $foundEvents[] = $event + ['basis'=>'obszar wpisany w kalendarzu'];
+                if ($event['unit'] === $code) $foundEvents[] = $event + ['basis'=>LcepText::t('obszar wpisany w kalendarzu')];
                 continue;
             }
             foreach ($event['points'] as $point) {
                 if ($this->locate($point) === 1) {
-                    $foundEvents[] = $event + ['basis'=>'współrzędne miejsca'];
+                    $foundEvents[] = $event + ['basis'=>LcepText::t('współrzędne miejsca')];
                     break;
                 }
             }
